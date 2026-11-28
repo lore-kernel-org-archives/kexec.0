@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB8D606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC62606A6AD
 	for <kexec@archiver.kernel.org>; Sat, 28 Nov 2026 18:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XYdO6Pb6;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Hg1mtMmr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yBOOjOx0;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=K+TC/QaL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:Cc
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1BuqhSIPxOjAmCucDj7na1oR1XC2SnDbOY7PDeOt/i0=; b=XYdO6Pb6GY1UyUXxJlUBKDaRH6
-	PRCKbTvGmknh32kVFnCHZRFzdTHnb/CZQ8s8xM5rIByrZsWzdmcI6i3oZXLB2h4BFrI0Lxo+2Z3CH
-	jyePbKMivygySv9bRkzeCKFFcPSkEy+xSQ7y0hUKRAJ4rabtObaLdDjto16E5ZNoqe7t+lbUh75HZ
-	hr6O6I7SoVH3HhahmmcIZ6Yz2mX+HkhZbjh6UjLQnIbjomN1FpyvV5yQDgSbLnsYs2on1XRfpLpGk
-	aOPD3IghANhpPBztotVSGbteXSX5AwmOdMJtroNew6dIjMEUC1e7pIgtVFhvDXJphpAZSoaCsNqN5
-	2h0epnEA==;
+	bh=qS7gE9joH/zv7OfYv0paV200SasrbkYDioRK8oKXElY=; b=yBOOjOx0dji3i1gasjGtDGx/fy
+	l0BiqLmS5rvNCCE40zwCn8gVd1fTtUy6CvHNqBvGMlMhw/FXlrhYX8BXpx3ZayT/MjlvmK0KcSzp4
+	fWTBt1qOVn77XvOef0CruAvl13bVkXa+fJB+TbnObnLgpz4ISc1h8wMLCMQBM/myGj6hsqEQVLBCI
+	5aDVr7WXmZRtRCsS9AfNNFH20b//hM3SN5V0TZ501n0Y4S9UEPSp8LF0RwSJI3f9tpBoXpWd/SzxN
+	y7kbXxRVKyluXILeiwcMH91VB0mpqMeJP8F8lkY1m5o2VBErTEX4xd2vdI/qYGvVM2mIKfLqVWM2+
+	33pPg4Jg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXN9J-0000000163T-2EiO;
+	id 1xXN9J-0000000163d-2cHj;
 	Sat, 28 Nov 2026 18:27:49 +0000
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+Received: from mail-yw1-x112a.google.com ([2607:f8b0:4864:20::112a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXN9D-000000015xS-4Bwn
+	id 1xXN9B-000000015wl-3exA
 	for kexec@lists.infradead.org;
-	Sat, 28 Nov 2026 18:27:45 +0000
-Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b4cc793704so71967507b3.2
-        for <kexec@lists.infradead.org>; Sat, 28 Nov 2026 10:27:43 -0800 (PST)
+	Sat, 28 Nov 2026 18:27:46 +0000
+Received: by mail-yw1-x112a.google.com with SMTP id 00721157ae682-8b4d5e645d1so55782867b3.1
+        for <kexec@lists.infradead.org>; Sat, 28 Nov 2026 10:27:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795890463; x=1796495263; darn=lists.infradead.org;
+        d=chrisdown.name; s=google; t=1795890460; x=1796495260; darn=lists.infradead.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=1BuqhSIPxOjAmCucDj7na1oR1XC2SnDbOY7PDeOt/i0=;
-        b=Hg1mtMmr4CPdo1FEO42Mpv40yZ0nC60HfbvpFC2lVtwHzNJlNs8vn5P3WDCUoT/oUI
-         pNTpdrnIv4CAi5kGdsqIkmtztujD9c6Xt8/8S8GI3Pu2Irlkazhc/v4ZU7/pk6vYwDYr
-         dBwku0CWCRmFYnVvfCth6+G6vn6YGFfu+diSk=
+        bh=qS7gE9joH/zv7OfYv0paV200SasrbkYDioRK8oKXElY=;
+        b=K+TC/QaLP+c06V5bV5GbD91jATyu6PibIPpxEmUH5vlkIrYS1mPCCturuB5kfPrWh6
+         rmHH0JDiHwq5fr/EB+BTR3c+3Vbi8eZgjjeJxcCL0D2lieMHz7WNJ3wKwmHM5xjmff9v
+         751iEd3ZWC1O/HuZ3saYQiId44nWgeyinOHh4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890463; x=1796495263;
+        d=1e100.net; s=20260707; t=1795890460; x=1796495260;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1BuqhSIPxOjAmCucDj7na1oR1XC2SnDbOY7PDeOt/i0=;
-        b=VZ8fSz8jf8klPccbGL4peVd7PfTe9ZM7naCAnpMzRTXZUqCvPDKkDj9iN4K924GsKe
-         SShkvZS5GmO+37cwRDNJx6WZ0dly09BiZwJVjW08h4EPcob0utKHt3XVljXdCe7UOcva
-         k+jA1YiS57p5FMle7aFSAcZkmFoQ1vQ8op0ngi6cagqoiaWBosOARhcHpSCbtMmsRRIo
-         72WjNGtCGhJKECzydEDThEPD92wNBPXvRvxJKfqA8UEpv/zF9WAy5Gvns+z8lbXJ6dHN
-         t5uxYWuZDo2l8hFHAnkbI86+8ATIl29wue9Xru/CB1HiPqGipn7HJmv7F6ef1vzf28Lp
-         P50g==
-X-Forwarded-Encrypted: i=1; AL+hErGDN+3DgGI4j9jEFCizxTNL+5zRCaJF8eMeUP1s8g5kWGpqll0jFZczSgG468g/XgT0tv1O3Q==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/flI32yUt/hf40ukrSuGyQt0Sp4WFgPaTVLbildt/MmSylzyoU
-	dFJNk3eTmE/Tkdy1dkfOaL+Hm9PZzgMlJe+ehytJoAtUw8rcYNla6wr+etBK11VmP0E=
-X-Gm-Gg: AZFdTZdrdE2+NpM2IOtbucuqedVcq4hkGbTDO8/MtD5qQbN9f57mgI0f34/6jo/hwTi
-	EN4CzDvDwaBdhZFpFKyunksgKqRUX5VcqMjyvBtHVn8VUKzMKm7B6d8FSwkCSKI8deKsZ48E4oe
-	kdq4V8Stkr43IF8k9DgA7rTDypA2i+83ZXXM3SXDpeMIgLbjDkv9hNC/mbatCBkSaMoAEnOs2F9
-	XtZiRYl0s6idB07ADYaIjjj9FMpz+cKJnY/jaAZX3+2pbtogfFIzdp3jhvHfjxYJegDpqWm6BeT
-	6Y96afxTGwEpXCRCYeRl+umiRz2bJfSwgqr1AdLVbQGQafnhrPkbz58Xf2asw7F/rMvpKU4S1Wb
-	c6M2Lh2vVQD4KCfpdrPHcIs7Tq3w6Afz1aoxGhHMzCwjcbixsj74XD2zIHhZ1+QNTTEKtMe7bgX
-	icttZyuMuIqhZr7sic4n87/hTxf0gpdXEoHuNwAngb6z4JCLjKWRI2JrGXv7KIWWMBP0E7EEf2W
-	pfs19QiYg94khuoxbnGullRJ6VhDcXMoU20EO1p7yX5KxbDJE98l3f2/2+5Hgg/UofYJbrvUs03
-	Rw4mdU1eD6z4oIlD9QY9i1u1nRnKCDPKdDii7Hop5rcHQExL8LKbOkpHgVmVGOE6PKirnrdgZbP
-	nPnex7165GLhlyYrvunYqEZi20MZSxYH3Tt5xfjzedV7Z40qlUvDjBWYvxtW0huGaxCJoiADpWh
-	xs7wgz4+d1i1fipsgiIYPep0a8UzqTmvbNdgWwAx6W5zNznaWwU7dp2jJ0qkvWza0FKBDBU+cTm
-	/z9aSkCUtpFFs3ha9k0t7E4WJvw2SGecT4XKIfMOiUS
-X-Received: by 2002:a05:690c:6a12:b0:8b0:c673:993c with SMTP id 00721157ae682-8b52042d88amr87827227b3.21.1795890462742;
-        Sat, 28 Nov 2026 10:27:42 -0800 (PST)
+        bh=qS7gE9joH/zv7OfYv0paV200SasrbkYDioRK8oKXElY=;
+        b=kfZbc6Aa4rTU6AtIb6A1RtvmKSDPGanGInc8rpNXc0ift0PcCBZPvj+ySMXw0pVeoA
+         jKxGo7loNLEabrlYN9guGVS5Wj4b3gcwXcJedsOjxgoP13BkkTde3Y3LoCiqMhv5S/cH
+         6FD2Rfeq11Lp3O1EtTcc7KOCHyoY4Hp3NCDL1Lc8PxXLqzPwHv4eCGAX7+cjrSXBjcu8
+         DvTabtmnt2VLI4M4wv7jH/KYshAgMHTV17V592ZOH3zyq4j2LwVeeJie/MNwM8/h+7UK
+         GhoWnQE/0DUwT42gGoQ74pKhN0YgrbkNXXhJJAsJ87NvqkUcfNXye7A9irt/5gXqfJnM
+         ahXw==
+X-Forwarded-Encrypted: i=1; AL+hErEVxvjpVbFSvXBWIgJYtjm5DYSA9psi44KE0G5d6JrbjEdKSgCRhZR+dXnZNDnH96pGJy+LWg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8o50qvdXZjRDfVh5E82LcHfw0WMkfaSk3dfN6eNLon5+7xqDUK
+	Ijo64FIkzH7XLqDVdaEoNpsZx1SC/L46FGVTXWrcJpp+/yEYozzsS4xni+Iy9nHvJYQ=
+X-Gm-Gg: AZFdTZeVEynV7rWezDFwdJN5MJWBTOTmPg0K2xn3BfJpNA2iTYbEFkdJhKsibunA9Pn
+	UliBTu5wSBpZnd6huS07Rm5y7DoU4KemfmY8L62K5ILQc8ej6u4kj9yhhMmoMKd+9V+LmdSCuhi
+	otaWFjoeN0c9pv3SHfCuFkaTzitmtsYetgfJngPG1ZcbqkhJSjPyXCfjtuuY6G5wj+RFB2mo+4E
+	MonJn+kCh/zxpw2eR6D/I7MRrOok/6wTCb/JF17lOsk8iiVBo1zHqao9C+mBG/DhFUUi+Ouq20k
+	f/qJvUeTk1XL1xapsgi5CjolWWVidhYA8k3wqyPCGH9jdD2OoublKP995AZ5MT9WxsdR4bPEgSA
+	yTZtY8oXxBw6QRUgN5a10V79A/V8UO0LxjvzfKODX9vVqH25SBsbh/PhqYYH0EWhR/ZvpxcTtG3
+	ARvYfH9pHOUj+KnH2mrkH8tOULsgxMPXhUIU2f+LZrlVpKKWD1Xt3jkUSmucEChKga+2rDdU8Gy
+	J2JjrDzQ63HhiW1Wa5SIF/YCNj/+5oZBJr+hTvvKuxuJRmOoNg4IdDoWosc4woywwUehXctx44j
+	sQZt/8BPxMVwcbIC3FxwbwwPdUWdDN04cBV63VW+jYT4ry82bcbOO67Wn2mp49oifHoG5uPcm2s
+	DUzDAZQEV8VPUL/VmScuw1dxzbAax313fX/EdXsJ9xTpxBjbM8bV9+8qDtEmZdalY2bD0mem6Di
+	vrh9HsP+KGCqghno1n8QoeNkc8hcyVSHcubBWnLxcuy+ukqjqKw7Rsu1JJrJRZda3EKJ+kUxOcQ
+	e0cfEQVDK9dNa7nTq7h3vI=
+X-Received: by 2002:a05:690c:b14:b0:8b4:cb03:c8bd with SMTP id 00721157ae682-8b52051dca4mr104628727b3.68.1795890460589;
+        Sat, 28 Nov 2026 10:27:40 -0800 (PST)
 Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202c089dsm107728577b3.22.2026.11.28.10.27.40
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb0a2sm106224897b3.27.2026.11.28.10.27.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:27:41 -0800 (PST)
-Date: Sat, 28 Nov 2026 10:27:40 -0800
-Message-ID: <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
+        Sat, 28 Nov 2026 10:27:40 -0800 (PST)
+Date: Sat, 28 Nov 2026 10:27:38 -0800
+Message-ID: <3131fae711e7e2350689ebf4dbf5cb8209625cf5.1795857773.git.chris@chrisdown.name>
 In-Reply-To: <cover.1795857773.git.chris@chrisdown.name>
 References: <cover.1795857773.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 5/7] kho: Report how much handover memory is preserved and
- restored
+Subject: [PATCH v2 4/7] kho: Expose rejected handovers that look like cold
+ boots
 To: Pasha Tatashin <pasha.tatashin@soleen.com>,
     Mike Rapoport <rppt@kernel.org>,
     Pratyush Yadav <pratyush@kernel.org>
@@ -102,8 +102,8 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_102744_373508_F4AFB01C 
-X-CRM114-Status: GOOD (  16.92  )
+X-CRM114-CacheID: sfid-20261128_102744_441414_47F17040 
+X-CRM114-Status: GOOD (  25.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,171 +115,255 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Most memory the previous kernel preserved stays reserved until its user
-restores it through KHO, either to use it again or to free it. If
-nothing does, it stays reserved for as long as the kernel runs. On a
-hypervisor host that can be gigabytes, but amusingly nothing really
-shows it reliably. The host simply has less memory than it should, which
-is not exactly obvious.
+At Meta, our rollout needs to stop if the new kernel rejects the KHO
+handover. For example, if it doesn't recognise the handover FDT's
+compatible string, it can boot normally with all the preserved state
+lost. LUO's incoming/state reads "none", as on a cold boot. We log
+"disabling KHO revival", but our fleet collector reads procfs and sysfs
+and can't rely on kernel logs from every host.
 
-All preserved memory is reserved in kho_preserved_memory_reserve(), and
-everything restored through KHO goes through kho_restore_page(), so KHO
-can count both easily. Let's add preserved_size and restored_size, in
-bytes, to /sys/kernel/kho/incoming/.
+Let's add /sys/kernel/kho/incoming/state so the collector can tell a
+rejected handover from an ordinary boot. "revived" means the kernel
+accepted the handover and completed the preserved memory map walk. LUO
+reports the outcome of restoring sessions separately.
 
-For example, after a live update preserving a 64 MiB memfd:
-
-                     preserved_size  restored_size
-    before retrieval       67403776           8192
-    after finish           67403776       67395584
-
-The 8 KiB left are the incoming KHO FDT and LUO's FLB header.
+KHO has no sysfs directory yet, so this adds /sys/kernel/kho in its own
+file, kho_sysfs.c. It is set up separately from kho_init(), because
+kho_init() returns early when KHO is disabled, and a rejected handover
+still needs to be reported then.
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- Documentation/ABI/testing/sysfs-kernel-kho  | 10 ++++++++++
- Documentation/admin-guide/mm/kho.rst        |  3 +++
- kernel/liveupdate/kexec_handover.c          | 15 +++++++++++++++
- kernel/liveupdate/kexec_handover_internal.h |  2 ++
- kernel/liveupdate/kho_sysfs.c               | 16 ++++++++++++++++
- 5 files changed, 46 insertions(+)
+ .../ABI/testing/sysfs-class-misc-liveupdate   |  3 ++
+ Documentation/ABI/testing/sysfs-kernel-kho    | 11 ++++
+ Documentation/admin-guide/mm/kho.rst          |  8 +++
+ MAINTAINERS                                   |  2 +
+ kernel/liveupdate/Makefile                    |  2 +-
+ kernel/liveupdate/kexec_handover.c            |  9 ++++
+ kernel/liveupdate/kexec_handover_internal.h   |  8 +++
+ kernel/liveupdate/kho_sysfs.c                 | 54 +++++++++++++++++++
+ 8 files changed, 96 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-kho
+ create mode 100644 kernel/liveupdate/kho_sysfs.c
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
-index 21488e35d1f3..a8251d663ce6 100644
---- a/Documentation/ABI/testing/sysfs-kernel-kho
-+++ b/Documentation/ABI/testing/sysfs-kernel-kho
-@@ -9,3 +9,13 @@ Description:	read only
- 		           the walk of its preserved memory map.
- 		"failed"   The kernel rejected the handover.
- Users:		system monitoring
+diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+index 25e3b49d7aeb..8c3814ee3d37 100644
+--- a/Documentation/ABI/testing/sysfs-class-misc-liveupdate
++++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+@@ -19,6 +19,9 @@ Description:	read only
+ 		"deserialized"  The sessions can be retrieved.
+ 		"failed"        Deserialization failed. Opening
+ 		                /dev/liveupdate returns -EIO.
 +
-+What:		/sys/kernel/kho/incoming/preserved_size
-+What:		/sys/kernel/kho/incoming/restored_size
++		See /sys/kernel/kho/incoming/state for the status of
++		the underlying KHO handover.
+ Users:		system monitoring
+ 
+ What:		/sys/class/misc/liveupdate/incoming/sessions
+diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+new file mode 100644
+index 000000000000..21488e35d1f3
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-kernel-kho
+@@ -0,0 +1,11 @@
++What:		/sys/kernel/kho/incoming/state
 +Date:		Nov 2026
 +Contact:	kexec@lists.infradead.org
 +Description:	read only
-+		Bytes preserved by the previous kernel and bytes restored
-+		through KHO, respectively. Both are 0 unless the incoming
-+		state is "revived".
++		Status of the incoming KHO handover:
++
++		"none"     No handover was passed to this kernel.
++		"revived"  The kernel accepted the handover and completed
++		           the walk of its preserved memory map.
++		"failed"   The kernel rejected the handover.
 +Users:		system monitoring
 diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
-index 8810813a5d0a..a12c1398eff2 100644
+index 4281da6be5fa..8810813a5d0a 100644
 --- a/Documentation/admin-guide/mm/kho.rst
 +++ b/Documentation/admin-guide/mm/kho.rst
-@@ -87,6 +87,9 @@ sysfs Interfaces
- ``/sys/kernel/kho/incoming/state``
-     Status of the incoming KHO handover.
+@@ -81,6 +81,14 @@ At scale, correlating crashes to the previous kernel version enables
+ faster root cause analysis when issues only occur in specific kernel
+ transition scenarios.
  
-+``/sys/kernel/kho/incoming/preserved_size`` and ``restored_size``
-+    Bytes preserved by the previous kernel and bytes restored through KHO.
++sysfs Interfaces
++================
 +
- See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
- 
++``/sys/kernel/kho/incoming/state``
++    Status of the incoming KHO handover.
++
++See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
++
  debugfs Interfaces
+ ==================
+ 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 5c74e7dfcdc0..baf39fcc0e87 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14779,6 +14779,7 @@ L:	kexec@lists.infradead.org
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
++F:	Documentation/ABI/testing/sysfs-kernel-kho
+ F:	Documentation/admin-guide/mm/kho.rst
+ F:	Documentation/core-api/kho/*
+ F:	include/asm-generic/kexec_handover.h
+@@ -14786,6 +14787,7 @@ F:	include/linux/kexec_handover.h
+ F:	include/linux/kho/
+ F:	include/linux/kho_block.h
+ F:	kernel/liveupdate/kexec_handover*
++F:	kernel/liveupdate/kho_sysfs.c
+ F:	lib/test_kho.c
+ F:	tools/testing/selftests/kho/
+ 
+diff --git a/kernel/liveupdate/Makefile b/kernel/liveupdate/Makefile
+index d9f469462556..6de82ffe8d40 100644
+--- a/kernel/liveupdate/Makefile
++++ b/kernel/liveupdate/Makefile
+@@ -7,7 +7,7 @@ luo-y :=								\
+ 		luo_flb.o						\
+ 		luo_session.o
+ 
+-obj-$(CONFIG_KEXEC_HANDOVER)		+= kexec_handover.o
++obj-$(CONFIG_KEXEC_HANDOVER)		+= kexec_handover.o kho_sysfs.o
+ obj-$(CONFIG_KEXEC_HANDOVER_DEBUGFS)	+= kexec_handover_debugfs.o
+ 
+ obj-$(CONFIG_LIVEUPDATE)		+= luo.o
 diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index aff96aa401f8..5d9b724ab754 100644
+index 233c126f6352..aff96aa401f8 100644
 --- a/kernel/liveupdate/kexec_handover.c
 +++ b/kernel/liveupdate/kexec_handover.c
-@@ -103,6 +103,8 @@ struct kho_in {
+@@ -102,6 +102,7 @@ struct kho_in {
+ 	phys_addr_t bootmem_phys;
  	char previous_release[__NEW_UTS_LEN + 1];
  	u32 kexec_count;
- 	enum kho_incoming_state state;
-+	unsigned long preserved_pages;
-+	atomic_long_t restored_pages;
++	enum kho_incoming_state state;
  	struct kho_debugfs dbg;
  	struct kho_radix_tree radix_tree;
  };
-@@ -545,6 +547,7 @@ static struct page *kho_restore_page(phys_addr_t phys, bool is_folio,
- 		kho_init_pages(page, nr_pages);
- 
- 	adjust_managed_page_count(page, nr_pages);
-+	atomic_long_add(nr_pages, &kho_in.restored_pages);
- 	return page;
- }
- 
-@@ -636,6 +639,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
- 	info.magic = KHO_PAGE_MAGIC;
- 	info.order = order;
- 	page->private = info.page_private;
-+	kho_in.preserved_pages += 1UL << order;
- 
- 	return 0;
- }
-@@ -1746,6 +1750,7 @@ err:
+@@ -1744,6 +1745,7 @@ err:
+ 	 */
  	kho_in.fdt_phys = 0;
  	kho_in.radix_tree.root = NULL;
- 	kho_in.state = KHO_INCOMING_FAILED;
-+	kho_in.preserved_pages = 0;
++	kho_in.state = KHO_INCOMING_FAILED;
  }
  
  static __init int kho_out_fdt_setup(void)
-@@ -1777,6 +1782,16 @@ enum kho_incoming_state kho_in_state(void)
- 	return kho_in.state;
+@@ -1770,6 +1772,11 @@ static __init int kho_out_fdt_setup(void)
+ 	return err;
  }
  
-+u64 kho_in_preserved_size(void)
++enum kho_incoming_state kho_in_state(void)
 +{
-+	return (u64)kho_in.preserved_pages << PAGE_SHIFT;
-+}
-+
-+u64 kho_in_restored_size(void)
-+{
-+	return (u64)atomic_long_read(&kho_in.restored_pages) << PAGE_SHIFT;
++	return kho_in.state;
 +}
 +
  static void __init kho_in_kexec_metadata(void)
  {
  	struct kho_kexec_metadata *metadata;
+@@ -1981,6 +1988,7 @@ err:
+ 	 */
+ 	kho_in.fdt_phys = 0;
+ 	kho_in.bootmem_phys = 0;
++	kho_in.state = KHO_INCOMING_FAILED;
+ }
+ 
+ void __init kho_memory_init(void)
+@@ -2079,6 +2087,7 @@ unmap_bootmem:
+ unmap_fdt:
+ 	early_memunmap(fdt, fdt_len);
+ report:
++	kho_in.state = populated ? KHO_INCOMING_REVIVED : KHO_INCOMING_FAILED;
+ 	if (!populated)
+ 		pr_warn("disabling KHO revival\n");
+ }
 diff --git a/kernel/liveupdate/kexec_handover_internal.h b/kernel/liveupdate/kexec_handover_internal.h
-index b559f5d43116..9e2d1b0ef753 100644
+index e9685e1ef6d7..b559f5d43116 100644
 --- a/kernel/liveupdate/kexec_handover_internal.h
 +++ b/kernel/liveupdate/kexec_handover_internal.h
-@@ -29,6 +29,8 @@ enum kho_incoming_state {
- };
+@@ -22,6 +22,14 @@ struct kho_debugfs {};
+ extern struct kho_bootmem *kho_bootmem;
+ extern unsigned int kho_bootmem_cnt;
  
- enum kho_incoming_state kho_in_state(void);
-+u64 kho_in_preserved_size(void);
-+u64 kho_in_restored_size(void);
- 
++enum kho_incoming_state {
++	KHO_INCOMING_NONE,
++	KHO_INCOMING_REVIVED,
++	KHO_INCOMING_FAILED,
++};
++
++enum kho_incoming_state kho_in_state(void);
++
  #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
  int kho_debugfs_init(void);
+ void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
 diff --git a/kernel/liveupdate/kho_sysfs.c b/kernel/liveupdate/kho_sysfs.c
-index eb2e4ce72f20..e87a417d9254 100644
---- a/kernel/liveupdate/kho_sysfs.c
+new file mode 100644
+index 000000000000..eb2e4ce72f20
+--- /dev/null
 +++ b/kernel/liveupdate/kho_sysfs.c
-@@ -21,8 +21,24 @@ static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
- }
- static struct kobj_attribute state_attr = __ATTR_RO(state);
- 
-+static ssize_t preserved_size_show(struct kobject *kobj,
-+				   struct kobj_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%llu\n", kho_in_preserved_size());
-+}
-+static struct kobj_attribute preserved_size_attr = __ATTR_RO(preserved_size);
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * kho_sysfs.c - kexec handover sysfs interfaces
++ */
 +
-+static ssize_t restored_size_show(struct kobject *kobj,
-+				  struct kobj_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%llu\n", kho_in_restored_size());
-+}
-+static struct kobj_attribute restored_size_attr = __ATTR_RO(restored_size);
++#include <linux/init.h>
++#include <linux/kobject.h>
++#include <linux/sysfs.h>
++#include "kexec_handover_internal.h"
 +
- static struct attribute *incoming_attrs[] = {
- 	&state_attr.attr,
-+	&preserved_size_attr.attr,
-+	&restored_size_attr.attr,
- 	NULL
- };
- 
++static const char * const kho_incoming_state_names[] = {
++	[KHO_INCOMING_NONE]	= "none",
++	[KHO_INCOMING_REVIVED]	= "revived",
++	[KHO_INCOMING_FAILED]	= "failed",
++};
++
++static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
++			  char *buf)
++{
++	return sysfs_emit(buf, "%s\n", kho_incoming_state_names[kho_in_state()]);
++}
++static struct kobj_attribute state_attr = __ATTR_RO(state);
++
++static struct attribute *incoming_attrs[] = {
++	&state_attr.attr,
++	NULL
++};
++
++static const struct attribute_group incoming_group = {
++	.name	= "incoming",
++	.attrs	= incoming_attrs,
++};
++
++/*
++ * Set up separately from kho_init(), because kho_init() returns early
++ * when KHO is disabled, and a rejected handover still needs to be
++ * reported then.
++ */
++static int __init kho_sysfs_init(void)
++{
++	struct kobject *kho_kobj;
++	int err;
++
++	kho_kobj = kobject_create_and_add("kho", kernel_kobj);
++	if (!kho_kobj)
++		return -ENOMEM;
++
++	err = sysfs_create_group(kho_kobj, &incoming_group);
++	if (err)
++		kobject_put(kho_kobj);
++
++	return err;
++}
++late_initcall(kho_sysfs_init);
 -- 
 2.56.1
 
