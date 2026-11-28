@@ -2,106 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0CF606A321
-	for <kexec@archiver.kernel.org>; Sat, 28 Nov 2026 18:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F84F606A31C
+	for <kexec@archiver.kernel.org>; Sat, 28 Nov 2026 22:01:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X5r0FmdK;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gNW763jC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ralXDywO;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzEspCTy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PW6VqNGtt0Xn7Z9rDv8x1cEDI/qhpG4GN81tYMe/l/E=; b=X5r0FmdKWclpkei0kKXCTncbTU
-	Iawg58AshGcXEgjyna+/hPnsL7HUpH37fHIyyiC7jjEHrF67DZvixl+svLbp30UDWsbC4pSKsKyiC
-	Zwm26w5QLIjV+PjbFFvf08T+X4RTcc27H7AOddhYbxwzLBPEOd8VgpHD3Kj6m4PzFjw7ay30BOtU1
-	q5IhQ3ukh3tpplXWlssgp+oabZDpyhG0UHqUelJP1GAtH7NjeQx+Q5SXZSyf4cXn3xrlS63TOGbGL
-	XgFaKW/ZEA2VMlKd18JENYhfBDUzGq02uyfh5iBwvTh4EUVuMwOIZsF91E9cSFqboWRudcpmQ05nu
-	jaJpfZ7A==;
+	bh=QXREmxgDC0Vns+sVsQWabCvCAMBuTBsUNXF77uvCW9Q=; b=ralXDywO+KFnXuwWYA81X4i/PY
+	ca0AtK1l3UTdM5WfwlG/oVRXiEVZZbL9fZtpDSGkUyDl3pR94+9dVhdUVTH5dw6Du21QFgYWIT/SN
+	CqnpBUSqVkv6XKaCJ56wpTWICnRcA6OEpaSHfCGXyO5sCK8rZ3w3YCkt4KBSENJVfDA71RQ2XjDlJ
+	nN3LlvA+ErRZpyGjdPn6u7Y6aB4sI8vdhSF9TwpeFXdtBiNFujFvdud8rmI641otgbayA7v+zuFst
+	uqh9pgSEl4S6FlOizOYzqzFfDITmKnsfC/uQTmCbzhJBevZm6QR0g1gTfZimcy69J1c6rVmE+qQTd
+	9C13cwrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXN9T-000000016F1-3Ida;
-	Sat, 28 Nov 2026 18:27:59 +0000
-Received: from mail-yw1-x1129.google.com ([2607:f8b0:4864:20::1129])
+	id 1xXQUM-00000001DvD-3mOB;
+	Sat, 28 Nov 2026 22:01:46 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXN9O-0000000168r-2iVr
+	id 1xXQUJ-00000001Dus-0Ooi
 	for kexec@lists.infradead.org;
-	Sat, 28 Nov 2026 18:27:56 +0000
-Received: by mail-yw1-x1129.google.com with SMTP id 00721157ae682-8b4c2da74c0so59466477b3.1
-        for <kexec@lists.infradead.org>; Sat, 28 Nov 2026 10:27:54 -0800 (PST)
+	Sat, 28 Nov 2026 22:01:44 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so44949825e9.3
+        for <kexec@lists.infradead.org>; Sat, 28 Nov 2026 14:01:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795890473; x=1796495273; darn=lists.infradead.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PW6VqNGtt0Xn7Z9rDv8x1cEDI/qhpG4GN81tYMe/l/E=;
-        b=gNW763jCPnpoOgeK92fL78MCU2WlWpr2sFF3+yaqTuLLMNnut+8Jr2jXYtNT/iS7An
-         K+/AvzlUSaXBGOMB7XrV5DdUPJqIQ+FfKUUi0cYKHHc2QK8IrSxHGjOVK3+63MROIYap
-         rGlhPwSyM79CdJeBXkjevWBNcVywy7g5MMcBY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890473; x=1796495273;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795903300; x=1796508100; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PW6VqNGtt0Xn7Z9rDv8x1cEDI/qhpG4GN81tYMe/l/E=;
-        b=VfE52QkZnQ/KL5FmkYT/n4Cal3rKN8PLqSn9QpCJ0OwRCNQyZscyNjlwfsopXws+JF
-         CH4Ri1dNVQNmYIz61GBRsG6X63U9pVWojkKJ/C98WW3onpzcinh47a8YwRPinliaxlXt
-         BSUq2Ta0I0mqd9ewH8V5ToseK22+Xs0+gkpqQE4WJoSwkdibhjNqekKRt0IMUwMLu6Uy
-         U0oBVkYx5GY6fJUEZIBsqUWtSFpD6hfzgp4T0ITpDPGmPaeBkLojWEfIIlaTdAqX9FTZ
-         GSVFL7SDraE4ZnAAaCdfjG2RKKHHYk/fZ7IpmhTIwS/MFj4dz8uT4N2NNLgAL3paH02g
-         q0Vg==
-X-Forwarded-Encrypted: i=1; AL+hErExw3nKCkIuXqiP3KKpcaRCQtMiGlEYhDGS2X3FIgLLeRBru6ntebq91ttxUpaRTY9LGha9Lw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+ee684Tm6YPOH7CRvC05Fh4jcYnPSYN6wdu7URJLvzv45wk+kS
-	ox+2aW1qfdQDbyI82dFINKPfjM0l8lyV0DkZ8rbymjLEyGFrJ5K8ksoap99dPRy6rKQ=
-X-Gm-Gg: AZFdTZemA7qNteHYiOTYdY8EAwQMliw8xkPwaHXDp/Cqmsh0mCBj4m4oNFG2skMjPXA
-	MP8vHJQrNw40Fyp65G/0C51zEdbFArJ8q+UzhCUogXxZD2kRofax7lnKcIhE8ixOkTvEmPmWo2h
-	NMNJnTeVsm2p6934j2XoiPMEsodvB1m0whuBDarcriDkzt/h253vJyErHNZbklGT0AJ9WK6pkbo
-	ApBtUeGiz0YWdxslbxxqRzJTWTHm5rcSb6T640Ew3hI9kvnUb6xb8MfdyzTMVzNtANBOndViexw
-	a6i32eHoXwm669aejD+evGxTO4BX/XEDFefsFlAD1jrg2FiOMmy3GswQNI44FiPWZ64E4maW2Fh
-	6t+Mia16yVZB0hV2YJB+GfA+AOOM3jcqcjWJLInKxyYGsDUIwPgHdissX3XypW5YGXZ6qq71/ck
-	N5waYZXuIvwIGcpKxY2UZdeZFW3tzb67sTS0f16EOyycYZM01HOxp0XWk1DhdoOUnLRcO5bAPl9
-	PygUKDL11oF9124GnfSQKYvhK8CtScIEfY9LXjzr2ubeOKBvke184STJxTC967+QsqASdspgSAf
-	2YXKPtaHNIkEZ04rrDwFtafy+7Zn9K5GJBsrgj/mvR77IQUaLs1OkPrJkiHvzmv02y5ZEvaWXzP
-	elkM9geD8zyIMnBqIdMbcGAq0H2dsgRKD1WYn4tvylWW7/HUdiMpS7Y/XRIywLP2o1bR78vAPZz
-	HGm9jbdKOe5TY7X5hrzWTrAx9c+10pI+QDYdvCCCAU5gAfiG2RN+w03jtZXjnhgQ2JmAsZ5k54i
-	0b8UKUH07vS9Dnyer6QisY=
-X-Received: by 2002:a05:690c:6213:b0:8b4:dd2b:10dd with SMTP id 00721157ae682-8b52050f0demr78249287b3.64.1795890473377;
-        Sat, 28 Nov 2026 10:27:53 -0800 (PST)
-Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202f90casm107671227b3.28.2026.11.28.10.27.52
+        bh=QXREmxgDC0Vns+sVsQWabCvCAMBuTBsUNXF77uvCW9Q=;
+        b=gzEspCTy4L1prJNSgyXj9DJ/7GT/jy7yrEtUAI/IrGrLPTP1omjtSu8Jofp1kdcomK
+         ohDAVUkqjlErF3Uu2tRI72TUPfanAn4xVYOXwwkq7TjMDvh4+SJqa73Ydu3YS+Bv5j2s
+         qzbO8hhxlEzqOc3Oqq/NHEKJlWb4I8/1L2RuLNTN6hpLQSucsD0ynrCAIZL0z2Rk164P
+         m9RBYtHqqq/brUsA562Zl2ThvrlbMomPB9nBIjaujDrXDM6QEr5TgTIilZUajgq0oEdK
+         x/aR7IFK35bC8ITmqzgc7r4bDQVtFufBC4X3P1EZUtYCNwvO5+uNxeZc2wkgMWU+0wD+
+         Hktg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795903300; x=1796508100;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QXREmxgDC0Vns+sVsQWabCvCAMBuTBsUNXF77uvCW9Q=;
+        b=wrKYSLrQLENYEdXCGvMzcGuJH1xH8nn0L6zAPANvL7XMVQ8lJMNtgUw2M42fRHMfBW
+         Gc0WlJtEv8ZEaYfHJdfq/eERoXhtZq2+RMEVyZ2HJhR0hRa+uo0elYWnLjPWCtiZIWrP
+         M7zFg1ydQ9znR5F+psmTlnzkJOWfdRUh0gtYJbEx4sNy++5ipH+oTqer0zw1sY431rUd
+         OPNYh0GI7CA/Nq5wcc6w5of1HA0bQPBiW66beWgi6Lcs5f8p/h712ZyCm5+ArlWZ2BY+
+         BgbRPnOTTnHcQR5Zen9KSOM61eKZnidVTDVPOIrNykNvsu8EMqAR6Qp7+3KEpit7QRo+
+         43lQ==
+X-Forwarded-Encrypted: i=1; AL+hErE4AT0AoUC3kZnWfA7rW0xSNdU1X2iA4KC3pxjvie/kEOhawkGr6YBVaC4zJvLxHZqWQaYElQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+UpyJUMKe3j3H2tvLAKFV2oqhxD6rJqTcTkl4F1gOlVy11zBMy
+	O18182tsjI1YfR1Ss1C+3IhTUBqtdta0pBREJ1LfDL0LOBAm0yLROHDC7cKErCL0mMhxuw==
+X-Gm-Gg: AZFdTZfCLtj9p0I8T1p+O8Js217vqk7QlVpdZs/Zic9BY1TTznKFF08aDTFNXVAkHhO
+	DTrmAaczBSyzITFHGv6XVpQ44z/wAOO9vJQkLLJl94rOXjWvKcTeKEMN2OPt0AZ8Ii7zpYjoKs3
+	6aGbBCFvsfqb+MPQBIevdRY0Yvlhyk7Say/r0XfOmfNRHoHaFPG5UmoDzowIDpTn650n5T/Qlqy
+	JGKJQUAANUgpfO4fALmGs5DGBbz5fdiv4KmKK1Bf6ZOUiPMJBhqxF/q/guHN0l25nS4uYmjjfqI
+	z7qOi3mt4K0LfSo+2ogO0zxb3QR9V3D2USvDD+I9jlJxvuuKgKKX1exXHvs0jfhMHYFZr8ROva8
+	GSono/lU3voUHz8NAiy3sSiJ7fr0h18ZC0BozM7QhZF3jV2nJ21g/NGPTPjSznJ1nFbydmaNd3F
+	vHo8QWDsi2V1r0AjOZuJmSn6h52ptCqZ1HU69DOG3Yl0bTQH8bdcFL5r4ObY2gCXEyTYE+cCkok
+	CkmQAzLi9dh9aeqm9pW6ViLVw1/rUjqEOR0WkIHzVEiSZHTFjxmuLIDn3njt6r+XIT4gj7Qq33m
+	TXo5BU9hBrQRfdNx5CRrObrXmDq2aC1WIKoR26ZMiYS/bEkV20DjmzlUYcPE9eN82fcIW2MloWc
+	HtGM2hICNH9Cj7j53MGY+IsgKubAOow==
+X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr618432325e9.22.1795903300132;
+        Sat, 28 Nov 2026 14:01:40 -0800 (PST)
+Received: from kutay-VMware-Virtual-Platform ([95.70.192.194])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm1197545e9.1.2026.11.28.14.01.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:27:52 -0800 (PST)
-Date: Sat, 28 Nov 2026 10:27:51 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Mike Rapoport <rppt@kernel.org>, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH 2/9] kho: Make bootmem reservations visible to fleet
-	monitoring
-In-Reply-To: <2vxz4id3wgu7.fsf@kernel.org>
-References: <cover.1794383544.git.chris@chrisdown.name>
-	<c41c639fc5f453d60a265ba42a233f2ea5b48319.1794383544.git.chris@chrisdown.name>
-	<179443886218.2329176.10742245280418377061.b4-review@b4>
-	<20261113003059.056dd036a6546756@chrisdown.name>
-	<2vxz4id3wgu7.fsf@kernel.org>
-Message-ID: <awsdJ3sKM6Kq28Yi@chrisdown.name>
+        Sat, 28 Nov 2026 14:01:39 -0800 (PST)
+From: =?UTF-8?q?Nevzat=20Kutay=20Aydo=C4=9Fdu?= <kutaynevzat2006@gmail.com>
+To: pasha.tatashin@soleen.com,
+	rppt@kernel.org,
+	pratyush@kernel.org
+Cc: shuah@kernel.org,
+	kexec@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	=?UTF-8?q?Nevzat=20Kutay=20Aydo=C4=9Fdu?= <kutaynevzat2006@gmail.com>
+Subject: [PATCH] selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped
+Date: Sun, 29 Nov 2026 01:01:30 +0300
+Message-ID: <20261128220130.14164-1-kutaynevzat2006@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_102754_716952_4E7DABA8 
-X-CRM114-Status: UNSURE (   9.73  )
+X-CRM114-CacheID: sfid-20261128_140143_175585_1B3993FE 
+X-CRM114-Status: UNSURE (   8.95  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.8 (-)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,32 +105,49 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pratyush,
+When all Live Update VM tests are skipped, run-vmtests.sh reports zero
+passes and zero failures but exits with status 0. Callers that rely on
+the exit status can mistake a skipped run for a successful one.
 
-Pratyush Yadav writes:
->I have a internal bug assigned to me to fix this. It would be great if
->you could fix it for me. I'd owe you a beer ;-)
+Return KSFT_SKIP (4) when all tests are skipped. Keep returning 1 if
+any test fails and 0 if at least one test passes and none fail.
 
-Deal :-) I'll send it separately from this series.
+Fixes: 89dd1421c554 ("selftests/liveupdate: add end to end test infrastructure and scripts")
 
->Is it really that hard for your collector to sum up the areas. I don't
->mind this change since it is in debugfs and very simple, but I'm curious
->if you really need it.
+Signed-off-by: Nevzat Kutay Aydoğdu <kutaynevzat2006@gmail.com>
+---
+ tools/testing/selftests/liveupdate/run-vmtests.sh | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-No, summing them is easy. The point in v1 was that the collector wouldn't
-need debugfs at all, and once the total is in debugfs next to bootmem_len,
-all it saves is a loop. I'll drop this patch and its selftest from v2, and
-we can come back to it once bootmem has settled down enough for sysfs.
+diff --git a/tools/testing/selftests/liveupdate/run-vmtests.sh b/tools/testing/selftests/liveupdate/run-vmtests.sh
+index d656ce58c5a7..574dee7b08ce 100755
+--- a/tools/testing/selftests/liveupdate/run-vmtests.sh
++++ b/tools/testing/selftests/liveupdate/run-vmtests.sh
+@@ -91,7 +91,14 @@ function main() {
+ 		echo "Logs: $output_dir"
+ 	fi
+ 
+-	exit $((failed != 0))
++	if (( failed > 0 )); then
++		exit 1
++	fi
++
++	if (( passed == 0 && skipped > 0 )); then
++		exit 4
++	fi
++
+ }
+ 
+ main "$@"
+-- 
+2.53.0
 
-Thanks!
-
-Chris
 
