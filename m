@@ -2,71 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E24606A31C
-	for <kexec@archiver.kernel.org>; Sun, 29 Nov 2026 19:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD686606A31C
+	for <kexec@archiver.kernel.org>; Sun, 29 Nov 2026 20:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D3+DyWD7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVJTphed
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aOC1ac2i;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awElyuql
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6c681xm9NKrFnVwb6RjHHZZ5E1r97mn15lXSPIQh1Bs=; b=D3+DyWD7bbLquyEtnWK6b6rYe+
-	9mLi4I3pm6DcUcuIsUrRz2xCmznF/+QpC7wZVTjecUTESOm2OWfUqm9Sc7l+//XY0JhFpP78cpaKD
-	hnPOycSgQYlfvIkGY7UD0xy6m+/nxas9lLyKhyWoRolKp1lgyupOjnbudENUWF82Q+Cv0kM4tUEmr
-	M/fyAKEyZSsr88amAEJYYttQoN4TYtdARgfiI0+4hCAg1i+78OGK363sf1IYl4S6VNrbQ8SHoxYLW
-	kiwyTrUf0XdVh0fU+iTKMW0H1RdAlvsst5xLMYi3Ja2078WtvCFp2mUclbmE4T8XzCQSyZHzALfFd
-	HgXSvfog==;
+	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=; b=aOC1ac2isgeHHfvT2vgn30J8cl
+	VmgiQe+/KIteOfS6K3CSZng1VBWFgEa6VGcT4yBsorDRxSU+IKgG9FpPIP/hTJuv0tswMiWZ+dYzZ
+	CQeXPce9dwXHSByvOL5vfqDzuc2uX5PjxcaYHSPpZEg75XAQGKlTpotT376txWXwaTFFFzUegWOAl
+	IIrgmVhohPsp4n0cpZomsiucbXwoSId1un9MF+7ATiE3tbNpOWMdik8a0/x8wykasxgLYfq3062dB
+	y3LStNcTryWoQv0+XA7LJkbmcZXwRs2AkqQswzPanyUB78dEdkT8P75HJtsLzmC0PeWCSist0eWV/
+	xzNdTGrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkvq-00000002QQP-38bC;
-	Sun, 29 Nov 2026 19:51:30 +0000
+	id 1xXlHP-00000002Rp1-05l6;
+	Sun, 29 Nov 2026 20:13:47 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkvo-00000002QQG-1SFZ
+	id 1xXlHM-00000002Rov-3uPa
 	for kexec@lists.infradead.org;
-	Sun, 29 Nov 2026 19:51:30 +0000
+	Sun, 29 Nov 2026 20:13:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EEB1744488;
-	Sun, 29 Nov 2026 19:51:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADE51F000C1;
-	Sun, 29 Nov 2026 19:51:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5F8AE4169F;
+	Sun, 29 Nov 2026 20:13:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52531F000C1;
+	Sun, 29 Nov 2026 20:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795981886;
-	bh=6c681xm9NKrFnVwb6RjHHZZ5E1r97mn15lXSPIQh1Bs=;
+	s=k20260515; t=1795983224;
+	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dVJTphed0m9GB9uaKJHucgbNZzwGs7OUWhmiqooArt1goflA7yYNKIlUrLgXAElzZ
-	 7cjkr+O+awZnuw5TMnGTDdPYoJlzAoZyrlXm6hfJ6NN5aNPXL2igfnYc9+SPe5mOdN
-	 IC+37NuulDyHE2SwzRsZnq7mBD/RFYAdVEmaNRwBU1lbmy4EZTPlpl6kWgJQ8VmB0z
-	 6RWuTJmK+ZxHNhrHYrUFaARYlmYOplxfa6WqtlcniYKdiNp7aWLoXWOaugOd5vCAc7
-	 kUq8l91FNa4UEzRpfFrzb6BmvyjmL0gdBBli+dMldTua6yt3Ey8OpM5eEpyQqcB/zf
-	 mnDFX6EdvQoSQ==
-Date: Sun, 29 Nov 2026 21:51:19 +0200
+	b=awElyuqlSKilI9kUmpY00LHjZlcv9MA/9da+9AvCnXWONus6aOInXhikrYZYn0Ih4
+	 pbn1BlJmBTA5Jm/hh4cYm3uKMGywkySzaedrad8ENN9+B3yifseGIUnnKZzsTSTJyw
+	 1C9PjfutFg1s8Z/mEPVqKIFTbJBMethFVdGyg3CGnIxMrzQ5QOBOIvvgBbccaPv84o
+	 EDg9pLo5B2voJYGIBNDf58kKlUM0eY+aZUsJfrG13cHArSWlfQkhEkmktlUk94++om
+	 yvqVLw0w7PfSFPzBeY1VMUtfVnFRNIydtk54q6jzeZAnMRQ3Ma6ZeFQuruOAhssJGv
+	 MJDmRmG/7TVGA==
+Date: Sun, 29 Nov 2026 22:13:36 +0200
 From: Mike Rapoport <rppt@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Chris Down <chris@chrisdown.name>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Pratyush Yadav <pratyush@kernel.org>,
 	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, kernel-team@meta.com,
-	Breno Leitao <leitao@debian.org>
-Subject: Re: [PATCH v2 1/7] kho: Reclaim the metadata page left reserved
- after kexec
-Message-ID: <awyCN49XqQAof3Cn@kernel.org>
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable
+ from dropped files
+Message-ID: <awyHcLHeKAYz-8-0@kernel.org>
 References: <cover.1795857773.git.chris@chrisdown.name>
- <4015fa169046f1ac59bf3d8b0218a2c2e6c7ed22.1795857773.git.chris@chrisdown.name>
- <sashiko-outbox-239902@kernel.org>
+ <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-239902@kernel.org>
+In-Reply-To: <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,46 +76,164 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 06:28:32PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] kho: missing Fixes trailer for metadata page leak in
->   kho_in_kexec_metadata()
-> --
-> 
-> commit 7e9850ca466f4abcb7e3445a206026f7ef5a38d7
-> Author: Chris Down <chris@chrisdown.name>
-> 
-> > kho: Reclaim the metadata page left reserved after kexec
-> >
-> > After a KHO kexec, the new kernel keeps the page holding the previous
-> > kernel's kexec metadata reserved for as long as it runs. It only needs
-> > the page once, since kho_in_kexec_metadata() copies the previous release
-> > and the kexec count out of it at boot, and nothing reads it again.
-> >
-> > Free it with kho_restore_free() once copying is complete.
-> >
-> > Tested-by: Breno Leitao <leitao@debian.org>
-> > Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-> > Signed-off-by: Chris Down <chris@chrisdown.name>
-> 
-> [Severity: Low]
-> This fixes a metadata page leak in kho_in_kexec_metadata().  Should it
-> include:
-> 
->   Fixes: 76aa46b9e404 ("kho: kexec-metadata: track previous kernel chain")
+Hi Chris,
 
-Nah, it's not worth the hassle.
+On Sat, Nov 28, 2026 at 10:27:33AM -0800, Chris Down wrote:
+>
+> Subject: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable from dropped files
+
+IMHO the subject should mention sysfs as it's the major user visible change
+here. Another comment about it below.
+
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail.
+> 
+> We need it to stop if the new kernel can't give back state that a VMM or
+> service handed over. We also want to track files that userspace never
+> asks for.
+
+We are not as strict as x86 about the imperative mood, but still it's
+preferable :)
  
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1795857773.git.chris@chrisdown.name?part=1
+> Today the process that tries a retrieve sees its error, but a fleet
+> collector can't see that error or tell whether a session went unclaimed.
+> Opening /dev/liveupdate to check would itself trigger deserialisation on
+> the first open and can get in the way of the real restorer because the
+> device is exclusive-open. The collector polls procfs and sysfs, so it
+> needs a result it can read after the event.
+> 
+> Let's expose the incoming deserialisation state and aggregate session
+> and file counts under /sys/class/misc/liveupdate/incoming/. A collector
+> can stop the rollout on state=failed or files_failed > 0, and track
+> files that were dropped or are still held. The session owner already
+> knows which VM or service it belongs to, so there is no need to expose
+> session names.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  .../ABI/testing/sysfs-class-misc-liveupdate   | 44 ++++++++++++++++
+>  Documentation/userspace-api/liveupdate.rst    |  7 +++
+>  MAINTAINERS                                   |  1 +
+>  kernel/liveupdate/luo_core.c                  | 50 +++++++++++++++++++
+>  kernel/liveupdate/luo_file.c                  | 16 +++++-
+>  kernel/liveupdate/luo_internal.h              | 34 +++++++++++++
+>  kernel/liveupdate/luo_session.c               |  6 +++
+>  7 files changed, 156 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> new file mode 100644
+> index 000000000000..25e3b49d7aeb
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> @@ -0,0 +1,44 @@
+> +What:		/sys/class/misc/liveupdate/incoming/
+
+I wonder if we want to link this from /sys/kernel/liveupdate or that would
+be too much?
+
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:
+> +		Incoming Live Update Orchestrator (LUO) state and counters.
+> +		Present when live update is enabled. Each attribute is read
+> +		independently.
+> +Users:		system monitoring
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/state
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Status of incoming LUO sessions:
+> +
+> +		"none"          No sessions were handed over.
+> +		"pending"       Deserialization has not finished. It
+> +		                starts on the first open of /dev/liveupdate.
+> +		"deserialized"  The sessions can be retrieved.
+> +		"failed"        Deserialization failed. Opening
+> +		                /dev/liveupdate returns -EIO.
+> +Users:		system monitoring
+
+I'd suggest splitting this into two patches: the first would add sysfs
+plumbing and /state and the second would add the counters.
+
+Than it will be easier to bikeshed about sysfs layout, attribute names :)
+
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/sessions
+> +What:		/sys/class/misc/liveupdate/incoming/files
+
+For instance, I suspect that 'sessions' and 'files' would grow new attrs,
+so maybe it's worth giving each a directory?
+
+Even though is more of boilerplate for a little value today, we'd avoid
+multiple file_<attr> and session_<attr> later.
+
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Number of sessions deserialized and number of files in
+> +		those sessions, respectively. Counts can be partial while
+> +		state is "pending" or after it changes to "failed".
+> +Users:		system monitoring
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/files_retrieved
+> +What:		/sys/class/misc/liveupdate/incoming/files_failed
+> +What:		/sys/class/misc/liveupdate/incoming/files_dropped
+
+And these would be 
+
+	/sys/class/misc/liveupdate/incoming/files/count
+	/sys/class/misc/liveupdate/incoming/files/retrieved
+	/sys/class/misc/liveupdate/incoming/files/failed
+	/sys/class/misc/liveupdate/incoming/files/dropped
+
+and we also could easily add 
+
+	/sys/class/misc/liveupdate/incoming/sessions/files_count
+
+sometime later.
+
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Number of successful retrieves, permanent retrieve failures,
+> +		and files discarded at session finish without a recorded
+> +		retrieve outcome, respectively. Retrieves and failures are
+> +		counted when they occur.
+> +Users:		system monitoring
+> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
+> index cdd74627ab75..39bbb91d0dd4 100644
+> --- a/Documentation/userspace-api/liveupdate.rst
+> +++ b/Documentation/userspace-api/liveupdate.rst
+> @@ -45,6 +45,13 @@ For details, see:
+>  - `sd_pid_notify_with_fds(3)
+>    <https://www.freedesktop.org/software/systemd/man/latest/sd_pid_notify_with_fds.html>`_
+>  
+> +Monitoring
+> +==========
+> +
+> +Read ``/sys/class/misc/liveupdate/incoming/`` to monitor incoming
+> +sessions and file retrievals without opening ``/dev/liveupdate``.
+
+Maybe
+
+``/sys/class/misc/liveupdate/incoming`` allows monitoring of incoming
+session and file retrievals without opening ``/dev/liveupdate``.
+
+> +See Documentation/ABI/testing/sysfs-class-misc-liveupdate for the sysfs ABI.
+> +
+>  See Also
+>  ========
 
 -- 
 Sincerely yours,
