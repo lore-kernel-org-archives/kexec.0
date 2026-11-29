@@ -2,72 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF343606A330
-	for <kexec@archiver.kernel.org>; Sun, 29 Nov 2026 17:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BF2606A323
+	for <kexec@archiver.kernel.org>; Sun, 29 Nov 2026 18:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KzU6rIF2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1YTnMyJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W4Y4Xgaz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJvguTY2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dv0GsCFFv/rEz2jZQGkAa5/jlCyHjMjnbQ3Us8h1RCk=; b=KzU6rIF2RCGaAn
-	WmzAYPJNhJNgbOFeJxXGUtfEyQ+JrBXgYElZjtZEfGj2fcoshuYWWU9zcHbYhuqxFKISxnjODJyiH
-	VQzVWQ5c1Lga0pUwWpoKVBRC5xt7VhW1/ke8HFLDZQtAjAx8h6cNMyNeGWGjt3CZiVD0io9LYtRJh
-	RMbV3YCrsL6KoEM8l0NaVFDnzp94kcFHRGKajr/avt3VdJYbc1bnqypemmGHA1MtngxJQZEC+Cqgx
-	A1wrrG07IBN0csNkE3M4bO43T/G1u8Bify6R3rAChc5XtvUk6xcZjWuj2Dfn2O5+3Ms3/1FuKGlhg
-	gXCNBxvZw0C9emOeQEMA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=KM/AL9cdall2/KQMBOlQPTHxxr306HJTlFOUqb3zWSU=; b=W4Y4XgazLTmxoclkszOFVIeAQb
+	NRoxFsA9lBmysd+/7q4auHa67rDPfg7KVL4cZoo0w15SZv0qYAgR879XKl9tOyl++1OLuEaF0vwi7
+	DmbQogsqiHff+e5asmyEnnSbe5ABh1QN07X1+TPS1on5sNExXFhDB/62d2qa0pENHAP5CwMDxBTQi
+	jzjl64/CyssXvJgZJw3OgDQZF4VCVt6R+47vK86opXfVoXl8D6zb7dhLFhpilknVKp0gyOcH/aDwc
+	uZ9tUX6+tTmdwdT1CY+MsReR+q/07dzJd1QHLnZncqLFQwhg2OgHO47xl9pIU50rj2pHm4XYTdds+
+	1Iw+lUbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXiQe-00000002Hl6-1VVH;
-	Sun, 29 Nov 2026 17:11:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXjdf-00000002LkQ-1O6C;
+	Sun, 29 Nov 2026 18:28:39 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXiQM-00000002Hl0-1A5J
+	id 1xXjdb-00000002LjY-3n6u
 	for kexec@lists.infradead.org;
-	Sun, 29 Nov 2026 17:10:50 +0000
+	Sun, 29 Nov 2026 18:28:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0786143DC0;
-	Sun, 29 Nov 2026 17:10:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DF01F00896;
-	Sun, 29 Nov 2026 17:10:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5A6D46120B;
+	Sun, 29 Nov 2026 18:28:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1BE1F000C1;
+	Sun, 29 Nov 2026 18:28:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795972249;
-	bh=dv0GsCFFv/rEz2jZQGkAa5/jlCyHjMjnbQ3Us8h1RCk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o1YTnMyJYu2Kx1FnPd6PAD+dTFRImXdz2CWCKkIZs57cBSAYT7AjZdv0Lq3SrJ0kA
-	 b3fx+hpU0X/OHwMRrZxO8POPLk1/4B7vv9I/E3wK8JLbtIrTJ9gsn+KdgKziv8k15W
-	 UXdLKmi+7viMWaT3i4MdOGaFhJgUVlnB2XYMChX2YWshuM36j5ASAJHZ/RZVyYyk7s
-	 zvDVqEx9cNw+D3l6PFx1dMVxFNozz5DlIP+3tuE6B+S3x7pbLTf3S14kshxyZV2SH5
-	 dsDifr5n0DpFb/E4GJxmtdm4BZWIfzzOHwO7GR1JKC8Xs8tmlJPRlmR6shVOsBbIG9
-	 yLfqCRj1+ic7w==
-From: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Alexander Graf <graf@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	David Matlack <dmatlack@google.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/6] kho: housekeeping
-Date: Sun, 29 Nov 2026 19:10:35 +0200
-Message-ID: <179597220659.115987.4105340839208849041.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261127122536.3708770-1-pratyush@kernel.org>
-References: <20261127122536.3708770-1-pratyush@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795976914;
+	bh=KM/AL9cdall2/KQMBOlQPTHxxr306HJTlFOUqb3zWSU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dJvguTY23GntTHevE1Gx8f4p38UvSKtwsTauVoX3ud82HXrI0HaLp3UfUjrbMwWVv
+	 J1jJYDr9cLDqrfceXUUoiH1QU/YrnsQzIS938gfiC65nShcLEXAXm6cNknDzuGcL9P
+	 c8vm2432/tU88p0lD4Bsxb9O4kU6kLsvMA5GFCQ/Mitx2VDCr+rFAcz0PB58JnPS9x
+	 CHTTZqcR4xFTKdk+HXgiBLrdoPUIyOhJD/dj0xS0TgduFMryVqXoRWjE2ksMdx9nOK
+	 6bTxXQkmVXRxt8GqEj6f9OKHiNCnD+ffAXOui/BhPS2wMo0RjTASaLfzdjvqLcMA8P
+	 aqBmcEzxhfGgQ==
+Message-ID: <sashiko-outbox-239909@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 0/7] kho, liveupdate: KHO/LUO observability
+To: "Chris Down" <chris@chrisdown.name>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
+Cc: "Alexander Graf" <graf@amazon.com>, "Baoquan He" <baoquan.he@linux.dev>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, kexec@lists.infradead.org, kernel-team@meta.com, "Breno
+ Leitao" <leitao@debian.org>
+In-Reply-To: <cover.1795857773.git.chris@chrisdown.name>
+References: <cover.1795857773.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 18:28:33 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,47 +66,25 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Sashiko has finished reviewing this 7-patch series:
 
-On Fri, 27 Nov 2026 12:25:26 +0000, Pratyush Yadav wrote:
-> From: "Pratyush Yadav (Google)" <pratyush@kernel.org>
-> 
-> Hi,
-> 
-> This series is a collection of miscellaneous cleanups for KHO. The
-> patches are all independent of each other for the most part. They are
-> kept in a series mainly to keep things easier to track and manage.
-> 
-> [...]
+- Patches 2-7: no issues found.
+- Patch 1 ("kho: Reclaim the metadata page left reserved after k..."): 1
+  potential issue (1 Low)
 
-I applied the first 5 to liveupdate-7.5 branch of liveupdate/linux.git tree,
-thanks!
+A detailed review has been sent as a separate reply to patch 1.
 
-[1/6] kho: build KHO objects into a single kho.o
-      commit: 3c7a9caf484ed44c71101eb27b63147bb2d0fb74
-[2/6] kho: use acronym for KHO .c files
-      commit: 50ae3858fa14e2e2f9886d77bd3bb9239e802043
-[3/6] kho: move kho_{block,radix_tree}.h into include/linux/kho/
-      commit: 419644f1b6e4c660bf27c7afc6e166347ba73458
-[4/6] kho: use unsigned long for kho_preserve_pages() and co when KHO=n
-      commit: a671e49e2b950ec9ba054ebe53fb9ec372ad3cfa
-[5/6] kho: fix kernel-doc return for kho_alloc_preserve()
-      commit: 89b624f9d2f0344500bbea673ca15f3fc3d7ec61
-
-tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: liveupdate-7.5
-
---
-Sincerely yours,
-Mike.
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1795857773.gi=
+t.chris@chrisdown.name
 
