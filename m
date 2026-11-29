@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F490606A323
-	for <kexec@archiver.kernel.org>; Sun, 29 Nov 2026 19:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E40A606A329
+	for <kexec@archiver.kernel.org>; Sun, 29 Nov 2026 19:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jBPkSxMs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fyaw8MuN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UBWf3d2B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IopLFxyB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R3Ve4QyxY+phXEH5iBcIBo/0RFaduPiV1250yCJyQis=; b=jBPkSxMsIUr16hAhjeZ4Cs1DcR
-	ns9WGrW+Q+vfWtmp6dxCr0Ly3ip0WSiJETSzhQe/KcdVuz+j4fqejV0FW/JIVCpeX38Gfl6dUFHFH
-	mhZvP8RHgww8KfKVORoQfzM5n34Wjzg+L8KXaslFtpcj5HwEw31CbQmTJwGCZy1P0giAXgkqc77pC
-	PbXW0PFHVTRh9I2ZzWUTfcFpzMQZOkLVKAJvpbni/hPaLtN/iiIm2zVn1U9fgo3J7n0UQZlr7SFyy
-	lEImN+eIkYt7gWxKckmQpWjUcV6OHCiV58ClsBvN3IfeJSCD+h7hBhEV55GN1Z9kp2cDfKAMiQO1z
-	bLcriTsg==;
+	bh=hEaYUjva22uY88tUdEsSoXel3bQogrGzsAzmZuq68lI=; b=UBWf3d2BaZQDoDkJbmYr0hAWYL
+	S74wE4ddQh4UOGzFpWtJFRURVwCJCnw89l1KPyuWJ2PaKwE0r6ctWNNZoL3DcgFTGw4eawYL93uUY
+	kqBIwIS26kcBrICjYWQwkEgAXDbbNe5QlnJCh2WlkDIvJKOZ0j1uV2k2ghWpkJSE3GwJfVdlq1+rE
+	uhxvCfH/yXEuK7zvPCUlGZrhT2yL3GV483qT60MnqOh8ZNIw7C5o5U3A/sm0mWQm3x0kLJZEjRBCq
+	K4aQlTLZOUoYOq5mYxCsxaJhusgHYt9oHqs/UB+4Vz4Ek+bdW/4BDd/vfypgWJC9Q3cxNvNvYog1g
+	d2CBRyiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXktP-00000002QHX-3mjD;
-	Sun, 29 Nov 2026 19:48:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXkuh-00000002QLm-0NpH;
+	Sun, 29 Nov 2026 19:50:19 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXktN-00000002QHQ-3hok
+	id 1xXkuf-00000002QLe-2bJf
 	for kexec@lists.infradead.org;
-	Sun, 29 Nov 2026 19:48:58 +0000
+	Sun, 29 Nov 2026 19:50:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F41F460F04;
-	Sun, 29 Nov 2026 19:48:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6DEB1F00898;
-	Sun, 29 Nov 2026 19:48:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BACE46120B;
+	Sun, 29 Nov 2026 19:50:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8435F1F00896;
+	Sun, 29 Nov 2026 19:50:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795981736;
-	bh=R3Ve4QyxY+phXEH5iBcIBo/0RFaduPiV1250yCJyQis=;
+	s=k20260515; t=1795981816;
+	bh=hEaYUjva22uY88tUdEsSoXel3bQogrGzsAzmZuq68lI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fyaw8MuNOq4gvgXe+8aYFs24BrZhsdNqEwPVeK0kW8OTOOECq7KUz55AFQmFBBIb8
-	 OCRz8cUxHlk+kGNMD/G4ujxkYDPI4ZV9TM+9i564A0yGRaxIjycv2B4w06A4zb/kyW
-	 7YlXaqMNF4FEsU6bkqI8NLmoRXRuRD8wLG7ZDwpsI0RMmwUAV9jIbnFIwxSyPx6uFF
-	 MPlL+BiA3CZFco84XKS7Mx9/u12UArmFDHV3twtlHEB1SWyCp8cFRccl5HSgykugBB
-	 aEQ/h5/yhRdPcgL8ADcoNojS6WvKEe8uoCUZWXRTy9ijCwWUf7dsl4Uo2rZk2f45Hi
-	 hWI9awYbqj+kw==
-Date: Sun, 29 Nov 2026 21:48:50 +0200
+	b=IopLFxyBRY1D4XyQG/MWX9mShEzirV7W3fHWxlbwOw31IwT11K0WvY2nenqT+jBQt
+	 0038tEo6NoAkTphWF1Her4Hodi+TdUtLWP/0kg0C08BXeFJfRgY+a94v8L2QwoUIzV
+	 67sgB+XZYrYZZ/cF6kaI6ZWR4Hglcno5/WF9iojv8Ye/Sf2LHa+3PzAWX13mDseBpS
+	 KONy+8VZfsvzJEMklKjDAm5FfaFrjQ+jVqy6iG7Ra7avHaGtA0D62Y5n2YYIiQtO0M
+	 0ntaf/oeqE7JGdTncZiboFivYzIL3aeDlKSHkQH7N6kwyJVn20PESHfLQMZUt8Yqe1
+	 Y+JdwcwauWFOQ==
+Date: Sun, 29 Nov 2026 21:50:10 +0200
 From: Mike Rapoport <rppt@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
@@ -52,16 +52,15 @@ Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org,
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 	David Hildenbrand <david@kernel.org>
-Subject: Re: [PATCH 1/2] kho: count bootmem in zoneinfo's cma after a KHO
- kexec
-Message-ID: <awyBomQWXCtCdY5O@kernel.org>
+Subject: Re: [PATCH 2/2] kho: count bootmem in CmaTotal
+Message-ID: <awyB8ggE70UIl_1F@kernel.org>
 References: <cover.1795928397.git.chris@chrisdown.name>
- <435620830fafd0b7458b583485967cdbbb848d3f.1795928397.git.chris@chrisdown.name>
+ <87b6c744e6413d49872df0ccbc8798c409df51b6.1795928397.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <435620830fafd0b7458b583485967cdbbb848d3f.1795928397.git.chris@chrisdown.name>
+In-Reply-To: <87b6c744e6413d49872df0ccbc8798c409df51b6.1795928397.git.chris@chrisdown.name>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,111 +81,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Chris,
 
-Overall LGTM, just a few nits below.
-
-On Sat, Nov 28, 2026 at 09:01:48PM -0800, Chris Down wrote:
-> On a cold boot, kho_init() releases bootmem to the buddy allocator with
-> init_cma_reserved_pageblock(), which adds each pageblock to
-> zone->cma_pages.
+On Sat, Nov 28, 2026 at 09:01:51PM -0800, Chris Down wrote:
+> /proc/meminfo shows totalcma_pages as CmaTotal, but cma_new_area(),
+> cma_drop_area() and cma_activate_area() only update it for their own
+> areas. As such, bootmem is never in CmaTotal. Bootmem pageblocks are
+> MIGRATE_CMA though, so their free pages are in CmaFree, and without any
+> other CMA areas CmaFree ends up larger than CmaTotal. For example, with
+> 4 GiB over two nodes and kho_bootmem=32M,512M,256M, which is 1056 MiB of
+> bootmem:
 > 
-> A KHO boot takes a different path, because bootmem isn't reserved in
-> memblock:
-> 
-> 1. kho_bootmem_migratetype() makes its pageblocks MIGRATE_CMA during
->    memmap init.
-> 2. memblock_free_all() releases the free pages.
-> 3. kho_init() returns before it gets to the bootmem loop.
+>                  cold boot   after KHO kexec
+>     CmaTotal          0 kB              0 kB
+>     CmaFree     1071076 kB         988188 kB
 
-I'd say it bypasses bootmem initialization.
+Can you please add a table with counts after the change?
  
-> Nothing adds bootmem to zone->cma_pages, so the cma line in
-> /proc/zoneinfo goes to 0 after a KHO kexec, even though the memory is
-> still MIGRATE_CMA and its free pages are still counted in CmaFree. For
-> example, with 4 GiB over two nodes and kho_bootmem=32M,512M,256M, in
-> pages:
+> Let's add bootmem to totalcma_pages wherever kho_init() adds it to
+> zone->cma_pages, that is, after init_cma_reserved_pageblock() on a cold
+> boot, and in kho_account_incoming_bootmem() on a KHO boot. With this
+> applied, CmaTotal has bootmem accounted correctly after both boots.
+> This happens long after mem_init_print_info(), so the "Memory:" boot
+> line doesn't change.
 > 
->                      cold boot   after KHO kexec
->     Node 0, DMA32        65536                 0
->     Node 1, DMA32         8192                 0
->     Node 1, Normal      196608                 0
-
-It would be great to see "before" and "after" tables.
- 
-> zone->cma_pages is also what the auto-movable memory onlining policy
-> treats as movable memory, so after a KHO kexec it counts bootmem as
-> kernel memory instead.
-> 
-> Let's count the MIGRATE_CMA pageblocks in bootmem from kho_init() on a
-> KHO boot.
-> 
-> You might wonder why we don't count pageblocks as they are made
-> MIGRATE_CMA in pageblock_migratetype_init_range() and
-> __init_deferred_page(). The reason is that, with deferred struct page
-> init, __init_deferred_page() makes bootmem MIGRATE_CMA on a cold boot
-> too, where init_cma_reserved_pageblock() then counts it again.
-> deferred_free_pages() also runs in several padata threads at once, which
-> would race on the counter.
-> 
-> Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
+> Fixes: 3dc92c311498 ("kexec: add Kexec HandOver (KHO) generation helpers")
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  kernel/liveupdate/kexec_handover.c | 33 ++++++++++++++++++++++++++++++
->  1 file changed, 33 insertions(+)
+>  kernel/liveupdate/kexec_handover.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 > diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-> index 38e65d210cb9..7cc87338df24 100644
+> index 7cc87338df24..8efef4a37991 100644
 > --- a/kernel/liveupdate/kexec_handover.c
 > +++ b/kernel/liveupdate/kexec_handover.c
-> @@ -1860,12 +1860,45 @@ static int __init kho_kexec_metadata_init(const void *fdt)
->  	return err;
+> @@ -1886,6 +1886,7 @@ static void __init kho_account_incoming_bootmem(void)
+>  				continue;
+>  
+>  			page_zone(page)->cma_pages += pageblock_nr_pages;
+> +			totalcma_pages += pageblock_nr_pages;
+>  		}
+>  	}
 >  }
+> @@ -1950,6 +1951,7 @@ static __init int kho_init(void)
+>  		for (pfn = base_pfn; pfn < base_pfn + count;
+>  		     pfn += pageblock_nr_pages)
+>  			init_cma_reserved_pageblock(pfn_to_page(pfn));
+> +		totalcma_pages += count;
+>  	}
 >  
-> +static int __init kho_cma_area_intersects(struct cma *cma, void *data)
-> +{
-> +	phys_addr_t start = *(phys_addr_t *)data;
-> +
-> +	return cma_intersects(cma, start,
-> +			      start + pageblock_nr_pages * PAGE_SIZE - 1);
-> +}
-> +
-> +static void __init kho_account_incoming_bootmem(void)
-> +{
-> +	for (int i = 0; i < kho_bootmem_cnt; i++) {
-> +		unsigned long base_pfn = PHYS_PFN(kho_bootmem[i].addr);
-> +		unsigned long count = kho_bootmem[i].size >> PAGE_SHIFT;
-> +		unsigned long pfn;
-> +
-> +		for (pfn = base_pfn; pfn < base_pfn + count;
-> +		     pfn += pageblock_nr_pages) {
-> +			struct page *page = pfn_to_page(pfn);
-> +			phys_addr_t start = PFN_PHYS(pfn);
-> +
-> +			if (!is_migrate_cma_page(page))
-> +				continue;
-> +			if (cma_for_each_area(kho_cma_area_intersects, &start))
-> +				continue;
-
-A curious reader may also wonder why we need this check ;-)
-A short comment would be nice.
-
-> +
-> +			page_zone(page)->cma_pages += pageblock_nr_pages;
-> +		}
-> +	}
-> +}
-> +
->  static __init int kho_init(void)
->  {
->  	struct kho_radix_tree *tree = &kho_out.radix_tree;
->  	const void *fdt = kho_get_fdt();
->  	int err = 0;
->  
-> +	if (is_kho_boot())
-> +		kho_account_incoming_bootmem();
-> +
->  	if (!kho_enable)
->  		return 0;
->  
+>  	WARN_ON_ONCE(kho_debugfs_blob_add(&kho_out.dbg, "fdt",
 > -- 
 > 2.56.1
 > 
