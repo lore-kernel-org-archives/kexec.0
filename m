@@ -2,69 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5D5606A32A
-	for <kexec@archiver.kernel.org>; Mon, 30 Nov 2026 07:48:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2548606A334
+	for <kexec@archiver.kernel.org>; Mon, 30 Nov 2026 07:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PYmVY+Vs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/Scf9uw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z6EyYTQT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya6hLtAC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Fji+/RnEAfrSx5HTX6uAgGS2GgRJkcaErAYJebjx4aA=; b=PYmVY+Vsh+JPlh
-	ECUa1MES7CyrohIg4e9+nPG1RveZub3lINBLJlaJkml6nZ3V4i4Kh8jsmCINpK9GlSmxv0uqxFWiL
-	Y2PkMFnrsU+JWm/BDD+lTxcet7fq8VrJrSoXfrkivg/cFZMgXD1egakSSl03xY/d8cHU9TRcPQ6K9
-	t0W4hAJRqG99uo+JN+EpKIGqMk662g7piJevPnplnjg97iVecbAU5x7T59Llffh5QTAl+wp9P5Jzh
-	t/FJyzrmpdJ4ZL6tJv9SsEE6t6cudK2n247d5hCKQHpuQnTLCzn4mwCdW2qh+8k6KQfEgN4WdqiTR
-	kmEzW/tiH5LDYf1DKysw==;
+	List-Owner; bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=; b=Z6EyYTQTrFbpnH
+	BGp89iQMbrNMpz5Bh0kwZnvQlCIuKH6LKlakmnywa3QBo2/nKCPnX3bjoijqYL1CG7Nt6CY7aU9ZS
+	H3teFBTKKFlqn8C8j2XSJfIP/cAWOmFBGzqRoJ9f6PVvHycmO2TWdqQaVG+yfaalv/a4rVpJLkywI
+	cq4HU0v+l0Ey5SxrBtvJc+s0s9hFjaaUzuX3BSncqvmA1m1/lofI7ldeQGLndr5Gl6QnnmzTFrGEp
+	wSdwGIUceiwB5eNRGy9//1uFMsZ5f5FtBKKcg1tpoeFKKO07dKrQU3FtiMc9BShC5+FMDRDeYYhek
+	FhB7zUAzT+0zDAwDAxEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXw7r-00000003eMo-2m8P;
-	Mon, 30 Nov 2026 07:48:39 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXw8Z-00000003ee7-18Lc;
+	Mon, 30 Nov 2026 07:49:23 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXw7o-00000003eMZ-43OX;
-	Mon, 30 Nov 2026 07:48:36 +0000
+	id 1xXw8X-00000003edT-2xHo
+	for kexec@lists.infradead.org;
+	Mon, 30 Nov 2026 07:49:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6A58E40AFE;
-	Mon, 30 Nov 2026 07:48:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572DE1F00899;
-	Mon, 30 Nov 2026 07:48:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4D53D43231;
+	Mon, 30 Nov 2026 07:49:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAE1F000C1;
+	Mon, 30 Nov 2026 07:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796024916;
-	bh=Fji+/RnEAfrSx5HTX6uAgGS2GgRJkcaErAYJebjx4aA=;
+	s=k20260515; t=1796024960;
+	bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c/Scf9uwh/cZKhzruaI7s/ZMa735zPr4gkm1mwkMwjMmhCHEzycqmGi3x0jJaQE3e
-	 RWBXjwdz/MvFnoo5mlcMkogQxSww0DwuNG562O6EG1wf0IOVrDYZw1aSfoK+0HEKJu
-	 sPpDvjn4SehDDk9sRkZnAT2dYEieKLGMIF4ImLb1ILjyYxm3Qi2yiXpsxRdnBYRP1e
-	 gVSwDk87eJQjlYEEQylAzWEBW9lEhGPxR2/wGdtb+YK0bGfdYXWs+TmSpoUFUp7UfI
-	 p25SGRD0dFAVLhC83w4aAyJBaLcri1YX21JGAZZB/9SZuToKD4+I2Y/3Vm3da3fJQ7
-	 K7z27ydKUdGsA==
+	b=Ya6hLtACenEG0Oz51q9epKD/pCwo1Knnpy2yBX/UxAWoYIyUrXS1kjTyCu2EYSsBd
+	 +I3ZLD41sEO16Cq3rq4ZP73jui3HEqi9NnNqpi1/HgcMTyD/8n31euEUSMHU9dnsPJ
+	 3HmFmQBcQkmFXOsbtWju8BYBUSjOYj1qPIUMapvqChpsLbggbga0aJKp/k3BO+xw5W
+	 6ShHoTjktEdUoA5iQnyXXV2mGms3GqY50W8WbrT0JLIQ0upZ9OQhIt16p6jrnSI5FG
+	 CptCwEIxrbWr/1gRmnR/t5tqwTAQ4b9agRwK0PyK4gEzLE6prH9stExqrj7JGTZn+N
+	 AOe2VjcDiDevQ==
 From: Mike Rapoport <rppt@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Jingyi Sun <1045704958@qq.com>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
+To: Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Pratyush Yadav <pratyush@kernel.org>,
-	Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	Thomas Huth <thuth@redhat.com>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Pingfan Liu <piliu@redhat.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	Anton Blanchard <anton@samba.org>,
-	Russell King <linux@armlinux.org.uk>,
+	Chris Down <chris@chrisdown.name>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
 	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] kexec: use phys_addr_t in generic crash_free_reserved_phys_range()
-Date: Mon, 30 Nov 2026 09:48:28 +0200
-Message-ID: <179602490001.245713.1051702050206827153.b4-ty@b4>
+	David Hildenbrand <david@kernel.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 0/2] mm, kho: count KHO bootmem in CmaTotal and in zoneinfo's cma
+Date: Mon, 30 Nov 2026 09:49:13 +0200
+Message-ID: <179602494088.246013.16082861920715935273.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <tencent_6C2575CF2AB88444E0E9D05E5A2C4FD9DC09@qq.com>
-References: <tencent_6C2575CF2AB88444E0E9D05E5A2C4FD9DC09@qq.com>
+In-Reply-To: <cover.1796006500.git.chris@chrisdown.name>
+References: <cover.1796006500.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -89,28 +84,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-On Sun, 29 Nov 2026 18:28:09 +0800, Jingyi Sun wrote:
-> The generic crash_free_reserved_phys_range() in <linux/kexec.h> takes
-> the range as unsigned long, but its only caller, __crash_shrink_memory(),
-> passes resource_size_t values from crashk_res / crashk_low_res.
+On Sun, 29 Nov 2026 20:19:22 -0800, Chris Down wrote:
+> KHO bootmem is handed to the buddy allocator in MIGRATE_CMA pageblocks,
+> so its free pages show up in CmaFree, but two of the CMA counters leave
+> it out. CmaTotal in /proc/meminfo never includes it, and the cma line in
+> /proc/zoneinfo includes it after a cold boot but goes to 0 after a KHO
+> kexec.
 > 
-> arm64, powerpc and s390 provide their own crash_free_reserved_phys_range();
-> all other architectures use the generic one. On 32-bit architectures
-> with a 64-bit phys_addr_t among them (e.g. ARM with LPAE), a crash kernel
-> region above 4GiB is then truncated to its low 32 bits when
-> /sys/kernel/kexec_crash_size is shrunk: free_reserved_page() is called
-> on unrelated low-memory pages, while the pages that were actually
-> released from the reservation stay reserved forever.
+> Patch 1 counts bootmem in zone->cma_pages after a KHO kexec, as
+> kho_init() already does on a cold boot. Patch 2 then adds bootmem to
+> totalcma_pages after both kinds of boot.
 > 
 > [...]
 
-Applied to kexec-7.5 branch of liveupdate/linux.git tree, thanks!
+Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
 
-[1/1] kexec: use phys_addr_t in generic crash_free_reserved_phys_range()
-      commit: 1d33d7e3c7866646436cb493311b5ddfd6477121
+[1/2] kho: count bootmem in zoneinfo's cma after a KHO kexec
+      commit: 87e70b5804ca0a315fd9f1539eff7f3d09a02674
+[2/2] kho: count bootmem in CmaTotal
+      commit: 0ec4b690e8cd27e58764892d8889f0046fdb3bd1
 
 tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: kexec-7.5
+branch: liveupdate-7.5
 
 --
 Sincerely yours,
