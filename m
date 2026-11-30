@@ -2,68 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2548606A334
-	for <kexec@archiver.kernel.org>; Mon, 30 Nov 2026 07:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3152606A320
+	for <kexec@archiver.kernel.org>; Mon, 30 Nov 2026 14:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z6EyYTQT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya6hLtAC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IfJsmgdc;
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=S/qIpt/B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=; b=Z6EyYTQTrFbpnH
-	BGp89iQMbrNMpz5Bh0kwZnvQlCIuKH6LKlakmnywa3QBo2/nKCPnX3bjoijqYL1CG7Nt6CY7aU9ZS
-	H3teFBTKKFlqn8C8j2XSJfIP/cAWOmFBGzqRoJ9f6PVvHycmO2TWdqQaVG+yfaalv/a4rVpJLkywI
-	cq4HU0v+l0Ey5SxrBtvJc+s0s9hFjaaUzuX3BSncqvmA1m1/lofI7ldeQGLndr5Gl6QnnmzTFrGEp
-	wSdwGIUceiwB5eNRGy9//1uFMsZ5f5FtBKKcg1tpoeFKKO07dKrQU3FtiMc9BShC5+FMDRDeYYhek
-	FhB7zUAzT+0zDAwDAxEw==;
+	List-Owner; bh=FdouCXHjNQMEbwbwzmmyUCkGUK93j3cpuqmZT6XEfF4=; b=IfJsmgdcPYKBDc
+	TqJ5hfFi51VvQmZhzXACD5APnq7hIWGSW5P7Wcb4bt0XE8+ruPc8Q9BK2lrgPB6IuT/vrEGQqVybw
+	Acza1Ciu7S/LfMCTdVNpr2lEZKgPPtSMVZQQkZN6XJ7UcOMnFcqVeZa/SfgrkzmrNr5WfUc3mV5yw
+	2rTZXj7Tp3nLMkKxAnaf+z7zjCXbO/Ai0PvC3h8n4zQQSF+mDXq0Li0xaqOpjCFOTM5S7PX8oWwxE
+	aeKO4s55mT5Sqsl+cbjhUfjuo0eDl6L/cs7GC1/IajDeuMR5XKk530bgv1Vj2fYSH9XhtaRxXVJ76
+	98r7k8TgNQbPM6CXHaNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXw8Z-00000003ee7-18Lc;
-	Mon, 30 Nov 2026 07:49:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xY2DA-00000004qaw-2hdK;
+	Mon, 30 Nov 2026 14:18:32 +0000
+Received: from fanzine2.igalia.com ([213.97.179.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXw8X-00000003edT-2xHo
+	id 1xY2D3-00000004qZn-230R
 	for kexec@lists.infradead.org;
-	Mon, 30 Nov 2026 07:49:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4D53D43231;
-	Mon, 30 Nov 2026 07:49:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAE1F000C1;
-	Mon, 30 Nov 2026 07:49:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796024960;
-	bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ya6hLtACenEG0Oz51q9epKD/pCwo1Knnpy2yBX/UxAWoYIyUrXS1kjTyCu2EYSsBd
-	 +I3ZLD41sEO16Cq3rq4ZP73jui3HEqi9NnNqpi1/HgcMTyD/8n31euEUSMHU9dnsPJ
-	 3HmFmQBcQkmFXOsbtWju8BYBUSjOYj1qPIUMapvqChpsLbggbga0aJKp/k3BO+xw5W
-	 6ShHoTjktEdUoA5iQnyXXV2mGms3GqY50W8WbrT0JLIQ0upZ9OQhIt16p6jrnSI5FG
-	 CptCwEIxrbWr/1gRmnR/t5tqwTAQ4b9agRwK0PyK4gEzLE6prH9stExqrj7JGTZn+N
-	 AOe2VjcDiDevQ==
-From: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Chris Down <chris@chrisdown.name>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] mm, kho: count KHO bootmem in CmaTotal and in zoneinfo's cma
-Date: Mon, 30 Nov 2026 09:49:13 +0200
-Message-ID: <179602494088.246013.16082861920715935273.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796006500.git.chris@chrisdown.name>
-References: <cover.1796006500.git.chris@chrisdown.name>
+	Mon, 30 Nov 2026 14:18:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=FdouCXHjNQMEbwbwzmmyUCkGUK93j3cpuqmZT6XEfF4=; t=1796048305; x=2111408305; 
+	b=S/qIpt/BN6bOBNkM8adJogoiMdeuL/eGIyqa1cvgMzEVIQP97gt6DAGXlRc/B3f7ALPuB5WgC1u
+	6VZ4MdLCktUaFIimFnJDchAv1q6gNPzGGdwyg5mhHWnRpytpcn2i69lDMzK065UrV/aCeuKr7/R+H
+	0dyJwUK4oTZXGOp5fzoVioiqGn6rQRvi6tVpox5SnbOq+14fI/as/12hK5ZfCH6IrJm+aF8hmoTyf
+	wYIYSLqijz74PmlgfaG7+Il68ffngFDUtHSg+1aoChWiynEamlGAXzjAEZpSrvTcD7QV6fmxHKLzw
+	iyz55noJOe+50lQYxkleQFjWg8+r+0P/IIsQ==;
+Received: from [177.83.214.207] (helo=[192.168.0.51])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	id 1xY2Cu-00000000Arw-35Yx;
+	Mon, 30 Nov 2026 15:18:16 +0100
+Message-ID: <e27e23c5-bccc-70c1-e085-801ba75be394@igalia.com>
+Date: Mon, 30 Nov 2026 11:18:10 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.15.1
+Subject: Re: [PATCH] efi: efibc: Optionally report panic as a reboot reason
+Content-Language: en-US
+To: Jeremy Compostella <jeremy.compostella@intel.com>, ardb@kernel.org
+Cc: ilias.apalodimas@linaro.org, linux-efi@vger.kernel.org,
+ matthew.k.gumbel@intel.com, kernel-dev@igalia.com, kernel@gpiccoli.net,
+ kexec mailing list <kexec@lists.infradead.org>
+References: <20261108003549.745697-1-gpiccoli@igalia.com>
+ <87pkw9g4ol.fsf@jcompost-mobl.amr.corp.intel.com>
+From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+In-Reply-To: <87pkw9g4ol.fsf@jcompost-mobl.amr.corp.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_061825_796606_4442AD18 
+X-CRM114-Status: UNSURE (   6.85  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -3.8 (---)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,41 +75,27 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
-On Sun, 29 Nov 2026 20:19:22 -0800, Chris Down wrote:
-> KHO bootmem is handed to the buddy allocator in MIGRATE_CMA pageblocks,
-> so its free pages show up in CmaFree, but two of the CMA counters leave
-> it out. CmaTotal in /proc/meminfo never includes it, and the cma line in
-> /proc/zoneinfo includes it after a cold boot but goes to 0 after a KHO
-> kexec.
+On 12/11/2026 17:44, Jeremy Compostella wrote:
+> It looks good to me.
 > 
-> Patch 1 counts bootmem in zone->cma_pages after a KHO kexec, as
-> kho_init() already does on a cold boot. Patch 2 then adds bootmem to
-> totalcma_pages after both kinds of boot.
-> 
-> [...]
+> "Guilherme G. Piccoli" <gpiccoli@igalia.com> writes:
 
-Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
+Thanks Jeremy! Do you agree if we add an Acked-by from you? Or maybe
+other tag if you prefer?
 
-[1/2] kho: count bootmem in zoneinfo's cma after a KHO kexec
-      commit: 87e70b5804ca0a315fd9f1539eff7f3d09a02674
-[2/2] kho: count bootmem in CmaTotal
-      commit: 0ec4b690e8cd27e58764892d8889f0046fdb3bd1
+Ard, WDYT about this one? Very minimal compared to the previous approach heh
+Is it OK from your perspective?
 
-tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: liveupdate-7.5
+Thanks,
 
---
-Sincerely yours,
-Mike.
 
+Guilherme
 
