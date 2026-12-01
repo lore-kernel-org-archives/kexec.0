@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164A6606A325
-	for <kexec@archiver.kernel.org>; Tue,  1 Dec 2026 20:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFB8606A31A
+	for <kexec@archiver.kernel.org>; Tue,  1 Dec 2026 20:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uTaMntjY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmiL8W3X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LziGzu87;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtNiMmId
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,49 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=e1YMqfiJMw60j/lzqHCbN1agfkFN07XOfzS5RsaNAeM=; b=uTaMntjYhI/7hTXPZiVnln3SHR
-	q2WID+DpQHdR84clhbMl7Vf5IejXuPlKXjnq8CILp5yMvAd6G2EHmzQzJcbDJynQkhKuqRNXTXnHW
-	HNPHujQ+/cgNgy6WNHOt+e+urPVg/Z5C3gTg+gRtbucdH/Dh3VyeNt8yDG8IXNUVwRcnmYFo5ig3B
-	dJOthZvk6jtEeCdu8grpB3ZnfFlwzTQSF9yDFg0n+ljLu9pNFfhcsMtriXUwkvatpT7GVLwYzSwo9
-	5sZ6nhwnW7fSCrY2JUqYI8qZa+jKK3wWx97Uwce1GSZqM4qSmvPFn31U85CxAqR0zbYX32omU2C+H
-	kqP44pjQ==;
+	bh=BQK6e/iuPn9jZCcPBs468bvlZnfyzgZZJCR+viBY7Ko=; b=LziGzu872QwitkVUo9f2QamDeb
+	GcM1dZrU4K+zjYyhSXmg1BeE0QmEu/vZ2o7r0SSJv0DzWjGdCDc/vs+A1XpiQt6XuPslah4txxCS7
+	FV8mZyvPg6Tllylpi1FfRzHMkeZGiDLIh+psoWOg1kCUU6FAhWRTibcm8CG8hqkzj8ZWHr3CTPYnA
+	so5SeDARQOy58EyEDOFcCnImb4Pk6gElAjI5YFrZL5Q+gKWF6UvRXlvzZ1B7vlv0d4h6V2VGfuDDH
+	fUeRK4EeR+F3/Skz3B2urhISQx8qg4CPfDIe6uIYQMWGtYuDKrLipsOFQeI4dTsNYWwJrrTzBY0Z3
+	n1zEJdkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYU4G-00000009IDh-3qVl;
-	Tue, 01 Dec 2026 20:03:12 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYU58-00000009IHT-0AQD;
+	Tue, 01 Dec 2026 20:04:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYU4F-00000009IDb-3f4G
+	id 1xYU57-00000009IHE-0V5r
 	for kexec@lists.infradead.org;
-	Tue, 01 Dec 2026 20:03:12 +0000
+	Tue, 01 Dec 2026 20:04:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0CAB662299;
-	Tue,  1 Dec 2026 20:03:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6931F00898;
-	Tue,  1 Dec 2026 20:03:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A03FE4096B;
+	Tue,  1 Dec 2026 20:04:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED09A1F000C1;
+	Tue,  1 Dec 2026 20:04:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155390;
-	bh=e1YMqfiJMw60j/lzqHCbN1agfkFN07XOfzS5RsaNAeM=;
+	s=k20260515; t=1796155444;
+	bh=BQK6e/iuPn9jZCcPBs468bvlZnfyzgZZJCR+viBY7Ko=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmiL8W3XCd8RJJKYfpxoSypoQ3P+4EeXrti+k36+kLdqrRALq+0Kv8FZaefimkvvf
-	 dGXrx430zN3JKO62YzsBBahAzEChhoFibQvHVs0TXG0fK1K/jBaRxPsdNGzAUadME0
-	 HLXy8XYrnF7Z4Ojbo/6pozc5PXrF42f27a3AkcujXVvEgHqVicBe7xYEsu3oLbYWjI
-	 JrMfoff7/obP1EGoCRoolxSDCLTENBCOpdZkBvc2Xl3hmIusAab7YDxhFXLPSYrgR9
-	 3ohV9c3Q63Ya6MzD7EplL2XsFddxjfkccmI/9EBW9iZLEm7X55cuWyw409MG4wz+B5
-	 cC5q2oC6O8C8A==
-Date: Tue, 1 Dec 2026 20:03:08 +0000
+	b=PtNiMmId1sHuTS+CnWmwT/Pj1fV4S98Cf6Y4nDmPlNjmGyksTqLKFTlY+xlrCd9TT
+	 RMLrChML5pRqciN+TdXqya2tIBBEydnDfa7kU8wM7n1RG1DFSKVen5PDTN4V94B/cp
+	 gJeMvluueK+cHCw6FIaw2q5H62qnm/2OpV2fnTR1fWe3xonHGotrNze/eMy8fwfKPR
+	 kONmDEbBigtOqNBHNo3klvqbbgqd9+b7y44U92mWtf9yUAki+r/NZme8sc3XPBwMfT
+	 dWE0l2jgF61OHE5SSrNiEksv8FkWXoSlCq5eS2GpF/SNpb+RFjDiToATuCdalqBOnv
+	 DfRfv0FKSz5Xw==
+Date: Tue, 1 Dec 2026 20:04:02 +0000
 From: Simon Horman <horms@kernel.org>
-To: kexec@lists.infradead.org
-Cc: Tristan <TristanInSec@gmail.com>
-Subject: Re: [PATCH kexec-tools 0/3] kexec: bounds and validation fixes for
- uImage and PE zboot
-Message-ID: <20261201200308.GA456681@horms.kernel.org>
-References: <20261110-2x-overflow-v1-0-8f3598b31a43@kernel.org>
+To: litenglong <litenglong@kylinos.cn>
+Cc: kexec@lists.infradead.org
+Subject: Re: [PATCH] Fix buffer overflow in dump_dmesg_structured and
+ dump_record
+Message-ID: <20261201200402.GB456681@horms.kernel.org>
+References: <20261112131022.1076471-1-litenglong@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261110-2x-overflow-v1-0-8f3598b31a43@kernel.org>
+In-Reply-To: <20261112131022.1076471-1-litenglong@kylinos.cn>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,50 +67,51 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 10, 2026 at 11:35:15AM +0000, Simon Horman wrote:
-> Hi,
+On Thu, Nov 12, 2026 at 09:10:23PM +0800, litenglong wrote:
+> Both functions accumulate output across multiple dmesg records into a
+> fixed-size stack buffer out_buf[OUT_BUF_SIZE] (4096 bytes) via sprintf
+> with a cumulative offset that is never reset across loop iterations.
 > 
-> This series addresses two bounds validation issues reported by Tristan
-> when processing untrusted or corrupted kernel images in kexec-tools:
+> The hex-byte escape loops already have a post-write flush guard at each
+> character boundary (len >= OUT_BUF_SIZE - 64), which was present in the
+> original upstream code. However, two write sites in each function lacked
+> any bounds check:
 > 
-> 1. In uImage_gz_load(), optional gzip header fields (EXTRA_FIELD,
->    ORIG_NAME, COMMENT, HEAD_CRC) were parsed using unbounded scans and
->    offset arithmetic without verifying whether the computed offset stayed
->    within the input buffer. This could lead to out-of-bounds heap reads
->    or buffer length underflow, crashing kexec.
+>   dump_dmesg_structured:
+>     - timestamp prefix sprintf:  len += sprintf(out_buf + len, "[%5llu.%06llu] ", ...)
+>     - trailing newline:          out_buf[len++] = '\n'
 > 
->    Patch 1 first refactors uImage_gz_load() to use a common goto unwind
->    path for freeing the decompression buffer on error.
->    Patch 2 adds the necessary bounds and length checks.
+>   dump_record:
+>     - timestamp prefix sprintf:  offset += sprintf(out_buf + offset, "[%5llu.%06llu] ", ...)
+>     - trailing newline at out::  out_buf[offset++] = '\n'
 > 
-> 2. In pez_prepare(), payload_offset and payload_size are 32-bit values
->    read from untrusted PE zboot headers. Adding them directly could wrap
->    around, bypassing the bounds check and causing an out-of-bounds read
->    when staging the payload.
+> On a long log record, the cumulative offset can approach OUT_BUF_SIZE.
+> Without a guard before these writes, the timestamp sprintf (up to ~30
+> bytes) or the newline byte can write past out_buf[OUT_BUF_SIZE - 1],
+> causing a stack buffer overflow.
 > 
->    Patch 3 checks that the buffer is large enough for the header and
->    avoids wrap-around by using defensive subtraction.
+> Fix: add a flush-and-reset guard before each of the four unprotected
+> write sites, using the same threshold (OUT_BUF_SIZE - 64) as the
+> existing loop guards. When the buffer is nearly full, the accumulated
+> output is emitted via the handler callback and the offset resets to
+> zero, so subsequent writes start from the beginning of the buffer.
 > 
-> ---
-> Simon Horman (3):
->       uImage: use goto for unwind in uImage_gz_load
->       uImage: add bounds checks when parsing gzip headers in uImage_gz_load()
->       pe-zboot: fix integer overflow in payload bounds check in pez_prepare()
+> The 64-byte margin is sufficient: the timestamp prefix is at most ~30
+> bytes, and the newline is a single byte. The loop guards continue to
+> protect the character-by-character escape writes as before.
+> 
+> Signed-off-by: litenglong <litenglong@kylinos.cn>
 
-Applied:
+Thanks, applied.
 
-- pe-zboot: fix integer overflow in payload bounds check in pez_prepare()
-  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=0052381b29f3
-- uImage: add bounds checks when parsing gzip headers in uImage_gz_load()
-  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=ea20da8a3db8
-- uImage: use goto for unwind in uImage_gz_load
-  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=a315e6248d5f
-
+- Fix buffer overflow in dump_dmesg_structured and dump_record
+  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=57fc3341e3e0
 
