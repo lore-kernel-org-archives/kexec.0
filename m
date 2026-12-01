@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFB8606A31A
-	for <kexec@archiver.kernel.org>; Tue,  1 Dec 2026 20:04:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A1D606A31A
+	for <kexec@archiver.kernel.org>; Tue,  1 Dec 2026 20:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LziGzu87;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtNiMmId
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V3nCPpX0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgHWMrxv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,49 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BQK6e/iuPn9jZCcPBs468bvlZnfyzgZZJCR+viBY7Ko=; b=LziGzu872QwitkVUo9f2QamDeb
-	GcM1dZrU4K+zjYyhSXmg1BeE0QmEu/vZ2o7r0SSJv0DzWjGdCDc/vs+A1XpiQt6XuPslah4txxCS7
-	FV8mZyvPg6Tllylpi1FfRzHMkeZGiDLIh+psoWOg1kCUU6FAhWRTibcm8CG8hqkzj8ZWHr3CTPYnA
-	so5SeDARQOy58EyEDOFcCnImb4Pk6gElAjI5YFrZL5Q+gKWF6UvRXlvzZ1B7vlv0d4h6V2VGfuDDH
-	fUeRK4EeR+F3/Skz3B2urhISQx8qg4CPfDIe6uIYQMWGtYuDKrLipsOFQeI4dTsNYWwJrrTzBY0Z3
-	n1zEJdkg==;
+	bh=xPffsnctf3J4uBZ52COP3G7j7Buon7F+EpFHTEoedJk=; b=V3nCPpX0uabb1v0PmC3eZUTdux
+	tJfSG4kAW+CNBGKxM2Ytk9I0QNJRbwZMSs1MH9P4L3ajNgDRuDrGp/utNOD8t33vqgpZ2FVNjMmho
+	+Io+YMO4NpMvbL4P9NxEs4lHRZyLaaD7R4vO1ilNJuxWkln10zPxt2FBORteV5JlveUGzIGhYBdW6
+	vnLh+E3nuh083gk4aETMrtqMT8xNS+WaPWiKO61MnVLXsXKcKdJaGlh8f9miBqC+O45p2QXEZxOl2
+	+Bw4wSrj9jZcn0QIhELZGI9DcmCA5gPsdbTXdYHmMI9MsuOmSDAZVImlvqgYwD3QG29BnOxW+6K4K
+	+1qzzkYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYU58-00000009IHT-0AQD;
-	Tue, 01 Dec 2026 20:04:06 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYU5t-00000009IMy-0n6U;
+	Tue, 01 Dec 2026 20:04:53 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYU57-00000009IHE-0V5r
+	id 1xYU5s-00000009IMr-1Ms4
 	for kexec@lists.infradead.org;
-	Tue, 01 Dec 2026 20:04:05 +0000
+	Tue, 01 Dec 2026 20:04:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A03FE4096B;
-	Tue,  1 Dec 2026 20:04:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED09A1F000C1;
-	Tue,  1 Dec 2026 20:04:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1A8A7410BC;
+	Tue,  1 Dec 2026 20:04:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44F21F00897;
+	Tue,  1 Dec 2026 20:04:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155444;
-	bh=BQK6e/iuPn9jZCcPBs468bvlZnfyzgZZJCR+viBY7Ko=;
+	s=k20260515; t=1796155492;
+	bh=xPffsnctf3J4uBZ52COP3G7j7Buon7F+EpFHTEoedJk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PtNiMmId1sHuTS+CnWmwT/Pj1fV4S98Cf6Y4nDmPlNjmGyksTqLKFTlY+xlrCd9TT
-	 RMLrChML5pRqciN+TdXqya2tIBBEydnDfa7kU8wM7n1RG1DFSKVen5PDTN4V94B/cp
-	 gJeMvluueK+cHCw6FIaw2q5H62qnm/2OpV2fnTR1fWe3xonHGotrNze/eMy8fwfKPR
-	 kONmDEbBigtOqNBHNo3klvqbbgqd9+b7y44U92mWtf9yUAki+r/NZme8sc3XPBwMfT
-	 dWE0l2jgF61OHE5SSrNiEksv8FkWXoSlCq5eS2GpF/SNpb+RFjDiToATuCdalqBOnv
-	 DfRfv0FKSz5Xw==
-Date: Tue, 1 Dec 2026 20:04:02 +0000
+	b=fgHWMrxvUpOHEFZC1w27Vg72wwcT+Pwfp+Uwb8ZtR98UVgJ4qMFulH6z8U1Go5dt0
+	 9KIwn6mFH1E5m293PMlg7mTgHLTqb3kRy8dCK9yCvWXQGDWwUTblunN22fGXM3Qw19
+	 qqR0FoQZZmjgQORvYr0/xsFG39rRNN3fCK4xTIPhmuiPQ23uycDXsWfvk+b43ZkCfU
+	 q1jdWRgUtnY9Z4oszMR9i+Y2xrCkT1qn9xIsKpbreEYjD346HIolqkuMS9sbrE111u
+	 GEZ+QWhXoNHnfu4SMwkRwRen+8B9iMjQ4JtMqg8KMB56XRJWzgJcJsC122LxG+onPV
+	 SQ/FPERdcceeA==
+Date: Tue, 1 Dec 2026 20:04:49 +0000
 From: Simon Horman <horms@kernel.org>
-To: litenglong <litenglong@kylinos.cn>
-Cc: kexec@lists.infradead.org
-Subject: Re: [PATCH] Fix buffer overflow in dump_dmesg_structured and
- dump_record
-Message-ID: <20261201200402.GB456681@horms.kernel.org>
-References: <20261112131022.1076471-1-litenglong@kylinos.cn>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: mpilaniy@redhat.com, include@grrlz.net, kexec@lists.infradead.org,
+	ltao@redhat.com, prudo@redhat.com
+Subject: Re: [PATCH kexec-tools] kexec: fix kexec_file_load fallback error
+ handling
+Message-ID: <20261201200449.GC456681@horms.kernel.org>
+References: <f4270f12-a1c3-4462-9574-d9fdf2501fb7@redhat.com>
+ <9F5D9F78-0D9E-4BBB-B66A-98C21EF44730@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261112131022.1076471-1-litenglong@kylinos.cn>
+In-Reply-To: <9F5D9F78-0D9E-4BBB-B66A-98C21EF44730@linux.dev>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,43 +77,62 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 12, 2026 at 09:10:23PM +0800, litenglong wrote:
-> Both functions accumulate output across multiple dmesg records into a
-> fixed-size stack buffer out_buf[OUT_BUF_SIZE] (4096 bytes) via sprintf
-> with a cumulative offset that is never reset across loop iterations.
+On Fri, Nov 27, 2026 at 04:08:47PM +0000, Bradley Morgan wrote:
+> On 27 November 2026 13:18:57 GMT, Mukesh Pilaniya <mpilaniy@redhat.com>
+> wrote:
+> >Hi Bradley,
+> >
+> >On 24/08/26 4:33 pm, Mukesh Pilaniya wrote:
+> >> Hi Bradley, thanks for review.
+> >> 
+> >> On 22/08/26 12:44 am, Bradley Morgan wrote:
+> >>> On 14 August 2026 08:53:29 BST, Mukesh Pilaniya <mpilaniy@redhat.com>
+> >>> wrote:
+> >>>> With the default -a (--kexec-syscall-auto) option, kexec-tools first
+> >>>> tries kexec_file_load() and falls back to kexec_load() when the
+> >syscall
+> >>>> is not implemented (ENOSYS) or the kernel does not have a loader for
+> >the
+> >>>> image format (ENOEXEC/ENOTSUP). [...] Falling back on EINVAL hides the
+> >>>> real error, because EINVAL means something went wrong during loading.
+> >>>>
+> >>>> Remove EINVAL from the fallback path.
+> >>>
+> >>> Hiding the real error behind a fallback is exactly what makes this one
+> >>> hurt to debug, so good direction.
+> >>>
+> >>>> Several kexec_file_load() image probe functions incorrectly return
+> >>>> -EINVAL rather than -ENOEXEC when encountering an unrecognized image
+> >>>> format. This kernel patch fixes the issue:
+> >>>>
+> >https://lore.kernel.org/all/20260813-mpilaniy-v1-1-777d4d0e30f7@redhat.com/
+> >>>
+> >>> That one is still being reworked, Pratyush just LGTM'd the
+> >>> probe_default change a couple days ago and the fix isn't in any tree
+> >>> yet. And until it is, the arm64 probe and the riscv image probe still
+> >>> return -EINVAL, and that last errno is what kexec_image_probe_default()
+> >>> leaks to userspace (I checked the loader lists in the tree). So if this
+> >>> lands on tools before the kernel fix lands, an image that used to
+> >>> silently fall back to kexec_load() on those arches now just fails with
+> >>> EINVAL.
+> >>>
+> >>> Is the plan to hold this one until the kernel side is in? Because right
+> >>> now it looks like it can race ahead of its dependency.
+> >>>
+> >> Yes, the kernel patch will merge first, then this one. I will follow up
+> >> on the same thread once the kernel fix is merged.
+> >Both kernel commits (b7c94f4d096 and 2792b4b15f) have been merged
+> >upstream from Linux v7.4-rc1 onward, so this change should be good to
+> >merge as well.
 > 
-> The hex-byte escape loops already have a post-write flush guard at each
-> character boundary (len >= OUT_BUF_SIZE - 64), which was present in the
-> original upstream code. However, two write sites in each function lacked
-> any bounds check:
 > 
->   dump_dmesg_structured:
->     - timestamp prefix sprintf:  len += sprintf(out_buf + len, "[%5llu.%06llu] ", ...)
->     - trailing newline:          out_buf[len++] = '\n'
+> Thx!
 > 
->   dump_record:
->     - timestamp prefix sprintf:  offset += sprintf(out_buf + offset, "[%5llu.%06llu] ", ...)
->     - trailing newline at out::  out_buf[offset++] = '\n'
 > 
-> On a long log record, the cumulative offset can approach OUT_BUF_SIZE.
-> Without a guard before these writes, the timestamp sprintf (up to ~30
-> bytes) or the newline byte can write past out_buf[OUT_BUF_SIZE - 1],
-> causing a stack buffer overflow.
-> 
-> Fix: add a flush-and-reset guard before each of the four unprotected
-> write sites, using the same threshold (OUT_BUF_SIZE - 64) as the
-> existing loop guards. When the buffer is nearly full, the accumulated
-> output is emitted via the handler callback and the offset resets to
-> zero, so subsequent writes start from the beginning of the buffer.
-> 
-> The 64-byte margin is sufficient: the timestamp prefix is at most ~30
-> bytes, and the newline is a single byte. The loop guards continue to
-> protect the character-by-character escape writes as before.
-> 
-> Signed-off-by: litenglong <litenglong@kylinos.cn>
+> Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-Thanks, applied.
+Likewise, thanks. Applied.
 
-- Fix buffer overflow in dump_dmesg_structured and dump_record
-  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=57fc3341e3e0
+- kexec: fix kexec_file_load fallback error handling
+  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=12469cc6e39d
 
