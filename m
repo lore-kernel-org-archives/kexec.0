@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D512C606A33E
-	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C83606A33D
+	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/vnog4l;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l0Un5j2l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mi33XV3R;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exihlBv2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iZwV53+L9JDTiuOakhACIJJsJ9dnjbcJqyJlnfSfiu8=; b=a/vnog4lxzTGBdhDZXHQ6BAjSk
-	zXykDei/RSO7MUhFwSgCTiIbfrMGXGCm/yG391L/U2f6hGv1Ttc8tnDd5sQI9CnDKUvgCiYOalDJe
-	B3C6t/PWV3elUHYK3ZFQspOzKIEROks0NofecQVzEEPiZn/wR2VR5JUsGOorvgyXlSFfqrzEkfnEv
-	RoqCeXZw+03tiWnuIWy9L6e33HevPJrgP0ZeMzPeUcyihCLG9pJDZclFDFNAZ5NAzroM/bAXIJHvP
-	nQARJveudVcZneVtj1t7vzKfs92MEiGtEzketZnG9vzdUVBCTW/DEPmLiVSpm+ZIuBWwFzC9oCIcM
-	KTBfIwVA==;
+	bh=X3rxoNFnV9koEH8uS9rMKgmcbhuNz3WXtE3sN26hvyU=; b=Mi33XV3RCnrbHghLIkw1v0xOb7
+	R6NWjDukmLb56VyrKvbF8psbKQupu++H4c3vYPyf9SdHAGAkstB7kqiBz8f2BSZ+9iCaMJ2kaOATd
+	I3MJD3hps/VejMxJ/h5AHAUjIjXtht2Bh6+75w5vVcpQrGFgjbOSldIPNuROscp+FIOaWO8tXXxii
+	F17BpalORir56iAlWT9hsc0B50Q6B01A+K4asbwilRsbU890wN8KuVtgqZVfRFWENTYspKloL7vyi
+	fnLVDDQqsIDJDgPvp6JGcJ85V2pqyzE7npKSw13lp1fl46jAgcsxegtrR3Q8edtjurun1AocwvJjs
+	XnPQDiHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYY4w-00000009j9X-25Ih;
-	Wed, 02 Dec 2026 00:20:10 +0000
-Received: from mail-pf1-x447.google.com ([2607:f8b0:4864:20::447])
+	id 1xYY4z-00000009jD3-06ru;
+	Wed, 02 Dec 2026 00:20:13 +0000
+Received: from mail-pj1-x1046.google.com ([2607:f8b0:4864:20::1046])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYY4s-00000009j6m-2P88
+	id 1xYY4v-00000009j7r-2jKx
 	for kexec@lists.infradead.org;
-	Wed, 02 Dec 2026 00:20:09 +0000
-Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-8a065e2933fso4847882b3a.3
-        for <kexec@lists.infradead.org>; Tue, 01 Dec 2026 16:20:05 -0800 (PST)
+	Wed, 02 Dec 2026 00:20:12 +0000
+Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3b3a74ee77fso8143344a91.0
+        for <kexec@lists.infradead.org>; Tue, 01 Dec 2026 16:20:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170805; x=1796775605; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796170808; x=1796775608; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iZwV53+L9JDTiuOakhACIJJsJ9dnjbcJqyJlnfSfiu8=;
-        b=l0Un5j2lP/RYx7zFI4XiDc2aaF8CGhYjCAK3+C0C10w5DLbQIfrby9fiHAq3+6GUMA
-         +Zj7v3MjQeZYuJjQLdJYIWWzzCc1aLTc9g0WHmSKtxIqzDcoF9S3NpUfQS+GMRoq3X1b
-         fgSWydXIH6+VzzGR0Gy0jSFzs5jtMNzflfCzPjaEL4XEoI6FHs5n3uA0zws7kmIdJbDi
-         RDzw+MVUJK/qUBl2xI08Z96EmU7U9f06KO/HTrRWiEpSXkktB0JoQ9FMOSATajdPQ54d
-         SjpSxef1Z12f+hadw8YBIyI2DZ51sftsg37gKKnleyBaB3Bsuz7XE4gTAWarw2/qGxEO
-         /tfA==
+        bh=X3rxoNFnV9koEH8uS9rMKgmcbhuNz3WXtE3sN26hvyU=;
+        b=exihlBv20w55kxya4V9mKAEdsep9WivcnbkX8LPHW0UUyGkgZHCqpF0wYyBgSksppL
+         LulCERo7wy4w5w8bsNMQt0Z0zYIq3oeyNj0zg3KKieYSExQOZtrhQZpnRo7KBI44HtU6
+         wTqAQ8RRhNgViV2S/kr6m2S1E7nM0KJpFk7AWN8UeztsyxGO5xEsZCUMMThwNrDBWxEB
+         gUNaYyCrv/LO/VdNqYRw+2doJHxGeqKDbpkyW/tklkcYHaQI+aoUinUa/HsnczCOfJeH
+         FYzY1Wee+MxqxgQWURZjg7yzSHO8LWYTM7rzb1ZDCeWU9xc4wgcaQ1IiBn3ThNJl3Zg9
+         JZ+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170805; x=1796775605;
+        d=1e100.net; s=20260707; t=1796170808; x=1796775608;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iZwV53+L9JDTiuOakhACIJJsJ9dnjbcJqyJlnfSfiu8=;
-        b=ADQdJ3JxVcnAatLZFUs00W65j0cNFvwy/dCAOKixUYvUj9Ad52Tr7nlLgHMmpk04VC
-         Dwn9vqpV47zDeYIbmBTgxmivgS4J5gmpVe2cx7nqiJleZmvV5vN7OwxFifg/OW47atVJ
-         GE9icsmY8shusiCTfGa9dc3AqQDGBkeOWCnsaeN0DUS8l/JynbGMniqC2JFdwbs4sx6z
-         2wRWBzDToKEl0iC/YdIOchWmqnuB89kuB+Ld03Oa7OsxnOJw53ykEZg4x5704ggku72B
-         RxEY8BMSVjZSjLfVLMm+ZtYD1JXDLKCEmyDFYWVez6mTBfB+uzzaKk/sFyGEfJPd4i1c
-         i9YA==
-X-Forwarded-Encrypted: i=1; AL+hErECRbzwliAmdkGqMP/evTfCtIKZLNmSY7kuB67l2/jmFyd02bpb0HFIYRZv7eIYyzdKw3jAGQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z85TAvQ+aglmgWgQ6JwW80ycJVR/ct11TSQPN0e+AH3imwStFBq
-	3NN5mJ+98lzOOV1V9bCwdaXbITezdp9XJF0ZX9cfS8AFSitkasopyGBELgwcu5tpn0RyMAbeZZV
-	mkx2lfZ0RQtm9nK+fj0NI8H1HhQ==
-X-Received: from pfbim8.prod.google.com ([2002:a05:6a00:8d88:b0:89d:e040:c63e])
+        bh=X3rxoNFnV9koEH8uS9rMKgmcbhuNz3WXtE3sN26hvyU=;
+        b=guFjecnrdzc02ssNnGc0XRB370VGpsd9u57uYPIHe1UAONQ0WFyFrjNc+WTFVYF8Gp
+         ZvTVLVCkb43krJT1s1x6TPATd6RU4pUXGRSkLTVNMwQzxcFMzcPd9SvNRG5ieXCh1sfq
+         G9Qa7GtTmVMIPNbtVnUQUchbctwAoaMmdPecc1bMl+NaQBAwrYBrvEoPf8mxYRxhOnBS
+         htgMktJUpFUjpMKnBZtuoOxZSh7qE3WUsS8DnDUWgR4T5yHfRpXFpxxyXD+zOFrc3a6Q
+         oX2oYsddctIkl4mB71442dDEvQoYmsbqQLIIzA37VsPfVAMouFWNGZeSOUkDskZ9joys
+         zDTA==
+X-Forwarded-Encrypted: i=1; AL+hErGAP9UlHEDdPhPWT9bQUp8yO7gi7SQeNs3IiTRGo+DzjgVsOF892BxMZYv9rg6otCCwXtN8QA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z++h9g3Q6fMPrBMYX6etHAOPgZIunVoNWj9oA+4YU3geFle6Ffh
+	SDwtS9wN4ikSa/s309sDFNX6oHdAaqXBiigOuUJFsgxDNp7XdpxP/rEGW1fhyi1xqh5li1ub9v3
+	79Gxxck/WIw4tBAgIWisyB8ahnw==
+X-Received: from pjbiu12.prod.google.com ([2002:a17:90b:450c:b0:3b5:3eac:df53])
  (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:2d06:b0:882:e3a6:27c9 with SMTP id d2e1a72fcca58-8c87c28e012mr38636361b3a.30.1796170804915;
- Tue, 01 Dec 2026 16:20:04 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:36 +0000
+ 2002:a17:90b:1e4f:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b535eb5fadmr16744683a91.27.1796170807701;
+ Tue, 01 Dec 2026 16:20:07 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:37 +0000
 In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-2-suseendranb@google.com>
-Subject: [RFC PATCH 01/11] mm/cma: clamp multi-range search to 4G and honor
- memblock flags
+Message-ID: <20261202001946.1226273-3-suseendranb@google.com>
+Subject: [RFC PATCH 02/11] mm/memblock: factor out multi-range contiguous
+ reservation helper from CMA
 From: Suseendran Bhaskaran <suseendranb@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
 	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
@@ -94,8 +94,8 @@ Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.c
 	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_162006_622246_9694756E 
-X-CRM114-Status: GOOD (  18.11  )
+X-CRM114-CacheID: sfid-20261201_162009_717648_3A107887 
+X-CRM114-Status: GOOD (  29.72  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,120 +111,568 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When single-range CMA allocation fails with -ENOMEM (for example, across
-a memory hole) and falls back to cma_find_free_range(), any free memblock
-span starting below 4 GiB is skipped outright (!upper_32_bits(start)). On
-platforms without a hole just below 4 GiB (such as arm64 where DRAM can
-cross 4 GiB contiguously), that discards the usable >= 4 GiB portion of
-the first span and can fail with -ENOMEM.
+cma_declare_contiguous_multi() picks the largest free memblock ranges
+above a minimum address, reserves each slice, and sorts the resulting
+list by physical base address. Boot-time external memory carving needs
+the same multi-range selection when firmware holes split a NUMA node,
+plus optional top-down trimming, partial ("max") reservations, hotplug
+range inclusion (MEMBLOCK_CONTIG_INCLUDE_HOTPLUG), and per-range node IDs.
 
-It also passes MEMBLOCK_NONE to for_each_free_mem_range() instead of
-choose_memblock_flags(). On KHO boots, hugetlb_cma_reserve() runs in
-mm_core_init_early() while kho_noprsrv_only is active and before
-kho_memory_init() reserves preserved pages in memblock.reserved, so
-ignoring choose_memblock_flags() can place multi-range CMA areas directly
-over KHO preserved memory.
+Move this loop into memblock_reserve_contig_multi() in mm/memblock.c, run
+accept_memory() once all ranges are reserved, and add unit tests in
+tools/testing/memblock/. Single-range cma_alloc_mem() and its
+CONFIG_HIGHMEM fallback stay in mm/cma.c.
 
-To fix this:
-- Clamp each candidate range's lower bound to 4 GiB before alignment
-  while guarding against address wraparound near the top of physical
-  memory.
-- Honor the active memblock allocation flags so KHO preserved memory is
-  skipped, excluding mirror-only filtering since free-range iteration
-  does not fall back to non-mirrored RAM.
-- Replace the runtime IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT) check with
-  #ifdef CONFIG_PHYS_ADDR_T_64BIT so clamping to SZ_4G does not truncate
-  on 32-bit phys_addr_t builds.
-
-Found by code inspection.
-
-Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
-Fixes: d59f43b57480 ("memblock: add support for scratch memory")
 Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 ---
- mm/cma.c      | 21 ++++++++++-----------
- mm/memblock.c |  2 +-
- mm/mm_init.h  |  2 ++
- 3 files changed, 13 insertions(+), 12 deletions(-)
+ mm/cma.c                                      | 101 ++++-----------
+ mm/memblock.c                                 | 122 +++++++++++++++++-
+ mm/mm_init.h                                  |  19 ++-
+ tools/testing/memblock/Makefile               |   2 +-
+ tools/testing/memblock/main.c                 |   2 +
+ tools/testing/memblock/mm_init.h              |  23 +++-
+ .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++++++++++++
+ .../testing/memblock/tests/alloc_multi_api.h  |   9 ++
+ 8 files changed, 301 insertions(+), 80 deletions(-)
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
 
 diff --git a/mm/cma.c b/mm/cma.c
-index 0c97aadcfea4..c0db52b4ae29 100644
+index c0db52b4ae29..02865d5a10b5 100644
 --- a/mm/cma.c
 +++ b/mm/cma.c
-@@ -507,20 +507,16 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
- static phys_addr_t __init cma_find_free_range(phys_addr_t align,
- 		phys_addr_t size_align, int nid, phys_addr_t *basep)
- {
--	phys_addr_t start, end, size;
-+#ifdef CONFIG_PHYS_ADDR_T_64BIT
-+	enum memblock_flags flags = choose_memblock_flags() & ~MEMBLOCK_MIRROR;
-+	phys_addr_t start, end, size, orig_start;
- 	phys_addr_t max = 0;
- 	u64 i;
- 
--	/* no point searching if the system can't address above 4G */
--	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
--		return 0;
--
--	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
--		if (!upper_32_bits(start))
--			continue;
--
--		start = ALIGN(start, align);
--		if (start >= end)
-+	for_each_free_mem_range(i, nid, flags, &start, &end, NULL) {
-+		orig_start = max_t(phys_addr_t, start, SZ_4G);
-+		start = ALIGN(orig_start, align);
-+		if (start < orig_start || start >= end)
- 			continue;
- 
- 		size = ALIGN_DOWN(end - start, size_align);
-@@ -531,6 +527,9 @@ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
- 	}
- 
- 	return max;
-+#else
-+	return 0;
-+#endif
+@@ -24,7 +24,6 @@
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/log2.h>
+-#include <linux/sort.h>
+ #include <linux/cma.h>
+ #include <linux/highmem.h>
+ #include <linux/io.h>
+@@ -500,46 +499,6 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
+ 	return 0;
  }
  
- static int __init cma_range_cmp(const void *a, const void *b)
+-/*
+- * Find the largest free range above 4G that can hold a part of a multi-range
+- * CMA area.
+- */
+-static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+-		phys_addr_t size_align, int nid, phys_addr_t *basep)
+-{
+-#ifdef CONFIG_PHYS_ADDR_T_64BIT
+-	enum memblock_flags flags = choose_memblock_flags() & ~MEMBLOCK_MIRROR;
+-	phys_addr_t start, end, size, orig_start;
+-	phys_addr_t max = 0;
+-	u64 i;
+-
+-	for_each_free_mem_range(i, nid, flags, &start, &end, NULL) {
+-		orig_start = max_t(phys_addr_t, start, SZ_4G);
+-		start = ALIGN(orig_start, align);
+-		if (start < orig_start || start >= end)
+-			continue;
+-
+-		size = ALIGN_DOWN(end - start, size_align);
+-		if (size > max) {
+-			max = size;
+-			*basep = start;
+-		}
+-	}
+-
+-	return max;
+-#else
+-	return 0;
+-#endif
+-}
+-
+-static int __init cma_range_cmp(const void *a, const void *b)
+-{
+-	const struct cma_memrange *cmr_a = a;
+-	const struct cma_memrange *cmr_b = b;
+-
+-	return cmp_int(cmr_a->base_pfn, cmr_b->base_pfn);
+-}
+-
+ /*
+  * Create CMA areas with a total size of @total_size. A normal allocation
+  * for one area is tried first. If that fails, the area is assembled from
+@@ -550,12 +509,11 @@ int __init cma_declare_contiguous_multi(phys_addr_t total_size,
+ 			const char *name, struct cma **res_cma, int nid)
+ {
+ 	const unsigned long size_mb = (unsigned long)total_size / SZ_1M;
+-	phys_addr_t size, remaining, size_align;
++	struct memblock_contig_range ranges[CMA_MAX_RANGES];
+ 	struct cma_memrange *cmrp;
+ 	phys_addr_t start = 0;
+ 	struct cma *cma;
+-	int nr = 0;
+-	int ret;
++	int nr, i, ret;
+ 
+ 	/*
+ 	 * First, try it the normal way, producing just one range.
+@@ -569,6 +527,10 @@ int __init cma_declare_contiguous_multi(phys_addr_t total_size,
+ 	if (ret != -ENOMEM)
+ 		goto err;
+ 
++	/* no point searching if the system can't address above 4G */
++	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
++		goto err;
++
+ 	/*
+ 	 * Couldn't find one range that fits our needs, so try multiple
+ 	 * ranges.
+@@ -589,38 +551,32 @@ int __init cma_declare_contiguous_multi(phys_addr_t total_size,
+ 	if (ret)
+ 		goto err;
+ 
++#ifdef CONFIG_PHYS_ADDR_T_64BIT
+ 	align = max_t(phys_addr_t, align, CMA_MIN_ALIGNMENT_BYTES);
+-	size_align = max_t(phys_addr_t, align, PAGE_SIZE << order_per_bit);
+-
+-	remaining = total_size;
+-	while (remaining && nr < CMA_MAX_RANGES) {
+-		size = cma_find_free_range(align, size_align, nid, &start);
+-		if (!size)
+-			break;
+-
+-		size = min(size, remaining);
+-		if (memblock_reserve(start, size))
+-			break;
+-		accept_memory(start, size);
++	nr = memblock_reserve_contig_multi(total_size, align,
++					   max_t(phys_addr_t, align,
++						 PAGE_SIZE << order_per_bit),
++					   SZ_4G, nid, 0,
++					   ranges, CMA_MAX_RANGES);
++#else
++	nr = -ENOMEM;
++#endif
++	if (nr < 0) {
++		ret = nr;
++		cma_drop_area(cma);
++		goto err;
++	}
+ 
++	for (i = 0; i < nr; i++) {
+ 		pr_debug("created region %d: %016llx - %016llx\n",
+-		    nr, (u64)start, (u64)start + size);
+-		cmrp = &cma->ranges[nr++];
+-		cmrp->base_pfn = PHYS_PFN(start);
++			 i, (u64)ranges[i].base,
++			 (u64)ranges[i].base + ranges[i].size);
++		cmrp = &cma->ranges[i];
++		cmrp->base_pfn = PHYS_PFN(ranges[i].base);
+ 		cmrp->early_pfn = cmrp->base_pfn;
+-		cmrp->count = size >> PAGE_SHIFT;
+-
+-		remaining -= size;
+-	}
+-
+-	if (remaining) {
+-		ret = -ENOMEM;
+-		goto err_free_ranges;
++		cmrp->count = ranges[i].size >> PAGE_SHIFT;
+ 	}
+ 
+-	/* allocate from lower addresses first */
+-	sort(cma->ranges, nr, sizeof(cma->ranges[0]), cma_range_cmp, NULL);
+-
+ 	cma->nranges = nr;
+ 	cma->nid = nid;
+ 	*res_cma = cma;
+@@ -628,11 +584,6 @@ int __init cma_declare_contiguous_multi(phys_addr_t total_size,
+ 	pr_info("Reserved %lu MiB in %d ranges\n", size_mb, nr);
+ 	return 0;
+ 
+-err_free_ranges:
+-	for (int i = 0; i < nr; i++)
+-		memblock_phys_free(PFN_PHYS(cma->ranges[i].base_pfn),
+-				   PFN_PHYS(cma->ranges[i].count));
+-	cma_drop_area(cma);
+ err:
+ 	pr_err("Failed to reserve %lu MiB\n", size_mb);
+ 	return ret;
 diff --git a/mm/memblock.c b/mm/memblock.c
-index a450092a80fb..d81f2074e16e 100644
+index d81f2074e16e..f95f06412efa 100644
 --- a/mm/memblock.c
 +++ b/mm/memblock.c
-@@ -172,7 +172,7 @@ bool __init_memblock memblock_has_mirror(void)
+@@ -6,6 +6,7 @@
+  * Copyright (C) 2001 Peter Bergner.
+  */
+ 
++#include <linux/align.h>
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/init.h>
+@@ -172,7 +173,7 @@ bool __init_memblock memblock_has_mirror(void)
  	return system_has_some_mirror;
  }
  
--static enum memblock_flags __init_memblock choose_memblock_flags(void)
-+enum memblock_flags __init_memblock choose_memblock_flags(void)
+-enum memblock_flags __init_memblock choose_memblock_flags(void)
++static enum memblock_flags __init_memblock choose_memblock_flags(void)
  {
  	/* only use KHO_NOPRSRV memory for kho early boot allocations */
  	if (kho_noprsrv_only)
+@@ -1626,6 +1627,125 @@ phys_addr_t __init memblock_alloc_range_nid(phys_addr_t size,
+ 	return found;
+ }
+ 
++static phys_addr_t __init
++memblock_find_largest_free_range(phys_addr_t align, phys_addr_t size_align,
++				 phys_addr_t min_addr, int nid,
++				 enum memblock_flags mb_flags, bool top_down,
++				 phys_addr_t *basep, int *out_nid)
++{
++	phys_addr_t start, end, orig_start, size, max_size = 0;
++	int rnid;
++	u64 i;
++
++	for_each_free_mem_range(i, nid, mb_flags, &start, &end, &rnid) {
++		orig_start = max(start, min_addr);
++		start = ALIGN(orig_start, align);
++		if (top_down)
++			end = ALIGN_DOWN(end, align);
++		if (start < orig_start || start >= end)
++			continue;
++
++		size = ALIGN_DOWN(end - start, size_align);
++		if (size > max_size || (top_down && size && size == max_size)) {
++			max_size = size;
++			*basep = top_down ? end - size : start;
++			*out_nid = rnid;
++		}
++	}
++
++	return max_size;
++}
++
++/**
++ * memblock_reserve_contig_multi - reserve a pool across multiple free ranges
++ * @total_size: total bytes to reserve (or cap for partial mode)
++ * @align: base address alignment (power of 2)
++ * @size_align: per-range size alignment (power of 2, >= @align)
++ * @min_addr: lower physical address bound
++ * @nid: target NUMA node ID, or %NUMA_NO_NODE for any node
++ * @flags: %MEMBLOCK_CONTIG_* modifiers
++ * @ranges: caller-allocated output array of length @max_ranges
++ * @max_ranges: maximum number of contiguous ranges to reserve
++ *
++ * Greedily selects up to @max_ranges of the largest free memblock ranges at or
++ * above @min_addr, reserves them, keeps @ranges sorted ascending by physical
++ * base, and accepts unaccepted memory once the reservation succeeds.
++ *
++ * Return: number of reserved ranges (>= 0) on success, or negative errno.
++ */
++int __init memblock_reserve_contig_multi(phys_addr_t total_size,
++					 phys_addr_t align,
++					 phys_addr_t size_align,
++					 phys_addr_t min_addr, int nid,
++					 unsigned int flags,
++					 struct memblock_contig_range *ranges,
++					 int max_ranges)
++{
++	bool allow_partial = flags & MEMBLOCK_CONTIG_ALLOW_PARTIAL;
++	bool top_down = flags & MEMBLOCK_CONTIG_TOP_DOWN;
++	phys_addr_t remaining, start, size, take;
++	enum memblock_flags mb_flags;
++	int nr = 0, i, rnid;
++
++	if (WARN_ON_ONCE(slab_is_available()))
++		return -EBUSY;
++	if (!ranges || max_ranges <= 0 ||
++	    !align || (align & (align - 1)) ||
++	    !size_align || (size_align & (size_align - 1)))
++		return -EINVAL;
++
++	size_align = max(size_align, align);
++	if (allow_partial)
++		total_size = ALIGN_DOWN(total_size, size_align);
++	if (!total_size || !IS_ALIGNED(total_size, size_align))
++		return -EINVAL;
++
++	min_addr = max_t(phys_addr_t, min_addr, PAGE_SIZE);
++	mb_flags = choose_memblock_flags() & ~MEMBLOCK_MIRROR;
++	if (flags & MEMBLOCK_CONTIG_INCLUDE_HOTPLUG)
++		mb_flags |= MEMBLOCK_HOTPLUG;
++
++	remaining = total_size;
++	while (remaining && nr < max_ranges) {
++		size = memblock_find_largest_free_range(align, size_align,
++							min_addr, nid, mb_flags,
++							top_down, &start,
++							&rnid);
++		if (!size)
++			break;
++
++		take = min(size, remaining);
++		if (top_down)
++			start += size - take;
++
++		if (memblock_reserve(start, take))
++			goto err_free;
++
++		for (i = nr; i > 0 && ranges[i - 1].base > start; i--)
++			ranges[i] = ranges[i - 1];
++		ranges[i] = (struct memblock_contig_range) {
++			.base = start,
++			.size = take,
++			.nid = rnid,
++		};
++		nr++;
++		remaining -= take;
++	}
++
++	if (remaining && !allow_partial)
++		goto err_free;
++
++	for (i = 0; i < nr; i++)
++		accept_memory(ranges[i].base, ranges[i].size);
++
++	return nr;
++
++err_free:
++	for (i = 0; i < nr; i++)
++		memblock_phys_free(ranges[i].base, ranges[i].size);
++	return -ENOMEM;
++}
++
+ /**
+  * memblock_phys_alloc_range - allocate a memory block inside specified range
+  * @size: size of memory block to be allocated in bytes
 diff --git a/mm/mm_init.h b/mm/mm_init.h
-index 9ee9bcb8e672..245baa769add 100644
+index 245baa769add..5f6e4ac87fcd 100644
 --- a/mm/mm_init.h
 +++ b/mm/mm_init.h
-@@ -10,6 +10,7 @@
+@@ -9,8 +9,8 @@
+ #define __MM_MM_INIT_H
  
  #include <linux/types.h>
++#include <linux/bits.h>
  #include <linux/init.h>
-+#include <linux/memblock.h>
+-#include <linux/memblock.h>
  #include <linux/mmzone.h>
  #include <linux/jump_label.h>
  #include <linux/printk.h>
-@@ -99,6 +100,7 @@ static inline void mminit_verify_zonelist(void)
+@@ -100,9 +100,24 @@ static inline void mminit_verify_zonelist(void)
  
  extern bool mirrored_kernelcore;
  bool memblock_has_mirror(void);
-+enum memblock_flags choose_memblock_flags(void);
+-enum memblock_flags choose_memblock_flags(void);
  void memblock_free_all(void);
  
++struct memblock_contig_range {
++	phys_addr_t base;
++	phys_addr_t size;
++	int nid;
++};
++
++#define MEMBLOCK_CONTIG_TOP_DOWN		BIT(0)
++#define MEMBLOCK_CONTIG_ALLOW_PARTIAL		BIT(1)
++#define MEMBLOCK_CONTIG_INCLUDE_HOTPLUG		BIT(2)
++
++int memblock_reserve_contig_multi(phys_addr_t total_size, phys_addr_t align,
++				  phys_addr_t size_align, phys_addr_t min_addr,
++				  int nid, unsigned int flags,
++				  struct memblock_contig_range *ranges,
++				  int max_ranges);
++
  void memmap_init_page(struct page *page, enum zone_type zone, int nid);
+ void __meminit memmap_init_compound_page(struct page *head, unsigned long pfn,
+ 		const struct zone *zone, unsigned int order);
+diff --git a/tools/testing/memblock/Makefile b/tools/testing/memblock/Makefile
+index 20524fcbe3c7..dbaf3c88547d 100644
+--- a/tools/testing/memblock/Makefile
++++ b/tools/testing/memblock/Makefile
+@@ -8,7 +8,7 @@ LDFLAGS += -fsanitize=address -fsanitize=undefined
+ TARGETS = main
+ TEST_OFILES = tests/alloc_nid_api.o tests/alloc_helpers_api.o tests/alloc_api.o \
+ 		  tests/basic_api.o tests/common.o tests/alloc_exact_nid_api.o \
+-		  tests/alloc_low_api.o
++		  tests/alloc_low_api.o tests/alloc_multi_api.o
+ DEP_OFILES = memblock.o lib/slab.o mmzone.o slab.o cmdline.o
+ OFILES = main.o $(DEP_OFILES) $(TEST_OFILES)
+ EXTR_SRC = ../../../mm/memblock.c
+diff --git a/tools/testing/memblock/main.c b/tools/testing/memblock/main.c
+index 9a96e178551b..2c21d0485052 100644
+--- a/tools/testing/memblock/main.c
++++ b/tools/testing/memblock/main.c
+@@ -5,6 +5,7 @@
+ #include "tests/alloc_nid_api.h"
+ #include "tests/alloc_exact_nid_api.h"
+ #include "tests/alloc_low_api.h"
++#include "tests/alloc_multi_api.h"
+ #include "tests/common.h"
+ 
+ int main(int argc, char **argv)
+@@ -16,6 +17,7 @@ int main(int argc, char **argv)
+ 	memblock_alloc_low_checks();
+ 	memblock_alloc_nid_checks();
+ 	memblock_alloc_exact_nid_checks();
++	memblock_alloc_multi_checks();
+ 
+ 	return 0;
+ }
+diff --git a/tools/testing/memblock/mm_init.h b/tools/testing/memblock/mm_init.h
+index 95bc5f2e8ed8..5b1cc957c9d7 100644
+--- a/tools/testing/memblock/mm_init.h
++++ b/tools/testing/memblock/mm_init.h
+@@ -2,7 +2,28 @@
+ #ifndef __MM_MM_INIT_H
+ #define __MM_MM_INIT_H
+ 
+-void memblock_free_pages(unsigned long pfn, unsigned int order)
++#include <linux/bits.h>
++#include <linux/types.h>
++
++extern bool mirrored_kernelcore;
++
++struct memblock_contig_range {
++	phys_addr_t base;
++	phys_addr_t size;
++	int nid;
++};
++
++#define MEMBLOCK_CONTIG_TOP_DOWN		BIT(0)
++#define MEMBLOCK_CONTIG_ALLOW_PARTIAL		BIT(1)
++#define MEMBLOCK_CONTIG_INCLUDE_HOTPLUG		BIT(2)
++
++int memblock_reserve_contig_multi(phys_addr_t total_size, phys_addr_t align,
++				  phys_addr_t size_align, phys_addr_t min_addr,
++				  int nid, unsigned int flags,
++				  struct memblock_contig_range *ranges,
++				  int max_ranges);
++
++static inline void memblock_free_pages(unsigned long pfn, unsigned int order)
+ {
+ }
+ 
+diff --git a/tools/testing/memblock/tests/alloc_multi_api.c b/tools/testing/memblock/tests/alloc_multi_api.c
+new file mode 100644
+index 000000000000..5c125e638b4b
+--- /dev/null
++++ b/tools/testing/memblock/tests/alloc_multi_api.c
+@@ -0,0 +1,103 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#include "alloc_multi_api.h"
++#include "../mm_init.h"
++#include <linux/align.h>
++
++static void setup_fragmented_32k(phys_addr_t base)
++{
++	reset_memblock_regions();
++	ASSERT_EQ(memblock_add(base, SZ_32K), 0);
++	ASSERT_EQ(memblock_reserve(base + SZ_4K, SZ_4K), 0);
++	ASSERT_EQ(memblock_reserve(base + 5 * SZ_4K, SZ_4K), 0);
++}
++
++static int alloc_multi_checks(void)
++{
++	struct memblock_contig_range ranges[4];
++	phys_addr_t base = ALIGN(dummy_physical_memory_base(), SZ_4K);
++	int nr;
++
++	PREFIX_PUSH();
++
++	/* Bottom-up trim across 4K, 12K, and 8K free spans, sorted by base. */
++	setup_fragmented_32k(base);
++	nr = memblock_reserve_contig_multi(SZ_16K, SZ_4K, SZ_4K, base,
++					   NUMA_NO_NODE, 0, ranges, 4);
++	ASSERT_EQ(nr, 2);
++	ASSERT_EQ(ranges[0].base, base + SZ_8K);
++	ASSERT_EQ(ranges[0].size, 3 * SZ_4K);
++	ASSERT_EQ(ranges[1].base, base + 6 * SZ_4K);
++	ASSERT_EQ(ranges[1].size, SZ_4K);
++
++	/* Top-down trim on the same layout takes the upper 4K of [24K, 32K). */
++	setup_fragmented_32k(base);
++	nr = memblock_reserve_contig_multi(SZ_16K, SZ_4K, SZ_4K, base,
++					   NUMA_NO_NODE,
++					   MEMBLOCK_CONTIG_TOP_DOWN, ranges, 4);
++	ASSERT_EQ(nr, 2);
++	ASSERT_EQ(ranges[0].base, base + SZ_8K);
++	ASSERT_EQ(ranges[0].size, 3 * SZ_4K);
++	ASSERT_EQ(ranges[1].base, base + 7 * SZ_4K);
++	ASSERT_EQ(ranges[1].size, SZ_4K);
++
++	/* Range straddling min_addr is clamped at min_addr, not skipped. */
++	reset_memblock_regions();
++	ASSERT_EQ(memblock_add(base, SZ_32K), 0);
++	nr = memblock_reserve_contig_multi(SZ_16K, SZ_4K, SZ_4K, base + SZ_8K,
++					   NUMA_NO_NODE, 0, ranges, 2);
++	ASSERT_EQ(nr, 1);
++	ASSERT_EQ(ranges[0].base, base + SZ_8K);
++	ASSERT_EQ(ranges[0].size, SZ_16K);
++
++	/* Unsatisfied strict request rolls back partial reservations. */
++	reset_memblock_regions();
++	ASSERT_EQ(memblock_add(base, SZ_32K), 0);
++	ASSERT_EQ(memblock_reserve(base + SZ_8K, SZ_8K), 0);
++	nr = memblock_reserve_contig_multi(7 * SZ_4K, SZ_4K, SZ_4K, base,
++					   NUMA_NO_NODE, 0, ranges, 4);
++	ASSERT_EQ(nr, -ENOMEM);
++	ASSERT_EQ(memblock.reserved.cnt, 1);
++	ASSERT_EQ(memblock.reserved.total_size, SZ_8K);
++
++	/* ALLOW_PARTIAL reserves all aligned spans up to PHYS_ADDR_MAX. */
++	nr = memblock_reserve_contig_multi(PHYS_ADDR_MAX, SZ_4K, SZ_4K, base,
++					   NUMA_NO_NODE,
++					   MEMBLOCK_CONTIG_TOP_DOWN |
++					   MEMBLOCK_CONTIG_ALLOW_PARTIAL,
++					   ranges, 4);
++	ASSERT_EQ(nr, 2);
++	ASSERT_EQ(ranges[0].base, base);
++	ASSERT_EQ(ranges[0].size, SZ_8K);
++	ASSERT_EQ(ranges[1].base, base + SZ_16K);
++	ASSERT_EQ(ranges[1].size, SZ_16K);
++
++	/* Non-mirrored spans remain eligible under mirrored_kernelcore. */
++	reset_memblock_regions();
++	ASSERT_EQ(memblock_add(base, SZ_32K), 0);
++	mirrored_kernelcore = true;
++	ASSERT_EQ(memblock_mark_mirror(base, SZ_8K), 0);
++	nr = memblock_reserve_contig_multi(SZ_16K, SZ_4K, SZ_4K, base,
++					   NUMA_NO_NODE, 0, ranges, 2);
++	ASSERT_EQ(nr, 1);
++	ASSERT_EQ(ranges[0].base, base + SZ_8K);
++	mirrored_kernelcore = false;
++
++	test_pass_pop();
++	return 0;
++}
++
++int memblock_alloc_multi_checks(void)
++{
++	prefix_reset();
++	prefix_push("memblock_reserve_contig_multi");
++	test_print("Running memblock_reserve_contig_multi tests...\n");
++
++	reset_memblock_attributes();
++	dummy_physical_memory_init();
++	run_top_down(alloc_multi_checks);
++	run_bottom_up(alloc_multi_checks);
++	dummy_physical_memory_cleanup();
++	prefix_pop();
++
++	return 0;
++}
+diff --git a/tools/testing/memblock/tests/alloc_multi_api.h b/tools/testing/memblock/tests/alloc_multi_api.h
+new file mode 100644
+index 000000000000..d3c43fea680b
+--- /dev/null
++++ b/tools/testing/memblock/tests/alloc_multi_api.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef _MEMBLOCK_ALLOC_MULTI_H
++#define _MEMBLOCK_ALLOC_MULTI_H
++
++#include "common.h"
++
++int memblock_alloc_multi_checks(void);
++
++#endif
 
