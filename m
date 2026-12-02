@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70D7606A33E
-	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED26B606A688
+	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Aflh1kyt;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJR5cG+7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zg6Y7eqP;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aEAg29o7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=; b=Aflh1kyt10BZo2YOn4N+SvKbQ/
-	LgdFqdZ85ltkxeFXDi0/rP22UZdEAUL9EAQIEE9Rc9FDwpiUEIndJ+BHLoAE/3esv50J53HmZ7MID
-	odDtUhTP3A7xttJajWyjz8C9OSscw4dneDJVWEBKVUziWx/+kB7pn4FrOWa1S2Ik6x44JKE7dS9Uw
-	AJtAJrY5yxkAkz/FC4ZIxZh8sJ7pQDTxlKa5uoZKdH+puzOpYgqDHqMZiPx0NCK6clbdFbPimfqn+
-	IAoVkYUzIx8pXOYhmK/OS9dL2g9+9TTA3BD1zkt2jTLy/depk2l9mjfVeJ7WYl9oKmPsF+XdDCHlo
-	70RUiiGg==;
+	bh=2M4pFkIUq3m5Fnp83ium+81PBd1Q84Xa6BEogyaCatM=; b=zg6Y7eqPKTCpHoZAXEsIrK4L36
+	sMqVH5+pKy2HU+qiLzxboiYN939t/0ShKYWhMYySEx9uv5VPUypUQVJk4A1pnKhdV8Ps8CIBp5X5S
+	2HWmFOmH+ADYegnJT+UPYluc1xWvxmZflDbWA5br4GHXGut65rFLHFyabs3HkfQIJWcz0JY+Nqw09
+	eGUeOCPMsA0vKn7YiQsJ2ruiT2cOOGHoid1182n2+ALGVFRKWWZMLhsIYRxAXuSgQEITjbAVJWd6k
+	ROqxnYvl7VRE8fZUWksZ21lcw+qrLP4KCcZQ+LwxDSuLN0JxzT9WTBEYZ1SLBUfHvHUrsobX5uYS0
+	OgWz6/tA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYOD-00000009lu8-1nmu;
-	Wed, 02 Dec 2026 00:40:05 +0000
-Received: from mail-ot1-x345.google.com ([2607:f8b0:4864:20::345])
+	id 1xYYOE-00000009lvV-28Q8;
+	Wed, 02 Dec 2026 00:40:06 +0000
+Received: from mail-oi1-x245.google.com ([2607:f8b0:4864:20::245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYO9-00000009lqL-25xD
+	id 1xYYOA-00000009lr6-3D1Q
 	for kexec@lists.infradead.org;
-	Wed, 02 Dec 2026 00:40:03 +0000
-Received: by mail-ot1-x345.google.com with SMTP id 46e09a7af769-86287b38a31so12240108a34.3
-        for <kexec@lists.infradead.org>; Tue, 01 Dec 2026 16:40:00 -0800 (PST)
+	Wed, 02 Dec 2026 00:40:04 +0000
+Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-4c467e19391so17400840b6e.3
+        for <kexec@lists.infradead.org>; Tue, 01 Dec 2026 16:40:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172000; x=1796776800; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796172001; x=1796776801; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
-        b=PJR5cG+7cLAOJvYG/F6+7fYHe9BW/CcxW6GXpR+rh+OLODkv2oUo40/C2F1e4bc9PG
-         3uqRgogKRSWbCnaauzM/WzTH1n9YpiCIQBbdecNLX7q3JWyvgwZTcIoDlM+cSa2DO4rF
-         w9hHDAjDK/g+52FuHjuyHvcWSRQrFqP/walJY8fmpOFXp9YAgbXkgjs9PNUAwgMfiRW3
-         QmT8sHDz22MhvWFSNdGbej1KSHH/tNP6xYOzZ+atKJOqF6w7LES5zB/3HHvbpd2m9vLv
-         qO/oe5hyWKSWfFye5JckQfEqmbiMpFv5Fq+3mSHVS6Ri5L9Iz9RgJK3OOWkPL9/9367d
-         8X0g==
+        bh=2M4pFkIUq3m5Fnp83ium+81PBd1Q84Xa6BEogyaCatM=;
+        b=aEAg29o7CnUNhGfB0wtajoqAcpnyw715TzEHI8UB6nxn7ZLbBaDC3M4UxuCR3S45AF
+         /Va1VqO4OBPrDrxLW0fEbLtFQ+dl82s6e3InDFNzeIbVrWe3lOzkBWOuaH5+kuRp367Y
+         sCq9mtWnFKcNswJ+9B3alcdAfPI7iTiSogXbEiQwZRPnz3SLbzNwR2QC8c+TJIu1kKeq
+         K9/QmEUxoXhXPbwWRHNAwy3S/V7B2hK8YtC2wGSdcRptGLoJYaE8D4JviIGp4OTpCfLD
+         ZdTeKx/gR7WvMo4VLqm8FTsFoIMWzjBpkk82Uyy/aGfeuEuuYcfOvyAxg8mGeUg4hazR
+         a/pQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172000; x=1796776800;
+        d=1e100.net; s=20260707; t=1796172001; x=1796776801;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
-        b=Yw6pl04j8CpS6Nla054aTLrkXS0uGXMiocOowBDTLOeXAlbORLhDFfqt94GqAccFEs
-         kh9L3NmfVdNN47P4k+i1Ewp28TzHLN0MmrW98oOGrZItOk1YcHvPNuGcPdiQan1AJvEL
-         PJ60U/2RPKTPH8Jnlz1ytDfOMxFfuQ2zdUMiRXX3R0yAXdOvdd8j/MST/7Z8ATAuLY2M
-         tjZ0SmQ77r8wR14Sc+bBtpZ4KZ7NnhnbXykc47oRIwvVSw90ew+BADU1I+Nl3/Qt01au
-         U3di5njkIknh2Bzh2ER8Ef3iBHuDpUICnvn+n+s9txz0b1yAHvKFQ34LQvcDIknNT8v8
-         dtLw==
-X-Gm-Message-State: APuU4Z/aa/lwBqP4aRQvC0NmjjP61+oJGWJatGIcuxAJRKwjHlVe+wXo
-	2elcFft0hU+SmlCYIDYo717fXi0WveZj0g2qkRTWf2b1i5KOvpQtjTx0U0ixNzgpyjYUAoeDq0L
-	vb3nVF9bQhn5wkg5RL0CdXEoqCdtvYaeJnOdyZUnrWO9UhkOOjxYlWflje6MBjNrtBtv1NYTxPP
-	5ARDz11Vg56vtA/0fydO+LC2E6P5355Er5IQeUARZq9j8Drk7tBwI=
-X-Received: from ioy27.prod.google.com ([2002:a05:6602:a11b:b0:9c8:85bd:e3c2])
+        bh=2M4pFkIUq3m5Fnp83ium+81PBd1Q84Xa6BEogyaCatM=;
+        b=PePs6X/vk05rRQWyU+9R2f5NdFB0FTXqxkRGaSpqj21ED6D2gxhxcGa363isT4iXTm
+         bhdMymZSMc128C9GLsMEQeoIhrbiD5QSqhVem2FQHHPVz61auYC288MlgopjTY5JcRCj
+         v6iO6VBE2COnMoAvG28ZEVtMKYZdcaK3POkj3GwBtBEi8kPxMRNrWgwf7cT0oqG9JwBb
+         oFnKbuqVPAm0LuTBrOyMdtF0zP928aHONIoMqpQvoRzYHFD31ZvKfLDMdNNTeiPyrifH
+         LYKvp9sLk3BZT7jYuJrLanNlEeI+Ehb4/TJANKDjn8vShGrKOy092QQFKfYEqO0vY0lh
+         KVmw==
+X-Gm-Message-State: APuU4Z9M0czKYQY+ads5B8RgDJBtmFZvtn9mk2ZcXa4C1ZBDVa28mb09
+	xf0P/dUh/wag9vHJ3KRAFoCATfmLhuEbanMM23ETb5dSswO2CQluVtA3DuDReCYlrGNJQmS1SSI
+	IeJILBW2jAyggVj/lo9zXDtbYG9SLpfBme9i7gA7X1fgrTGUIN+XshmnabdKjir/eJSWhTpCQRf
+	3FDJ7NHJH+wWDiuTnQHAUcDeTp4D66BY87bSC6rzvFhs/FOvf0Zhw=
+X-Received: from iocow9-n2.prod.google.com ([2002:a05:6602:c5c9:20b0:9e3:2593:86f9])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1387:b0:4f4:b62c:a3d8 with SMTP id 5614622812f47-57a0a937f43mr44240197b6e.33.1796171999554;
- Tue, 01 Dec 2026 16:39:59 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:38 +0000
+ 2002:a05:6808:16a1:b0:572:d0fb:ae64 with SMTP id 5614622812f47-57a0bb6f16fmr38049527b6e.54.1796172000719;
+ Tue, 01 Dec 2026 16:40:00 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:39 +0000
 In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-2-dmatlack@google.com>
-Subject: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Message-ID: <20261202003955.3607156-3-dmatlack@google.com>
+Subject: [PATCH 02/18] selftests/liveupdate: Exit with KSFT_SKIP when
+ vmtest.sh skips a test
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -86,8 +87,8 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_164001_581810_9C8C9D24 
-X-CRM114-Status: UNSURE (   9.35  )
+X-CRM114-CacheID: sfid-20261201_164002_821207_4DB42A88 
+X-CRM114-Status: UNSURE (   9.51  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: kexec@lists.infradead.org
@@ -108,40 +109,43 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vipin Sharma <vipinsh@google.com>
+Exit vmtest.sh with KSFT_SKIP when a test is skipped, so that
+run-vmtests.sh reports it as skipped rather than passed.
 
-Export liveupdate_register_file_handler() and
-liveupdate_unregister_file_handler() so that drivers built as modules
-can register Live Update file handlers.
+skip() exits with KSFT_SKIP, but the EXIT trap then calls
+ktap_finished(), which exits with KSFT_PASS since every planned test
+either passed or was skipped.
 
-Reviewed-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-Signed-off-by: Vipin Sharma <vipinsh@google.com>
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- kernel/liveupdate/luo_file.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/liveupdate/vmtest.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
-index 9bda37b0dc4f..de6c7fe6f4fa 100644
---- a/kernel/liveupdate/luo_file.c
-+++ b/kernel/liveupdate/luo_file.c
-@@ -936,6 +936,7 @@ int liveupdate_register_file_handler(struct liveupdate_file_handler *fh)
- 	up_write(&luo_register_rwlock);
- 	return err;
+diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
+index 70a8d978077a..6cbee44cd27e 100755
+--- a/tools/testing/selftests/liveupdate/vmtest.sh
++++ b/tools/testing/selftests/liveupdate/vmtest.sh
+@@ -50,12 +50,20 @@ EOF
  }
-+EXPORT_SYMBOL_GPL(liveupdate_register_file_handler);
  
- /**
-  * liveupdate_unregister_file_handler - Unregister a liveupdate file handler
-@@ -953,6 +954,7 @@ void liveupdate_unregister_file_handler(struct liveupdate_file_handler *fh)
- 	luo_flb_unregister_all(fh);
- 	list_del(&ACCESS_PRIVATE(fh, list));
+ function cleanup() {
++	local exit_code=$?
++
+ 	if [ "$KEEP_WORKSPACE" -eq 1 ]; then
+ 		echo "# Workspace preserved at: $workspace_dir"
+ 	else
+ 		rm -fr "$workspace_dir"
+ 	fi
+ 
++	# ktap_finished() exits with KSFT_PASS for skipped tests
++	if [ "$exit_code" -eq "$KSFT_SKIP" ]; then
++		ktap_print_totals
++		exit "$KSFT_SKIP"
++	fi
++
+ 	ktap_finished
  }
-+EXPORT_SYMBOL_GPL(liveupdate_unregister_file_handler);
  
- /**
-  * liveupdate_get_token_outgoing - Get the token for a preserved file.
 -- 
 2.56.1.911.g883d8bcb20-goog
 
