@@ -2,63 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A1D606A31A
-	for <kexec@archiver.kernel.org>; Tue,  1 Dec 2026 20:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12E9606A31A
+	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V3nCPpX0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgHWMrxv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YxWUDj22;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=piv+T/65
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xPffsnctf3J4uBZ52COP3G7j7Buon7F+EpFHTEoedJk=; b=V3nCPpX0uabb1v0PmC3eZUTdux
-	tJfSG4kAW+CNBGKxM2Ytk9I0QNJRbwZMSs1MH9P4L3ajNgDRuDrGp/utNOD8t33vqgpZ2FVNjMmho
-	+Io+YMO4NpMvbL4P9NxEs4lHRZyLaaD7R4vO1ilNJuxWkln10zPxt2FBORteV5JlveUGzIGhYBdW6
-	vnLh+E3nuh083gk4aETMrtqMT8xNS+WaPWiKO61MnVLXsXKcKdJaGlh8f9miBqC+O45p2QXEZxOl2
-	+Bw4wSrj9jZcn0QIhELZGI9DcmCA5gPsdbTXdYHmMI9MsuOmSDAZVImlvqgYwD3QG29BnOxW+6K4K
-	+1qzzkYA==;
+	bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=; b=YxWUDj22mo7K0i0uQrnP/B7Q7D
+	dKsmZAFxrnLgJ46vNJ53tPE0XJwNGAOKA2KPygMe8q2HJN4Mucv7CwyRt1BVP9KygdaaUDZ4UdAKq
+	RHjPfN8K5QdK62LN66gGg9EYozbyOtBvCKi5vFUFzsSy6OAWbtQM4ybGK5/bBrFu69AhiSs+O5ZAi
+	/8I5giDFDIZNeCeYN9NdqJbyjFlPx7LGhelXP3x2gFG/jYscfeZ8YKb0MxhIzPvLHiTb8rpT4Xl1c
+	7nWFxVCmJSSIGIkGZLpf5CgGJPOLOio6/YJa/rFKBNVR28b0+plBgshHXFCiSXYyvH4vmdRJ3fPjG
+	GhT54zdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYU5t-00000009IMy-0n6U;
-	Tue, 01 Dec 2026 20:04:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYY4q-00000009j67-1HTY;
+	Wed, 02 Dec 2026 00:20:04 +0000
+Received: from mail-pf1-x447.google.com ([2607:f8b0:4864:20::447])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYU5s-00000009IMr-1Ms4
+	id 1xYY4l-00000009j51-3aVK
 	for kexec@lists.infradead.org;
-	Tue, 01 Dec 2026 20:04:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1A8A7410BC;
-	Tue,  1 Dec 2026 20:04:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44F21F00897;
-	Tue,  1 Dec 2026 20:04:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155492;
-	bh=xPffsnctf3J4uBZ52COP3G7j7Buon7F+EpFHTEoedJk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fgHWMrxvUpOHEFZC1w27Vg72wwcT+Pwfp+Uwb8ZtR98UVgJ4qMFulH6z8U1Go5dt0
-	 9KIwn6mFH1E5m293PMlg7mTgHLTqb3kRy8dCK9yCvWXQGDWwUTblunN22fGXM3Qw19
-	 qqR0FoQZZmjgQORvYr0/xsFG39rRNN3fCK4xTIPhmuiPQ23uycDXsWfvk+b43ZkCfU
-	 q1jdWRgUtnY9Z4oszMR9i+Y2xrCkT1qn9xIsKpbreEYjD346HIolqkuMS9sbrE111u
-	 GEZ+QWhXoNHnfu4SMwkRwRen+8B9iMjQ4JtMqg8KMB56XRJWzgJcJsC122LxG+onPV
-	 SQ/FPERdcceeA==
-Date: Tue, 1 Dec 2026 20:04:49 +0000
-From: Simon Horman <horms@kernel.org>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: mpilaniy@redhat.com, include@grrlz.net, kexec@lists.infradead.org,
-	ltao@redhat.com, prudo@redhat.com
-Subject: Re: [PATCH kexec-tools] kexec: fix kexec_file_load fallback error
- handling
-Message-ID: <20261201200449.GC456681@horms.kernel.org>
-References: <f4270f12-a1c3-4462-9574-d9fdf2501fb7@redhat.com>
- <9F5D9F78-0D9E-4BBB-B66A-98C21EF44730@linux.dev>
+	Wed, 02 Dec 2026 00:20:01 +0000
+Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-8b69b8c6dd5so12213805b3a.3
+        for <kexec@lists.infradead.org>; Tue, 01 Dec 2026 16:19:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796170798; x=1796775598; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=piv+T/65VxnvpbJanoGFFo/PZTvxgRxcKbrZvIsiuCY/OLcCSNWJJ9Hw1Z1P1+hD6w
+         B5TcyhdAY2dzJI64gOPucusjSpnW/fnWvXUG3TCOoOKKyB1tgcF/bQ1G539/DmaxuWY1
+         GHow8kua3aZacmBnXr7lrsePESuZUMcZem/0X0i/rK2fo1sSX8xf+uLJ24MUw+9OEPrX
+         SyQ8EEyL1JEyeg7jWY2Nw6Rn0k5zmdtl7JvXgJqymye7xZF6njxZqh765HVBHrnmN3Bn
+         S68gtdajAOhRQKOVWDu2cFkRmQytKWsaJHj51jwdrY9dB5zcfSjY5bhhgWEodsxI5+6w
+         TLjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796170798; x=1796775598;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=oCw1zi7Av6TUSp0waYzvCUNHcDLBYDv0jZWAopuyFcwm9ai/j/hhCPfJOPvlmra3N8
+         kwK8Tk6Lqtq629Dt0NvcVsprATdFUt4oXqg41DVUDLk76QaRPf+XX4LE2ZUnskgh3QYZ
+         M9sx7PkTuYgx2jLA4mUYuOGssXIFX3tpbGPTNyefTkhbcsV9sCNYaH/so6In0F4Y3Ev+
+         Cu7AJ+Zrj6p3HifDCFI/caH/Tg5ngAGSti5Uw29CqaLZkaWonYb2GFkFzefbBDE+F3oY
+         rEW+prcMLrWrlih26aWlxTOVKz1pa3w5ohew3tsjNDRti6YnkVJijGpzDG6qSSNLENqI
+         hTRQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZNqeBGcx+akRlTcr0KD+HIqSTHRDP2OUp+q0KAWGwo72piNl2rNqTq3t2Go+T/R0KiJQASA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+/N+LBkgJ+gR5DbwIDJgQW4Wz4EhEkvUFnRR7vac+4ZLrHGI2f
+	qPB01aj8q5R0YYJlAZKC3yFPXeija3KlA48lTYoS4T9ZvEWp2+N1Ow+o82uYycCIDhC9DfUoYpo
+	oiMyfum/FtwIIm/vodd/qD03VoA==
+X-Received: from pfob25.prod.google.com ([2002:aa7:8719:0:b0:8a0:91b7:e7b9])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43226017637.22.1796170798131;
+ Tue, 01 Dec 2026 16:19:58 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:35 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9F5D9F78-0D9E-4BBB-B66A-98C21EF44730@linux.dev>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202001946.1226273-1-suseendranb@google.com>
+Subject: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org, 
+	Suseendran Bhaskaran <suseendranb@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_161959_912699_D7FE47B7 
+X-CRM114-Status: GOOD (  20.01  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,70 +103,210 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 04:08:47PM +0000, Bradley Morgan wrote:
-> On 27 November 2026 13:18:57 GMT, Mukesh Pilaniya <mpilaniy@redhat.com>
-> wrote:
-> >Hi Bradley,
-> >
-> >On 24/08/26 4:33 pm, Mukesh Pilaniya wrote:
-> >> Hi Bradley, thanks for review.
-> >> 
-> >> On 22/08/26 12:44 am, Bradley Morgan wrote:
-> >>> On 14 August 2026 08:53:29 BST, Mukesh Pilaniya <mpilaniy@redhat.com>
-> >>> wrote:
-> >>>> With the default -a (--kexec-syscall-auto) option, kexec-tools first
-> >>>> tries kexec_file_load() and falls back to kexec_load() when the
-> >syscall
-> >>>> is not implemented (ENOSYS) or the kernel does not have a loader for
-> >the
-> >>>> image format (ENOEXEC/ENOTSUP). [...] Falling back on EINVAL hides the
-> >>>> real error, because EINVAL means something went wrong during loading.
-> >>>>
-> >>>> Remove EINVAL from the fallback path.
-> >>>
-> >>> Hiding the real error behind a fallback is exactly what makes this one
-> >>> hurt to debug, so good direction.
-> >>>
-> >>>> Several kexec_file_load() image probe functions incorrectly return
-> >>>> -EINVAL rather than -ENOEXEC when encountering an unrecognized image
-> >>>> format. This kernel patch fixes the issue:
-> >>>>
-> >https://lore.kernel.org/all/20260813-mpilaniy-v1-1-777d4d0e30f7@redhat.com/
-> >>>
-> >>> That one is still being reworked, Pratyush just LGTM'd the
-> >>> probe_default change a couple days ago and the fix isn't in any tree
-> >>> yet. And until it is, the arm64 probe and the riscv image probe still
-> >>> return -EINVAL, and that last errno is what kexec_image_probe_default()
-> >>> leaks to userspace (I checked the loader lists in the tree). So if this
-> >>> lands on tools before the kernel fix lands, an image that used to
-> >>> silently fall back to kexec_load() on those arches now just fails with
-> >>> EINVAL.
-> >>>
-> >>> Is the plan to hold this one until the kernel side is in? Because right
-> >>> now it looks like it can race ahead of its dependency.
-> >>>
-> >> Yes, the kernel patch will merge first, then this one. I will follow up
-> >> on the same thread once the kernel fix is merged.
-> >Both kernel commits (b7c94f4d096 and 2792b4b15f) have been merged
-> >upstream from Linux v7.4-rc1 onward, so this change should be good to
-> >merge as well.
-> 
-> 
-> Thx!
-> 
-> 
-> Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Many server workloads need a portable, NUMA-aware way to carve out large
+aligned regions of DRAM at boot -- keeping only a modest pool of System
+RAM per NUMA node for the host kernel while handing the rest off to
+external memory consumers outside the buddy allocator and boot vmemmap.
+Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+across KHO live updates, /dev/pmemX block devices backing fsdax
+filesystems, and other driver-managed memory pools.
 
-Likewise, thanks. Applied.
+Today there is no portable way to establish that split at boot across
+x86_64 and arm64:
 
-- kexec: fix kexec_file_load fallback error handling
-  https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=12469cc6e39d
+ - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+   absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+   dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+ - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+   For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+   node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+ - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+   ~16 MiB/GiB of boot struct page arrays upfront and preventing
+   ZONE_DEVICE or driver-managed attachment.
+ - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+   after early allocations (and boot RAM cannot be offlined on arm64).
+
+Design
+------
+This series adds CONFIG_EXTMEM and a single boot parameter:
+
+  extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
+
+  <nid>|all    target node, every node with RAM, or any node if omitted
+  <size|max>   bytes to carve (multiple of <align>), or "max" for all
+               available aligned RAM above 4 GiB and keep=<size>
+  <align>      power-of-two alignment >= section size (default: 128M on
+               4K/16K pages, 512M on 64K pages)
+  keep=<size>  minimum System RAM to leave uncarved on the target node(s)
+
+The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
+Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
+than introducing a workload-specific allocator:
+
+ 1. Early boot switches pre-NUMA allocations bottom-up (and prefers
+    cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
+    aligned ranges per NUMA node right after SRAT/DT parsing -- before
+    NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
+    keep=<size> of System RAM on each node.
+ 2. Before SMP bringup, carved ranges are unmapped from the direct/linear
+    map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
+ 3. Each carved range is split out of System RAM in /proc/iomem and
+    published as a neutral "extmem" platform device:
+    - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
+      2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
+      leaves the DAX region unallocated for daxctl reconfiguration).
+    - Alternatively, unbinding hmem and binding ramdax via driver_override
+      exposes /dev/pmemX block devices for fsdax filesystems.
+ 4. Across KHO kexec, extmem preserves its region table in a small KHO
+    subtree and revives the exact same physical ranges before
+    kho_memory_init_early() marks unpreserved RAM allocatable.
+
+Series layout (11 patches)
+--------------------------
+ - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
+   multi-range CMA search, then factor that range picker into memblock
+   so CMA and extmem share one implementation (plus memblock tests).
+ - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
+   arm64.
+ - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
+   and "extmem" platform device registration.
+ - Patch 6: dax_hmem binding for "extmem" devices with per-region
+   alignment.
+ - Patches 7-9: Fix ramdax devres teardown and probe validation, then
+   support binding "extmem" devices via driver_override.
+ - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
+   extmem= is set.
+ - Patch 11: KHO kexec preservation and revival for carved regions.
+
+Note on staging: patches 1, 7, and 8 are self-contained prerequisite
+bugfixes included here so the RFC applies and runs cleanly as one series;
+happy to send them separately for review if that is preferred.
+
+Validation
+----------
+Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
+warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
+768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
+
+ - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
+   * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
+     System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
+   * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
+ - Direct/linear-map unmap and alignment:
+   * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
+     dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
+     carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
+     1 GiB DirectMap2M with zero 4 KiB fragmentation.
+   * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
+     PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
+ - Driver handoff and KHO kexec:
+   * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
+     and bare-metal KHO kexec byte-for-byte preservation on both
+     architectures.
+
+Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
+
+  dmesg:
+    extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
+    extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
+
+  /proc/iomem (above 4 GiB):
+    100000000-8bfffffff : System RAM
+    8c0000000-603fffffff : External Memory
+      8c0000000-603fffffff : dax0.0
+    6040000000-6075ffffff : System RAM
+    6080000000-687fffffff : System RAM
+    6880000000-c03fffffff : External Memory
+      6880000000-c03fffffff : dax1.0
+    c040000000-c077ffffff : System RAM
+
+Things I would like feedback on:
+--------------------------------
+
+ 1. Driver binding: extmem registers neutral "extmem" platform devices
+    matched by dax_hmem by default and claimable by ramdax via
+    driver_override (like e820_pmem and pmem-region). Does this match
+    DAX/nvdimm expectations?
+ 2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
+    runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
+    x86 and arm64 maintainers prefer this over teaching runtime hotplug
+    to split/overwrite boot mappings?
+ 3. Syntax and alignment: any concerns with the extmem= syntax or with
+    requiring at least sparsemem section alignment (128 MiB on 4K/16K
+    pages, 512 MiB on 64K pages)?
+ 4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
+    slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
+    splitting a node's carved region around a random high kernel
+    placement. Would x86 maintainers prefer this, or accepting split
+    extmem regions around high KASLR slots?
+
+Based on akpm/mm-new (872ceec1e3ca).
+
+Suseendran Bhaskaran (11):
+  mm/cma: clamp multi-range search to 4G and honor memblock flags
+  mm/memblock: factor out multi-range contiguous reservation helper from
+    CMA
+  x86/mm: add early direct-map unmap helpers for boot carveouts
+  arm64/mm: support unmapping boot carveouts from the linear map
+  mm/extmem: add architecture-neutral external memory subsystem
+  dax/hmem: bind extmem platform devices with per-region alignment
+  nvdimm/ramdax: manage bus and DIMM allocations with devres
+  nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+  nvdimm/ramdax: support binding extmem platform devices
+  x86/kaslr: avoid placing kernel in carvable high memory when extmem=
+    is set
+  mm/extmem: preserve carved regions across KHO kexec
+
+ .../admin-guide/kernel-parameters.txt         |  23 +
+ Documentation/core-api/kho/abi.rst            |   5 +
+ MAINTAINERS                                   |   8 +
+ arch/arm64/mm/init.c                          |   3 +
+ arch/arm64/mm/mmu.c                           |  56 ++-
+ arch/x86/boot/compressed/kaslr.c              |  30 +-
+ arch/x86/mm/init_64.c                         |  87 ++++
+ arch/x86/mm/numa.c                            |   3 +
+ drivers/dax/Kconfig                           |   2 +-
+ drivers/dax/hmem/hmem.c                       |  27 +-
+ drivers/nvdimm/Kconfig                        |  15 +-
+ drivers/nvdimm/ramdax.c                       | 135 +++---
+ include/linux/extmem.h                        |  21 +
+ include/linux/kexec_handover.h                |   6 +
+ include/linux/kho/abi/extmem.h                |  55 +++
+ include/linux/memory_hotplug.h                |   4 +
+ include/linux/memregion.h                     |   1 +
+ kernel/liveupdate/kexec_handover.c            |  31 ++
+ mm/Kconfig                                    |  12 +
+ mm/Makefile                                   |   4 +
+ mm/arch_numa.c                                |   3 +
+ mm/cma.c                                      | 102 ++---
+ mm/extmem.c                                   | 424 ++++++++++++++++++
+ mm/extmem.h                                   |  29 ++
+ mm/extmem_kho.c                               | 188 ++++++++
+ mm/memblock.c                                 | 120 +++++
+ mm/mm_init.c                                  |   2 +
+ mm/mm_init.h                                  |  17 +
+ tools/testing/memblock/Makefile               |   2 +-
+ tools/testing/memblock/main.c                 |   2 +
+ tools/testing/memblock/mm_init.h              |  23 +-
+ .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
+ .../testing/memblock/tests/alloc_multi_api.h  |   9 +
+ 33 files changed, 1373 insertions(+), 179 deletions(-)
+ create mode 100644 include/linux/extmem.h
+ create mode 100644 include/linux/kho/abi/extmem.h
+ create mode 100644 mm/extmem.c
+ create mode 100644 mm/extmem.h
+ create mode 100644 mm/extmem_kho.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
+
+
+base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
 
