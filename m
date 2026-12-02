@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51207606A685
-	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 10:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B1A606A322
+	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 10:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XNPYacPm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdIWFTbP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=heCiivD6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdKk7AnR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,51 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PAIup+rBV+79NrBsoQrtrAUxhHcJJPlCVIjFyWfOKjc=; b=XNPYacPmzX0zi1N3QkPPv+f9iS
-	BOqjfFWUKLsP8bIvwXfQNr7UrEKDGzcRIclcOYEDrfpuv4aVMsbLOsYsj9QgR6HRdgHnJ174u5Aev
-	6ykWfpWhfXplvMKCjPCL7ebj1JA53xhqhfgd6gz5RRxzyWcCjCjKGn0wtgOywQF87pwiUZX5cvWwN
-	Dp515TBVOY7Hv+OPhmR7tXANyF5oOXmv69vZTgO2x6L6EFkqGh4YRDxnMJXO5NYUmzHdXUZwXjW8y
-	JX2JLawlzndYtlJ9SBxERI7S/TfCUVmhRmB8aN8UVxjpKcK58mKYZbmwx6B44jty6XjszPOwvP6gd
-	TLCe5cQA==;
+	bh=JPxE3S8G5XsvRzeRTLGd+G/IODPjwtlxgHGcZBJZAps=; b=heCiivD60I68Q3InZHKtbMM32g
+	IcPN8Ibb4xDQC7OF77ITvsOnRD3cAJXY3vPsquUwfHlaj95kraKiw8XuMflzgaBVjRztHU1gOBvNp
+	aKreXpShFDfZB4cu2oxg4u7VABS6dfEgtAZVJY9E372QEr0M2QVJTUYNqL/Gt4OjCwntIXYEVzNno
+	CZ4s9GfYi7A9iqFx9kAg1d/tSC6b6M9j+3DJBevef9ysWZJZz9dOKGpTcWvP0+Krbeo/9PyECLbvE
+	wQ4CEzQccIh3YkamWOMtZqnMBxpuahLlVhIFeODw1CfMnhiYQs6xqtsduKv69Wo8TElPrw32rNEEf
+	7m6X1Zrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhqL-0000000BDmg-3im0;
-	Wed, 02 Dec 2026 10:45:45 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYi3F-0000000BFbt-2la9;
+	Wed, 02 Dec 2026 10:59:05 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhqJ-0000000BDmZ-17QC
+	id 1xYi3E-0000000BFbE-1837
 	for kexec@lists.infradead.org;
-	Wed, 02 Dec 2026 10:45:43 +0000
+	Wed, 02 Dec 2026 10:59:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B4F8E6275A;
-	Wed,  2 Dec 2026 10:45:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650A21F00923;
-	Wed,  2 Dec 2026 10:45:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BFC2C4074C;
+	Wed,  2 Dec 2026 10:59:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05671F00896;
+	Wed,  2 Dec 2026 10:59:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208342;
-	bh=PAIup+rBV+79NrBsoQrtrAUxhHcJJPlCVIjFyWfOKjc=;
+	s=k20260515; t=1796209143;
+	bh=JPxE3S8G5XsvRzeRTLGd+G/IODPjwtlxgHGcZBJZAps=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bdIWFTbPMfTfy04vzXFN/O7ARqjzdc7NRhd88dShWJeFKbal7xodcbVAVqkFdL/Wx
-	 5vDAKTKFtCZs7QAMoH2U+1M7YxGctD/TNW6QemYpl2rUpHjwKVbL8bKclMqF7tsFLD
-	 86GQxq2EsrS5TXiLS6eVmGhhZ8o9WKvs8FmuZ8Inq8zZn1IvEKFtjlUll1RNnU885B
-	 jLy/t98sfgb+oACxoSMmU9l0ocziIHpgEpWCzb28+7ZqOG3eLhWM3PVqKIQ1F6GYFe
-	 iiOpjFZYStvEKU54IuCZAqdFi3R0/r8SfwApr5gF0u5PhcYAfT6plUb3Pr3bptBe/A
-	 yQHAbM8r4AeQA==
+	b=CdKk7AnRuhFw+Ro8BeOTB6qctktnOhFCRBgsRflg2eVwGqdPLSW3nsC2N6UPRggNb
+	 l2/qZ7/8i4XSup7lyE3huLFWPkzBDGXBQpSMTBzX9JoQQ1GT0UjPFiLI/5U28s9RXH
+	 Pn1eWv90yjJQw0dw3ACCbxGAf5vd7Xcdk+OpgOOcZdlwB9LQBqFhIdRfdbSE1tTBS4
+	 ErnU3PZShqceTZ/4hUhr598SnjRc2jsHbzSGVzC533VLM0wIIIhmIEt96nfOgvt2cH
+	 ikS6TjnEoTDaib11zneVCjkpHWhx7Evez8iuQt9ypE93P3bmqacJPvSBB9NgbIWvpA
+	 1+Vy6VU6ckc3A==
 From: Pratyush Yadav <pratyush@kernel.org>
 To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,  Mike Rapoport
- <rppt@kernel.org>,  Pratyush Yadav <pratyush@kernel.org>,  Shuah Khan
- <shuah@kernel.org>,  Shuah Khan <skhan@linuxfoundation.org>,
-  linux-kselftest@vger.kernel.org,  kexec@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  linux-api@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/liveupdate: Test ENOTTY for unknown ioctl
- numbers
-In-Reply-To: <77e3a5054b47829fd1ad103cef19fb57d93fd570.1796194107.git.chris@chrisdown.name>
-	(Chris Down's message of "Tue, 01 Dec 2026 22:53:46 -0800")
-References: <cover.1796194107.git.chris@chrisdown.name>
-	<77e3a5054b47829fd1ad103cef19fb57d93fd570.1796194107.git.chris@chrisdown.name>
-Date: Wed, 02 Dec 2026 10:45:38 +0000
-Message-ID: <2vxzqzg0ufjh.fsf@kernel.org>
+Cc: rppt@kernel.org,  pasha.tatashin@soleen.com,  pratyush@kernel.org,
+  graf@amazon.com,  kexec@lists.infradead.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [PATCH v2 1/2] kho: skip bootmem setup in kho_init() if bootmem
+ was inherited
+In-Reply-To: <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+	(Chris Down's message of "Tue, 01 Dec 2026 22:32:09 -0800")
+References: <cover.1796126791.git.chris@chrisdown.name>
+	<ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+Date: Wed, 02 Dec 2026 10:59:00 +0000
+Message-ID: <2vxzmrqouex7.fsf@kernel.org>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -83,68 +81,64 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Tue, Dec 01 2026, Chris Down wrote:
 
-> Check that command numbers outside the ioctl tables of /dev/liveupdate
-> and of a session fd fail with ENOTTY, not EINVAL.
+> On a cold boot, kho_reserve_bootmem() reserves the bootmem areas in
+> memblock, and kho_init() later releases them to the page allocator as
+> CMA. A kernel that was handed its bootmem areas by the previous kernel
+> boots out of them instead. kho_init() must leave them alone.
+>
+> kho_init() tells the two cases apart by whether there is a handover
+> FDT. That doesn't work if kho_mem_retrieve() fails. It clears
+> kho_in.fdt_phys so that KHO users don't treat the boot as a KHO boot,
+> but the bootmem areas are still the inherited ones. kho_init() would
+> then run init_cma_reserved_pageblock() over memory that is in use.
+>
+> Nothing makes kho_mem_retrieve() fail at the moment, but the next
+> patch does. Test kho_in.bootmem_phys instead, which is what
+> kho_memory_init() uses to choose between retrieving the handover and
+> reserving new bootmem areas.
 >
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  .../testing/selftests/liveupdate/liveupdate.c | 35 +++++++++++++++++++
->  1 file changed, 35 insertions(+)
+>  kernel/liveupdate/kho_core.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
 >
-> diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
-> index 2dedd5fc2534..8df62fda4710 100644
-> --- a/tools/testing/selftests/liveupdate/liveupdate.c
-> +++ b/tools/testing/selftests/liveupdate/liveupdate.c
-> @@ -530,4 +530,39 @@ TEST_F(liveupdate_device, preserve_many_files)
->  	ASSERT_EQ(close(session_fd), 0);
->  }
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 15fb892a4412..43ecef317cfd 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -1928,10 +1928,16 @@ static __init int kho_init(void)
+>  	if (err)
+>  		goto err_free_fdt;
 >  
-> +/*
-> + * Test Case: Unknown IOCTL Numbers
-> + *
-> + * Verifies that command numbers outside the ioctl tables of /dev/liveupdate
-> + * and of a session fd fail with ENOTTY, not EINVAL, which is reserved for a
-> + * known command with a bad argument.
-> + */
-> +TEST_F(liveupdate_device, unknown_ioctl_number)
-> +{
-> +	char buf[64] = {};
-> +	int session_fd;
+> -	if (fdt) {
+> +	if (fdt)
+>  		kho_in_debugfs_init(&kho_in.dbg, fdt);
 > +
-> +	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
-> +	if (self->fd1 < 0 && errno == ENOENT)
-> +		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
-> +	ASSERT_GE(self->fd1, 0);
-> +
-> +	session_fd = luo_create_session(self->fd1, "unknown-ioctl-test");
-> +	ASSERT_GE(session_fd, 0);
-> +
-> +	EXPECT_LT(ioctl(self->fd1, _IO(LIVEUPDATE_IOCTL_TYPE, 0x3f), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +	EXPECT_LT(ioctl(self->fd1, _IO(LIVEUPDATE_IOCTL_TYPE, 0xff), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
+> +	/*
+> +	 * We've booted from the inherited bootmem. That means this kernel is
+> +	 * already using it. As such, leave it alone even if the handover is
+> +	 * dropped later.
 
-Why 0x3f and 0xff? I assume you use this because
-LIVEUPDATE_CMD_SESSION_BASE is 0x40, so you want to test for a command
-before and after the base. This makes sense for a session FD, but for
-/dev/liveupdate, LIVEUPDATE_CMD_BASE is 0x00, so both 0x3f and 0xff
-would test for the same condition, right?
+Nit: I don't understand what "even if handover is dropped later" means.
+Doesn't the handover get dropped _before_ kho_init()?
 
-Also, please give these numbers a name. Otherwise we will forget why
-these were used in the first place.
+Also, perhaps "even if the handover fails" is better?
 
-> +
-> +	EXPECT_LT(ioctl(session_fd, TCGETS, buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +	EXPECT_LT(ioctl(session_fd, _IO(LIVEUPDATE_IOCTL_TYPE, 0x3f), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +	EXPECT_LT(ioctl(session_fd, _IO(LIVEUPDATE_IOCTL_TYPE, 0xff), buf), 0);
-> +	EXPECT_EQ(errno, ENOTTY);
-> +
-> +	ASSERT_EQ(close(session_fd), 0);
-> +}
-> +
->  TEST_HARNESS_MAIN
+> +	 */
+> +	if (kho_in.bootmem_phys)
+
+kho_memory_init_early() clears kho_in.bootmem_phys on failure. So this
+doesn't work. It clears it because kho_memory_init() uses to check if it
+should even try to retrieve preserved memory.
+
+Perhaps it should only clear fdt_phys and kho_memory_init() should check
+fdt_phys instead?
+
+>  		return 0;
+> -	}
+>  
+>  	for (int i = 0; i < kho_bootmem_cnt; i++) {
+>  		unsigned long base_pfn = PHYS_PFN(kho_bootmem[i].addr);
 
 -- 
 Regards,
