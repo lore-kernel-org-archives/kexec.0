@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B1A606A322
-	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 10:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF69A606A327
+	for <kexec@archiver.kernel.org>; Wed,  2 Dec 2026 11:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=heCiivD6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdKk7AnR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=29udaOzx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8762WTv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,49 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JPxE3S8G5XsvRzeRTLGd+G/IODPjwtlxgHGcZBJZAps=; b=heCiivD60I68Q3InZHKtbMM32g
-	IcPN8Ibb4xDQC7OF77ITvsOnRD3cAJXY3vPsquUwfHlaj95kraKiw8XuMflzgaBVjRztHU1gOBvNp
-	aKreXpShFDfZB4cu2oxg4u7VABS6dfEgtAZVJY9E372QEr0M2QVJTUYNqL/Gt4OjCwntIXYEVzNno
-	CZ4s9GfYi7A9iqFx9kAg1d/tSC6b6M9j+3DJBevef9ysWZJZz9dOKGpTcWvP0+Krbeo/9PyECLbvE
-	wQ4CEzQccIh3YkamWOMtZqnMBxpuahLlVhIFeODw1CfMnhiYQs6xqtsduKv69Wo8TElPrw32rNEEf
-	7m6X1Zrw==;
+	bh=d7Uvzzp3SR8Q0ESf0LGAjLXxxd8UGwcNk6ArtMo/JQY=; b=29udaOzxzUlmk55XDFhewQc/wD
+	MnXkQZS2Ii5OlWTFAyeNjDUIC/Xi4gExcBlfrbcLX+VigTFbnz6uapDacVVaftOCwQH7JT3p82l4z
+	WkojAFPJy3ysj21VR2co9CdZAFcTDafVOZJ/MnwjWhLtqi6MDxykCiKsM0phYULMCsY4DaiDyWwNz
+	SD/BfKLW/ABG3G79Vg/KFb4ahHjk8jGt+8GNtvoWjLnaw/9JoiFHhPK7yuuimNvNL9l2b6jhNBq+t
+	s+8qS+R+Vi8fcssVLi0TkIzFq3bYPtwLnN6HjGZwckjj9SL/8QDPw2C2EY6uBFUUJC0PObJoB0TDI
+	sdN6JndQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYi3F-0000000BFbt-2la9;
-	Wed, 02 Dec 2026 10:59:05 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYiHt-0000000BHRH-2DB1;
+	Wed, 02 Dec 2026 11:14:13 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYi3E-0000000BFbE-1837
+	id 1xYiHs-0000000BHR1-3ctS
 	for kexec@lists.infradead.org;
-	Wed, 02 Dec 2026 10:59:04 +0000
+	Wed, 02 Dec 2026 11:14:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BFC2C4074C;
-	Wed,  2 Dec 2026 10:59:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05671F00896;
-	Wed,  2 Dec 2026 10:59:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4EE6844321;
+	Wed,  2 Dec 2026 11:14:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7491F00893;
+	Wed,  2 Dec 2026 11:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209143;
-	bh=JPxE3S8G5XsvRzeRTLGd+G/IODPjwtlxgHGcZBJZAps=;
+	s=k20260515; t=1796210052;
+	bh=d7Uvzzp3SR8Q0ESf0LGAjLXxxd8UGwcNk6ArtMo/JQY=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=CdKk7AnRuhFw+Ro8BeOTB6qctktnOhFCRBgsRflg2eVwGqdPLSW3nsC2N6UPRggNb
-	 l2/qZ7/8i4XSup7lyE3huLFWPkzBDGXBQpSMTBzX9JoQQ1GT0UjPFiLI/5U28s9RXH
-	 Pn1eWv90yjJQw0dw3ACCbxGAf5vd7Xcdk+OpgOOcZdlwB9LQBqFhIdRfdbSE1tTBS4
-	 ErnU3PZShqceTZ/4hUhr598SnjRc2jsHbzSGVzC533VLM0wIIIhmIEt96nfOgvt2cH
-	 ikS6TjnEoTDaib11zneVCjkpHWhx7Evez8iuQt9ypE93P3bmqacJPvSBB9NgbIWvpA
-	 1+Vy6VU6ckc3A==
+	b=U8762WTvZji08h7Z0UB/Rh7lXRv8u5kZn/6y/VKO6J3G3tsaU2y44zIj0lR4TTlJs
+	 d+5f8c+b7CH3JnxxAzaVzlBwPLP1V9Mc7pCyIn67CXo891Jx9dKa0hTk4oNKQfAB9z
+	 9g7DbfU1d0gkg9CK6J1T0ob6C9x9WZmD9jrftOYg5AXimwLPL30RBFAW4IoH++B/Xm
+	 rb2BLARgeQ/B/12CKYzP27Mc+iKqLln5qUE5uVdHHaOrvhCV1YTAXE7sfuZBrCuDFV
+	 o3fIOWoRuVX0vqqSb6PlzsR4a+urNwZA/UObisMPwYCGajlGwv+PEGDyroyvgSTwJD
+	 wNUxfD17SNywg==
 From: Pratyush Yadav <pratyush@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: rppt@kernel.org,  pasha.tatashin@soleen.com,  pratyush@kernel.org,
   graf@amazon.com,  kexec@lists.infradead.org,  linux-mm@kvack.org,
   linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [PATCH v2 1/2] kho: skip bootmem setup in kho_init() if bootmem
- was inherited
-In-Reply-To: <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
-	(Chris Down's message of "Tue, 01 Dec 2026 22:32:09 -0800")
+Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
+ be reserved
+In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+	(Chris Down's message of "Tue, 01 Dec 2026 22:32:11 -0800")
 References: <cover.1796126791.git.chris@chrisdown.name>
-	<ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
-Date: Wed, 02 Dec 2026 10:59:00 +0000
-Message-ID: <2vxzmrqouex7.fsf@kernel.org>
+	<58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+Date: Wed, 02 Dec 2026 11:14:08 +0000
+Message-ID: <2vxzfqwgue7z.fsf@kernel.org>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -81,64 +81,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Tue, Dec 01 2026, Chris Down wrote:
 
-> On a cold boot, kho_reserve_bootmem() reserves the bootmem areas in
-> memblock, and kho_init() later releases them to the page allocator as
-> CMA. A kernel that was handed its bootmem areas by the previous kernel
-> boots out of them instead. kho_init() must leave them alone.
+> kho_preserved_memory_reserve() reserves each range of preserved memory
+> in memblock and marks it noinit, but ignores both return values. Either
+> can fail when memblock has to grow its reserved array and can't find
+> room for the new one, which is unlikely but possible. The boot then
+> goes on as if the range were reserved, and two things can follow:
 >
-> kho_init() tells the two cases apart by whether there is a handover
-> FDT. That doesn't work if kho_mem_retrieve() fails. It clears
-> kho_in.fdt_phys so that KHO users don't treat the boot as a KHO boot,
-> but the bootmem areas are still the inherited ones. kho_init() would
-> then run init_cma_reserved_pageblock() over memory that is in use.
+> - If the reservation failed, memblock_free_all() hands the range to the
+>   page allocator with the previous kernel's data still in it, while its
+>   KHO user still expects to restore it. A memfd preserved through LUO
+>   can then get back pages that belong to someone else. Oh dear!
+> - If only the noinit marking failed, the struct pages can be
+>   initialised later, wiping the KHO magic, so restoring the range fails.
 >
-> Nothing makes kho_mem_retrieve() fail at the moment, but the next
-> patch does. Test kho_in.bootmem_phys instead, which is what
-> kho_memory_init() uses to choose between retrieving the handover and
-> reserving new bootmem areas.
+> Let's return the error instead. The walk then stops, and
+> kho_mem_retrieve() logs the failure and drops the handover. The boot
+> carries on without it. Ranges that the walk had already reserved stay
+> reserved, since freeing them would need the same array growth that
+> just failed. The rest of the preserved memory is released like any
+> other free memory.
 >
+> reserve_mem= revives its regions from the handover before
+> mm_core_init(), and relies on the walk to reserve them. They have to
+> stay reserved when the handover is dropped, so make
+> reserve_mem_kho_revive() reserve its region itself.
+>
+> Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  kernel/liveupdate/kho_core.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
+>  kernel/liveupdate/kho_core.c | 18 +++++++++++++++---
+>  mm/memblock.c                |  8 ++++++++
+>  2 files changed, 23 insertions(+), 3 deletions(-)
 >
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 15fb892a4412..43ecef317cfd 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-> @@ -1928,10 +1928,16 @@ static __init int kho_init(void)
->  	if (err)
->  		goto err_free_fdt;
+[...]
+> diff --git a/mm/memblock.c b/mm/memblock.c
+> index a450092a80fb..7b29b657a348 100644
+> --- a/mm/memblock.c
+> +++ b/mm/memblock.c
+> @@ -2746,6 +2746,14 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+>  		return false;
+>  	}
 >  
-> -	if (fdt) {
-> +	if (fdt)
->  		kho_in_debugfs_init(&kho_in.dbg, fdt);
+> +	/* KHO reserves preserved memory, but not if it drops the handover. */
+
+Nit: I find this comment hard to read. 
+
+Perhaps:
+
+    KHO reserves the preserved memory, but that happens later. Handover
+    failures can leave it unreserved.
+
+Or something to the tune of this?
+
+Other than this,
+
+Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
+
+> +	err = memblock_reserve(*p_start, size);
+> +	if (err) {
+> +		pr_warn("KHO reserve-mem '%s' could not be reserved: %d\n",
+> +			name, err);
+> +		return false;
+> +	}
 > +
-> +	/*
-> +	 * We've booted from the inherited bootmem. That means this kernel is
-> +	 * already using it. As such, leave it alone even if the handover is
-> +	 * dropped later.
-
-Nit: I don't understand what "even if handover is dropped later" means.
-Doesn't the handover get dropped _before_ kho_init()?
-
-Also, perhaps "even if the handover fails" is better?
-
-> +	 */
-> +	if (kho_in.bootmem_phys)
-
-kho_memory_init_early() clears kho_in.bootmem_phys on failure. So this
-doesn't work. It clears it because kho_memory_init() uses to check if it
-should even try to retrieve preserved memory.
-
-Perhaps it should only clear fdt_phys and kho_memory_init() should check
-fdt_phys instead?
-
->  		return 0;
-> -	}
->  
->  	for (int i = 0; i < kho_bootmem_cnt; i++) {
->  		unsigned long base_pfn = PHYS_PFN(kho_bootmem[i].addr);
+>  	reserved_mem_add(*p_start, size, name);
+>  	pr_info("Revived memory reservation '%s' from KHO\n", name);
 
 -- 
 Regards,
