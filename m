@@ -2,118 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4C6606A32F
-	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 12:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7704606A332
+	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 12:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VdkmIj0O;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2EE+j0T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n+ZIRMpw;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uFcCcoIk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=; b=VdkmIj0O7kDoH+
-	vALpXYVLsPALna6Wrsi5paw0YGSq6uDlY3EbRTMCti6weHPjw2Jl0vQIQsBH1J5ji/f7SwQwogOUl
-	LoZmrh1CYA9dFCKSoFYuO0Bko/0ou8GvLVTXNmGJmC/iy25/IMjdb8z/XcANZvb+x6qev+nLOytYb
-	GpqqY4tHYQHrZmSexmQhIpVEu8EqNY/hWlIYYFLGdKl2KGxkwZTymeE672zBTELrStSh6coonx6B5
-	f7RXWtjoWEpUZTFck91Gfwp7vzlumzY8NzJ6sETDh7/H3LOl33EWgwtTHythE6dNJAs250fDQmaV1
-	IcwW2MZddQdLpbRrHUMA==;
+	List-Owner; bh=Mq2HwViqxZhpirH+Z9r3+ImcGITytXUmPpW44inmdio=; b=n+ZIRMpwgXsyHI
+	YZS1GUtMSAzHyHzEZfvf2Ea2OjViV4R+zPrih42dtUKty8dNHqInRWfa+dnbf3lRvgFrdxfC//vHx
+	qiuxv4e1hnsqm4WyrlQrfoww0eDC8dalNMA2AQLQwSWN9AbvrXMmNTuUDYZbqtAz4D5VFIBXMiCn5
+	DPMjkfqDcf/PzTjjxBwDX49M4cwG56mxLYeUAyQsIbQOdHPQg4VrH2+C/jF3xjYXUkZWhOkazQ1Xc
+	d0SycZihCAO+kaa9XT0I+wnzp6GMlbvlTve46YsciZv5cphLdsC5/7sMomIb5cgjTIPnm2vEMDQON
+	YdI4klD459wRoAhI8pwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ6L1-0000000Edtk-0Uyn;
-	Thu, 03 Dec 2026 12:55:03 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xZ6NI-0000000Ee5S-1PiG;
+	Thu, 03 Dec 2026 12:57:24 +0000
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ6Kx-0000000EdsW-3bzW
-	for kexec@lists.infradead.org;
-	Thu, 03 Dec 2026 12:55:01 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-498f5fa5103so8604597f8f.2
-        for <kexec@lists.infradead.org>; Thu, 03 Dec 2026 04:54:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796302497; cv=none;
-        d=google.com; s=arc-20260327;
-        b=od0Qfm/iB/NJJHZQGAktVSA4J6NlD+51gVZ6jE3jihwumvvXlGB+20+kC19qS1nSgl
-         aZI7zcVd+BTVUs0ue3UnMo8AX4F23O6Sr2CbWR2am7qfULzBGxf/8JKJBSizICh+wJTm
-         by4uYMvQQvjQQgD0xxvAOnHj+1EKiTKrjaCRiuFC+ljFSQh9Cv1lrNXE4IHNUMW8YGnf
-         QQOjluk4Uymub8jSIbp5BJ1khj5J9KYvoH0dv2rqSY0jpm1C8HY/309XbEZO+rB5IqRo
-         pzrfu80Ki8+in9bGyxGXgWKqVtWm6La4bEDXmNkxNlV3R+ZAutNVuGE813HDvn5G/qPV
-         tsSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-        fh=TLZnuTg+9+Cj1V6tuhNYsWTUxuB303ptYSg1x3Ms5/4=;
-        b=q3e28TSz/HPoE+CNmdNvCM6ekbxu6z7nVxuWrhLsl1WxhZBtWPWBQA9RFwzpfUIICn
-         hpauaYl2CW8hn/0QVqXC5KWwF/Hg8AvikffmPD/mzpTleWetujv787EpEVuBaY9xINbQ
-         YBSCd5fQVBe/Zv45YLqyQtRBler1IxxY1irXI+BXWefejWNc0ix/uYjW5Y6U2wc/Ws5M
-         TCQMzE+wkAuMfxjKRiZfMMZI08JFJvYFyNqJ66zQrV1O/xysEJxyeEJm6tgoCxSx756G
-         bWP3yyA7bGM9vskUwl6EsPfdzZ4pzvOwofPuFAORqEDKljrDIxmjs6Up79Z0ZbHVDebg
-         CueA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302497; x=1796907297; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-        b=K2EE+j0TiPxsRAk+ojp7GoZLDk3AF8wcczb+r5i4GUx7e/jDczbHRcvVsiG2zOVWX+
-         kEo7l1H3WKReI2sZhZqYrIDl32Yx0V7uel/Xs2ue0fvVytEUmnc6CKZu3ci1/1spppiu
-         l39mABozH9+dufs4X4cZBMoBCki0Uf+1ts7WHRvuaLnY9fimW3Gl2e+MYPOT4hc8+xcO
-         k+ItyotoK/GtxHdYTjCOPf+VxNuRR6y0kOyFQ2d5h9G7dotrjXgaGvBGQBYZnq89D3MB
-         ANyVOHJzPSt4ciPx3feTi8AXJ58gbhBSdBJzqFOB6sVv19BhaNnE8Z3jVqUWFMmd/FAg
-         xktA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302497; x=1796907297;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0YwPXhQ6l6BwEqkzWdquFi+/Ji4Kwt3kEMTWXW2h5DI=;
-        b=HJkT6qc+TndtxMtuMMl2oy6LHBhLETpESGNsQc8DwX/dak2U3Gigok8A0j6mx431Vs
-         QmwH7P14pCcsZ+rWlemmkp8a0wQjVBIiVXU2Ji0WO9A+rx+i/G4KWSxcdrkf/ZxGOeOT
-         yp//iYTqhCtyeJYxe4UEeaLx0YneFgVIPhgNj2Mw/HpKYqrQEBSoFfqVWVn/yiiIM9D6
-         DrS/08HwOxYqrJJzNk12zg8ZszhDl1Ko+pU1hJrZ0iNOHBEcnftrCq1GX/pZwcO3Gmd8
-         nLHyvdBgRMV1Ybam/82JHAy84ihll/bD4oqGuC49IcMglBHLJhnp1goWbl5DCnp19n3y
-         VYcw==
-X-Forwarded-Encrypted: i=1; AL+hErE0r7UNYHJepXCfFV6hat3RuV8D7OIJND2Nd7G+07PhdEdZX951HoGIx2zx7mWeB+xjvqw3Lg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/8sxykzStr4Bx6PRQqCMPi7/k8V+8J8RmcBFDgs8B4UadnOmVn
-	dkcqafHWxm9v+821FqtJGC25b4Uate+2X64ps27to1qemAyxmVBojzIC5AtX0EvACoxlSYq9Ija
-	yBneoFsf02rfKci+oyL1P3UVgLNthvEk=
-X-Gm-Gg: AZFdTZfVXOS0FxsD6lexaFfBftwwc0tq6sEen0L1zAc6BycQJE4rGc0ajiKmZEnt275
-	xWnvhlkdeo24M8htiq6pbsjYbPgcXS1UiNZGa73qVx+d7TRLacmzUpO0MgtYdtz54IHyzK5zpLi
-	a2KkxVtfxjTQMnawgPwoBw4+831SMgyb/gHO9T+1eOICXYPmDaNWmOrfu5zHKfsjlPlDO0/h37E
-	9zunjAlMJIsluFKbBWzIgzl/d/5X2fkVYUztDR/74zkHBy+hENbDce+gwnsZ0VnuDGU4muebCpX
-	j1OWwl3UpiIrsIPmOc0ERo04XRZSz2VLVh/w9sTeAtB5Hx/h62eYSUsP31ZSiqJu5EFcNtvrKzr
-	FMpTQUHUBnEptzYOBidYhZBjZnmYSn6JycVm5Ew==
-X-Received: by 2002:a05:6000:2dc6:b0:4b4:55f3:a7d2 with SMTP id
- ffacd0b85a97d-4b455f3ae70mr82871478f8f.54.1796302497373; Thu, 03 Dec 2026
- 04:54:57 -0800 (PST)
+	id 1xZ6NE-0000000Ee4X-0u16;
+	Thu, 03 Dec 2026 12:57:23 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Mq2HwViqxZhpirH+Z9r3+ImcGITytXUmPpW44inmdio=;
+	b=uFcCcoIk8zvwEgGfKsj8JgMyD5Z717MREAIZpjXTH6KV8pArnmagZSAQvtRRl75bJ1it6MSoj
+	m71s8q1OoV/aBdYFHqh/qN+tbfKGfv11jZgX+kc9DMunJiFROGURkyAk23+vRGunzxdhPnX3uy9
+	p9axxqviSk4tDazL5AhThUQ=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jgF4W4V4jznTbP;
+	Thu,  3 Dec 2026 20:56:27 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id DF3924055B;
+	Thu,  3 Dec 2026 20:57:11 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 20:57:09 +0800
+Message-ID: <a9d9624e-b8b7-46aa-a815-fce009f99f4a@huawei.com>
+Date: Thu, 3 Dec 2026 20:57:08 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
- <20261202091212.363755-3-jiangwenxiaomi@gmail.com> <sashiko-outbox-247456@kernel.org>
-In-Reply-To: <sashiko-outbox-247456@kernel.org>
-From: Wen Jiang <jiangwenxiaomi@gmail.com>
-Date: Thu, 3 Dec 2026 20:54:45 +0800
-X-Gm-Features: Aa3M54rakUljxorJ6yQT1Oyx-igYylgZ1oIsYR6rOOL65jA_9_u-eSpiBN-1Ytk
-Message-ID: <CAHKocdHKmBkypsMW-D72YhZ7pdQTb6ZS8s0UbxicPUwarb7qXg@mail.gmail.com>
-Subject: Re: [RFC PATCH 2/4] mm/vmalloc: add VM_HAS_HUGE_VMAP
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org, 
-	Barry Song <baohua@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, David Hildenbrand <david@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Leo Yan <leo.yan@arm.com>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org, 
-	Wen Jiang <jiangwen6@xiaomi.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
+ initrd and FDT
+To: Wandun <chenwandun1@gmail.com>
+CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-3-ruanjinjie@huawei.com>
+ <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
+ <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
+ <daf856ba-9a50-4979-b4a4-449b767dde14@gmail.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <daf856ba-9a50-4979-b4a4-449b767dde14@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_045459_929371_82F8A031 
-X-CRM114-Status: GOOD (  20.19  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_045720_727853_E54B0F5F 
+X-CRM114-Status: GOOD (  31.50  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,106 +102,292 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 17:26, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] kho: missing VM_HAS_HUGE_VMAP and page_order in
->   kho_restore_vmalloc()
-> --
->
-> commit d2fc3c17bc7bc213d515a16185a8e014dcf7b7c0
-> Author: Wen Jiang <jiangwen6@xiaomi.com>
->
-> mm/vmalloc: add VM_HAS_HUGE_VMAP
->
-> This commit introduces the VM_HAS_HUGE_VMAP flag to indicate that at leas=
-t
-> part of a vmalloc area has huge page table mappings, and updates
-> is_vm_area_hugepages(), vrealloc(), and KHO to use it.
->
-> > diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kex=
-ec_handover.c
-> > index 42c6609a1766a..c2d5823b498a3 100644
-> > --- a/kernel/liveupdate/kexec_handover.c
-> > +++ b/kernel/liveupdate/kexec_handover.c
-> > @@ -1288,7 +1288,8 @@ void kho_unpreserve_pages(struct page *page, unsi=
-gned long nr_pages)
-> >  EXPORT_SYMBOL_GPL(kho_unpreserve_pages);
-> >
-> >  /* vmalloc flags KHO supports */
-> > -#define KHO_VMALLOC_SUPPORTED_FLAGS  (VM_ALLOC | VM_ALLOW_HUGE_VMAP)
-> > +#define KHO_VMALLOC_SUPPORTED_FLAGS  (VM_ALLOC | VM_ALLOW_HUGE_VMAP | =
-\
-> > +                                      VM_HAS_HUGE_VMAP)
-> >
-> >  /* KHO internal flags for vmalloc preservations */
-> >  #define KHO_VMALLOC_ALLOC    0x0001
->
-> [Severity: Medium]
-> Should kho_restore_vmalloc() also set VM_HAS_HUGE_VMAP and area->page_ord=
-er
-> when restoring an area with order > 0?
->
-> kho_restore_vmalloc() maps the restored range with vmap_pages_range(...,
-> PAGE_SHIFT + order), creating huge page table entries when order > 0, but
-> never sets VM_HAS_HUGE_VMAP in area->flags or restores area->page_order.
-> After restore, is_vm_area_hugepages() returns false and shrinking the are=
-a
-> with vrealloc() attempts to unmap tail base pages inside a huge mapping,
-> triggering a warning in the vunmap path and clearing the entire huge entr=
-y.
->
 
-Sashiko raised the same point on my local run before I posted, and I
-left it alone on purpose.
 
-As the comment says, kho_restore_vmalloc() recreates an area from
-memory preserved by kho_preserve_vmalloc(), and maps it with the order
-recorded there, which is the page_order of the original area:
+在 2026/12/3 20:07, Wandun 写道:
+> 
+> 
+> On 12/3/26 19:12, Jinjie Ruan wrote:
+>>
+>> Hi Wandun,
+>>
+>> 在 2026/12/3 17:48, Wandun Chen 写道:
+>>> On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
+>>>> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
+>>>> initrd by hand, and arm64 and RISC-V also build the device tree for the
+>>>> kexec kernel and place it as a segment.  Add helpers for them so that
+>>>> every architecture keeps its own placement policy, which the caller
+>>>> puts into the kexec_buf:
+>>>>
+>>>> - kexec_prepare_elf_core_header() builds the header once per image and
+>>>>   returns the number of memory ranges, which x86 needs to size its
+>>>>   crash hotplug reservation.
+>>>>
+>>>> - kexec_add_elf_core_header() places the prepared header as a segment.
+>>>>   The caller provides the kexec_buf with its placement policy and the
+>>>>   size to reserve: x86 and powerpc put their crash hotplug reservation
+>>>>   there, the other architectures the header size.
+>>>>
+>>>> - kexec_add_initrd() places the initrd from the image.
+>>>>
+>>>> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
+>>>>   it and places it.
+>>>>
+>>>> Cc: Andrew Morton <akpm@linux-foundation.org>
+>>>> Cc: Baoquan He <baoquan.he@linux.dev>
+>>>> Cc: Mike Rapoport <rppt@kernel.org>
+>>>> Suggested-by: Mike Rapoport <rppt@kernel.org>
+>>>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>>>> ---
+>>>>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
+>>>>  include/linux/kexec.h |  6 +++++
+>>>>  include/linux/of.h    |  4 +++
+>>>>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
+>>>>  4 files changed, 105 insertions(+)
+>>>>
+>>>> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+>>>> index bb4e0d9bfd38..a6f07c33fc40 100644
+>>>> --- a/drivers/of/kexec.c
+>>>> +++ b/drivers/of/kexec.c
+>>>> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
+>>>>  
+>>>>  	return fdt;
+>>>>  }
+>>>> +
+>>>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
+>>>> +		     unsigned long initrd_load_addr, const char *cmdline,
+>>>> +		     void **fdt)
+>>>> +{
+>>>> +	void *new_fdt;
+>>>> +	int ret;
+>>>> +
+>>>> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
+>>>> +					       image->initrd_buf_len,
+>>>> +					       cmdline, 0);
+>>>> +	if (!new_fdt) {
+>>>> +		pr_err("Preparing for new dtb failed\n");
+>>>> +		return -EINVAL;
+>>>> +	}
+>>>> +
+>>>> +	fdt_pack(new_fdt);
+>>>> +
+>>>> +	kbuf->buffer = new_fdt;
+>>>> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
+>>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>>>> +
+>>>> +	ret = kexec_add_buffer(kbuf);
+>>>> +	if (ret) {
+>>>> +		kvfree(new_fdt);
+>>>> +		return ret;
+>>>> +	}
+>>>> +
+>>>> +	*fdt = new_fdt;
+>>>> +
+>>>> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>>>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
+>>>> +
+>>>> +	return 0;
+>>>> +}
+>>>> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
+>>>> index bac11e940e74..491046a90ffa 100644
+>>>> --- a/include/linux/kexec.h
+>>>> +++ b/include/linux/kexec.h
+>>>> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
+>>>>  
+>>>>  extern int kexec_add_buffer(struct kexec_buf *kbuf);
+>>>>  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
+>>>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
+>>>> +#ifdef CONFIG_CRASH_DUMP
+>>>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
+>>>> +				  unsigned long *nr_ranges);
+>>>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
+>>>> +#endif
+>>>>  
+>>>>  #ifndef arch_kexec_apply_relocations_add
+>>>>  /*
+>>>> diff --git a/include/linux/of.h b/include/linux/of.h
+>>>> index 44d83133a65a..5934097e7a21 100644
+>>>> --- a/include/linux/of.h
+>>>> +++ b/include/linux/of.h
+>>>> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
+>>>>  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
+>>>>  
+>>>>  struct kimage;
+>>>> +struct kexec_buf;
+>>>>  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
+>>>>  				   unsigned long initrd_load_addr,
+>>>>  				   unsigned long initrd_len,
+>>>>  				   const char *cmdline, size_t extra_fdt_size);
+>>>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
+>>>> +		     unsigned long initrd_load_addr, const char *cmdline,
+>>>> +		     void **fdt);
+>>>>  #else /* CONFIG_OF */
+>>>>  
+>>>>  static inline void of_core_init(void)
+>>>> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+>>>> index 1f128c6e6fa3..66f389346c2b 100644
+>>>> --- a/kernel/kexec_file.c
+>>>> +++ b/kernel/kexec_file.c
+>>>> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
+>>>>  	image->elf_headers_sz = 0;
+>>>>  }
+>>>>  
+>>>> +#ifdef CONFIG_CRASH_DUMP
+>>>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
+>>>> +				  unsigned long *nr_ranges)
+>>>> +{
+>>>> +	int ret;
+>>>> +
+>>>> +	/*
+>>>> +	 * The header does not depend on where the segments are placed, so
+>>>> +	 * the loaders' placement retries can reuse the same build.
+>>>> +	 */
+>>>> +	if (image->elf_headers)
+>>>> +		return 0;
+>>>
+>>> The header is now built only at the first attempt and reused afterwards,
+>>> if new memory is hotplugged after that build, the reused header would miss
+>>> the newly added memory and the resulting vmcore would not cover it, is that
+>>> right?
+>>
+>> The header is built once per image when calling kexec_file_load(). The
+>> arm64/LoongArch retries only try another segment placement,
+>> they never change the memory map, so rebuilding the header on every
+>> retry repeats the same work.
+>>
+>> A hotplug that happens after the image is loaded is a separate path.
+>> On x86, RISC-V and Powerpc, crash_handle_hotplug_event() will update
+>> the elfcorehdr in place using crash_prepare_headers() directly, so the
+>> vmcore still covers the new memory.
+>>
+>> On arm64 and LoongArch that support does not exist yet and the header
+>> has always been a load-time snapshot; this change does not alter that.
+> 
+> Consider the case where load_other_segments() runs more than once: if
+> the first attempt fails, the elf header has already been built and
+> stored in image->elf_headers. If a memory hotplug happens at that point,
+> the next retry still reuses the old header. Before this patch, each retry
+> freed the previously built header and rebuilt it from scratch, so a later
+> retry would have picked up the new memory map. So there is a small behavior
+> change here, is that right?
 
-  kho_preserve_vmalloc(ptr, preservation)
-    preservation->order =3D get_vm_area_page_order(vm)
+That is right in principle, but it is not a guarantee in either version.
 
-  kho_restore_vmalloc(preservation)
-    shift =3D PAGE_SHIFT + preservation->order
-    vmap_pages_range(addr, addr + size, PAGE_KERNEL, pages, shift)
+  attempt 1: [build H]...[place: fail]
+                 :
+                 : hotplug A: the per-attempt rebuild would see the new
+                 : memory, the single build does not
+                 :
+  attempt 2: [reuse H | rebuild H]...[place: ok] -> return
+                          ^                      ^
+                          hotplug B              hotplug C
 
-So block mappings only appear if the previous kernel preserved a huge
-area. None of the in-tree users does:
+  A: only arm64 and LoongArch retry, and neither supports crash hotplug,
+     so their elfcorehdr is a load-time snapshot.
+  B: there is no rebuild point after the last build, both versions miss
+     it.
+  C: both versions miss it on the architectures without crash hotplug;
+     on X86, RISC-V and Powerpc the next hotplug event rebuilds the
+     elfcorehdr in place.
 
-  memfd_luo_preserve()
-    memfd_luo_preserve_folios()
-      vcalloc()
-        __vmalloc_array_noprof()
-          __vmalloc_noprof()
-            __vmalloc_node_noprof()
-              __vmalloc_node_range_noprof(..., vm_flags =3D 0, ...)
-      kho_preserve_vmalloc(folios_ser, &ser->folios)
+Refreshing the header for hotplug that happens after it is built is what
+crash hotplug feature is for; the arm64 and LoongArch support for it is
+a separate effort (the ARM64 support will be submitted after the rework,
+refer to the following gitHub link).
 
-  kho_test_preserve_data()
-    vmalloc_array()
-      __vmalloc_array_noprof()
-        ... same path, vm_flags =3D 0
-    kho_preserve_vmalloc(folios_info, ...)
+And the per-attempt rebuild never gave them that guarantee.
 
-Without VM_ALLOW_HUGE_VMAP the area is mapped at PAGE_SHIFT and
-page_order stays 0, so preservation->order is 0 and the restored area
-is mapped with PTEs only, which is what page_order 0 without
-VM_HAS_HUGE_VMAP describes.
+The free-and-rebuild per attempt is what this series removes and Mike
+suggested in v7: the header now has a single build and is released once
+in kimage_file_post_load_cleanup(). And x86 has no retry loop and also
+always built it once.
 
-> Exposing and calling set_vm_area_page_order(area, order) in
-> kho_restore_vmalloc() would restore both fields.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202091212.36=
-3755-1-jiangwenxiaomi@gmail.com?part=3D2
+"Building the headers once and only placing them in the loop removes the
+leak instead of fixing it"
+
+v7:
+https://lore.kernel.org/all/179430504583.425130.15302016434972990362.b4-review@b4/
+Link: https://github.com/ruanjinjie-eng/linux/commits/arm64_crash_hotplug/
+
+Thanks,
+Jinjie
+
+> 
+> 
+> Thanks,
+> Wandun
+> 
+>>
+>> Best regards,
+>> Jinjie
+>>
+>>>
+>>> Thanks,
+>>> Wandun
+>>>> +
+>>>> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
+>>>> +				    &image->elf_headers_sz, nr_ranges);
+>>>> +	if (ret)
+>>>> +		pr_err("Preparing elf core header failed\n");
+>>>> +
+>>>> +	return ret;
+>>>> +}
+>>>> +
+>>>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
+>>>> +{
+>>>> +	int ret;
+>>>> +
+>>>> +	kbuf->buffer = image->elf_headers;
+>>>> +	kbuf->bufsz = image->elf_headers_sz;
+>>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>>>> +
+>>>> +	ret = kexec_add_buffer(kbuf);
+>>>> +	if (ret)
+>>>> +		return ret;
+>>>> +
+>>>> +	image->elf_load_addr = kbuf->mem;
+>>>> +
+>>>> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>>>> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
+>>>> +
+>>>> +	return 0;
+>>>> +}
+>>>> +#endif /* CONFIG_CRASH_DUMP */
+>>>> +
+>>>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
+>>>> +{
+>>>> +	int ret;
+>>>> +
+>>>> +	kbuf->buffer = image->initrd_buf;
+>>>> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
+>>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>>>> +
+>>>> +	ret = kexec_add_buffer(kbuf);
+>>>> +	if (ret)
+>>>> +		return ret;
+>>>> +
+>>>> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>>>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
+>>>> +
+>>>> +	return 0;
+>>>> +}
+>>>> +
+>>>>  /*
+>>>>   * Free up memory used by kernel, initrd, and command line. This is temporary
+>>>>   * memory allocation which is not needed any more after these buffers have
+>>>> -- 
+>>>> 2.34.1
+>>>>
+>>>
+>>
+> 
+
 
