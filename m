@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8380F606A32D
-	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 11:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE51D606A322
+	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 11:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g1fUoTK8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GySA0bjL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y49CP+5H;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k62U614h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WYeKrjK28/E/GfsD0CQu6pm7FaEOC/CtDV6OTZ+zuqA=; b=g1fUoTK8Ojx0bCGOuL1f7aJ/6a
-	owcLuQZTX2PYi+kt3yICAkgOQ/7+TlnzrUMQ9mwgHiLt6otX5ywmaijc6A8aSIdu5mWKJK8beBEVz
-	Jdv/nSAW08ACszwArR28l9HO1oAyJeHIDG4gsVIu+ajg93gKLrlumzAW0xEp3wJR1YCoDcMzzcuGb
-	hWgHO84kvzKNNGqv1ZQl9j0PLMvIThieArad9Z8y9RPJWwmulziR3rkzDh8rUBPyMybhcM/l8xkVN
-	Q1u1MBLUjc98/f39PFWVuB17eFKRTRjG3BkSA8mQ3y+HbNrWir4cJbI6PdQTyXds20voZgH+8mILn
-	EZNipVVQ==;
+	bh=bzBRamRFllkCRz0gAO4DGuyud52GWwYzVAOlsIgqUZ8=; b=Y49CP+5H8e9ufhtpxjjKi/GQZN
+	FxmUC4xrg0onGqK1HlNdiODdQ7h7jSHpkXP78qX6MuYVu2VH2otbMIp1PDTcDZvV8DvaNlfpdik4x
+	abKofjJP5OHnLTwM9c4IQLT+bTGH2/U3/Aw/3fUeNmzaNdYv09zwAlMWre7qTD1tqNLf60ppdNUgP
+	psTYN+gSd0ec1dpXye9u+j8BbUM4jIdJiCbTpRAFvkO1SjwJXRdeBelBrYloowx5pxlV2FkM+f+YB
+	msORqW3b2ukTSN/0PE5Fmy1N7fGFMeB3On+TiGjJU/Cz2JzGNisSZbfY/qJrM9MeZexAbk/cB4vix
+	NgcgXWFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5R5-0000000EUQS-0Hwh;
-	Thu, 03 Dec 2026 11:57:15 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZ5SK-0000000EUm3-1qj9;
+	Thu, 03 Dec 2026 11:58:32 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5R3-0000000EUPk-2ODs
+	id 1xZ5SG-0000000EUkJ-1mQL
 	for kexec@lists.infradead.org;
-	Thu, 03 Dec 2026 11:57:13 +0000
+	Thu, 03 Dec 2026 11:58:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 98E4861E99;
-	Thu,  3 Dec 2026 11:57:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956F81F00893;
-	Thu,  3 Dec 2026 11:57:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2CCA7417C7;
+	Thu,  3 Dec 2026 11:58:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EF11F000C1;
+	Thu,  3 Dec 2026 11:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299031;
-	bh=WYeKrjK28/E/GfsD0CQu6pm7FaEOC/CtDV6OTZ+zuqA=;
+	s=k20260515; t=1796299106;
+	bh=bzBRamRFllkCRz0gAO4DGuyud52GWwYzVAOlsIgqUZ8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GySA0bjL2qnkYHFwfnWrP03czmQhIOZXvjP5OWlL5xsAc7mOLRFjyKkOk3C3+Hmjl
-	 CnJP53PW3GRAOYhB3j8YfH3DVu6Bu6+Pkn5kkxTk4JHJubb86BZx/tsMFF/Ei7ckRv
-	 LaigMwr0I4oLt2PEbvgwwdadEV2PBio9xTdaFWwcRiDs5CVTeIfsbtcdrMlSGlMp4L
-	 YS2Rz+FGk6HB2a7UvhGa2k/XhqMtsld+s61j4rUD+aw/CadsyPHpKGc/f8+iOSpuur
-	 J615zNdvY2XB85+fKMvLo19pcWEQZFROHd4TPyOlcAry94FXb45Y/xrqRa5bywuYbm
-	 xgfWrlWeVdQpQ==
-Date: Thu, 3 Dec 2026 13:57:04 +0200
+	b=k62U614hL9JYqb19MrvOWCRYi1LzVh33alMwiMXf6E5x3+6aWVmym8YZbSWZcVk31
+	 638NvRfbpgc/44WUaZfmOyKXDb+/s3k8yNvlzjAKGUbFp99mz6qqX+wwHifBRZZk9e
+	 KJ0GkBJ11YDOmDaLYYFLB+cjWJSKFCZcv+A+W2c7mxjALBqH+YrVfe6XfuCOSnxbgZ
+	 RCQIT8R8bIJwvr8hVBHd7oVXgFhVyK3R+Kus17+L/CwoqNcJiltDkkMC8LJ7vOHKZZ
+	 /SZ2eyVeF32e6etZC/LIYUYXzWrE1r6np1y9fvu+UWTuprD8hJXl1Y/g9/QxAPqA/6
+	 AtxKRvNVUDZrg==
+Date: Thu, 3 Dec 2026 13:58:19 +0200
 From: Mike Rapoport <rppt@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: pasha.tatashin@soleen.com, pratyush@kernel.org, graf@amazon.com,
 	kexec@lists.infradead.org, linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
- be reserved
-Message-ID: <axFZEDbsV_v64dze@kernel.org>
+Subject: Re: [PATCH v2 0/2] kho: handle failures to reserve preserved memory
+Message-ID: <axFZW1fItr5SG2mF@kernel.org>
 References: <cover.1796126791.git.chris@chrisdown.name>
- <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+ <aw__6WRiKa_bS8j2@kernel.org>
+ <axDaypwkJOzTjqxY@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
+In-Reply-To: <axDaypwkJOzTjqxY@chrisdown.name>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,50 +70,69 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Chris,
 
-On Tue, Dec 01, 2026 at 10:32:11PM -0800, Chris Down wrote:
-> kho_preserved_memory_reserve() reserves each range of preserved memory
-> in memblock and marks it noinit, but ignores both return values. Either
-> can fail when memblock has to grow its reserved array and can't find
-> room for the new one, which is unlikely but possible. The boot then
-> goes on as if the range were reserved, and two things can follow:
+On Wed, Dec 02, 2026 at 06:58:18PM -0800, Chris Down wrote:
+> Hi Mike,
+> 
+> Mike Rapoport writes:
+> >If memblock_reserve() fails we are in a very unhappy place.
+> >Do you think we really should worry about KHO state when we won't pass
+> >through mm_core_init() anyway?
+> 
+> I am not an expert in memblock for sure, but as far as I can see the
+> following can happen reasonably:
+> 
+> 1. The memory map is allocated in mm_core_init_early(), so the walk has
+>    its memory already.
+> 2. kho_memory_init() is the last thing before memblock_free_all(), so
+>    nothing between the walk and memblock_free_all() allocates from
+>    memblock.
+> 3. memblock_free_all() may have to grow the reserved array itself, but it
+>    stops restricting allocations to bootmem before it does. Once it has
+>    run, the kernel has plenty to work with, including whatever the walk
+>    failed to reserve.
+> 
+> Or am I missing something?
+> 
+> I've now also managed to hit this without forcing the failure. I
+> preserved a memfd whose 140000 pages are interleaved with another
+> file's, so that each page is a range of its own, and used reserve_mem=
+> to fill most of the next kernel's bootmem. Without the series, that
+> kernel logs
+> 
+>     memblock: Failed to double reserved array from 131072 to 262144 entries !
 
-Do you mind adding a few words about how unlikely it is? :)
+We really don't want to get to 262144 and even 131072 entries in
+memblock.reserved :-D
+
+> for each range it can no longer reserve, and then boots to userspace as
+> usual. Retrieving the memfd there fails with -EIO, with
+> kho_restore_page() warning that the magic is gone. With the series, it
+> logs the failure once, drops the handover and boots.
+> 
+> It's still unlikely, since it needs badly fragmented preserved memory
+> and a bootmem that's close to full, although it will get easier to hit
+> if we manage to shrink bootmem. But the kernel doesn't die when it
+> happens. It carries on with preserved memory in the page allocator, so
+> I think it's worth handling, but please do tell me if there's context
+> I'm missing here.
+
+Right, with limited bootmem and badly fragmented and spread all over the
+place preserved memory we can hit failure in memblock_reserve(). 
+
+I'll take v3 with Pratyush's comments and my nit picks addressed.
  
-> - If the reservation failed, memblock_free_all() hands the range to the
->   page allocator with the previous kernel's data still in it, while its
->   KHO user still expects to restore it. A memfd preserved through LUO
->   can then get back pages that belong to someone else. Oh dear!
-> - If only the noinit marking failed, the struct pages can be
->   initialised later, wiping the KHO magic, so restoring the range fails.
+> Thanks,
 > 
-> Let's return the error instead. The walk then stops, and
-> kho_mem_retrieve() logs the failure and drops the handover. The boot
-> carries on without it. Ranges that the walk had already reserved stay
-> reserved, since freeing them would need the same array growth that
-> just failed. The rest of the preserved memory is released like any
-> other free memory.
-> 
-> reserve_mem= revives its regions from the handover before
-> mm_core_init(), and relies on the walk to reserve them. They have to
-> stay reserved when the handover is dropped, so make
-> reserve_mem_kho_revive() reserve its region itself.
-> 
-> Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  kernel/liveupdate/kho_core.c | 18 +++++++++++++++---
->  mm/memblock.c                |  8 ++++++++
->  2 files changed, 23 insertions(+), 3 deletions(-)
+> Chris
 
 -- 
 Sincerely yours,
