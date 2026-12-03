@@ -2,114 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A380606A338
-	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 18:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC1B606A322
+	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 18:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rLD2LtWB;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ad5RS6gw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p+zNRmem;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QYkSWriH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xZw1QtZhj1pQrc9rNYsSo/3WGyXd3RkiHw8x4sq3TKc=; b=rLD2LtWBSUfV7Nc34AhyPdGGls
-	l8j/w6dcs7700lbnCLxNCR2GBz7uECKksW0gdyCNtyPS1r3u7KBrkSWSxHsS1jdW0NyxdyMmzOaCl
-	UW4qAY/dDoHKEz9leyURsrEBt7cz+VaTNWMkPv5ysi8tRdsI6aP6OKqbq4HMg7VfKxkGflsa5PTZ2
-	4ks1xpko5mYbI17b2Q/8IJiLBpDJ5B5CKs/Y9nMJ7yju/fFFQIw1HQbkUq+htGJP8c/zp8dlzdWK+
-	mPS2HHDoLc/a/rtZIoYukEfbzaGJ6pDr4tVq+w3fNh6p29k2Quw5mPb8kTrYLVULrTCE+pZVqTq6H
-	3wVl/qfg==;
+	bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=; b=p+zNRmemm5wpJg3yqaT62TMOGn
+	+xwdPmTf/mFcmvO8HgZcIdLFCs45PMOFMP+e+cYxk3aBgm86KLZd5bMmQ8NiEim0O78qdNzm7T110
+	9BofG8NhcCEFT9dsGThne50DIphmX/HhGjRrkk5KmGprrQMzcmZ0Ui+8WKtBbF3mqXdgWmRH7ZDmw
+	kuoCofjdXuwLjDp6bwaZKpJg0Ce6cw8Zo4QRNdVIB74T3ny8Vxz74BePf2P+LcSxWwjhp+m62h4yE
+	veQc0XBICzmDNupwcQfbjF5ZIX2g8SrDn1Q8yrPpJRarByV+uu9Xre5BKiZGuW/KEigkt+0HiAKIn
+	6hI75CXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZBUX-0000000FZLN-2Vax;
-	Thu, 03 Dec 2026 18:25:13 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xZBWH-0000000FZZw-07s1;
+	Thu, 03 Dec 2026 18:27:01 +0000
+Received: from mail-wr1-x446.google.com ([2a00:1450:4864:20::446])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZBUU-0000000FZKa-222d
+	id 1xZBWD-0000000FZYL-1kYG
 	for kexec@lists.infradead.org;
-	Thu, 03 Dec 2026 18:25:11 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-48e47347279so110261f8f.1
-        for <kexec@lists.infradead.org>; Thu, 03 Dec 2026 10:25:09 -0800 (PST)
+	Thu, 03 Dec 2026 18:26:59 +0000
+Received: by mail-wr1-x446.google.com with SMTP id ffacd0b85a97d-4ab855a8c21so134270f8f.1
+        for <kexec@lists.infradead.org>; Thu, 03 Dec 2026 10:26:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796322308; x=1796927108; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xZw1QtZhj1pQrc9rNYsSo/3WGyXd3RkiHw8x4sq3TKc=;
-        b=Ad5RS6gwPexebAm8DLvll1CoCKc/SuxBUZnbLOPB4ZRAgbM3Vyh14aMgg24gZU0/Xw
-         mAOyrRsaO9i+ENLnTa+yZt7+KxZy5twq95MAYp0G+cHYcmwBchz4F2ydV+6DA0GWV8Cw
-         Wrm9w8yPZeF8cGt24LhrTD0T122UPDA0xrI2VtkPlrHY+Tt9XoiPtxqSeeFeOrIcxYYU
-         +D0xLxgeiAXMtcN4ReT/vFhB2WWzosmlGLtu6iKxd+98iWH8i9Ii/gtAesgoF8lqqiy8
-         louTvl6jPKmTzE27g48lhLGwrgW4T8AxxH1FZC0FqMP26aWlgZEKARpae1NvMw3Wl+cu
-         UBhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322308; x=1796927108;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796322414; x=1796927214; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xZw1QtZhj1pQrc9rNYsSo/3WGyXd3RkiHw8x4sq3TKc=;
-        b=1y6Ungj6Npq09Xl1j7N2Oxmb3ZsCaHVDwLXD/Sl6871kZ5kvqpGHpKUwyyMJlOA3V0
-         9YRWmNZBRXk/kpRoXBRp7mFmEAbcbCHelM6ErRd3LIdGht/Mz0AbVT3HN+odic2N1Ots
-         KO7QRiP5Tp8HOjckGdGrafNqZrTMPRSIWn6GD2f64I3ZIWtxzqa4jnwS9WEBPgaCk4d/
-         y8XUhjKnN/vRlDX2dzPxoQQ57rR9l1wUOI53xVJz03ZXNY5ynod85jZ/4HHz0a9bspXL
-         Q5gEtwlgjCimurvHUbkyBl4JyEl2Y161eGOaEqWP9vuTp6G0S4/yyN/Dux/8NNeY0UgJ
-         BALw==
-X-Forwarded-Encrypted: i=1; AL+hErHFIOPYNfOQSZ0n+UwvIGkZZXITjCTLlBUZEYAXL4lzTRWKpdKyetkJ0Rt3tYaxvlWjvF5sZQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8ldq2PyMlGCJhpl4cRt4rbHaJEMAJ12xhqBtU2MOrB569pVwP2
-	9MYRe2f1o49mBtGPqCQ+C5u3R5w47VKTSyG59JZ+iHyxEYg3BQAbC0B+lC8kh6r0cCk=
-X-Gm-Gg: AZFdTZev6br5pU4rQ5QbLKqxwQLwrfhlXyPXzt1XCGODSsT99qZrMRr1kBcvMmK3Iiy
-	m1N9RbnnzU/11UvEB3wkG8C2xvgTIApupJ5Srorbzmq9yWTTwQWkW0LVDKcZb/dikk/u3yBp/Ge
-	xFP0iDwJPGMXiZ5eyZrPllrk7PpCN+67MO+ifVowgDUNQ0C5+dLppyqZMGwXtipQi003wAEuVlh
-	h1sg9LcG1QB4fvL3i2CYoLQsgRdkXmLBxj6byXDo6ZhDMcH3iotUh7/6l1rA5E2+O/DcgXkOzYS
-	ooOdESwIdsN4AEJ0/xBxaWUh9tLx7EvAoG2yV4MLQ2T10kWBMwMQ9qjs76j6z9UQ4OEx6E2T3iD
-	HpzzLlRl2xhGnFtim7R3NdMzIQeA8u0NGgr56FT+bhrYQXO8tytt1LvANftQEmUT6vZIPmsa28z
-	Y0o4/B+8fkgTVEhThe6iRJcJnbxYwbDjuo11U4EW39B3r07KmPFtbX8z3XH4SuCicYGqBCGRrp4
-	4iwkiS60ClxUkVtcKC8EGiZLAcWawEtl3d66vUbQU0DUC9RYqel3JZ1pxmojMrpmh6KdRIp0dc8
-	/tteyBWfcyRHT8gs8u4HdOnFMHSgomlEMx4R9VnQmA==
-X-Received: by 2002:a05:6000:29c6:b0:4a9:b2f1:aac4 with SMTP id ffacd0b85a97d-4abb42ea141mr58252583f8f.22.1796322307782;
-        Thu, 03 Dec 2026 10:25:07 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b05a7sm730488f8f.1.2026.12.03.10.25.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:25:07 -0800 (PST)
-Date: Thu, 3 Dec 2026 19:25:06 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: tarunsahu@google.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com,
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org,
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	David Rientjes <rientjes@google.com>,
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Kairui Song <kasong@tencent.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Wei Xu <weixugc@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Baoquan He <baoquan.he@linux.dev>,
-	kexec@lists.infradead.org
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA
- (no non-CMA -> CMA migration)
-Message-ID: <axG0Aq0mUmK82OuC@tiehlicka>
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=QYkSWriHyqKvlS5haFmIrH8+gjHewZgqG1YbQlXazmVJV34q94bR0HEDdKd5LZbscP
+         YwSt/iBxCAOpJUbyMbnKvZ+og2pIaS4pdc/m00hhJJjLuDNEVcUAqWvcWJPkvET8UHDU
+         U3XhlO3KdLbxC47B90qo5ftcAvM/m/FU/uORDfw3S7wNNViSWS0vZzK0hJpPzv62eiwA
+         aNyiOjRVze8g+7FWwUJls0KdhOVboBsMPKdNURXKswSzArAjQRlP5PK80nMv1gEg+Oq6
+         wCBgK/93Kz0XYgtCYGfxg/WUMCTDzkYhidSdlVLU9z/EQ1FMueXogcNvyfnMcu0B7K6d
+         +a/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322414; x=1796927214;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=a4sFXaZxmgDIzUbOxvksy+Vdcf2O8ICb3tOUOIOlstd7rXBjrTb/wgkl4EPoBYIjip
+         Nhmn006W/5Cfn+NO0VT4NqjJ6EgE+F+4rM+RUAlExZuitb91fVCFnJzf1DhXV9amrbjt
+         wCXpiE3xyfJpJYmnaCEQAR6ZOS2jWhJj3rI8rchFChzXnNcEHB7vCUuPA6z7T2SlBRR/
+         SQHS3aRQ1jsctHy0puE2IrRWusBhRq3WruIk8o0jUVMln91z+Hklhym4oPUKPcPpElBg
+         klIfA1ghZggkonhraDVfebu459eGqodx4X74kOX5wVCx87jESBiYbaXEx1mGEfwbO71O
+         xvrA==
+X-Forwarded-Encrypted: i=1; AL+hErFKZrHpeANYtRVSRT8S4TRFdTh/pHjU/+P3lk6vmCVhZqvkx4LqwfNq+mWsIsB8V2Y8rBf3FQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+KubD72olIpk4ZrtJFQDSgeUIRgQfOIbVp/UUOrxtR986KSdBl
+	InncfOth1YHb7B1kgzdVC8tuWjTxd8WMGFIvEsxZBCTtExIiES5SxE4FZUsC9g6ZnihShdvW4Vv
+	b5fExNLUlRHt9OL8huQ==
+X-Received: from wrhm4.prod.google.com ([2002:a05:6000:1804:b0:4b8:1610:67ea])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:adf:e014:0:10b0:48f:bcdf:6f7d with SMTP id ffacd0b85a97d-4abb3c37b20mr66869884f8f.34.1796322414143;
+ Thu, 03 Dec 2026 10:26:54 -0800 (PST)
+Date: Thu, 03 Dec 2026 18:26:53 +0000
+In-Reply-To: <20261115203413.eaa54fcba43adc22@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-15-tarunsahu@google.com>
+ <20261115203413.eaa54fcba43adc22@chrisdown.name>
+Message-ID: <9huza4mmnrte.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 14/19] liveupdate: Add feature header to struct luo_flb_ser
+From: tarunsahu@google.com
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_102510_543543_BA292814 
-X-CRM114-Status: GOOD (  11.74  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_102657_476458_266925EE 
+X-CRM114-Status: GOOD (  17.35  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,35 +100,57 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sorry for cutting your message somehow aggressively but I suspect that
-with the current CMA semantics there is not really much you can do about
-your problem. You have reservations and expect you size them to your
-known users. From that POV you are effectively creating a restricted
-resource (similar to 32b low/high mem situation). You can (ab)use CMA
-ranges for movable allocations as an optimization but at the end of the
-day those need to be migrateable away to preserve the original intention
-for the CMA.
+Chris Down <chris@chrisdown.name> writes:
 
-On Thu 03-12-26 17:58:37, tarunsahu@google.com wrote:
-> 3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
->    to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
->    CMA pageblocks when non-CMA is exhausted. Without swap (or before
->    swap-out makes progress), the zone is declared all_unreclaimable and
->    the OOM killer fires despite large free_cma.
+> Hi Tarun,
+>
+> Tarun Sahu writes:
+>>+	for (u64 i = 0; i < fh->header_ser->count;
+>>+	     i++, fhdr = (void *)fhdr + fhdr->size) {
+>>+		struct luo_flb_ser *ser;
+>>+
+>>+		err = kho_ser_validate(fhdr, luo_flb_ser);
+>>+		if (err)
+>>+			return err;
+>
+> I think there's a problem with returning this error as it is. For an
+> unknown required feature kho_ser_validate() returns -EOPNOTSUPP, but
+> callers of liveupdate_flb_get_incoming() already take -EOPNOTSUPP to mean
+> that live update is disabled. pci_liveupdate_flb_get_incoming() returns
+> NULL for it, so instead of panicking, PCI carries on as if nothing was
+> preserved, even though those devices may still be doing DMA.
 
-So what happens when you have your real CMA user to request the reserved
-CMA and it is occupied by movable allocation that simply cannot be moved
-because there is no target to move it.
+That's good point. After looking at the error tabe, Does -EPROTO sounds
+good when kho_ser_validate fails?
 
-In other words isn't this just moving the problem around?
--- 
-Michal Hocko
-SUSE Labs
+>
+>  From a quick test with an outgoing kernel hacked to set an unknown
+> required bit on its luo_flb_ser entries, that is what happens after the
+> kexec, in that the PCI FLB is never retrieved and boot carries on.
+>
+> Could you validate the entries once in luo_flb_setup_incoming() instead?
+> They are all written with the same header by luo_flb_serialize(), so
+> there's no need to check them on every lookup. Going by the code, a
+> failure there would panic through luo_restore_fail(), like a bad
+> luo_flb_header_ser already does. If the per-entry headers end up going
+> away as David suggested, then this check goes away with them, of course.
+>
+As per the recent decision, collection entries will not have their own
+header instead they will rely on their parents header. And this
+validation per entry will be dropped.
+
+Thanks
+Tarun
+
+> Thanks!
+>
+> Chris
 
