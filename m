@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E27606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CC6606A322
 	for <kexec@archiver.kernel.org>; Thu,  3 Dec 2026 06:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pAgdmMHl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIp+4pZr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jgsCKqK4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTxcA0u+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IOaiKKSSnJKcoSyqWbUOL4152C/cZVHE2/Y3vD1qoLk=; b=pAgdmMHluGwnev0Z5GgLDDcMOt
-	IMzwkpYx5YUi0hh+5u8ic5uVHEO2vLvn8VTXlTqHnnNj2VvcGFWxxIbmAGktNn+JM2pZorGQ3UXvN
-	QtlJk5bmrh6RdAuY9qnBl4k5p39b/oVWoRMqBhsuMax8ppsI9+trYY+zEjmCUDQCMXtj8JilTZhd2
-	/1SBlZTKY49/7qOQBMt63bi2JSjs/NnGFYUYXM22TZgswh8xtqEoFgyScJkNTbnKgyh+AQUFRNFxi
-	vNHyR6BqxM0DTfCszqeqw7cMou+hi/p7rOxH05NWPOi5aNfIs9MGq5503X/rnjz0RiLBn8kzWB9AG
-	IjU5vJhg==;
+	bh=LsbmrEQu9zfnL9tBy7a2aU0qZFMhiF8RHl7POFZxJ60=; b=jgsCKqK4uZzF/+ICzQQbJ8rJiq
+	qYbjFpAqB5WdVlkTbQHD8/xvlL2Ur+ZlnP07fqM1S29Db9wa2H+hn95DMMjpJjFNwqynOrj8pmQSf
+	FpWUHEkbh8TBX71S7J6Y0qyBHp5NuH/8V/PMVRL3f71CwQnGD/h5lHxEnxeIJoCmBH7NUMajBnAEJ
+	AJSSh9K0GzbxiCc9wQuYdJqzm7kFtzwIDliG3iiF/UJF+EgnfYeL6bW2p5GTU6Fp9mK1mms1pEw3o
+	8H0JANPhYtaWsJbKbZmhEkF+L1szACDDRQkqupZUfD/QcXJgBP6uaG2uGvdyiwr96IjXw9N3lE78k
+	9TkQzhEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0Mj-0000000DfK1-0tFG;
-	Thu, 03 Dec 2026 06:32:25 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZ0Mk-0000000DfKF-29aq;
+	Thu, 03 Dec 2026 06:32:26 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0Mi-0000000DfJn-1y9w
+	id 1xZ0Mi-0000000DfJo-3Gdf
 	for kexec@lists.infradead.org;
 	Thu, 03 Dec 2026 06:32:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8388F60617;
+	by sea.source.kernel.org (Postfix) with ESMTP id 274E8454E6;
+	Thu,  3 Dec 2026 06:32:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1E01F000C1;
 	Thu,  3 Dec 2026 06:32:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D821F00893;
-	Thu,  3 Dec 2026 06:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279543;
-	bh=IOaiKKSSnJKcoSyqWbUOL4152C/cZVHE2/Y3vD1qoLk=;
+	s=k20260515; t=1796279544;
+	bh=LsbmrEQu9zfnL9tBy7a2aU0qZFMhiF8RHl7POFZxJ60=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nIp+4pZr6gWeNWKAgThfkAYol8LqVyd7xDDQ91MULH+dLSIt1beh2qluaeL6msd+u
-	 /ASBQJLWURbGmhRtdIyg9qAbxNWiCKIIH0EZkcojLMQagVA1Jgdo75UP6B57RkMyjG
-	 OVQglk+Lbd6qm5+/H7eRxvoHjbxZBf+TlG2LxsEQTtVESo2TopCmF3B4+o5SHIEnV/
-	 S2Su5HlTXG6xCKnRH3Y971ZK0lu3x6+gWFxJXZDL+IFgpOtMqCLl5mPimW721flGjb
-	 C9IallPdaP/jz6w5vVodWiXvWMuROuFZXvgNSfP+61khox63uJEY7kaITk6dbb4nJY
-	 ComhRxIQt9ttw==
-Message-ID: <sashiko-outbox-247236@kernel.org>
+	b=dTxcA0u+uUd+jd2DRebWJi3dtC0gi7H/CzUHsip+WrBNGdrIDKRDzmEvxEBgWTOGc
+	 j+Eej/Ng7Q0jCVuaWVZXDKyokeo6lTtVbgCLlmb9vFSFDS37OWpxSq9HMUxixhiktv
+	 +VEeVFuwgAI+2uTFK7HJvvuhrlM7k7FuPved8ktFLmeOCRhb/5yCUHfeqmFII4rXrD
+	 kKErcPNfFxKAug99BlCBqBf+ccagOTuLMguFtMrRYyo9+fM/0kKpnJIA93fDYMUBzs
+	 2hKGslSH4iqO7N+7uBM+06C0GkJnzDifeGC89HJdrweG6XfywBbfVx87YmYy85LM9I
+	 JZMbvYHX52eEA==
+Message-ID: <sashiko-outbox-247237@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] kho: skip bootmem setup in kho_init() if bootmem
- was inherited
+Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
+ be reserved
 To: "Chris Down" <chris@chrisdown.name>, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
 Cc: graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
 References: <cover.1796126791.git.chris@chrisdown.name>
- <ac61194cf889a29d390438b68ee9fd30e28d468b.1796126791.git.chris@chrisdown.name>
+ <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:32:22 +0000
+Date: Thu, 03 Dec 2026 06:32:23 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,53 +75,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kho: err_free_bootmem in kho_init() frees active inherited
-  bootmem
-- [Medium] kho: kho_init() skips CMA accounting when kho_mem_retrieve()
-  fails
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] kho: kho_init() uses is_kho_boot() instead of
+  kho_in.bootmem_phys
 --
 
-commit 8ab45df6c0cc32b7be0a781a67fbb61c13c0156f
+commit 43513d95ccfc673fefadf352275abd473f3def20
 Author: Chris Down <chris@chrisdown.name>
 
-kho: skip bootmem setup in kho_init() if bootmem was inherited
+kho: drop the handover if preserved memory can't be reserved
 
-This commit changes kho_init() to check kho_in.bootmem_phys instead of fdt
-when deciding whether to skip releasing bootmem areas to CMA, so inherited
-bootmem is left alone even if kho_mem_retrieve() fails and clears
-kho_in.fdt_phys.
+This commit checks the return values of memblock_reserve() and
+memblock_reserved_mark_noinit() in kho_preserved_memory_reserve(), drops
+the KHO handover in kho_mem_retrieve() if either fails, and makes
+reserve_mem_kho_revive() reserve its own region in memblock.
 
 > diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 15fb892a4412d..43ecef317cfdf 100644
+> index 43ecef317cfdf..a0429e85132bc 100644
 > --- a/kernel/liveupdate/kho_core.c
 > +++ b/kernel/liveupdate/kho_core.c
-> @@ -1928,10 +1928,16 @@ static __init int kho_init(void)
->  	if (err)
->  		goto err_free_fdt;
+[ ... ]
+> @@ -1731,13 +1738,18 @@ static void __init kho_mem_retrieve(void)
+>  	const struct kho_radix_walk_cb cb =3D {
+>  		.leaf =3D kho_preserved_memory_reserve,
+>  	};
+> +	int err;
 > =20
-> -	if (fdt) {
-> +	if (fdt)
->  		kho_in_debugfs_init(&kho_in.dbg, fdt);
+> -	if (kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL))
+> +	err =3D kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL);
+> +	if (err)
+>  		goto err;
+> =20
+>  	return;
+> =20
+>  err:
+> +	pr_warn("failed to reserve preserved memory: %pe, disabling KHO revival=
+\n",
+> +		ERR_PTR(err));
 > +
-> +	/*
-> +	 * We've booted from the inherited bootmem. That means this kernel is
-> +	 * already using it. As such, leave it alone even if the handover is
-> +	 * dropped later.
-> +	 */
-> +	if (kho_in.bootmem_phys)
->  		return 0;
-> -	}
-> =20
->  	for (int i =3D 0; i < kho_bootmem_cnt; i++) {
->  		unsigned long base_pfn =3D PHYS_PFN(kho_bootmem[i].addr);
+>  	/*
+>  	 * Failed to initialize preserved memory. Clear FDT and radix so KHO
+>  	 * users don't treat it as a KHO boot.
 
-[Severity: Medium]
-Should the err_free_bootmem unwind path in kho_init() also check
-!kho_in.bootmem_phys instead of !is_kho_boot()?
+[Severity: High]
+When kho_mem_retrieve() drops the handover by clearing kho_in.fdt_phys
+while leaving kho_in.bootmem_phys set, is_kho_boot() becomes false even
+though the kernel is running out of inherited bootmem.  Does that cause
+kho_init() to mishandle kho_bootmem in two places that still check
+is_kho_boot() instead of kho_in.bootmem_phys?
 
 kernel/liveupdate/kho_core.c:kho_init() {
+	if (is_kho_boot())
+		kho_account_incoming_bootmem();
+	...
+	if (kho_in.bootmem_phys)
+		return 0;
 	...
 err_free_bootmem:
 	kho_out.fdt =3D NULL;
@@ -133,35 +142,22 @@ err_free_bootmem:
 			free_reserved_area(start, end, -1, "");
 		}
 	}
-	...
 }
 
-Because is_kho_boot() checks kho_in.fdt_phys, if kho_mem_retrieve() fails
-and clears kho_in.fdt_phys, a subsequent failure in kho_init() will take
-this branch and call free_reserved_area() on the inherited kho_bootmem
-regions that the kernel booted out of and already released to the buddy
-allocator.
+First, if kho_init() fails and jumps to err_free_bootmem after the
+handover was dropped, !is_kho_boot() is true and free_reserved_area() is
+called on the inherited kho_bootmem ranges, which are actively in use by
+the running kernel and already released to the buddy allocator by
+memblock_free_all().  Second, on the normal path, kho_init() skips
+kho_account_incoming_bootmem() because is_kho_boot() is false and then
+returns early at if (kho_in.bootmem_phys), leaving zone->cma_pages and
+totalcma_pages uncounted for the inherited MIGRATE_CMA bootmem
+pageblocks.
 
-[Severity: Medium]
-Should the call to kho_account_incoming_bootmem() at the start of
-kho_init() also test kho_in.bootmem_phys rather than is_kho_boot()?
-
-kernel/liveupdate/kho_core.c:kho_init() {
-	...
-	if (is_kho_boot())
-		kho_account_incoming_bootmem();
-	...
-}
-
-Before kho_mem_retrieve() runs, free_area_init() marks the inherited
-kho_bootmem pageblocks as MIGRATE_CMA, and memblock_free_all() releases
-their free pages into the MIGRATE_CMA buddy lists.  When kho_mem_retrieve()
-fails and clears kho_in.fdt_phys, gating kho_account_incoming_bootmem() on
-is_kho_boot() while returning early on kho_in.bootmem_phys leaves those
-pageblocks unaccounted in zone->cma_pages and totalcma_pages, causing
-CmaFree to exceed CmaTotal in /proc/meminfo.
+Checking kho_in.bootmem_phys in both places would match the early return
+in kho_init().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796126791.gi=
-t.chris@chrisdown.name?part=3D1
+t.chris@chrisdown.name?part=3D2
 
