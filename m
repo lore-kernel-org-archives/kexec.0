@@ -2,75 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A5D606A335
-	for <kexec@archiver.kernel.org>; Fri,  4 Dec 2026 12:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F78606A32C
+	for <kexec@archiver.kernel.org>; Fri,  4 Dec 2026 12:33:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X1fhepro
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V5xyDIXc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzV0VUhx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HsSL0dNVgFyhwKDcqnqpCfcbtzGsxtEHom96x1UNREs=; b=X1fheproqurZbbRQtpHCRneS0N
-	I6493xsFrhY36FFZZmVmVgWk7J+JDKHkpMmNLvzeNZuRPKv0s3qLWRgRh9IPuuDYZsIvfQVwaPdfN
-	j0rnoaDYWzIlf8pve/A4qgOCYljYX8OWjfbt4Sl0ygUb0GqM/+Ya9HgE9kimqXwSa0cjotLN+WSUu
-	qxX083Q7vjk8N9ytrCri23bnF+isDSLKKcPhQAu4Gq9lK1K/pJwB9bwu02Z+NLVyBXu4wHtmnGAMa
-	i3yPFA9CstAQt9cjvfEgveRuu7pILXLvvZzueriKNhbhP2q1dHwwEDqDYWaJb07ns4aie4GXYRXph
-	TqmqS2Hw==;
+	bh=PobrF/QRw5PPWUKK8/ryXoauLdfRYgVuY2F7OQcngIE=; b=V5xyDIXc6l0p3fmgvZcLWUHPtU
+	VFAPAr7fsmG3L73Mzwg6a5GwEHlAqlPF3UtqdD9mK2rQx5BbpeIj/M+PHGDElNlj8WAyu6FJlzfjG
+	AyF2g0kqD4kXRCqTnC//HKrNK+B7WaB8t+5HFJEkfeEI1vbAsq0qjTNMLuq6Dbz2hROM6tTPLyOjQ
+	xfN5QMigAVZTkVpfIsZfdWCS8uJohMsd8UAuCo0HQkQR983kBqSW6m57zF+eXhjXk57t1JLMakxwD
+	AFvedJEwePVYfFmM8NbMQPfPMy7lWvxRSRAuDLU0nQw4npa+9a/hupr8BBO2YRr3ux7PtbEuxrGsT
+	jKbcZzDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSEC-00000000FRS-1F3P;
-	Fri, 04 Dec 2026 12:17:28 +0000
-Received: from mailout3.hostsharing.net ([144.76.133.104])
+	id 1xZSTe-00000000I1u-0NlP;
+	Fri, 04 Dec 2026 12:33:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSE7-00000000FMl-0yYB
+	id 1xZSTK-00000000I1U-2LcB
 	for kexec@lists.infradead.org;
-	Fri, 04 Dec 2026 12:17:26 +0000
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 05CC7C91;
-	Fri, 04 Dec 2026 13:17:20 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id BC679600E3FE; Fri,  4 Dec 2026 13:17:19 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:17:19 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
+	Fri, 04 Dec 2026 12:33:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BC87E63273;
+	Fri,  4 Dec 2026 12:33:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A7501F000C2;
+	Fri,  4 Dec 2026 12:33:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387585;
+	bh=PobrF/QRw5PPWUKK8/ryXoauLdfRYgVuY2F7OQcngIE=;
+	h=From:To:Cc:Subject:Date;
+	b=PzV0VUhxZyJLutjPu3ZW3+czSt/C4v9bsHWUYO0OkBI0RP3ulIZQlxp3UK+RcBThf
+	 etLDYUQPelFoEbHUCQ7xgdFm79ZF2q0w4sOWbRrhg8xXJwuOWQzfWiBPRZIVeHHhdG
+	 pfsP4giX+wWzWFwYO65ZsypJWb5+ehLsyEawGapzTtCJIG0kolJhwmKTrWVxvfa7Fn
+	 7DwsDOJ4ft90PhjK4Prj8yp7EpRmU3KzEnkPYnq+Vc49sk9Cr78LM8i3CDiNAjBXP6
+	 1vBp1MPqBa8W3ctkKAZH5LbZHJJw9/voLBDhh5HafH3bdCwflMPwcvAJfl2XnkCNXm
+	 es/wtvf/0DZcQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>,
 	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-Message-ID: <axKvTxQBpof4aS5u@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com>
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Shuah Khan <shuah@kernel.org>,
+	kexec@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/liveupdate: include <termios.h> for TCGETS
+Date: Fri,  4 Dec 2026 07:33:03 -0500
+Message-ID: <20261204123303.3067471-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-3-dmatlack@google.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_041724_584910_FE5549C7 
-X-CRM114-Status: GOOD (  20.73  )
-X-Spam-Score: -2.6 (--)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,62 +70,57 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
-> Embed the bitmap in struct pci_dev rather than allocating it. Every
-> device needs one during enumeration, so allocating it separately saves
-> nothing and only adds a failure path that every caller has to tolerate.
-> The values remain the one allocation, since their number is not known
-> until enumeration is complete.
+The unknown_ioctl_number test passes TCGETS to a session fd. On powerpc
+TCGETS is _IOR('t', 19, struct termios), and nothing that liveupdate.c
+includes declares struct termios, so the test does not build there:
 
-Pardon for being dense, but I don't understand the last sentence
-in that paragraph at all.
+  liveupdate.c:560:37: error: invalid application of 'sizeof' to
+    incomplete type 'struct termios'
 
-> +++ b/include/linux/pci.h
-> @@ -334,6 +334,35 @@ struct pci_vpd {
->  	u8		cap;
->  };
->  
-> +/*
-> + * Reservations are tracked for the largest configuration space a device can
-> + * have, since quirks can still change pci_dev.cfg_size after the device has
-> + * been enumerated.
-> + */
-> +#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
-[...]
-> +	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
-> +};
-> +
->  struct irq_affinity;
->  struct pcie_bwctrl_data;
->  struct pcie_link_state;
-> @@ -521,6 +550,7 @@ struct pci_dev {
->  	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
->  	u32		saved_config_space[16]; /* Config space saved at suspend time */
->  	struct hlist_head saved_cap_space;
-> +	struct pci_saved_caps saved_caps; /* Saved capability registers */
+Include <termios.h>. The test only needs a command that is not a
+liveupdate ioctl, so it does not matter that glibc's struct termios is
+larger than the kernel's on powerpc.
 
-A few thoughts:
+Fixes: 6f8be8fa8e6f ("selftests/liveupdate: Test ENOTTY for unknown ioctl numbers")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on the liveupdate-7.5 branch (6f8be8fa8e6f).
 
-* The first 64 bytes of config space (the Type 0 or Type 1 Configuration
-  Space Header) are already stored in saved_config_space[].
-  Yet saved_caps allocates bits for those dwords.  It would be nice
-  to replace saved_config_space[] with the new store for consistency
-  and to avoid wasting those bits in saved_caps.
+KernelCI hit this in the ppc64le_defconfig selftest builds of my
+all-next tree, with gcc 14 and gcc 15. next-20261203 does not have the
+commit yet.
 
-* Conventional PCI and PCI-X Mode 1 devices only have 256 bytes of
-  config space.  Can we somehow avoid allocating the extra
-  (4096 - 256) / 4 = 960 bits = 120 bytes?  Or do you think that's
-  not worth it?  If you think it's not worth it, maybe document that
-  design decision in the commit message?
+Tested by compiling liveupdate.c for powerpc64le with clang 21, the
+powerpc UAPI headers of this tree and the glibc 2.43 headers: it fails
+with the error above before the patch and compiles with it. On x86_64
+"make -C tools/testing/selftests TARGETS=liveupdate" still builds.
 
-Thanks,
+ tools/testing/selftests/liveupdate/liveupdate.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Lukas
+diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
+index e6ed7a4142ff3..3e5a29b070f55 100644
+--- a/tools/testing/selftests/liveupdate/liveupdate.c
++++ b/tools/testing/selftests/liveupdate/liveupdate.c
+@@ -22,6 +22,7 @@
+ #include <fcntl.h>
+ #include <string.h>
+ #include <sys/ioctl.h>
++#include <termios.h>
+ #include <unistd.h>
+ 
+ #include <libliveupdate.h>
+
+base-commit: 6f8be8fa8e6f98d30949762d4e73cedad280dbdb
+-- 
+2.53.0
+
 
