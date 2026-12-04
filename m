@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F20606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F7F606A32D
 	for <kexec@archiver.kernel.org>; Fri,  4 Dec 2026 09:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xMtZqKQ3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Y9r1qtC6;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELwq6rC3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ni36gDPu;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FFisHIzG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Subject:Cc:To:
@@ -15,80 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MxvzY46Dp6oZgOBexybRNTpHkGW99ddqrOzxLrzk4FQ=; b=xMtZqKQ36Ph/FaUsHp2qHhFzFM
-	9gtmZLPAnrDht0bmHUWVZ0RHcFXqS3+yinO6X+YSMSD41hVzDR3fynkrSl9R00MV58icA+J9KO5ja
-	3MFUch1EYlv7b8QB/dcpv6sRDQk/SBFOFd2QUo6E6W8y0fQ2q7sqx/WN7nX05Xmdi07dBMDz6SJFG
-	YW+RKxBzWMQes9DHsrmd0W1PObMlQRFxl/8Pegscsps3ya65RWXeAV8NAmVC2xF1G9TexjMzFh8he
-	xJgpn6DTFOCxlsrYy+BfWHzBWcZBJcWUfjXwFXAtMovhb3SWmOLZvTCPq+JLLaiJYJi9yZUIq1T5s
-	lUBAqzkA==;
+	bh=cZdta93l1maLP4DxuGg9BMVNxIemmdEboti0oXi2nbI=; b=ni36gDPu4pzbuHk70ZubbGfabx
+	XcZSAIqtq5SA6jN3A6h/TOCNKG1kEgnOJRocn4IzT/3OQAjOa9z2tTY483v912VPiVAYeJJdID3fw
+	TXbHKrjPtgvK/QQtrBOmcsyQu662Or2Gdzlfo61Ppq80OBtU6D6K9uCb/oSp075VvsaioPEPMb5Xc
+	FogyI0HIPjGRlxOw9GwF+JGiCQ5/qGUgzfViobaGHrgDf88WIjHUdkze+IS7nIGO2DjfScC53XzGO
+	PjqntCXpQow1eHZNk1a2M0xIPdvKcNB0uMQzS8yDjQyuzQo2Zckc95APV6cl8X/lq9Y2i/Dbj+Drz
+	Fj0S6xgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPxW-0000000HQa1-2Ett;
+	id 1xZPxW-0000000HQaD-2kGd;
 	Fri, 04 Dec 2026 09:52:06 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPx7-0000000HQVL-04f6
-	for kexec@bombadil.infradead.org;
-	Fri, 04 Dec 2026 09:51:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=MxvzY46Dp6oZgOBexybRNTpHkGW99ddqrOzxLrzk4FQ=; b=Y9r1qtC6uXLPIJYpxKwO7QrsHt
-	ruXxwIFuBuzCI5Qwz1xKktVgtCxZa/VpzoWQsLRoxVMsxFY5cPT8wsOXz69utZpuQDL/MfBIRR+11
-	Rfl3/rV9IYtuSHIaDoN6CujXAkwTC8ZhFb/URJbVaoiaaLJQhGVm29zmxfcTxe1ufWFLycOYFokjT
-	DmippQVSOsrRhejQ1ZqT0iEhWAQU29rJsOBEo0Vck3F67hMMC5DBXnofAL9j2JUcuOl/94psEpIqF
-	bMC0cqUHWyiAxLNyrNvZtnfa2njB1nhVpeG2TMuHPcpDOkDGqSQN18EJqS2cO3A/zRaLOon5HAU/g
-	afE1Eu5w==;
 Received: from mgamail.intel.com ([198.175.65.20])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPx3-0000000EEVE-0lDT
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZPx6-0000000HQVJ-2ixC
 	for kexec@lists.infradead.org;
-	Fri, 04 Dec 2026 09:51:39 +0000
+	Fri, 04 Dec 2026 09:51:44 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796377897; x=1827913897;
+  t=1796377900; x=1827913900;
   h=date:from:to:cc:subject:message-id;
-  bh=MxvzY46Dp6oZgOBexybRNTpHkGW99ddqrOzxLrzk4FQ=;
-  b=ELwq6rC37K/5SP9MV1ePmRc8sjfr7gyirP8jDkGwIPKD7mbFKc4nX/LU
-   KdDMTEmUEKuYVWqfgcchDUT9tpBBP+KBYjUqdIbyexQ/LUkjomMRqyhlF
-   459WX18hy8plC40/IrZxTN4fKF0KGvkBUoEzdPtQtf4JRCU2fY6MkSS00
-   5pCuv3ysBZ5qYC/2tTfkUzZpvotUzgQUwHbw3PLESPPXs0FCu27J0+1cZ
-   /dpV6ArUSXM7O3KoKCS6b2qr5ikM3O2bmpZqTOR0Mg+F11WrMYforcMHY
-   PcI5ERzghydkpWmJBBCoCsoJ3boUISPFmcUZ2COkCCUcx7ZdKAb35hNnT
-   w==;
-X-CSE-ConnectionGUID: kBWvIVPLSn+v5i2rP2xWkg==
-X-CSE-MsgGUID: jrvlLFmAQ4qz7b0+bSOdfA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5401479"
+  bh=cZdta93l1maLP4DxuGg9BMVNxIemmdEboti0oXi2nbI=;
+  b=FFisHIzGOyC2kCHU3cx6Lc28w8r0zwUP4q29Cq5H8c2Sd8Y6JCr2eZiz
+   F9xpTtjMi4pHIclJ/tzcP4u2XG8KzxjZZ+0T0Ei0alI5JqS22CPfkeMDZ
+   IllS/VMvokUv1IeK4MA0AS73uVyzO1cfEb3qJ2fmD6Qnh3hSPFagIHa3R
+   syDLA0Sy1jp3I5doyG92dWpbEp9L018xMTBm9haFpHabjURpqMXENtcDF
+   GjrojP5mImYUscvnn00jnpwoG/OI9VuEd/bRERtub+kAw2188AbLW5h4m
+   x/t9RU5645qjuRSmGHjQRvrJsD/Q0PkfVrYSHSRkKoQJub0vyAz0yzqWO
+   A==;
+X-CSE-ConnectionGUID: Fh6UQdc1SmarMKs0YXrs9w==
+X-CSE-MsgGUID: +kmkXCOgSDG9+vQJYtL3Fw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5401484"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5401479"
+   d="scan'208";a="5401484"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:51:30 -0800
-X-CSE-ConnectionGUID: tlFPLJ4WTBmm1T/KInnQcg==
-X-CSE-MsgGUID: 2BhfTIpQRcO8WDyNBdlxLg==
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:51:31 -0800
+X-CSE-ConnectionGUID: JjLCM7+ESJabPJTE4vTnkQ==
+X-CSE-MsgGUID: Iwrk1036QFeVcUpRp73BIA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14295429"
+   d="scan'208";a="14295433"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by fmviesa002.fm.intel.com with ESMTP; 04 Dec 2026 01:51:29 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZPws-00000001jtF-0JOU;
+	id 1xZPws-00000001jtK-0dPY;
 	Fri, 04 Dec 2026 09:51:26 +0000
-Date: Fri, 04 Dec 2026 17:50:31 +0800
+Date: Fri, 04 Dec 2026 17:51:18 +0800
 From: kernel test robot <lkp@intel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
  Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org
-Subject: [liveupdate:kexec-next] BUILD SUCCESS
- badb20bee3897cfd50a4cec6aed5c9f3bcfc410c
-Message-ID: <20261204175031.2KuroXJ8-lkp@intel.com>
+Subject: [liveupdate:next] BUILD SUCCESS
+ a315dd8e29ae64a8c80f54674fa03c6acb5983ae
+Message-ID: <20261204175118.2zysXqlu-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_095137_890972_77B44870 
-X-CRM114-Status: UNSURE (   4.40  )
+X-CRM114-CacheID: sfid-20261204_015142_990521_887453F1 
+X-CRM114-Status: UNSURE (   3.30  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.7 (--)
+X-Spam-Score: -4.5 (----)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,8 +91,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git kexec-next
-branch HEAD: badb20bee3897cfd50a4cec6aed5c9f3bcfc410c  Merge branch 'kexec-7.5' into kexec-next
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git next
+branch HEAD: a315dd8e29ae64a8c80f54674fa03c6acb5983ae  Merge branch 'luo-internal-api' into next
 
 elapsed time: 1127m
 
