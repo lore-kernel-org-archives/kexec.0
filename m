@@ -2,77 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0983606A333
-	for <kexec@archiver.kernel.org>; Sat,  5 Dec 2026 08:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CC7606A336
+	for <kexec@archiver.kernel.org>; Sat,  5 Dec 2026 09:05:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1i30KnwL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxFVpAcV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLBxfX3R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=agcXenA3WQkAklD3Y3bzBipOip2lPc+pJDXXsMiPiik=; b=1i30KnwL7fmxx+BzQjcPQ1SiqQ
-	Oj4nsl9Vb+JL015LKtsZLdE/PVMiFysdXHAo5O89tyyrpuWXzXmBrYOsOzTs8eG/LidKzumWB6GXd
-	ILbfmVCTA0eKvwJ9zIUQDp/eN17F9vrV+qoYydnPzQMqvi6O0lJNUecxYZZ7etQEKQu4q0URd0PJq
-	wK4cVJJeWCnsK8osEV7gjAjHZhjs9OlpszjJ7P1p9nLnUpH7/uIiEwgQngTcIsEQLf8JpHfomv7Vo
-	IlpjYrm8vjG5sGguYiLrtSX9hEbN9eN6DbrgjXd7kkZko+ufFQJt9Ryop+q9TAeIe/nbAbquxosaA
-	gfcSppMQ==;
+	bh=NfA9EV0lkXmaZM2bac5+VnnHaeE4wxde6RImjy6pmM8=; b=cxFVpAcVGAovxp2l9n6+lNJiDN
+	SOEKgmLrVSjku2+j1ECmeiYZTZKC9mkz8Qs5s7DtokreI/W3CsskrHKbGolmkKHav7fB8rLZzK522
+	ELzoEY9ZarrGqd8gwoHse76OQg+smlL60EQp6GcDUilvoCy2CUS5cObh7c7zNQLSbcb1XS63XJ/qS
+	WW3WzLtn4cBAI725PDSfPIbMx24WCupr6FSB8yborglIToDronn5wNu2e8Clgokc9hUSRVCzohtk9
+	mP9G3YJifmA2AF9WGU2WzEqQOzc54HMZ1Z6hZMF3eeBbHiriDdZlpGtnl/j0Yt6nCLQg7nUie1m1i
+	SJnRCkmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlc2-00000002DYR-0FI5;
-	Sat, 05 Dec 2026 08:59:22 +0000
-Received: from mailout2.hostsharing.net ([2a01:37:3000::53df:4ee9:0])
+	id 1xZli6-00000002Dit-1OIF;
+	Sat, 05 Dec 2026 09:05:38 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlby-00000002DY0-3wjZ
+	id 1xZli5-00000002Din-0eXc
 	for kexec@lists.infradead.org;
-	Sat, 05 Dec 2026 08:59:20 +0000
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 0FEEC10610;
-	Sat, 05 Dec 2026 09:59:17 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id ECD68602D623; Sat,  5 Dec 2026 09:59:16 +0100 (CET)
-Date: Sat, 5 Dec 2026 09:59:16 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
+	Sat, 05 Dec 2026 09:05:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7F30A43A51;
+	Sat,  5 Dec 2026 09:05:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CD31F0092B;
+	Sat,  5 Dec 2026 09:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796461536;
+	bh=NfA9EV0lkXmaZM2bac5+VnnHaeE4wxde6RImjy6pmM8=;
+	h=From:To:Cc:Subject:Date;
+	b=TLBxfX3R9lmGQMerXl7BWq3QwuY4CTsAIh12XxzECmNr8DZxT1nyZLYpi8Wdy09YJ
+	 QvOnAOMUzjW3o/5S3sKrRNVUt134S9Zsaeco4P6vWZuCoov87FD0SbFIPdrjVfvTPr
+	 ZSkPN/UhXbujVVLixFP2HCumCzReIaWHjAkB6XJdf+CWNu8cjCRwFVNIjjweybvQtT
+	 8SEx0WIyESRuWHYr/CDljoyUhk6hcLs1cnWn1VNsvl99ekJCfkPALFvPf//UToufTu
+	 JPvZ7guRXNMGzl95gpfvuZfzheD4TCWondOYQavC9nmbhne+nuWhzWuyF4ApMTKTWp
+	 Fd6klcu6q4UMA==
+From: Mike Rapoport <rppt@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Mike Rapoport <rppt@kernel.org>,
 	Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-Message-ID: <axPSZBcskpnb6LxA@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com>
- <axL-e_DkBm68Osg4@wunner.de>
- <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] liveupdate: fixes for 7.4-rc6
+Date: Sat,  5 Dec 2026 11:05:30 +0200
+Message-ID: <20261205-fixes-2026-12-05-5c13201dc2e0@rppt>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_005919_232472_EDA9F174 
-X-CRM114-Status: GOOD (  14.93  )
-X-Spam-Score: -2.6 (--)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,39 +69,46 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 03:22:45PM -0800, David Matlack wrote:
-> On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
-> > On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
-> >> +/**
-> >> + * pci_write_saved_cap_word - change the saved value of a 16-bit register
-> >> + * @dev: the PCI device
-> >> + * @off: offset of the register in configuration space
-> >> + * @val: value to save
-> >> + */
-> >> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u16 val)
-> >
-> > Another naming issue:  "write" sounds like something is written to
-> > config space.  You're actually updating the saved config store.
-> >
-> > Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
-> 
-> How about get/set?
-> 
-> I'd like to avoid "retrieve" since patch 17 already uses it for Live
-> Update, where it means something else
-> (pci_liveupdate_retrieve_saved_state()).
+Hi Linus,
 
-get/set seems fine.  My thesaurus otherwise only lists "fetch" (for
-"retrieve") and "stash", "cache" (for "store") as viable alternatives.
+The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
 
-Thanks,
+  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
 
-Lukas
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/fixes-2026-12-05
+
+for you to fetch changes up to 5b8a3f8fc1e81bf5ae4c77e8b644a5e6883466a0:
+
+  kho: don't fail kho_init() when debugfs is disabled (2026-11-29 21:33:47 +0200)
+
+----------------------------------------------------------------
+liveupdate: fixes for 7.4-rc6
+
+* A failed kho_init() on a KHO boot frees kho-bootmem memory that is still in
+  use and  panics.
+  Free the kho-bootmem areas in error paths of kho_init() only on a cold boot
+
+* kho_init() treats debugfs initaliation errors as fatal and because of this
+  KHO can't be used with debugfs disabled.
+  Don't fail kho_init() when it can't create debugfs entries.
+
+----------------------------------------------------------------
+Chris Down (2):
+      kho: don't release incoming bootmem areas when kho_init() fails
+      kho: don't fail kho_init() when debugfs is disabled
+
+ kernel/liveupdate/kexec_handover.c          | 19 ++++++++-----------
+ kernel/liveupdate/kexec_handover_debugfs.c  | 19 +++++++++++--------
+ kernel/liveupdate/kexec_handover_internal.h |  8 ++++----
+ 3 files changed, 23 insertions(+), 23 deletions(-)
 
