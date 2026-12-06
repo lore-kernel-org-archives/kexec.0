@@ -2,75 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2F9606A31F
-	for <kexec@archiver.kernel.org>; Sat,  5 Dec 2026 21:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDCA606A31F
+	for <kexec@archiver.kernel.org>; Sun,  6 Dec 2026 02:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o5CD6SEs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JvB5vtm8;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=wVSAAZAK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qDo+XyOX7XeNlBnkIuGp67YTov2fCVcIaVArAHDHB38=; b=o5CD6SEsATCFwzufmkGMSnr//O
-	nmwuK+MsxcWcRg7UUUh29yfq1sHN20EpGRrfRvZFvBarJXZ1iSULiqd2/GU/8ZwiDBGzZWBR3SUId
-	LTFm1kEJzpxVe34OyMnG0cqm/rxGTQB2sGeeg2jz4GcGwDi19ntlzljwWObscXwBIlwRDXxzMJlaN
-	dRY/lfsxiTmVND5asrRaoZS04YdgFu6mP0AXG3Vpm03g2vtIZOUmBUveHDdWVSsAMrBoAxcp7V/Ss
-	Q8+E3NrtO+SZuO6qCcrPJJIKKBn3H0YfcfjImJNTEN6hVuyODRBInfMsOjbgsaJ20+MTndwefNA49
-	CXGa0ePg==;
+	bh=+CsMCAJoXu6hvRRx83n23/G/ITqANFS+hz/YgNGOiMQ=; b=JvB5vtm8AhQG49kxSEfGVwsMcU
+	KaJYS0s1SdTwouNZRpuy+bRDO0TBOZEGBYicidiL1tncuFuswcHJL+x0yRNuEKvZkTRTVD+GNEZF6
+	yu8tBlSvExP9PuShcDAXba/ZKOBZal7APsaPGDQDDBOCy30A/yH5rOBViCHvXgiv/ia+4Z7xPf2lh
+	c/UIrATWSYla1UegOllWqP4akj5krFLYnnqkVHEF7QJQ+FKY4TRrLfNnkXNgeiGYB2DcsDV6ecZ11
+	iOexGfD8Gunydmj4mTxMoYRuA2sfrFzTivmYc2Hku2nc6GdFm5S2NorBCjm7dChnw5Ra5qm2GanXk
+	X105Fz/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZxDu-00000002tSo-1IRK;
-	Sat, 05 Dec 2026 21:23:14 +0000
-Received: from mailout1.hostsharing.net ([83.223.95.204])
+	id 1xa2L0-000000039Jh-1N0N;
+	Sun, 06 Dec 2026 02:50:54 +0000
+Received: from mail-yx2-x06.google.com ([2607:f8b0:4864:41::6])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZxDq-00000002tSA-0imQ
+	id 1xa2Ku-000000039JA-1wBu
 	for kexec@lists.infradead.org;
-	Sat, 05 Dec 2026 21:23:12 +0000
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id 1ACD434E;
-	Sat, 05 Dec 2026 22:22:59 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id EB8DC606FACF; Sat,  5 Dec 2026 22:22:58 +0100 (CET)
-Date: Sat, 5 Dec 2026 22:22:58 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 04/17] PCI: Save PCIe state in the saved capability
- store
-Message-ID: <axSAst7RrbhjpzKg@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-5-dmatlack@google.com>
+	Sun, 06 Dec 2026 02:50:49 +0000
+Received: by mail-yx2-x06.google.com with SMTP id 00721157ae682-8b4c97d6130so6215967b3.1
+        for <kexec@lists.infradead.org>; Sat, 05 Dec 2026 18:50:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796525447; x=1797130247; darn=lists.infradead.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+CsMCAJoXu6hvRRx83n23/G/ITqANFS+hz/YgNGOiMQ=;
+        b=wVSAAZAKThRK/2z2Lx163QoorczgNRSlSFB4QIwRTFJaPtLwpjzn+f83/5Zl0ESI2e
+         YMsLaP86JZu4t7yiosD9MYBf76xVEIPPr6EYFDxX/oID7Ek4R8PfE1NAnrmmuWuc41uo
+         m8ThknXllYFWBUdACA8yRz/UJRXbZxW+TBKoM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796525447; x=1797130247;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+CsMCAJoXu6hvRRx83n23/G/ITqANFS+hz/YgNGOiMQ=;
+        b=KxGlPUxqmPSzv6xL3U8LP0+VDx2noLSnDPQeZZph79iKnvYukIPVZ4nPxm9l9UsWZf
+         UW79LrA10zxP7wiuNt+ErJpXcOIQtOl0cI0dDY/saMwQrY3iA8EmPpKyblDtoBR0IiBV
+         p4+z8xJW8IJJixjHyjyZ2EGB1bzkJLWGUlGgPSO0fFK3pz1ov9LunBK6UUJqBPzDd0Xa
+         Rg+O3WEl4j/tLwd2eOSiCPJWPN56pE4tzdM15QM6YT3nqSgsb/SIRDe97crtJl0YKOsa
+         C9843yY5woutEisV5k3TiXBvj9TyCm0YGQPZiZyHhZJWQWULTkilKg36px0xuJ+pHAb3
+         YGGw==
+X-Forwarded-Encrypted: i=1; AL+hErGhVjQJYlg3hPRaHbWG/eh6MwpsUZbshMgRu9+aQskikGzS6+vVLeMqC9bwW0QO4E8GREGp9Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHCN7HCOrbjbwX6qBenl7+0BQprmh+wRdpdaZjixGMDTgKnAQ3v
+	QaEamhB4yNOC+6oQ4yMI9ESJYG23ijWznp14RXFNFsZ3nkOapJBzsXIyV6tdQtrYBP8=
+X-Gm-Gg: AZFdTZcDyQGL19jqF+KOgOcsIlaFR523qocc9PqnxnqOwvtZCPeYX3URfe/IsBnbib0
+	yq9ost7Ol+z2fklIcjXlpnVXaQ6CyNniJdRyy6jew6tbJnyGfFJVYy83KunIQAN2F5+jTeWYOrB
+	KvcP83PeDFpCapd5bkHYfx3Yfb3B1YRNMlJnlcVdoVjFUyJM06erbCkxJXEY0cOYVCrGhhgTQOv
+	Yi1negpKNy2llpgtyk47loySRw05xE3zTtsLMwLiUBKObYQPs5cO5PFMUN0BhDgHWwV0anQES/P
+	y+OqL1IydjdaMjDv93QLGc6TKSlyaKiRtnFHs19BT3a9ucYXySB9CkQ6RZa9hBJQhSI0m9ey+Bz
+	e7bRP8zaLOdqfOjOltck77DUl9F+EFwFSLo1RikS4foKobtt824cmO9onjU0P9pcXznWic+e9bc
+	aactFN/40ndiY6N00CqAEzQ6qo73/G4iEL1WLMMIWvAfg1j1bVsbO55VeEI4xUilC5fbk18bAdg
+	1EPiWYs9IVeoptPVs3sUJtNUgg6anPYU8a6Rf8iSQoOIt7LQ467NpTf/W6VDpSOHPOfz0wO/p/m
+	POH55SbW8eqvfjvKcjC/7h71TxHF2gJ758LEMPUa387atsD8ls7pPnqLRo3x+emYaB5vrXI3DjG
+	3E24tCNMJFVGWYwf6MktQTvtP7eWuZ7rEEcOzYXRAnGsgLLeWhPKWkYwszsHMoexTdHi2h3bon2
+	UmRUELVm/uzhS16HSg8As4BCQpXy/+XItrXmF1zviv9aBNuqRoel+1TX+M1PQCTw0Cf9r3XITFH
+	U9Ig+KCBWgJjgjQfYB8bULbZy4HOUe6quCD/pjSTxBu
+X-Received: by 2002:a05:690c:3501:b0:8b4:ce75:d141 with SMTP id 00721157ae682-8b660da140fmr24118987b3.57.1796525446770;
+        Sat, 05 Dec 2026 18:50:46 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm28177227b3.0.2026.12.05.18.50.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:50:45 -0800 (PST)
+Date: Sat, 05 Dec 2026 18:50:43 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Zhu Yanjun <yanjun.zhu@linux.dev>
+Cc: Samiullah Khawaja <skhawaja@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>, Tarun Sahu <tarunsahu@google.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
+	Alexander Graf <graf@amazon.com>, "Andersen, Tycho" <Tycho.Andersen@amd.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>, David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>, "Heyne, Maximillian" <mheyne@amazon.de>,
+	James Gowans <jgowans@amazon.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>, Sagi Shahar <sagis@google.com>,
+	Vipin Sharma <vipinsh@google.com>, Vishal Annapurve <vannapurve@google.com>,
+	"Woodhouse, David" <dwmw@amazon.co.uk>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: KHO bootmem without pre-reservation
+In-Reply-To: <8015da3a-3f7e-4945-a26b-240df4a960e4@linux.dev>
+References: <20261124205808.4097419-1-pasha.tatashin@soleen.com>
+	<axB_E-nx98Y57s8q@chrisdown.name>
+	<8015da3a-3f7e-4945-a26b-240df4a960e4@linux.dev>
+Message-ID: <axTNg2I4HQ0QUmOm@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-5-dmatlack@google.com>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_132310_423745_99C0ACD4 
-X-CRM114-Status: GOOD (  21.67  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261205_185048_522116_AFBD5FD5 
+X-CRM114-Status: UNSURE (   9.64  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,118 +120,58 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 12:42:05AM +0000, David Matlack wrote:
-> +static void pci_reserve_pcie_state(struct pci_dev *dev)
-> +{
-> +	unsigned int i;
-> +	int rc;
-> +
-> +	if (!pci_is_pcie(dev))
-> +		return;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
-> +		unsigned int off = dev->pcie_cap + pcie_saved_regs[i];
-> +
-> +		rc = pci_reserve_saved_cap(dev, off, sizeof(u16));
-> +		if (rc) {
-> +			pci_err(dev, "unable to reserve PCI Express save state (%pe)\n",
-> +				ERR_PTR(rc));
-> +			return;
-> +		}
-> +	}
->  }
+Hi Yanjun,
 
-The code comment in pci_reserve_saved_cap() says that in the
-"off + len > PCI_CFG_SPACE_EXP_SIZE" case, the function fails
-"silently", but here it fails with an error message?
+Zhu Yanjun writes:
+>Is the main concern that a large KHO bootmem reservation reduces the
+>amount of memory available for unmovable allocations, potentially
+>causing allocation failures or memory pressure during normal host operation?
+>
+>Or are there other concerns, such as memory fragmentation, NUMA
+>constraints, or the overall memory footprint?
 
-The other two error cases in pci_reserve_saved_cap() are both
-caused by programming errors which result in a WARN splat.
-An additional error message probably doesn't add much value.
+It's the former. And the hosts are relatively uninteresting, they have one
+NUMA node and no real fragmentation to speak of.
 
-So maybe get rid of the error message?
+In July we rolled out a 7.1-based kernel with KHO on by default. On 64GiB
+hosts booted with hugetlb_cma=6G, reserved memory went from about 1.4GiB to
+about 30.7GiB, so close to half of the host could only take movable
+allocations. Page allocation failure warnings went up several times over,
+so as you can imagine we turned it off again quite swiftly.
 
-> @@ -1873,14 +1891,13 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
->  	 */
->  	pci_bridge_reconfigure_ltr(dev);
->  
-> -	cap = (u16 *)&save_state->cap.data[0];
-> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
-> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
-> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
-> -	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
-> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
-> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
-> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
-> +	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
-> +		u16 reg = pcie_saved_regs[i];
-> +		u16 val;
-> +
-> +		if (pci_read_saved_cap_word(dev, dev->pcie_cap + reg, &val))
-> +			pcie_capability_write_word(dev, reg, val);
-> +	}
->  }
+I looked at a few and found a mix of symptoms. Some have memory stranded in
+CMA. Some others are plain exhaustion on hosts deep in swap, which doesn't
+prove that KHO alone caused it, but it's significantly elevated on
+KHO-enabled hosts. So I can't yet say how much was memory stuck free in CMA
+and how much was lost capacity, but it's certainly KHO-adjacent.
 
-The API would be more fun to use if the return value wouldn't have
-to be checked, e.g. if the following was possible:
+>I'm trying to understand whether the issue is primarily the amount of
+>physically reserved memory, or rather the restrictions on how that
+>memory can be used by the running kernel.
 
-	pcie_capability_write_word(dev, reg,
-				   pci_read_saved_cap_word(dev,
-							   dev->pcie_cap + reg);
+Both really, since the restriction hurts in proportion to the size.
+__rmqueue() only prefers CMA for movable allocations when more than half of
+the zone's free memory is CMA, and nothing moves them into CMA later, so
+unmovable allocations can fail with CMA still free. That's what Tarun's RFC
+[0] is about.
 
-Or alternatively:
-
-	val = pci_read_saved_cap_word(dev, dev->pcie_cap + reg);
-	pcie_capability_write_word(dev, reg, val);
-
-Naively, one would assume that the purpose of the if-condition is to
-check whether the word has actually been saved before.  But that's
-not what the if-condition does.  It once again checks for programming
-errors or a nonsensical location of the PCIe Capability.  Perhaps
-it's okay to just return 0 in that case and emit a WARN splat
-(or fail silently for the nonsensical location).
-
-> +++ b/drivers/pci/quirks.c
-> @@ -5561,27 +5556,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
->  		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
->  		if ((ret != PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
->  			pdev->cfg_size = PCI_CFG_SPACE_SIZE;
-> -
-> -		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
-> -			return;
-> -
-> -		/* Save PCIe cap */
-> -		state = kzalloc(sizeof(*state) + size, GFP_KERNEL);
-> -		if (!state)
-> -			return;
-> -
-> -		state->cap.cap_nr = PCI_CAP_ID_EXP;
-> -		state->cap.cap_extended = 0;
-> -		state->cap.size = size;
-> -		cap = (u16 *)&state->cap.data[0];
-> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
-> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
-> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
-> -		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
-> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
-> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
-> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
-> -		hlist_add_head(&state->next, &pdev->saved_cap_space);
->  	}
->  }
-
-Took me a while to understand why these lines are no longer needed
-(the explanation is buried in the commit message) but this is a neat
-simplification.  Same for the ASPM changes.
+As for the size, we previously counted reservations more than once, which
+Mike's fixes (thanks!) address. CMA areas are counted too, though, so even
+with Mike's fixes hugetlb_cma=1G ends up taking bootmem from 516MiB to
+2564MiB on an 8GiB host. I'll post an RFC soon to leave hugetlb_cma out of
+the sizing. In my tests that semes to significantly improve things.
 
 Thanks,
 
-Lukas
+Chris
+
+[0]: https://lore.kernel.org/r/9huzfqwent4i.fsf@tarunix.c.googlers.com
 
