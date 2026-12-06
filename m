@@ -2,81 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B06606A31F
-	for <kexec@archiver.kernel.org>; Sun,  6 Dec 2026 04:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AC1606A31F
+	for <kexec@archiver.kernel.org>; Sun,  6 Dec 2026 04:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=evxrP3pl;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oORqiCcC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FNAFek9o;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=IzrrNXvN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:Cc
-	:To:Subject:From:Message-ID:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:To:Subject:From:References:In-Reply-To:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kf9dCXMxddXTU7yDL7LKSKkP0rTMaUQG/G2iCXZhJ2M=; b=evxrP3pl+jEE9Y7pf4+WDQ9tBO
-	U2uUDI+HEQTX3KBe5tRQF1zhNxOfs+DLx/FMGwqo819nrtoPOob8TShM79/1ZQFBiFd5GgRg7hNUP
-	TBRkv7m+II7U2sduEI6FHHYCHQmw0pk/MPWnk/bnZf8KZfbDmbRwCckUB1sfs1I7Pd028DhG1sHhw
-	TjnVolyqEki3cEOheH10hVyxQ41O2sgmAyyH/sZP152x2cVzdheZzGfR2oazGJ6AJpbot6PSe1HGn
-	wryGVe3uTqAX/Mar6E/TL/fP7HTt6ydPw6rkloeDzCZh5duQi0vhweTYPodH0bca7V0hm2EocsC2d
-	hcpRmdMA==;
+	bh=Tya6/fbkSuxbhF52/6hrWjFfblZiAekOwZOk/NLc4hQ=; b=FNAFek9o/ur2loXlJ4twIAc74d
+	NPVHq5Yj2m54JJ9kaW21ElKkv9ASg97j4UsfIv5/EVk3AXIkeW4PDl4A5SJnM6iV8TmkJV0LqJrCW
+	8SAAX/lK7r86UlF1Rx5KxWdW6ybCvHKEqivyzWWtCMoPLgIaDoYKVwpyK5iTFPZAhFBJdQV5LIXve
+	v2XMQuAT/44bVTERR24z30wmIEzdW4HqKFWE+4wNZyqUL727L00d9N4EmvEOLTSakDmKvxVdudZai
+	v4LAd/SmJuuwT/xNfex2DTnPsBzK8sQoFwoizPoYKo2D5HIjGo3q90nv7LlKH+Wok6Oq5QVm3Fuxp
+	YWgPaBnA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa3eb-00000003D99-0wM5;
-	Sun, 06 Dec 2026 04:15:13 +0000
-Received: from mail-yx2-x06.google.com ([2607:f8b0:4864:41::6])
+	id 1xa3ee-00000003DAO-1O8H;
+	Sun, 06 Dec 2026 04:15:16 +0000
+Received: from mail-yw1-x1134.google.com ([2607:f8b0:4864:20::1134])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa3eY-00000003D8i-3rUx
+	id 1xa3eb-00000003D98-2Pr0
 	for kexec@lists.infradead.org;
-	Sun, 06 Dec 2026 04:15:12 +0000
-Received: by mail-yx2-x06.google.com with SMTP id 00721157ae682-8b4cc095c0bso5854047b3.1
-        for <kexec@lists.infradead.org>; Sat, 05 Dec 2026 20:15:10 -0800 (PST)
+	Sun, 06 Dec 2026 04:15:14 +0000
+Received: by mail-yw1-x1134.google.com with SMTP id 00721157ae682-8b4e2ec4b42so11607077b3.0
+        for <kexec@lists.infradead.org>; Sat, 05 Dec 2026 20:15:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796530509; x=1797135309; darn=lists.infradead.org;
+        d=chrisdown.name; s=google; t=1796530512; x=1797135312; darn=lists.infradead.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kf9dCXMxddXTU7yDL7LKSKkP0rTMaUQG/G2iCXZhJ2M=;
-        b=oORqiCcCAPrj+ItIAJr0x31QkZqtQ6kOEgTHKnBb5Y1CRWwDUyfWy+kp7VeqjgvbUk
-         tvPkaqlf7yB8DwFvylPhgyaKauJqUfKxibtpD1M20dF9IvdpEgApcnO2Ms6XzL5SbJng
-         1GwxfCx64jO8ufHY76Walj8rgi0q1yox6MelE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796530509; x=1797135309;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=kf9dCXMxddXTU7yDL7LKSKkP0rTMaUQG/G2iCXZhJ2M=;
-        b=1iYs6UxgU4ng8YPQrZsa/9BnbRz52aWEzCYpTpivQNg33XlU0NNTJqx4tPbMgvECFd
-         FwCuOaoPgLB8Fybl9ZiX/vh1DxONSKzRhPwdZiwifLm+YDGs+KYK3viEpU0gVgJrsgM7
-         VrkAEoMk3/Pw1qVgE6sn32liOXqNRInx0yB7ERZF1bt6yAMDiI18oKKP8NhRe8LRIBpM
-         dCP/v6C08fRTcLYUYz12ivqhPMg1RtQTOW9ZkKuKbYQtX6abx7Dtfo3qZvIyzEnRAi9Y
-         bUe5HJCZutlF5aAcMKK7YzYtwIcMLwojoc9n7E3b5ZeL/XD13XPdGmXF4e2jLHPqPuSL
-         hBDw==
-X-Forwarded-Encrypted: i=1; AL+hErGdFL1G+WxCvMVO1OhyeID+CLEeLdMK0JOeXzwbbRTINPrbpmLuuVM4uNVUhR93hMruvtBDTg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHwIQxv5wiCKGvfE1CnJuWI67Mf7CmmnTeCFmqkq48rCylB+CU3
-	obKZLmpcq95uaqd1qH6CVhFl8Wj1UBKTHPqAJdH6auNmkBvX+Ukm1HEEfj3VfDxueKA=
-X-Gm-Gg: AZFdTZdNnLe2Ctcy2o20AKY7Gvyt8kJ+V5ySJozV7hPySMlLyTZnDl3XodHfDvgcJLr
-	uGp55Bfe9sSq+HIxak0GVE72rj9gLutV+nz1Ml33t0iGFIwGWnVW9t+io/VZHN9UtNNFSpPBCWP
-	pxvhXYhL/CFoq3sNll7pmMWwXaCGasq5EMu+IhWZXUrDLi2VdRYdAJuZ7e63QKE5g+sTPv6fJMU
-	9OVBfVjsUcWZTdr8g6AJ4pKcDVyS190xLRxI1fT3aO6nb4V7bplvsQpxaEgq3pExW1cwrcEuGvu
-	fvc/rTtuAa9BjzO8iCnYo/kM4nHds9reqWl88v0TowaKnVCxCyxBKsLZMPSHLF6QtaQ8TK6/ZY6
-	0k+nIEth/SZ4/IpEj/uH4+2hU4jBw/btgFto9VSbu4eDDHplqRzbV+9l/meFkgUhPcBoVe3fns9
-	r+P6BJmOHUzuRxaTShTMlex/tt+Y0sKUT5ICEnNskP0uApN15n1cCy7ZO/NlB/zLEfzs2/2BJl4
-	tfoCwSe71EAh4Sp2CKaPpRHmdZuLzDJ0TKr/n5Xr9iTaHSDz/2q9m48vn6VLiV+h6SN2EC93zbM
-	6XGasEgOJSmRipAqSAoZMUA2QbAyoZYFMgA6S6LoEhz9A9KnPjI1Y2OhkJC7J0py6Qo9KtHJxyI
-	1g9Phujvr6f/QCUNrzEccO7ZL+YexK7/WTP/1r7cmPQfwVD7g4RIbza5aQMAE0p8fDDIllhfyGn
-	K0AjLi0Xmznzzxk0vCpMd7yPKFkWOvm4b3dRltRFDWTxaMeT7XBHjrG349f3CExjYJxeRsTAVU3
-	ox9pOJ+8mCMcLyEk5ENS9w=
-X-Received: by 2002:a05:690c:3343:b0:8b4:d882:4a14 with SMTP id 00721157ae682-8b659db2b13mr26859787b3.5.1796530509318;
-        Sat, 05 Dec 2026 20:15:09 -0800 (PST)
+        bh=Tya6/fbkSuxbhF52/6hrWjFfblZiAekOwZOk/NLc4hQ=;
+        b=IzrrNXvNBM5SsLjMPdhe2ZrTA2vPsdjVoyz5h+eWT6kH677MpNbahGkxCimqKqt9HQ
+         z5Z6sRcvBpMP/aKQARSDtssatcvPM41F8Obi4xXvDimoI+LYy3Z0/3Bt4mncWxrXheo4
+         CQfDZsOlzB8mcme0l0q+fJzYaQ8Sz/EGohgcU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796530512; x=1797135312;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tya6/fbkSuxbhF52/6hrWjFfblZiAekOwZOk/NLc4hQ=;
+        b=M9cCHmbBEfp41SrTqq0ZTkVmSrvAi61ANhw9VLov82Bbm1qO9G/6aHeT+7S3C/5qJz
+         W4u6NwTsHlMkf+y5OLJRFbQmEoKQA/9ivxajOONw6aceSzPjb15DD/QdQ77Mtg4r/b3k
+         +Efjj0097yWK2EWqZgtHlY5IVEs7Acm8z4dj70c7N8xXpfYhqCbU3wNsMvR6UZjIa1Os
+         uxIMlo0EocDiK5im/eRwJsgI6p0YkzQk3zMHjod0q+P0DcxzbEHkTq0LNXmnMDZJdohW
+         dasi0Q+ZdDy3zeaskWC8a0Y3BCG/sevGBgWKniGt7MOukzRw1NkkulHXIq+ifYIvSbOA
+         meFg==
+X-Forwarded-Encrypted: i=1; AL+hErH0hq7zKjBbmdlxfyPMZKVzsYMTodLCJTBX+ZE7E7a6VA+cV/84L5R7vLFrpqhiKhIdmUF4tQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFKsblxxPwo7DY1Smf0KGlUcs//jnhDXFoyu9ZWjJWctglpL+y5
+	u2uw6lectaO7P7nbmfPh5flnIfseIypo5aBay1nsjglYzTStU2xLKbF6BNZTbSZ9+p0=
+X-Gm-Gg: AZFdTZeenylHqHiEC3lgaAcJrsVApDi4Ua+xcfWuZz+i8l0SyBy8hT4AwNFJiUyR/QZ
+	TNMI77dYvLj/YyFSG2E8XRuAmkAcS180diCev+eWd2A4+tWJsBAOct2er7d5oe2WvhMzrNh6vYA
+	30xnSW9p+FmX9et0tLVmX34gi5hArYYyf5hBApLU8QYxaYww3HjmAHzXdmu81HMETz2UGPN3+uN
+	T+5TMnKvdsSDCFDqkhIVm9H44tGjl5Gd+6S62sVuErpCyBZ0/EAcT2sAEj5QqY6Vk7zP6RnHllZ
+	i3Yuw3SQsbkz1avG3h0RQ8c3WKaSaioGDRAcw8XTjEkvfMPZqNR7q9X6+RxSErlGNuFzEZIthjx
+	Mn3FzWjV+eCwCGGlFXHLzMef7Lv8w6xWxgFzdoZ5MYbqAFsxMtLGahXk5jLBzssq3B6dK3GLobH
+	4nf6kAZkizzKGbo8mKk0YHr255Zgmhko3tWEProFZOLNtEIaQdpptJoFPquuIIT66cT1nqM3t/P
+	ckdIvzQVnyZnegTVqCSPjBnZcA2b8HT4GNJShAN28Ej+MBHZU+IYMgFeSZAPswNJv+trcuU8D9b
+	6IfJskHJJyc9LCwH2rZB0wYtbexF48Jn5UWdZjwliwneBKcIJtmHBAe1hq6Wy6oiVHNekKCnrB+
+	f/MMC6rd+RZnEjs+4TNSJHW2+FZ3WHrfbsLFJKYuL19FT7XR9xEdE0W0lYM2vLRIRSlnp3Ue2Sl
+	S7nfevkImRGxL0JplSl+yi/TvZWF97nfZVJDtVdyIIltCk4I88DYq2+9oq5Ujm/KXcUUt4Ouh2S
+	l6liQdJ3yr4pvD6yREX8RA=
+X-Received: by 2002:a05:690c:650e:b0:8b4:d6ad:563e with SMTP id 00721157ae682-8b660d963dfmr32123287b3.52.1796530512276;
+        Sat, 05 Dec 2026 20:15:12 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050d7sm28739717b3.5.2026.12.05.20.15.07
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b66086858dsm29075097b3.7.2026.12.05.20.15.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:15:07 -0800 (PST)
-Date: Sat, 05 Dec 2026 20:15:05 -0800
-Message-ID: <cover.1796530230.git.chris@chrisdown.name>
+        Sat, 05 Dec 2026 20:15:10 -0800 (PST)
+Date: Sat, 05 Dec 2026 20:15:08 -0800
+Message-ID: <7245c6002eb6c29d2792ac55def190b475f439f5.1796530230.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796530230.git.chris@chrisdown.name>
+References: <cover.1796530230.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 0/3] kho: handle failures to reserve preserved memory
+Subject: [PATCH v3 1/3] kho: don't use is_kho_boot() to check for inherited
+ bootmem
 To: rppt@kernel.org,
     tatashin@kernel.org,
     pratyush@kernel.org
@@ -93,8 +97,8 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_201510_993315_6117A6BE 
-X-CRM114-Status: GOOD (  15.77  )
+X-CRM114-CacheID: sfid-20261205_201513_647670_335F5319 
+X-CRM114-Status: GOOD (  15.52  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,73 +110,61 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a kernel boots with a handover, kho_preserved_memory_reserve()
-reserves each range of preserved memory in memblock, but it ignores
-failures. If one happens, memory that a KHO user still expects to
-restore can be released to the page allocator. This needs memblock to
-fail to grow its reserved array, so it's unlikely. But if it does
-happen, the result is bad enough to be worth handling.
+On a KHO boot, kho_init() adds the inherited bootmem areas to the CMA
+counters, as nothing else counts them. If kho_init() fails, its error
+path frees the bootmem areas that kho_reserve_bootmem() reserved, but
+leaves inherited ones alone, as the kernel is running out of them.
 
-Patch 3 makes the walk stop on such a failure, so that
-kho_mem_retrieve() drops the handover and the boot carries on without
-it. For that to be safe, reserve_mem_kho_revive() now reserves its own
-region, and patches 1 and 2 make KHO keep treating the bootmem areas as
-inherited after a failed handover.
+Both check is_kho_boot() to tell the two cases apart. That doesn't
+work if the handover fails. is_kho_boot() is then false, but the
+bootmem areas are still the inherited ones. kho_init() would leave
+them out of the CMA counters, and its error path would free them with
+free_reserved_area() while they are in use.
 
-From a quick check I did with one of the reservations forced to fail,
-the kernel logs the failure and boots without the handover. The
-reserve_mem region stays reserved, and a later KHO kexec out of that
-kernel works.
+Nothing makes that happen at the moment, but the patch after next
+does. Test kho_in.bootmem_phys in both places instead. For now the two
+tests always give the same answer, so this doesn't change behaviour on
+its own.
 
-This is based on the next branch of the liveupdate tree, as it needs
-the CMA accounting from liveupdate-7.5 as well as 0e88c65680e2 ("kho:
-don't release incoming bootmem areas when kho_init() fails") from
-mainline, and only next has both.
+That later patch is only safe with this one applied, so this has the
+same Fixes: tag to make sure that a backport doesn't go out without it.
 
-v3:
+Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ kernel/liveupdate/kho_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- Check kho_in.bootmem_phys for the CMA accounting and in kho_init()'s
-  error path as well, in a new patch 1
-- Keep kho_in.bootmem_phys and kho_bootmem set when
-  kho_memory_init_early() fails, and don't reserve new bootmem areas in
-  that case (Pratyush)
-- Retitle what was patch 1 and is now patch 2, as it's no longer only
-  about kho_init()
-- Reword the comments in kho_init() and reserve_mem_kho_revive()
-  (Pratyush)
-- Say in patch 3 what it takes for the reservation to fail (Mike)
-- Show in patch 3 that the kernel still boots after a failed
-  reservation, with a way to trigger one
-
-v2:
-
-- Drop the handover and carry on instead of panicking, with
-  reserve_mem_kho_revive() reserving its own region (Mike)
-- Stop kho_init() from releasing inherited bootmem areas after a failed
-  retrieval, as a separate patch (Mike)
-
-v2: https://lore.kernel.org/r/cover.1796126791.git.chris@chrisdown.name
-v1: https://lore.kernel.org/r/avQUquBK6cO6tUUI@chrisdown.name
-
-Chris Down (3):
-  kho: don't use is_kho_boot() to check for inherited bootmem
-  kho: leave inherited bootmem alone if the handover fails
-  kho: drop the handover if preserved memory can't be reserved
-
- kernel/liveupdate/kho_core.c | 61 ++++++++++++++++++++++--------------
- mm/memblock.c                | 11 +++++++
- 2 files changed, 49 insertions(+), 23 deletions(-)
-
-
-base-commit: 13278f869c76f01ab1a6f6c694f718d9f487bd68
+diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+index 15fb892a4412..342099d4dea2 100644
+--- a/kernel/liveupdate/kho_core.c
++++ b/kernel/liveupdate/kho_core.c
+@@ -1901,7 +1901,7 @@ static __init int kho_init(void)
+ 	const void *fdt = kho_get_fdt();
+ 	int err = 0;
+ 
+-	if (is_kho_boot())
++	if (kho_in.bootmem_phys)
+ 		kho_account_incoming_bootmem();
+ 
+ 	if (!kho_enable)
+@@ -1965,7 +1965,7 @@ err_free_kho_radix_tree:
+ 	kho_radix_destroy_tree(tree);
+ err_free_bootmem:
+ 	kho_out.fdt = NULL;
+-	if (!is_kho_boot()) {
++	if (!kho_in.bootmem_phys) {
+ 		for (int i = 0; i < kho_bootmem_cnt; i++) {
+ 			void *start = __va(kho_bootmem[i].addr);
+ 			void *end = start + kho_bootmem[i].size;
 -- 
 2.56.1
 
