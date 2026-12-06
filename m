@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACFD606A33A
-	for <kexec@archiver.kernel.org>; Sun,  6 Dec 2026 04:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FDC606A333
+	for <kexec@archiver.kernel.org>; Sun,  6 Dec 2026 04:15:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xmalHB1P;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oGLcfCkt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uqy9vbWB;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Esn6xaGh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:Cc
@@ -14,74 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iSzoi/8dp/5txZk2YhVZhlHRTXURk6FMkh6ukirRPnA=; b=xmalHB1PjLP2A6nByEykpjoYrm
-	T9AfN9jy1LkNPXh4Y4uILWpcg8abtppgycq5ipgwTvAZBwElSQu6/gLp9q0FMT+AO/jzkvx4HUsIV
-	teBEPu2gmfFlR5204XB+VMvdr3zO7XKeZ+EFyMGgxU2b39LDjTzfZ8lXpN87j9zvxj120AFVAHsO8
-	093+5vOHeqvcXNshvv6k0JsUenosfXt5+XKjOlndyII3wvK9qadX+oTDRwroY/6W0ymw0AKB3jysN
-	acJ98kERQc8rZivkkZFLRLeykJ3umRMJy1j7u0JF3mTZsYQIUZ91VPzF9BgYaDqd73NFUZSKuaa/F
-	ocL83QHg==;
+	bh=oLZywBlN/4GMPqYIMkJRA3dlzzAvNiuLA9UMLYpIH2g=; b=uqy9vbWB+ren72lPCFAcEvO4d6
+	7PtCTSawzVf312LlwfJf1QD7cE1B96fWvpM5GCNVq3gnUS0VQWCMcgolW0aNRjO6Yo4tg//6wobsZ
+	8dcfOhYFcuywrPDui/w7hfeaywgvNf4gYUwF4MNRauXKx+VrVA1kqR4r1tI6/RRwDZMkBT2xvCtSN
+	3VJs4Tj+RUmpQ0LYcDrI5eCIJKzEOwllp4aj7dtYlafHQ6x/N5sS3W+UeGgAuHDPTRdCgGyzPq3ZJ
+	/SSjq63bwj84dSzevxKGubjYr8XgTpws3HoWJMBqF9x9sece2Afnwjcz/72LKdh9fXwKrGWcp7cNi
+	2w0HiWYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa3eg-00000003DBf-1jhW;
-	Sun, 06 Dec 2026 04:15:18 +0000
-Received: from mail-yw1-x112c.google.com ([2607:f8b0:4864:20::112c])
+	id 1xa3en-00000003DFD-2EG1;
+	Sun, 06 Dec 2026 04:15:25 +0000
+Received: from mail-yx1-xb129.google.com ([2607:f8b0:4864:20::b129])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa3ed-00000003D9e-3FHB
+	id 1xa3eg-00000003DBO-42pF
 	for kexec@lists.infradead.org;
-	Sun, 06 Dec 2026 04:15:17 +0000
-Received: by mail-yw1-x112c.google.com with SMTP id 00721157ae682-8b4d26094beso17774397b3.1
-        for <kexec@lists.infradead.org>; Sat, 05 Dec 2026 20:15:15 -0800 (PST)
+	Sun, 06 Dec 2026 04:15:20 +0000
+Received: by mail-yx1-xb129.google.com with SMTP id 956f58d0204a3-67c246c0c60so2539041d50.0
+        for <kexec@lists.infradead.org>; Sat, 05 Dec 2026 20:15:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796530514; x=1797135314; darn=lists.infradead.org;
+        d=chrisdown.name; s=google; t=1796530517; x=1797135317; darn=lists.infradead.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=iSzoi/8dp/5txZk2YhVZhlHRTXURk6FMkh6ukirRPnA=;
-        b=oGLcfCkts09MIdPWC24KrlkgjbY2382l1Li9agnB+8gmLbGs6ANHvgfylmdjYe7YZQ
-         gLZ3IxYMeJUS3dhbmxBU2PwBAAshFOpw4inB6qAntjC5qL8XhDlGTPlrUEOqzqaD9gRV
-         zCuNNCfH814SoCIsfVQLWIybf7JR6bvonP+eU=
+        bh=oLZywBlN/4GMPqYIMkJRA3dlzzAvNiuLA9UMLYpIH2g=;
+        b=Esn6xaGh7k8LDMA79NHAUJBbU0QDJpUFCPxFKjrT/dlUM/KJfD7eRKXM2YVrFfFSPn
+         mW3K4DFVNc9s7ya9Eppg7u8Bg73T0EVH8mws7nTQgo5Q2D7oToCUzSEX6WPcHYUK/6XY
+         ++hJvUBD1wGXkppBWs6TEqOxnhYcKR8OmgUNk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796530514; x=1797135314;
+        d=1e100.net; s=20260707; t=1796530517; x=1797135317;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iSzoi/8dp/5txZk2YhVZhlHRTXURk6FMkh6ukirRPnA=;
-        b=jgG3DQAxVEFKw+XfxzcdXrnpD8Jo80I9MelkJSMKjGys7SewJBf+BUYEr4EI/iPd1L
-         UN9qxWCLH8IMvMUQk9rXxQSyQ2B19rRim0vdqQ12gdIOmInKZotemIQCI+vKn5sL4TLN
-         IMhvgcEMY3nU3Oa6pglCEtweV7BkNoZFzGLHLZrnJYWPTysBEzq0kpKdYdlxFY5FdOci
-         lezCLx48gCkv7gh6z9/Zx6Pc0ABYhhFEJJlQ1X2ZeuM3GyE1nTWFHu7pet3TtIRdpNvz
-         aDzT04Vmokm8CJs6WMXZJz167Ikmd1y7gPolc43MJ1M6wI5/ih98AdXJK1NAEsIB3tL1
-         Qyig==
-X-Forwarded-Encrypted: i=1; AL+hErFAlrPdcFaSCgl5YWK2xGiEAbYf8cWl+x2YOCOfaBTDvdAqVSY+FScshyj1tfhhibua4SWwng==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHEF2jdnKSFvh22qYneJacbdtQDDH4V5EmbNq96Wk8RqO+6/buZ
-	b6trcvhyLNg+Jsq7Tg5dgaVnePKTgwPYgkvz31lcnwYjdEAoSvWu3cMPvRPCMf6+poPh4KS+K1T
-	ADUc7fqM47V/euQdMIA==
-X-Gm-Gg: AZFdTZfh7JUPH6fbvadWSUrzDHBUQsXlGiEzGFHfIoG4ztwBfKIWlqTOjcPHTigsyCs
-	y52AEWeoNj/Y9CPbfPZPchGZI5H3J9C1EGn4cA2uKuwzpk2VhZA3mzLoJRXEwRxRVfn5EYzGmrb
-	4l/xAa0pTSF+IORrPbecmrYPNEYVrhm/Q85PmMnPBIx/puAj8EPm6Kx5d1xRVwgRp+q7dzybAUJ
-	bGkvF9jPinNwFp6PtPITGDo2TucixxjZN5gyNyw2SFkDuzMSy3mKZZ5KtmdcB6cxjr6W6p4FRhr
-	GZHxQ9WTlvYNJEl/yITt8Zf4eGoxjQg49idpe3Ptk+jTdDD0GPRnYHNyDI/PeX2b5xLlAiwqM0L
-	WegC2rr82q3Ee+yIRpFXnElSlnqnOjX8kDkByyInukxs0WQjUWbaq4839wp+B9nH00YIOcC2Zqx
-	0CVnlBxartfFNSX2Fh5M7x2w3/KvOiuSo+Q6hFLGNEEnUhzB8iUEzA4/rMXM8G3CYnaH0O0X4Yz
-	7EhtDK1G6lEao2+TZoO+c9oTSsnE4kBAUk657UwP3tM4BEhzCbkyaZq+QAMBA5FjaHSNAWs3uNo
-	4cvXBUTnYCbuoAHRwNWD+mBQ/v9U7PzmEtd0DsWjf64mocmRRHg87l6KpZwFDjEj7NJus7ZsPj3
-	kuXPkOPL9mva0snL+Wfuz6gAoYhmmvGt93qFYkCWFDvtIEbY2ImNVTgQXWcL9rGGuueWEYAhbh0
-	W5TpCjiAxABa0+qVCU2eL/HcOMD5O/H443QVsxE1qyZTAAzICM9+UI75mX5m3U9lEgtT1O81Gkx
-	twPSnTXFbMLfJjwRgG9Rg0=
-X-Received: by 2002:a05:690e:43d4:b0:67c:1d73:fd3d with SMTP id 956f58d0204a3-67f72473ec2mr2140638d50.108.1796530514443;
-        Sat, 05 Dec 2026 20:15:14 -0800 (PST)
+        bh=oLZywBlN/4GMPqYIMkJRA3dlzzAvNiuLA9UMLYpIH2g=;
+        b=j5WTwIs75nRmRSFXFwHA212sh4L6YdffDMHERxYXV2XFX2KKd9vr6r666AYhaKxw0o
+         eh3d8R3YUv4ENtbtmh9kwrvH+wXkdoQGU96ycYVONBroLvPh6bNhHS4x5FQ0a7guZ3/w
+         cwGpiGMjLvjnWT3Ru13lHzmiq6l3LNdX05zz6YCECtxmXGKXOdORdtmNlXYZ+akunJh1
+         0f+qgBifWKILvvVmdhJs6/9PlLcIghBs26QDRfBo9gtcRZe8TtZcXfmvLkrX1HLNtBcS
+         yqlzJb+FsYxPy1Xyym4nh/rZWRC31xl0UhPwwuA404lYxvF1dsjLA4zBf9EAhnO+C823
+         5wwg==
+X-Forwarded-Encrypted: i=1; AL+hErEOVD33FPvVIlLFhKlvVvpCkabiye+lHnbmVYzx0groE64gMHbgxHyShv6eGJA0Po9ylslmkA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHEU/065jZp/zoOGitRxbX7P+pu7RDDHL9ObQ/pKwdNyLw7VRtm
+	JVZzFyNFjShRIlsZgHVKAHKM2qfacDbhhJSEX3IVwE2DAmiFW+OrwTcZyRLoKbXgFF4=
+X-Gm-Gg: AZFdTZeBpVB9Vn5I2zRgF/21G4KIBp6eMuB/MOHDRAP4VEfC2cxMxXi6h4jA/TBsvxV
+	aMOhmgHs0JJwqB27R+u6BoKz7zVwPpMi8toZHHbQJ2+VsSXjNzqIKdP8WzCPsyDY8yp/Enuv2aE
+	qJKC+/yK7+twYvv66eDgZQIsxOVB/o/ueSMKWs4j99QAxZjhJsNJeWZwZRwDUUANW08G5mYAkCS
+	eTEdv+Hg8MgxBivjE609qK2fV+ZxxW6HuR4pLRL+Xvj3rhbkrXzsAmC7x9sJ9x9phaxvy9LLDAb
+	P7bX4twKiNTXEeWpFJCQFV6dXpIfs6UzXnU+cy8xtb1Y8EBeWIkdXUVSL/AOv7q8pKlQz4FZ+gQ
+	hk7Li9bfEuNNMawQvJCK0e2h5A4Y0jFlyeqIfmFH81qlaSOPdz+t/fs/MOfMpSUVEoVplfrmJlH
+	LWv7/nCAf/4QESxxCpAvHnqe/XMhphiL1SGqhoxhvtr1stkLe6N+xieA27mhgfSJsUPel/e7Yhy
+	aPJ3Xmu85vOsLKlvH2/Hwg15qAFZHqs1rBhVKCHfgdenAvP+vnoqyLRxBVExszQ4Xy++HSR7Tgp
+	kkCfF4XAOJ7+2glUxR/zyyZSAQyeMW6SylYaxrFAD0ry+PATC3zXc0Qxc7Uq3TUZGOskb+Pm1M3
+	PXIxJWkV+t6KkNkR/MedVrRsWUDVCxFW65dZ0XljDns3ZQeQKNj7YvPOMS1pKHSz8gA1FlJNoX0
+	lAdkc2FSSpzrzq5uYB/EhljK9VG/wMQ6bgZ3j2m9jJa6J/nmYRZ19pqo4HP3q41g+0e/db0hLqH
+	u1JWeBPf7x79rvdFamvTl4=
+X-Received: by 2002:a05:690e:138a:b0:67b:f56b:4a4f with SMTP id 956f58d0204a3-67f6ec43c2fmr3046136d50.26.1796530517566;
+        Sat, 05 Dec 2026 20:15:17 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1e19asm2855553d50.18.2026.12.05.20.15.12
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c08479asm3073485d50.8.2026.12.05.20.15.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:15:13 -0800 (PST)
-Date: Sat, 05 Dec 2026 20:15:11 -0800
-Message-ID: <3984142382337d767194263a4e23ad15c8814a81.1796530230.git.chris@chrisdown.name>
+        Sat, 05 Dec 2026 20:15:16 -0800 (PST)
+Date: Sat, 05 Dec 2026 20:15:13 -0800
+Message-ID: <f04330ee4f635c5de6eadff66ad88fd8c1018141.1796530230.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796530230.git.chris@chrisdown.name>
 References: <cover.1796530230.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 2/3] kho: leave inherited bootmem alone if the handover
- fails
+Subject: [PATCH v3 3/3] kho: drop the handover if preserved memory can't be
+ reserved
 To: rppt@kernel.org,
     tatashin@kernel.org,
     pratyush@kernel.org
@@ -98,8 +97,8 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_201515_829247_F7E50EAD 
-X-CRM114-Status: GOOD (  22.68  )
+X-CRM114-CacheID: sfid-20261205_201519_029172_62493B02 
+X-CRM114-Status: GOOD (  23.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,121 +118,140 @@ X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a cold boot, kho_reserve_bootmem() reserves the bootmem areas in
-memblock, and kho_init() later releases them to the page allocator as
-CMA. A kernel that was handed its bootmem areas by the previous kernel
-boots out of them instead. kho_init() must leave them alone.
+kho_preserved_memory_reserve() reserves each range of preserved memory
+in memblock and marks it noinit, but ignores both return values. Either
+can fail when memblock has to grow its reserved array and can't find
+room for the new one. At this point in boot, memblock only allocates
+from the bootmem areas and from blocks with no preserved memory in
+them, so for that to happen the bootmem has to be close to full and the
+preserved memory badly fragmented and spread over most of memory. It's
+unlikely, but possible. When it happens, the boot goes on as if the
+range were reserved, and two things can follow:
 
-kho_init() tells the two cases apart by whether there is a handover
-FDT. That doesn't work if kho_mem_retrieve() fails. It clears
-kho_in.fdt_phys so that KHO users don't treat the boot as a KHO boot,
-but the bootmem areas are still the inherited ones. kho_init() would
-then run init_cma_reserved_pageblock() over memory that is in use.
+- If the reservation failed, memblock_free_all() hands the range to the
+  page allocator with the previous kernel's data still in it, while its
+  KHO user still expects to restore it. A memfd preserved through LUO
+  can then get back pages that belong to someone else. Oh dear!
+- If only the noinit marking failed, the struct pages can be
+  initialised later, wiping the KHO magic, so restoring the range fails.
 
-Nothing makes kho_mem_retrieve() fail at the moment, but the next
-patch does. Test kho_in.bootmem_phys instead, which is only set if the
-bootmem areas were inherited.
+You might wonder, doesn't this not matter because the boot would fail
+anyway? But, in fact, it can go on, because the memory map is already
+allocated and nothing else needs memory from memblock between the walk
+and memblock_free_all(). For example, if one preserves a memfd with
+140000 pages interleaved with another file and then uses reserve_mem=
+to fill most of the next kernel's bootmem, one gets this message for
+each range that the kernel can't reserve:
 
-It doesn't always stay set, though. kho_memory_init_early() has an
-error path that drops the handover as well, and it clears
-kho_in.bootmem_phys too, since kho_memory_init() uses that to choose
-between retrieving the handover and reserving new bootmem areas.
-Nothing should reach that path either, but let's leave
-kho_in.bootmem_phys set there, and set kho_bootmem before anything in
-kho_memory_init_early() can fail, as kho_bootmem_overlap() still reads
-it afterwards. kho_memory_init() now retrieves the handover if
-is_kho_boot() says there is one, and otherwise only reserves new
-bootmem areas if none were inherited, as the kernel is still
-allocating out of the inherited ones.
+    memblock: Failed to double reserved array from 131072 to 262144 entries !
 
-The next patch is only safe with this one applied, so this has the
-same Fixes: tag to make sure that a backport doesn't go out without it.
+That kernel then boots to userspace as usual, where retrieving the
+memfd fails with -EIO:
+
+    WARNING: kernel/liveupdate/kho_core.c:531 at kho_restore_page+0x157/0x170
+    memfd_luo: Unable to restore folio at physical address: 7fe62000
+
+Let's return the error instead. The walk then stops, and
+kho_mem_retrieve() logs the failure and drops the handover. The boot
+carries on without it. Ranges that the walk had already reserved stay
+reserved, since freeing them would need the same array growth that
+just failed. The rest of the preserved memory is released like any
+other free memory.
+
+reserve_mem= revives its regions from the handover before
+mm_core_init(), and relies on the walk to reserve them. They have to
+stay reserved when the handover is dropped, so make
+reserve_mem_kho_revive() reserve its region itself.
+
+Dropping the handover is only safe with the previous two patches
+applied. Without them, kho_init() would release the inherited bootmem
+areas as CMA while the kernel is still running out of them, or free
+them in its error path.
+
+With this applied, the same boot logs the failure once and comes up
+without the handover:
+
+    memblock: Failed to double reserved array from 131072 to 262144 entries !
+    KHO: failed to reserve preserved memory: -ENOMEM, disabling KHO revival
 
 Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
+Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- kernel/liveupdate/kho_core.c | 39 +++++++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 18 deletions(-)
+ kernel/liveupdate/kho_core.c | 18 +++++++++++++++---
+ mm/memblock.c                | 11 +++++++++++
+ 2 files changed, 26 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-index 342099d4dea2..959413599073 100644
+index 959413599073..055e0fa3e604 100644
 --- a/kernel/liveupdate/kho_core.c
 +++ b/kernel/liveupdate/kho_core.c
-@@ -1928,10 +1928,15 @@ static __init int kho_init(void)
- 	if (err)
- 		goto err_free_fdt;
+@@ -623,6 +623,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
+ 	unsigned int order;
+ 	phys_addr_t phys;
+ 	u64 sz;
++	int err;
  
--	if (fdt) {
-+	if (fdt)
- 		kho_in_debugfs_init(&kho_in.dbg, fdt);
+ 	phys = kho_decode_radix_key(key, &order);
+ 
+@@ -630,8 +631,14 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
+ 	page = kho_get_preserved_page(phys, order);
+ 
+ 	/* Reserve the memory preserved in KHO in memblock */
+-	memblock_reserve(phys, sz);
+-	memblock_reserved_mark_noinit(phys, sz);
++	err = memblock_reserve(phys, sz);
++	if (err)
++		return err;
 +
-+	/*
-+	 * If we booted from the inherited bootmem, this kernel is already
-+	 * using it, so leave it alone even if the handover failed.
-+	 */
-+	if (kho_in.bootmem_phys)
- 		return 0;
--	}
- 
- 	for (int i = 0; i < kho_bootmem_cnt; i++) {
- 		unsigned long base_pfn = PHYS_PFN(kho_bootmem[i].addr);
-@@ -1986,21 +1991,12 @@ void __init kho_memory_init_early(void)
- 	if (!is_kho_boot())
- 		return;
- 
--	/*
--	 * kho_get_mem_map() should always succeed. If it fails, kho_populate()
--	 * catches that and never sets kho_in.bootmem_phys, which stops memory
--	 * retrieval.
--	 */
-+	kho_bootmem = phys_to_virt(kho_in.bootmem_phys);
++	err = memblock_reserved_mark_noinit(phys, sz);
++	if (err)
++		return err;
 +
- 	mem_map = kho_get_mem_map(fdt);
- 	if (WARN_ON(!mem_map))
+ 	info.magic = KHO_PAGE_MAGIC;
+ 	info.order = order;
+ 	page->private = info.page_private;
+@@ -1731,13 +1738,18 @@ static void __init kho_mem_retrieve(void)
+ 	const struct kho_radix_walk_cb cb = {
+ 		.leaf = kho_preserved_memory_reserve,
+ 	};
++	int err;
+ 
+-	if (kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL))
++	err = kho_radix_walk_tree(&kho_in.radix_tree, &cb, NULL);
++	if (err)
  		goto err;
  
--	/*
--	 * kho_bootmem_overlap() needs kho_bootmem to be initialized. It is used
--	 * by free_area_init() on KHO boots, so initialize it early.
--	 */
--	kho_bootmem = phys_to_virt(kho_in.bootmem_phys);
--
- 	if (kho_radix_init_tree(&kho_in.radix_tree, mem_map))
- 		goto err;
- 
-@@ -2010,11 +2006,11 @@ void __init kho_memory_init_early(void)
+ 	return;
  
  err:
++	pr_warn("failed to reserve preserved memory: %pe, disabling KHO revival\n",
++		ERR_PTR(err));
++
  	/*
--	 * Failed to initialize preserved memory radix tree. Clear FDT
--	 * and bootmem so KHO users don't treat it as a KHO boot.
-+	 * Failed to set up preserved memory. Clear FDT so KHO users don't treat
-+	 * it as a KHO boot. kho_in.bootmem_phys stays set, as this kernel is
-+	 * still running out of the inherited bootmem.
- 	 */
- 	kho_in.fdt_phys = 0;
--	kho_in.bootmem_phys = 0;
- }
- 
- void __init kho_memory_init(void)
-@@ -2025,9 +2021,16 @@ void __init kho_memory_init(void)
- 		return;
+ 	 * Failed to initialize preserved memory. Clear FDT and radix so KHO
+ 	 * users don't treat it as a KHO boot.
+diff --git a/mm/memblock.c b/mm/memblock.c
+index a450092a80fb..3e356299167c 100644
+--- a/mm/memblock.c
++++ b/mm/memblock.c
+@@ -2746,6 +2746,17 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+ 		return false;
  	}
  
--	if (kho_in.bootmem_phys)
-+	if (is_kho_boot()) {
- 		kho_mem_retrieve();
--	else
-+		return;
++	/*
++	 * KHO reserves the preserved memory, but that happens later. Handover
++	 * failures can leave it unreserved.
++	 */
++	err = memblock_reserve(*p_start, size);
++	if (err) {
++		pr_warn("KHO reserve-mem '%s' could not be reserved: %pe\n",
++			name, ERR_PTR(err));
++		return false;
 +	}
 +
-+	/*
-+	 * If the handover failed, this kernel is still running out of the
-+	 * inherited bootmem. Only reserve new areas if there is none.
-+	 */
-+	if (!kho_in.bootmem_phys)
- 		kho_reserve_bootmem();
- }
+ 	reserved_mem_add(*p_start, size, name);
+ 	pr_info("Revived memory reservation '%s' from KHO\n", name);
  
 -- 
 2.56.1
