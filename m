@@ -2,137 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B21606A6B9
-	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 17:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C298E606A33C
+	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 18:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mibp9zbn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=UhElT8a8;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N7nTF91c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MhGs3XFs;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iB2pImSf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
+	Subject:Cc:To:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eDiHTr3AKhHaC4vLsT1WihLY+YgznncXO7pkBZafdo8=; b=mibp9zbnwRPaDN
-	tqKc3vgtyLPeAVlivwb50GqBsXwHxDfRQ1b2nXiXRcwhd3POsgPxiWYzBTV84f4bn+8TnSOeKVhvb
-	3Zvz0lQVcgJLivpAz9phHkFoc9y/O8gUyQmpdqVLApVz9uoAyyQh9JOGNLR4iwSdXdQz79szfqi1l
-	imtnEyrSnlwYVHEtKFaJHcxG7vSiOHyPkgKQ7hqtob2/J4UnGjMHyHOJE1+0AlTK0GIlNYMJMbn9U
-	/D9XYvjKAOE1eYx7/Bygyuxz8mPSlXMSkz5k8UELz5f/y8j6HK38foSfgS1h0W7BfxybJLSz63CId
-	mtOkB7azZFurz4JtyyzA==;
+	List-Owner; bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=; b=MhGs3XFswKF3Gd
+	9//nd6L62Pp4oEf6zIwX4UluoC0tieKXrqr6ppBe8NqxIouAdwFc/pXrk/ViejgYQ/72xk7BYWjUc
+	rTba+/pEEVwrz7n8ephzn+XKZffCfl0xjt07oZ0POczU5RCRwEB6dFoAyLlXxLFRUI8ouv5rGO5Ut
+	dLAe4dOu78LenzHw0ERgdmm32ZB238e5Y8LxISaAlI4aTr2eEWdahZa00KDh4WYUXJIJOqXnZYpH8
+	EALZXxcUynpk1EMYFiudg775cHTeLKxFK8ro2pP6Bm0NXkMGoSop99D+1OQzpATsbp9gWZo3xiBCV
+	41JpY5smRH1ov2GxjWkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacvg-00000006nF6-2xXy;
-	Mon, 07 Dec 2026 17:55:12 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xadeh-00000006vpB-1e4t;
+	Mon, 07 Dec 2026 18:41:43 +0000
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacvf-00000006nCz-0p3B
-	for kexec@bombadil.infradead.org;
-	Mon, 07 Dec 2026 17:55:11 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=eDiHTr3AKhHaC4vLsT1WihLY+YgznncXO7pkBZafdo8=; b=UhElT8a8AjErErRWHtoQft+Ms6
-	7PL1TG0WLmhquf+/pnJR02H8TBjS7UqUIr7hiFyWBrpKY4LGQb00LZqtdpeykPSUXKuzi8bOm7v3Q
-	uUMK0D421K3HsNh4P1FLQTsVEIBPYZiN7LH40LXAFVdP3EAY8vjsWDtxC9Hbour8ctA4v/Ka2ff4U
-	+qSMUCThA+me8ciy+wyQT0p4awpuJNfTfPepQx4LD0osREY1QLaI1INEhCTGaOXmFXdKXYk6WPvmR
-	ZFWGm1/5cn2I6/DlpNDJhGWvWQCjxGxyMKaDOK0aR6cfOkjBKHYjj5E29sVA/9XgZ6qhiMF7AiN3a
-	EFJwIWIQ==;
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacvZ-0000000GgbV-3yWf
+	id 1xadef-00000006von-0PCT
 	for kexec@lists.infradead.org;
-	Mon, 07 Dec 2026 17:55:09 +0000
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUoAO2663090;
-	Mon, 7 Dec 2026 17:54:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=eDiHTr3AKhHaC4vLs
-	T1WihLY+YgznncXO7pkBZafdo8=; b=N7nTF91cYRT8NhaxU5ROYIeiN3+vL+SIq
-	fWcfZF5iVBYyfUe4T4aQuV1b7Zzoyw53PTKWnrUKjVlOyO4yRCd+hBBu8D7aeuK0
-	TYet9WeeSoan8SAxO1qXmF0f/ATWaZ40PnW7qSmKG++fxdkcW7316+ZMskZnGXXd
-	YFmvnvaaJWpaXniLkez6nsQQK89bSInF7JrYQLPCd/09XOFp5voPqzJxPJUKElW8
-	v5N6YGdm2w1y7TtIFJJ2nONefXfe7B+lv77ozidN5IebAXB4QLU9l9WZ6nuhT2Yn
-	uamxmW/y9jD3NdlM6bdgqr1WU4ATrZsKzJj2rLOFZKtz0B6LPWjcA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1ywc-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 17:54:57 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYJuH2805563;
-	Mon, 7 Dec 2026 17:54:56 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxp2yc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 17:54:56 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7HstP720710066
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 17:54:55 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6FC565805F;
-	Mon,  7 Dec 2026 17:54:55 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 731EA5806D;
-	Mon,  7 Dec 2026 17:54:52 +0000 (GMT)
-Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 17:54:52 +0000 (GMT)
-From: Mikhail Zaslonko <zaslonko@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Ilya Leoshkevich <iii@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Dave Young <ruirui.yang@linux.dev>, Jiri Bohac <jbohac@suse.cz>,
-        Jonathan Corbet <corbet@lwn.net>, Usama Arif <usama.arif@linux.dev>,
-        linux-s390@vger.kernel.org, kexec@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH v2 8/8] Documentation: kdump: Add s390 to crashkernel CMA
-Date: Mon,  7 Dec 2026 18:54:24 +0100
-Message-ID: <20261207175424.3406224-9-zaslonko@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
-References: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
+	Mon, 07 Dec 2026 18:41:42 +0000
+Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so1698431a91.3
+        for <kexec@lists.infradead.org>; Mon, 07 Dec 2026 10:41:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796668899; x=1797273699; darn=lists.infradead.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
+        b=iB2pImSfCOqdjbaZTjFVMd34yEPaq+8ChbkJCVhuwtxC8VHfLorLFb5zxIE3t5ddlt
+         M2tV821vkvBTEeNVuRWZY6lqnvZMPVs2My+Hz1YQL7eKs7fE1qO9stGp92fGDTKF8EiF
+         vblLuCgIbyNW21JDoVugpJg272vl+n1bDhfV3wZUSAjyuNoXw/7euGdZB1XDu2ez0IFV
+         oWetFX47bVs9P1BStSmEBhLmwGe6eFDGHuy1wtvDp0DjV2qj4Pom1EQFK5NKrpUNmqyj
+         Tyl1aPWnVko+fa6aQvS6WMX/g7z+ISvE604IuT2BGSWVI89aKgocD2kCk3sPJwVXeVYl
+         ywew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796668899; x=1797273699;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
+        b=P8v/1qF/2FoCVxmfoEHuNUfQNTASoKHmtEk8nhmHesSEBB750VDyq49twFfqKSFV0/
+         bDykCy9xk7DD2INwzpUSTsQnJfdLpk7cF4nD1NNyKbRy+i7I3OInXGiXMMzRgGDBQcTD
+         DTnn64V5woIbK903CVTYthhfSWqJTKopHFjGZuAPLDy7dD8KXMMWBBVhR5DxKUkNH0a2
+         7SbzqFFYZtUvLVrZfaYPAkUvpO7zlS8r9yAzlVkBHvxM5zxqYUaj3FQbyYh58WjshpkM
+         yw5vPiyHyVY3TQUH8nl0UASK1V5SpiW3icZgXCRUblJ68+MmYyXXwbyOfyXcN6c5lUHG
+         /vrA==
+X-Gm-Message-State: AB4q+uE46nZwwVmGtPtOOoTx6CLULCpB+Tq1SwnlQAdmzEhWckqlSgA0
+	CgAew4ZxI4IxKwPmfkC8vNvqonQFf8n8sOM0LvbIra8cKOU/DK9W9sGIkjx1XOmFrg==
+X-Gm-Gg: AZFdTZe6nkV5/cq0swr8Y8q27B5xhQ+/NNCVG73gLoo1fJ2zs6oSNF60QgsQ3Md30al
+	XJr2tBnxLH7qakHvLZ4QL0ahl/GM6FPDOd9d4BppepMjKPJSHIw44CkD2L3Zg2WMSh3iT9FvKTN
+	s00fF/8GkTzOjzBk0WfiKAKb3Gmg8PxQu9PZtqC99WPl7Mulf3gNeHvQlX2zd8cC2FqFe2XS4Fw
+	fkFDOxFmislip2qkQTncMneRAG3h3MkW5gtNrxKIfcmSViRNfd2AbcX5p63+0tb3KqFDnhH9jGs
+	kTycPhg9lUhWeHlA+WzaaUjJ+8t/FNC1dKwd3KZHRzVJiSpcy8mYSq0VbHvvZSx7PGs0m7mRCUV
+	K7N+oGjvz7uqRs2XqyUzE+ytGiA+j+JrIMiTX2dgO35mu3dDnlKa7TSvUV3m6TQFhx/GvxDOR3+
+	LXrz1c5N10YvhMWY7IJUeHzTglYc9vPvH9KYoh0oK8SapVtsnBmH1fqNFelnn5eXHqJURPbHfCx
+	5pqPFPQFa34dY5BxVIJAjEjGeHyiRikcx1uMslUCvyMGBdSieHFG6rEa/LfHDnU3tWXg8Z/mFS7
+	aE0e8nt+4MAuWkv87ExT3291UmpPTHV6uYQDNq9VAzTMiy1Y7HWtZ71hL5CxYLWV
+X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr10289026a91.47.1796668898533;
+        Mon, 07 Dec 2026 10:41:38 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bde0d4dsm406715a91.14.2026.12.07.10.41.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:41:37 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16f2f1 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=J1kqa5-BvVu_GhhgGX8A:9
-X-Proofpoint-GUID: dbWgbDi6Ee8zrznN_YEPu7iiiX5l46nv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1OSBTYWx0ZWRfXxKcS75IrzI6s
- hYEn9ic/MULo+mlqozeLMQGQlXuqR268sc2jDaujSq8iDtKO4BlzCJSZlTUdQq26j7YE+MDYCrc
- Y9FC7EauwcZD72DmhLCAspBLQq3v5GRHAcoTHi9WyKa5kir28MzxyOnspZBbBoWTTZcdo+iMlQP
- GvU01Q0Gk0x3w3YMk9Ak3CldGS2/zrqp+IDBgKzb0LCXdHDV3665M6IYifE+STRuR4HEaqa3ST5
- i8qHRNqLoOOqSp1mMclja2/V8HNEp97IQrU4LV5rCpDD4f4oARxHeUtHjlJNa9sJcO/MzqwCbdM
- d7rbr7FpY3aQ2vtyGkh5nPUKHlcJ64nDPwuEWYff+knOOzb/W4c3pSz1T28GnJAoE6KcXRWW2Kl
- 4U1JwQCfP2tvvpQMiE8E4zTfpqca5lJU+mQR4bYun5srIuALXsY7aJSqevmrYcD8GkEtkFobogR
- W+2pBJwn/dMEspGAwcA==
-X-Proofpoint-ORIG-GUID: dbWgbDi6Ee8zrznN_YEPu7iiiX5l46nv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1OSBTYWx0ZWRfXxOR+N83X3Pes
- O7M5uRGqtRV8FIqBpEnnb7pqjJoEMvmFTBGF+RW+Drb2OSNdvWmAhXhupv0ScE9SF4CQIUUDT3m
- iYcR1DjxUqwwYlhh2Md5M8zL5speS50=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070059
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 10:41:35 -0800
+Message-Id: <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
+To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
+Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
+ Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
+ "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
+ <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
+ <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+From: "David Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
+ <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com> <axPPWzneNOTaBbiA@wunner.de>
+In-Reply-To: <axPPWzneNOTaBbiA@wunner.de>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_175506_222365_4192BC37 
-X-CRM114-Status: GOOD (  17.59  )
-X-Spam-Score: -1.7 (-)
+X-CRM114-CacheID: sfid-20261207_104141_136237_39F50F1C 
+X-CRM114-Status: GOOD (  25.13  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,51 +113,70 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add s390 to the architectures supporting crashkernel=size,cma and
-mention that on s390 only kexec_file_load() passes the CMA memory on to
-the kdump kernel.
+On Sat Dec 5, 2026 at 12:46 AM PST, Lukas Wunner wrote:
+> On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
+>> My plan is to keep reserving DPC Control in pci_dpc_init()
+>
+> I'd be fine with that.  An alternative approach would be to allow
+> multiple calls to pci_saved_caps_finalize() and have it reallocate
+> the buffer if necessary.
 
-Signed-off-by: Mikhail Zaslonko <zaslonko@linux.ibm.com>
----
- Documentation/admin-guide/kdump/kdump.rst       | 3 +++
- Documentation/admin-guide/kernel-parameters.txt | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+I'd prefer to keep a single finalize. Eventually I'd like to fail
+creating the pci_dev if allocating the saved state fails, so that no
+code has to handle the saved state sometimes not being there. That's
+much easier if every allocation happens early during device setup, and
+allowing later finalizes would make it harder.
 
-diff --git a/Documentation/admin-guide/kdump/kdump.rst b/Documentation/admin-guide/kdump/kdump.rst
-index 91779205d145..8377246696ca 100644
---- a/Documentation/admin-guide/kdump/kdump.rst
-+++ b/Documentation/admin-guide/kdump/kdump.rst
-@@ -348,6 +348,9 @@ crashkernel syntax
- 	less reliable and possibly incomplete kdump is preferable to no kdump at
- 	all.
- 
-+	On s390 the CMA memory is passed on only to a crash kernel loaded with
-+	kexec_file_load(), e.g. with "kexec -s -p".
-+
- Boot into System Kernel
- -----------------------
- 1) Update the boot loader (such as grub, yaboot, or lilo) configuration
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a1fb40e50009..fdff1c330237 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1099,7 +1099,7 @@ Kernel parameters
- 			It will be ignored when crashkernel=X,high is not used
- 			or memory reserved is below 4G.
- 	crashkernel=size[KMG],cma
--			[KNL, X86, ARM64, RISCV, PPC] Reserve additional crash
-+			[KNL, X86, ARM64, RISCV, PPC, S390] Reserve additional crash
- 			kernel memory from CMA. Existing hugetlb_cma memory is
- 			used first, and dedicated CMA areas are reserved for any
- 			remaining amount. For example:
--- 
-2.55.0
+>> and have
+>> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
+>> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
+>> behavior of restoring DPC Control only after the DPC service has bound
+>> to the port.
+>
+> We've changed this cycle how the kernel decides whether to instantiate
+> a DPC port service:  The check at the top of dpc_probe() is gone.
+> There's now only a check in get_port_device_capability() and it's very
+> small:
+>
+> 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
+> 	    host->native_dpc)
+> 		services |=3D PCIE_PORT_SERVICE_DPC;
+>
+> So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
+> pci_find_host_bridge(pdev->bus)->native_dpc".
+>
+> Those changes are queued on the pci/aer branch:
+>
+> https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=3D=
+aer
 
+Nice, that's much simpler than a flag, thanks.
+
+>> The one difference is that pci_save_state() would read DPC Control on
+>> every port with a DPC capability, since saving reads every reserved
+>> register. My understanding is that a read doesn't count as modifying the
+>> capability, but I could gate the save on the same flag if you'd prefer.
+>
+> Either way is fine, but perhaps checking the flag is more consistent
+> since you have to check it in pci_restore_state() as well.
+
+At the end of the series, the saving becomes dead simple: one pass that
+reads every reserved DWORD. I'd prefer to keep it that way without any
+per-capability logic if possible.
+
+But since native_dpc is set when the host bridge is created, before any
+devices below it are enumerated, I think I can get the consistency you
+want by applying the check at reservation time instead. pci_dpc_init()
+would reserve DPC Control only if the host bridge has native_dpc set.
+Then the register is neither saved nor restored on ports where firmware
+kept control of DPC, and save and restore need no DPC-specific checks at
+all.
 
