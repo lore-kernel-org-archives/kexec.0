@@ -2,69 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C92606A334
-	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 17:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDA5606A31D
+	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 17:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A4zkizLg;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gxiysUzd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zo2XtfXY;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MNyRsWcR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=JRZPjzsx0QGM4YItp0yCExLWALKm1Y3aiGGCKTi+gKs=; b=A4zkizLg2E28E502bSgF2xt3Yh
-	9y2h12bP/b8VRRu4tVxhBE9XTDHrVK1KOv1VEI4sA5A27CEVEZ3gbgllg8P26WKjCjunEMtEj9ULQ
-	KouTnWVr4gLs7M5zHygGDgjDrI36BvN1ukanY86OPZMS5ES+8wrzkQRnMew6WKwgbuia6g69XV019
-	MCwORY/lAj0LuIrLrzR4GJj1FmV3QzNWXd9aeJpO1uVMZXI8JLYga7pmDIZbPMCwtOPisoDbL0KlT
-	Qs9M9u7d8UqQr83AYE3vR+7M7YYTD1wR/beyz6BidmV+m3JID0eMsf5box1h8ZlJHlMZamrL1f0jV
-	klPMoerQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=dsiAV3VDCNMXqVUqIWOqqoQJgGwIQ2tXAytZMtMLVXs=; b=Zo2XtfXYBGNJZw
+	7//PqkETOG4MQXi2HS8IipNKK7ION7+xeZCAIPMuhSpwb0KUHg49Rw1ASmYVxbDhHVGcCsIh4A0v9
+	Ri3UdYpOUguoTTDEq09AVpckDCrSVsdbfLM8AntqEYpeYeChbAiUBAEG49nhSHkSOUcj0bnEpw7n+
+	zk7EsuItVBiWIE0BeBOYZNRzCo0LQixpeRGbSsFwER6u3jhqfvh2DoFQbiJ9NibmMpwCp5mLhsrD2
+	QVyYkcNiRbnqJVbd5IBrte2zk/e/KiX94NtzpJgc+U5zi5deXUyuLYbkXDPGZcvjYjja8pNDZUDfq
+	KuUC5U46RJH+qgRpX/qQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacvC-00000006mpZ-45UL;
-	Mon, 07 Dec 2026 17:54:42 +0000
+	id 1xacvO-00000006mvX-0NQ9;
+	Mon, 07 Dec 2026 17:54:54 +0000
 Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacvA-00000006moQ-1Tp5
+	id 1xacvJ-00000006msv-3YM0
 	for kexec@lists.infradead.org;
-	Mon, 07 Dec 2026 17:54:42 +0000
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUg0r2662693;
-	Mon, 7 Dec 2026 17:54:31 GMT
+	Mon, 07 Dec 2026 17:54:53 +0000
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUmVs1381544;
+	Mon, 7 Dec 2026 17:54:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=JRZPjzsx0QGM4YItp0yCExLWALKm1Y3aiGGCKTi+g
-	Ks=; b=gxiysUzd2StPh3PeOcspXZZM/5JLu37XmIkJQvka8AxgVfTmIMVoLwlh1
-	zDbGxHQoSi83ErjNTkgjQe4lo1hJhKY1oLAWO2ZV25rKiOOLAXwh4HRCtLFwEfhX
-	qjP5D8VyH9ZwOZ5jruih7ctMyDnz3w7n8ug1a0fMZTtIOgbXCNy683Gt75FAL4OR
-	533MUzBWgnDNOxMuR1URbG+yLdsZr1G3iqM2Jwpvl2eL2eEz8EFniDz1am/AMXYQ
-	2o6zfRSmPWCTBkB6ub2ibgY2w6aQum2HabyBjqI/ZgMWnF9eTAmms7ZiCHMrDZGv
-	qHeW7/iDyJoiuPUAeuRA01ufKHVqg==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1yva-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=dsiAV3VDCNMXqVUqI
+	WOqqoQJgGwIQ2tXAytZMtMLVXs=; b=MNyRsWcRFoCBIDGFm9hWiuieF8b7za+Qi
+	UEuepVtg7qUB6vszzyc4U5WliNLAVHEfQ4KxFqlw67mB3tF2RWpKmpbOvzhh9IDh
+	83tDl0OPkhW8929EpP69xJ9tzshrXUaNzV8OsJUg3x8EISHrBjcC/xIqVMCtFllq
+	WoPMhD20KvOKNWxB94RWUoorTaoNM52J9gtFIFk7CUuf2JNng6lE2FXOD/SkHDF4
+	2FgPUgw9XPl6j26biYKD2BYgeeOVSKV8Aybi4Qz697RvhSnm5SmoyusxHOsmdS1I
+	QsWuYqRxhpMPgwUTz0RVAM936hYddMLvA3iECm5BjNCBbdKo1wyaQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7f9rd-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 17:54:30 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYIBS011973;
-	Mon, 7 Dec 2026 17:54:30 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk6bmg-1
+	Mon, 07 Dec 2026 17:54:37 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYTkr3880355;
+	Mon, 7 Dec 2026 17:54:36 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh68wd-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 17:54:30 +0000 (GMT)
+	Mon, 07 Dec 2026 17:54:36 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7HsStk4129370
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7HsZGY30343764
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 17:54:29 GMT
+	Mon, 7 Dec 2026 17:54:35 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9B03058068;
-	Mon,  7 Dec 2026 17:54:28 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4F35358066;
+	Mon,  7 Dec 2026 17:54:35 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 928655806E;
-	Mon,  7 Dec 2026 17:54:25 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 50D555805D;
+	Mon,  7 Dec 2026 17:54:32 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 17:54:25 +0000 (GMT)
+	Mon,  7 Dec 2026 17:54:32 +0000 (GMT)
 From: Mikhail Zaslonko <zaslonko@linux.ibm.com>
 To: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
         Alexander Gordeev <agordeev@linux.ibm.com>
@@ -78,44 +77,44 @@ Cc: Ilya Leoshkevich <iii@linux.ibm.com>,
         Jonathan Corbet <corbet@lwn.net>, Usama Arif <usama.arif@linux.dev>,
         linux-s390@vger.kernel.org, kexec@lists.infradead.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/8] s390/kdump: Add crashkernel CMA support
-Date: Mon,  7 Dec 2026 18:54:16 +0100
-Message-ID: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
+Subject: [PATCH v2 2/8] s390/kdump: Reserve crashkernel CMA memory
+Date: Mon,  7 Dec 2026 18:54:18 +0100
+Message-ID: <20261207175424.3406224-3-zaslonko@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
+References: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16f2d6 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1OSBTYWx0ZWRfXx6R+cuJje2Cu
+ 687quou79Fc3SstEyPthk9wMF88MuBDZjJt9zcHFBuMpXYfMxiQs7Df33pOX2D8/Z7CCcJII/MQ
+ BdgTmHUeeExtAjDf9XQC6Dg2y6eOiYG9mJgmJYSFv2yKfXICH81YdQO4Tyi6KpSUGbmGIiIClnn
+ nhhCgD2rjCqaqcW8Hs9ejTR+wHJQ4GPYpCo7bBiNz1rJBoSZYcpuasbmMuW6KboWHruLf34smb7
+ B+TszK1yoVbXqURAf1PRrx/duUosDkHmn0tYk8KLY1hL7RgrJqQ5Y9oUlB8QFnFi3A25Q9NyTCH
+ OALRYtAdxrafL64LhWeNm0sKNi0BeUWOGFXWaDzxyUZHKxEb+/X+kwFA6qcSAEZ8/I33u3Wa7YH
+ evjOdNs0KFl3I/BUfGpAZ87uNSMKDFat68SZQbG57MD5vfjEzki6LiFX7B/oPO2GLTImbNRFHpm
+ doaVa6WRKH2aO57idvQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1OSBTYWx0ZWRfX3We1wMH/rtyJ
+ n2rLhuJhc2G2K2+9k0Ii2r0IJ8M3d3tbrxp8HBhbBcZnfKMft8YpTdctiqlezdPG7ZQ/7JvmFbo
+ S/t1YmeSumpF2GKrRK+j9hYnzYkitoY=
+X-Proofpoint-GUID: 1-lquPf_RyXa5E7ITDS7MS4QsEh_5nqB
+X-Proofpoint-ORIG-GUID: 1-lquPf_RyXa5E7ITDS7MS4QsEh_5nqB
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16f2dd cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8
- a=5KyjthiEFrfcw1M12DQA:9 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: ZIsIE3TjDAKAEyrz5BpF2Vfyzqrmletg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1OSBTYWx0ZWRfX7ggS7Vq7tmLF
- p68W2SHchWU2LiLYnRLXXsTx1Ay1fcYEsbFs1GlM3/SLmD19bcsV3Csl5Ma7JCXfDyvty090imh
- eHhkC/f69C/PJWnPo65HUFHiluiUAhZsEl5g8cXBBX4IoKHkNQVt9Xl2hOWLB9ii2eRBKzud6gm
- rPdIlzamgL0cOydV30L+VrukX/VMcH4FkdG348REdyeGq5nQNW2Rd0NKseOmUDAJYpWpLjmJpTI
- 0Y7GcIHkneQr9cjOJ/wNOSz35y8GrrBa7a84IuI21aoVQyjPipcT90/1KckOKMjWp4E6mCYo6eJ
- EgC7GoGrrNYSK6RUKpUUkPg5vLlpketz+WJBa5zzLvrHcjI3/mroVV24H5Uf83PAlC3LbW2OQ9r
- pEDjBrOkW61CW8tAt12lqO1sA7UOCSgvg+PaLiiyZO0BS2etKHFdtQ1UDlBneGTrp/dyE/gmvxy
- F4k61wDdOlb2xytsqeQ==
-X-Proofpoint-ORIG-GUID: ZIsIE3TjDAKAEyrz5BpF2Vfyzqrmletg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1OSBTYWx0ZWRfX9vYAbG/o3j2v
- WOFd2S7VRuT/Um+Ew6HszK/kjCWPLqnSjKwr43iNy2lnq9RFJrsyUpA902pOdOnujt08+XTAOzK
- /x1nC56spbtq37HAo1IfZLegVdro750=
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=J6rJnp0CUSF8FWxXyooA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070059
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070059
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_095440_515053_2DF95B61 
-X-CRM114-Status: GOOD (  33.43  )
+X-CRM114-CacheID: sfid-20261207_095450_007920_97C82297 
+X-CRM114-Status: GOOD (  15.98  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -129,164 +128,55 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for crashkernel=size,cma on s390, as already
-available on x86, arm64, riscv and powerpc. In addition to the regular
-crashkernel reservation, CMA memory is reserved. The production kernel
-uses it for movable allocations, and the kdump kernel uses it as
-additional memory. The regular reservation then only needs to hold the
-kdump kernel and its initrd.
+Parse the ",cma" suffix of crashkernel= and hand the size to the generic
+code with crashkernel_cma_set_size(). The CMA areas are then reserved
+by reserve_crashkernel_cma() in mm_core_init_early(), reusing hugetlb
+CMA memory where available. A kdump kernel does not reserve any, it uses
+the CMA memory of the crashed kernel instead.
 
-On s390 the kdump kernel runs in the crashkernel memory, which is
-swapped to address 0, and its decompressor limits usable memory to the
-crashkernel size. All other memory belongs to the crashed kernel and
-makes up the dump. To use the CMA memory, the kdump kernel has to know
-where it is, and the decompressor has to handle usable memory above
-that limit.
+Signed-off-by: Mikhail Zaslonko <zaslonko@linux.ibm.com>
+---
+ arch/s390/kernel/setup.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Patches 1-3 hand the requested size to the generic crashkernel CMA code
-with crashkernel_cma_set_size() and store the resulting ranges in the
-parmarea of a kdump kernel loaded with kexec_file_load(). The generic
-code reuses existing hugetlb CMA memory first. The ranges are sorted by
-address when they are copied, as the hugetlb ranges come before the
-dedicated CMA ranges. For this, 64 of the 72 parmarea padding bytes
-before the command line are used, enough for the four ranges the generic
-code reserves at most. Kernel images have this area zeroed, so older and
-newer kernels keep working together, just without CMA memory for kdump.
-kexec_load() needs a matching kexec-tools change, which can read the
-ranges from /sys/kernel/kexec_crash_cma_ranges. They are not necessarily
-sorted there.
-
-Patch 4 replaces the decompressor's usable memory limit with a small
-sorted array of usable ranges, physmem_info.usable[]. The iterator
-returns their intersection with online memory, and the boot allocator
-walks only these ranges, top-down from ident_map_size. The identity
-mapping, the KASAN shadow and memblock use the same iterator. A normal
-boot has a single range from 0 to ident_map_size and behaves as before.
-
-Patch 5 excludes the CMA ranges from /proc/vmcore. They are kept in
-oldmem_data and added to oldmem_type next to the crashkernel memory, so
-no PT_LOAD headers are created for them.
-
-Patch 6 lets the kdump kernel use the CMA memory. If the parmarea
-contains CMA ranges, the decompressor does not limit ident_map_size to
-the crashkernel size and adds the crashkernel memory and the CMA ranges
-as usable ranges. All other memory up to ident_map_size is treated as
-a memory hole. The CMA memory is then mapped, added to memblock and
-freed to the buddy allocator like any other memory. Boot allocations can
-use it as well: page tables, the KASAN shadow and the initrd.
-
-Patch 7 skips the generic 10 second wait for pending DMA before the
-kdump kernel is started. s390 does not need it, as s390_reset_system()
-terminates all in-flight I/O before the kdump kernel starts. The patch
-makes the timeout overridable in kernel/crash_core.c and sets it to 0
-on s390. It is the only patch in the series that touches generic code.
-
-Patch 8 updates the documentation.
-
-Without ",cma", the behavior is the same as before: the decompressor
-has a single usable range, and a kdump kernel uses only the crashkernel
-memory.
-
-Tested on a 32G z/VM guest and on a 64G LPAR:
-- crashkernel=82M crashkernel=1G,cma: the kdump kernel has ~1.1G of
-  memory and writes a dump that contains all memory except the
-  crashkernel and CMA ranges. With crashkernel=128M alone, the same
-  kdump kernel and initrd run out of memory.
-- 26G of CMA in four ranges (z/VM): same result.
-- hugetlb_cma=2G crashkernel=82M crashkernel=3G,cma (LPAR): 2G of
-  hugetlb_cma memory reused and 1G newly reserved, same result. Also
-  with a dedicated range below the hugetlb_cma area, so that the ranges
-  have to be sorted before they are passed on.
-- crashkernel=5G crashkernel=2G,cma (z/VM): the CMA range starts below
-  5G. The kdump kernel uses only the part above 5G, and the part below
-  stays in the dump.
-- With ",cma", the kdump kernel starts without the 10 second wait.
-- Without ",cma": same memory layout and dump as before.
-
-Changes since v1[4]:
-
-Rebased onto kexec-next[1], which changes the generic code this series
-builds on:
-- Patch 1: select ARCH_HAS_GENERIC_CRASHKERNEL_RESERVATION instead of
-  defining it, as kernel/Kconfig.kexec now declares it.
-- Patch 2: pass the size to crashkernel_cma_set_size(). The generic code
-  now reserves the CMA memory in mm_core_init_early(), after
-  setup_arch(), and reuses hugetlb_cma memory first. So with
-  hugetlb_cma=, crashkernel=,cma on s390 reuses that memory as well.
-- Patch 3: sort the ranges when filling the parmarea instead of in
-  setup_arch(), where they are not known any more. The generic code adds
-  them in no addressed order, reused hugetlb CMA ranges come first.
-- The two generic fixes v1 referred to are part of kexec-7.5 now.
-
-Changed after the Sashiko review of v1 [2]:
-- Patch 5: a CMA range can lie below the crashkernel size, mainly with a
-  crashkernel larger than 4G. That memory is swapped with the
-  crashkernel memory and not used by the kdump kernel. Keep it in the
-  dump and exclude only the part above the crashkernel size.
-- Patch 6:
-  - Add only the part of a CMA range above the crashkernel size as
-    usable memory, instead of merging it into [0, oldmem_data.size).
-  - Pass at most the crashkernel size to parse_crashkernel() in a kdump
-    kernel. ident_map_size is no longer capped there, so a crashkernel=
-    on the kdump command line was accepted and its range lay outside
-    the usable memory.
-- With debug_pagealloc=on, a kdump kernel that uses CMA memory has a
-  hole in its identity mapping, and __kernel_map_pages() crashes on the
-  first page above it. Commit "s390/mm: Skip holes in identity mapping in
-  set_memory()" on the s390 tree [3] fixes this.
-
-Not changed, reported by Sashiko:
-- CMA allocated below the crashkernel size (patch 2): this is decided
-  by the generic allocation code. Since patches 5 and 6 handle it, the
-  cost is capacity only for kdump kernel.
-- CMA ranges dropped with 3-level paging (patch 6): This needs several TB
-  of memory and a CMA range above roughly 3.5 TB. CMA is allocated
-  bottom-up from 4G, so I don't expect that in practice.
-- Missing KASAN shadow for holes (patch 6, Low): in a kdump kernel these
-  holes are the crashed kernel's memory, which is guest storage, so
-  z/VM cannot load a DCSS there.
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git/log/?h=kexec-next
-[2] https://sashiko.dev/#/patchset/20261112112105.1169118-1-zaslonko%40linux.ibm.com
-[3] https://lore.kernel.org/linux-s390/20261129165327.1188117-1-hca@linux.ibm.com/
-[4] https://lore.kernel.org/r/20261112112105.1169118-1-zaslonko@linux.ibm.com
-
-Mikhail Zaslonko (8):
-  s390/kdump: Enable crashkernel CMA infrastructure
-  s390/kdump: Reserve crashkernel CMA memory
-  s390/kexec: Pass crashkernel CMA ranges to the kdump kernel
-  s390/boot: Allow additional usable memory ranges
-  s390/kdump: Exclude crashkernel CMA memory from vmcore
-  s390/kdump: Use crashkernel CMA memory in the kdump kernel
-  s390/kdump: Skip the crashkernel CMA DMA wait
-  Documentation: kdump: Add s390 to crashkernel CMA
-
- Documentation/admin-guide/kdump/kdump.rst     |  3 +
- .../admin-guide/kernel-parameters.txt         |  2 +-
- arch/s390/Kconfig                             |  1 +
- arch/s390/boot/boot.h                         |  3 +-
- arch/s390/boot/kaslr.c                        |  4 +-
- arch/s390/boot/physmem_info.c                 | 65 ++++++++++++++++---
- arch/s390/boot/startup.c                      | 32 +++++++--
- arch/s390/boot/vmem.c                         |  7 +-
- arch/s390/include/asm/crash_reserve.h         | 24 +++++++
- arch/s390/include/asm/kexec.h                 |  3 +
- arch/s390/include/asm/physmem_info.h          | 63 +++++++++++++-----
- arch/s390/include/asm/setup.h                 | 10 ++-
- arch/s390/kernel/crash_dump.c                 | 52 ++++++++++++---
- arch/s390/kernel/machine_kexec_file.c         | 10 +++
- arch/s390/kernel/setup.c                      | 20 ++++--
- kernel/crash_core.c                           |  2 +
- 16 files changed, 251 insertions(+), 50 deletions(-)
- create mode 100644 arch/s390/include/asm/crash_reserve.h
-
-
-base-commit: 31baba50dacc74f121f725d422d9b58102fd7503
+diff --git a/arch/s390/kernel/setup.c b/arch/s390/kernel/setup.c
+index b60284328fe3..b330facc01f3 100644
+--- a/arch/s390/kernel/setup.c
++++ b/arch/s390/kernel/setup.c
+@@ -598,12 +598,12 @@ static void __init reserve_pgtables(void)
+ static void __init reserve_crashkernel(void)
+ {
+ #ifdef CONFIG_CRASH_DUMP
+-	unsigned long long crash_base, crash_size;
++	unsigned long long crash_base, crash_size, cma_size = 0;
+ 	phys_addr_t low, high;
+ 	int rc;
+ 
+ 	rc = parse_crashkernel(boot_command_line, ident_map_size,
+-			       &crash_size, &crash_base, NULL, NULL, NULL);
++			       &crash_size, &crash_base, NULL, &cma_size, NULL);
+ 
+ 	crash_base = ALIGN(crash_base, KEXEC_CRASH_MEM_ALIGN);
+ 	crash_size = ALIGN(crash_size, KEXEC_CRASH_MEM_ALIGN);
+@@ -658,6 +658,13 @@ static void __init reserve_crashkernel(void)
+ 		crash_size >> 20, crash_base >> 20,
+ 		(unsigned long)memblock.memory.total_size >> 20);
+ 	os_info_crashkernel_add(crash_base, crash_size);
++
++	/*
++	 * A kdump kernel is handed the CMA ranges of the crashed kernel
++	 * instead of reserving its own.
++	 */
++	if (!oldmem_data.start)
++		crashkernel_cma_set_size(cma_size);
+ #endif
+ }
+ 
 -- 
 2.55.0
 
