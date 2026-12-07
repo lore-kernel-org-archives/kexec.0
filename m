@@ -2,97 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CD1606A322
-	for <kexec@archiver.kernel.org>; Sun,  6 Dec 2026 23:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AB3606A31D
+	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 09:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3VFH63Nj;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VOIjDwne
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ne4Nnpc8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8m9j2fx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
-	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=; b=3VFH63Nj7hCQPmIZ43PqXhaqfe
-	Avftr47JBBPbo2cstp9Dvx6ddHJuP4JbXW1uXiWLqrk+0AnUCVboxqGvtTU7mWCo6x46cddARkXKr
-	pp6zqTZXMS6tE/Y+oTHifpNcJ0TPj6jtHeazCmtdsW7aN8BUS1ds8Iyk7AuMo6bCkrJ1rXA17uyCh
-	O5rR53xu7uoiERMgpeo0oCOaKwsSSHiZYTN0Y+NdN+gR+/aBtFsz+Ad3brjIRTJO8i0r8dN4bDv24
-	97K8uNI1LlzkllqeTY9JrWfCzOA5YKsId+sDmq17ESEPQK8G06HRtvKafA7HMjhpXxjvqtqSrst2t
-	n6Xwb/ow==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=; b=Ne4Nnpc8N2TbTg
+	j6mBR2/KdESwWGCHIYZeHWO/8IZPPt6JH8wR8qrzbsEM+tZkL+TRh2Op7sBd4AwdKJIUx6lD0Q3xj
+	Y1AO1MiphPR0uxqtimZHmkuEuIbjMFevf1F4X/97gZyhv7avOrH3YWGbdc1uSnkZC9TdGhFsf3gZS
+	ixRwto+haorg1MRhtKZOMQTumTFJOWboRQ3ArPUwORWtfLK2ZNOG6NDaroYeok5OvpaaVUiSBKNib
+	eFS+kMAdLakA5iZJWoiHYnRqYzYtdz7Lhr7FmchYbsbp43Za1NtsZ9pb4VNE2WAdWIy0fA21kehPe
+	RZyHZja3yKaODXct31xw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLNf-00000004Eiz-32ci;
-	Sun, 06 Dec 2026 23:10:55 +0000
-Received: from mail-wm1-x348.google.com ([2a00:1450:4864:20::348])
+	id 1xaV9W-000000057S2-3aJ4;
+	Mon, 07 Dec 2026 09:36:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLNW-00000004Ehk-3rvq
+	id 1xaV9T-000000057Rk-2wyp
 	for kexec@lists.infradead.org;
-	Sun, 06 Dec 2026 23:10:54 +0000
-Received: by mail-wm1-x348.google.com with SMTP id 5b1f17b1804b1-4bb68d624baso24068765e9.2
-        for <kexec@lists.infradead.org>; Sun, 06 Dec 2026 15:10:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796598642; x=1797203442; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
-        b=VOIjDwneUGbEPp0wQ5xWL8BdRuTi+jMPr+ryx1gedcIERgacDLyuv/DdhLSIGOiQiH
-         MtbSXyturdLjB5dMHDbeTTi57DrJimImQ18zwRUbutu3H2HB79zjeJpiNlAL2BYy3sHw
-         rFkGVIgUW62Lqb+9NNVwlYQJlmzdct3iDTDunpVqPgXF7KShA/4YEwQe1CIlAqGcdbnQ
-         Xr3NtAjnM/k2UV2MqplEikPWYLcZk/oUaClFTgaWZTk/4zc5rxPVTf2LZoO+i2tDp4rz
-         oeb0/g3HVi/qh6f1SV+Jv3UG/7DRzLPcuSUrGt7b/ykZHba9t/HAUYv70mn+RhbG0OAj
-         QoWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598642; x=1797203442;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=exSOu/OGoIxG6TwgpQE7t8/gMyH73t135tc+DSQwSbI=;
-        b=lys0DNTWRJ+aQHfRGUqTNWV9TFRG637DWzSfBjgvE9iO4UE60Tmde76ToJ9FXA1ShD
-         qvI6P/ioGM0VBIOcdhWN9Xz6ejQXvS/n47QKyvsMiYf1Pblq0hDrYhfuplk0qPHbC1mT
-         M77n1jBvN6vR5BNdgXK+GtD118Gop3LiWr6yhDKMi+Hslzat2uaLL+4dDG9mvABfBu8S
-         Hj28Mzr0lbiy0pJ0yzxlNO19/alPIApPYutm4JU7siAJmEDtuHaGgzyW3aItU6Yr0mve
-         6Flp43WCy3iIA/P5ofqXMc4lihvsyLzla8sqs6PLriLG0AnAS7+3JrtVkvz4CD0TYi67
-         pYzg==
-X-Forwarded-Encrypted: i=1; AL+hErHqxL/DfQBYSxkt8AkxrU3uqY70TTdGw0HDVlap8vswJo+C78EmoT0zdryDk48pzlc5zabNrg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+rx5VgQXnHm0gvwJdAQ5bGWutf20TVmxYMgj2R9rw4mnrY1/XE
-	az134vGSArzQe9WUzAJK/HPp2T6qB9jNpQaNFxOebbHnjeAeK0pqs9iCxdmZOyyGyYK6tyBi583
-	yy4XeMG8RxluOE8w8qw==
-X-Received: from wmmi24.prod.google.com ([2002:a05:600c:4018:b0:4a1:f37f:7f0b])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1f92:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bbeb850f9cmr182105955e9.10.1796598642131;
- Sun, 06 Dec 2026 15:10:42 -0800 (PST)
-Date: Sun, 06 Dec 2026 23:10:41 +0000
-In-Reply-To: <CAPTztWao+-mqpXtYBav=OO+6xf3-E7SgNpGar9bxeAsw2_Yo8Q@mail.gmail.com>
+	Mon, 07 Dec 2026 09:36:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D3CE2605C7;
+	Mon,  7 Dec 2026 09:36:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66F681F0093B;
+	Mon,  7 Dec 2026 09:36:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636214;
+	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=b8m9j2fx5cxAgMnAPU7QUPuVCVYSUdgS7MoVJB85rndjc/MY2NkKIQx8YFLTgn+hM
+	 uM2RZQ010rhL0wqgnI8ir9DsLZWOKsH3R9AwymGwvCa74UAlA1N9bHB1Yt0NwHJ8hL
+	 nmoHTXJx60pj15RyztBWyBaAMHS+tmO+Hq+4nUnGdkMOLffv6G7YMMwEfG7qqe2Rtq
+	 yZCan8NJCQ4apCxf5aA43HxSa3CNlaI+YuBdUnW9CpuFLoIQCTm0lkd81yZ2YMUyCV
+	 R63rZ9IMWtaF42O2XHAcAJBG9ukEXmvwooOtPrpJRIrJ+NYOZ5GmS+qJfW+zBhicJz
+	 2uwn5i9Qs43Mg==
+Message-ID: <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+Date: Mon, 7 Dec 2026 10:36:42 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <CAPTztWao+-mqpXtYBav=OO+6xf3-E7SgNpGar9bxeAsw2_Yo8Q@mail.gmail.com>
-Message-ID: <9huzy0a29f9q.fsf@tarunix.c.googlers.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
 Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
  non-CMA -> CMA migration)
-From: tarunsahu@google.com
-To: Frank van der Linden <fvdl@google.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_151049_234152_C8842A7D 
-X-CRM114-Status: GOOD (  15.43  )
-X-Spam-Score: -9.5 (---------)
+To: tarunsahu@google.com, linux-mm@kvack.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ dmatlack@google.com, Chris Down <chris@chrisdown.name>
+Cc: linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,46 +126,32 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Frank van der Linden <fvdl@google.com> writes:
+On 12/3/26 18:58, tarunsahu@google.com wrote:
+> 
+> Hi all,
 
-> On Thu, Dec 3, 2026 at 9:58=E2=80=AFAM <tarunsahu@google.com> wrote:
->>
->>
->> Hi all,
->>
->> I would like to start a discussion on whether migration of movable
->> memory to CMA area support is useful for others or not.
->> Under high memory pressure, unmovable kernel allocations can trigger
->> OOMs even though the CMA area has plenty of free memory. A C
->> reproducer and a QEMU runner script are included at the bottom (Credit
->> goes to AI).
+Hi,
 
-...Skipped
+> 
+> I would like to start a discussion on whether migration of movable
+> memory to CMA area support is useful for others or not.
 
->>
->
-> This is a known issue - I sent an RFC patch last year that aims to fix
-> this: https://lkml.org/lkml/2025/9/15/1735
->
-Thanks for sharing, I will go through this and respond in sometime.
+BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+unmovable memory?
 
-> My version was aimed to a specific scenario. Rik played around with it
-> a bit, making it more generic, but I think things died down a bit
-> after that. Or Rik decided to go a different route, my memory isn't
-> quite clear. Maybe Rik can chime in here.
->
-> If there's still interest in doing this, happy to help out.
->
-Sure, I will come back. Thanks again for sharing.
-~Tarun
+Or is this really only a CMA problem?
 
-> - Frank
+-- 
+Cheers,
+
+David
 
