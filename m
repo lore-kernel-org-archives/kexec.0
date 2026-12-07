@@ -2,107 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C298E606A33C
-	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 18:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B47606A31D
+	for <kexec@archiver.kernel.org>; Mon,  7 Dec 2026 18:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MhGs3XFs;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iB2pImSf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rf4KlZjE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4SlqIKg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
-	Subject:Cc:To:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=; b=MhGs3XFswKF3Gd
-	9//nd6L62Pp4oEf6zIwX4UluoC0tieKXrqr6ppBe8NqxIouAdwFc/pXrk/ViejgYQ/72xk7BYWjUc
-	rTba+/pEEVwrz7n8ephzn+XKZffCfl0xjt07oZ0POczU5RCRwEB6dFoAyLlXxLFRUI8ouv5rGO5Ut
-	dLAe4dOu78LenzHw0ERgdmm32ZB238e5Y8LxISaAlI4aTr2eEWdahZa00KDh4WYUXJIJOqXnZYpH8
-	EALZXxcUynpk1EMYFiudg775cHTeLKxFK8ro2pP6Bm0NXkMGoSop99D+1OQzpATsbp9gWZo3xiBCV
-	41JpY5smRH1ov2GxjWkw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:MIME-Version:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TzvEsBbxUcfDfNG21idyPmAE96fBiHYSNh5iXSmqiBE=; b=rf4KlZjEJrKuioLXwoDDx4sJYM
+	MwnZwGrEzxUvEUimnM/LMFlOJHLg4qM4Hy3tNtoQdbXFsJwsm2RXxVqwXND3N2+BIcWAru3GeVqdI
+	Rd03Z2aT3ZnVwAFCJ2cP3d+TpX/jx4kYLKLekW71yLl98dj3xqpDVeaIO0hUPAXkTR20jI6W2spsq
+	U9xZIP/3pSccJgt81icJM9uYruexv8hAZgQIB5f8ujJji4DTe58piwr6pgkS3NzneLkSnyQwejwlw
+	MCTcvn0tvHVXVuApguQF86WYSd3PIDDxALx3ghvLcJuq5+/MUxReSekW4SEse4ZTKM6ayw9Kv8mc4
+	+IqUFhBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadeh-00000006vpB-1e4t;
-	Mon, 07 Dec 2026 18:41:43 +0000
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+	id 1xadq2-00000006xOf-3NCt;
+	Mon, 07 Dec 2026 18:53:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadef-00000006von-0PCT
+	id 1xadq0-00000006xON-2kcj
 	for kexec@lists.infradead.org;
-	Mon, 07 Dec 2026 18:41:42 +0000
-Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so1698431a91.3
-        for <kexec@lists.infradead.org>; Mon, 07 Dec 2026 10:41:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796668899; x=1797273699; darn=lists.infradead.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=iB2pImSfCOqdjbaZTjFVMd34yEPaq+8ChbkJCVhuwtxC8VHfLorLFb5zxIE3t5ddlt
-         M2tV821vkvBTEeNVuRWZY6lqnvZMPVs2My+Hz1YQL7eKs7fE1qO9stGp92fGDTKF8EiF
-         vblLuCgIbyNW21JDoVugpJg272vl+n1bDhfV3wZUSAjyuNoXw/7euGdZB1XDu2ez0IFV
-         oWetFX47bVs9P1BStSmEBhLmwGe6eFDGHuy1wtvDp0DjV2qj4Pom1EQFK5NKrpUNmqyj
-         Tyl1aPWnVko+fa6aQvS6WMX/g7z+ISvE604IuT2BGSWVI89aKgocD2kCk3sPJwVXeVYl
-         ywew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668899; x=1797273699;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=P8v/1qF/2FoCVxmfoEHuNUfQNTASoKHmtEk8nhmHesSEBB750VDyq49twFfqKSFV0/
-         bDykCy9xk7DD2INwzpUSTsQnJfdLpk7cF4nD1NNyKbRy+i7I3OInXGiXMMzRgGDBQcTD
-         DTnn64V5woIbK903CVTYthhfSWqJTKopHFjGZuAPLDy7dD8KXMMWBBVhR5DxKUkNH0a2
-         7SbzqFFYZtUvLVrZfaYPAkUvpO7zlS8r9yAzlVkBHvxM5zxqYUaj3FQbyYh58WjshpkM
-         yw5vPiyHyVY3TQUH8nl0UASK1V5SpiW3icZgXCRUblJ68+MmYyXXwbyOfyXcN6c5lUHG
-         /vrA==
-X-Gm-Message-State: AB4q+uE46nZwwVmGtPtOOoTx6CLULCpB+Tq1SwnlQAdmzEhWckqlSgA0
-	CgAew4ZxI4IxKwPmfkC8vNvqonQFf8n8sOM0LvbIra8cKOU/DK9W9sGIkjx1XOmFrg==
-X-Gm-Gg: AZFdTZe6nkV5/cq0swr8Y8q27B5xhQ+/NNCVG73gLoo1fJ2zs6oSNF60QgsQ3Md30al
-	XJr2tBnxLH7qakHvLZ4QL0ahl/GM6FPDOd9d4BppepMjKPJSHIw44CkD2L3Zg2WMSh3iT9FvKTN
-	s00fF/8GkTzOjzBk0WfiKAKb3Gmg8PxQu9PZtqC99WPl7Mulf3gNeHvQlX2zd8cC2FqFe2XS4Fw
-	fkFDOxFmislip2qkQTncMneRAG3h3MkW5gtNrxKIfcmSViRNfd2AbcX5p63+0tb3KqFDnhH9jGs
-	kTycPhg9lUhWeHlA+WzaaUjJ+8t/FNC1dKwd3KZHRzVJiSpcy8mYSq0VbHvvZSx7PGs0m7mRCUV
-	K7N+oGjvz7uqRs2XqyUzE+ytGiA+j+JrIMiTX2dgO35mu3dDnlKa7TSvUV3m6TQFhx/GvxDOR3+
-	LXrz1c5N10YvhMWY7IJUeHzTglYc9vPvH9KYoh0oK8SapVtsnBmH1fqNFelnn5eXHqJURPbHfCx
-	5pqPFPQFa34dY5BxVIJAjEjGeHyiRikcx1uMslUCvyMGBdSieHFG6rEa/LfHDnU3tWXg8Z/mFS7
-	aE0e8nt+4MAuWkv87ExT3291UmpPTHV6uYQDNq9VAzTMiy1Y7HWtZ71hL5CxYLWV
-X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr10289026a91.47.1796668898533;
-        Mon, 07 Dec 2026 10:41:38 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bde0d4dsm406715a91.14.2026.12.07.10.41.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:41:37 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+	Mon, 07 Dec 2026 18:53:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C4BE060DCD;
+	Mon,  7 Dec 2026 18:53:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3401F00936;
+	Mon,  7 Dec 2026 18:53:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669603;
+	bh=TzvEsBbxUcfDfNG21idyPmAE96fBiHYSNh5iXSmqiBE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U4SlqIKgoaEWGicAmUUwjHfrCT/B9bjJUd3YWqoheTz775LQxjGnPzyFEHkSKoVqc
+	 m/Mw3JyWxVjvun+f3iUZhSCiaIX0jQgRC/fKkyDW6zDECHJdb7fUf1qxnMcXyYf26R
+	 nnPHDpClYAMgLFj9o1RgFNi2gvO79eZ2gL76ioLIRdnQ0uuZtkWyet3MhBT/vc3FIU
+	 AZ8byjzWMl0c8WdP71/9YUWwY4OWWX+yBGhIZctW0SBB1Z9sGSajlee3Eq/T+aznmX
+	 HERU/ut3NaV8s2v+P5uHER2h4xhYXGDIUFCNnrOy/JUbcPl7pVozO51h1n+m6NeLY/
+	 /NzSw7Z2P7wvA==
+Message-ID: <sashiko-outbox-254794@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/8] s390/kdump: Enable crashkernel CMA
+ infrastructure
+To: "Mikhail Zaslonko" <zaslonko@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>
+Cc: "Ilya Leoshkevich" <iii@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Dave Young" <ruirui.yang@linux.dev>, "Jiri
+ Bohac" <jbohac@suse.cz>, "Jonathan Corbet" <corbet@lwn.net>, "Usama Arif" <usama.arif@linux.dev>, linux-s390@vger.kernel.org, kexec@lists.infradead.org
+In-Reply-To: <20261207175424.3406224-2-zaslonko@linux.ibm.com>
+References: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
+ <20261207175424.3406224-2-zaslonko@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:41:35 -0800
-Message-Id: <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-From: "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
- <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com> <axPPWzneNOTaBbiA@wunner.de>
-In-Reply-To: <axPPWzneNOTaBbiA@wunner.de>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_104141_136237_39F50F1C 
-X-CRM114-Status: GOOD (  25.13  )
-X-Spam-Score: -17.6 (-----------------)
+Date: Mon, 07 Dec 2026 18:53:22 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,71 +70,92 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Sat Dec 5, 2026 at 12:46 AM PST, Lukas Wunner wrote:
-> On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
->> My plan is to keep reserving DPC Control in pci_dpc_init()
->
-> I'd be fine with that.  An alternative approach would be to allow
-> multiple calls to pci_saved_caps_finalize() and have it reallocate
-> the buffer if necessary.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] s390/kdump: generic crashkernel Kconfig selected solely for CMA
+  helpers
+- [Low] s390/kdump: unnecessary CRASH_* macros and inaccurate commit
+  message
+--
 
-I'd prefer to keep a single finalize. Eventually I'd like to fail
-creating the pci_dev if allocating the saved state fails, so that no
-code has to handle the saved state sometimes not being there. That's
-much easier if every allocation happens early during device setup, and
-allowing later finalizes would make it harder.
+commit 5c2d2ecac9fc3f43ffad5b6467d7975b16ed411a
+Author: Mikhail Zaslonko <zaslonko@linux.ibm.com>
 
->> and have
->> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
->> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
->> behavior of restoring DPC Control only after the DPC service has bound
->> to the port.
->
-> We've changed this cycle how the kernel decides whether to instantiate
-> a DPC port service:  The check at the top of dpc_probe() is gone.
-> There's now only a check in get_port_device_capability() and it's very
-> small:
->
-> 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
-> 	    host->native_dpc)
-> 		services |=3D PCIE_PORT_SERVICE_DPC;
->
-> So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
-> pci_find_host_bridge(pdev->bus)->native_dpc".
->
-> Those changes are queued on the pci/aer branch:
->
-> https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=3D=
-aer
+s390/kdump: Enable crashkernel CMA infrastructure
 
-Nice, that's much simpler than a flag, thanks.
+This commit selects ARCH_HAS_GENERIC_CRASHKERNEL_RESERVATION on s390 and
+adds arch/s390/include/asm/crash_reserve.h so the generic crashkernel CMA
+helpers are built.
 
->> The one difference is that pci_save_state() would read DPC Control on
->> every port with a DPC capability, since saving reads every reserved
->> register. My understanding is that a read doesn't count as modifying the
->> capability, but I could gate the save on the same flag if you'd prefer.
->
-> Either way is fine, but perhaps checking the flag is more consistent
-> since you have to check it in pci_restore_state() as well.
+> diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
+> index 3a4ad71b8364d..2594d53c25e9c 100644
+> --- a/arch/s390/Kconfig
+> +++ b/arch/s390/Kconfig
+> @@ -100,6 +100,7 @@ config S390
+>  	select ARCH_HAS_FORCE_DMA_UNENCRYPTED
+>  	select ARCH_HAS_FORTIFY_SOURCE
+>  	select ARCH_HAS_GCOV_PROFILE_ALL
+> +	select ARCH_HAS_GENERIC_CRASHKERNEL_RESERVATION if CRASH_RESERVE
+>  	select ARCH_HAS_GIGANTIC_PAGE
+>  	select ARCH_HAS_KCOV
+>  	select ARCH_HAS_MEMBARRIER_SYNC_CORE
 
-At the end of the series, the saving becomes dead simple: one pass that
-reads every reserved DWORD. I'd prefer to keep it that way without any
-per-capability logic if possible.
+[Severity: Low]
+Should s390 select ARCH_HAS_GENERIC_CRASHKERNEL_RESERVATION when it keeps
+its own reserve_crashkernel() and never calls reserve_crashkernel_generic()?
 
-But since native_dpc is set when the host bridge is created, before any
-devices below it are enumerated, I think I can get the consistency you
-want by applying the check at reservation time instead. pci_dpc_init()
-would reserve DPC Control only if the host bridge has native_dpc set.
-Then the register is neither saved nor restored on ports where firmware
-kept control of DPC, and save and restore need no DPC-specific checks at
-all.
+Selecting it compiles reserve_crashkernel_generic() and
+reserve_crashkernel_low() as dead __init code, forces a stub
+arch_add_crash_res_to_iomem() to suppress insert_crashkernel_resources(),
+and weakens what the Kconfig symbol means for generic kdump code.
+
+The crashkernel CMA helpers in kernel/crash_reserve.c do not depend on
+reserve_crashkernel_generic() or insert_crashkernel_resources().
+Decoupling CRASHKERNEL_CMA from ARCH_HAS_GENERIC_CRASHKERNEL_RESERVATION
+(for example with its own Kconfig symbol) would avoid this dead code.
+
+> diff --git a/arch/s390/include/asm/crash_reserve.h b/arch/s390/include/as=
+m/crash_reserve.h
+> new file mode 100644
+> index 0000000000000..7e04db630bc62
+> --- /dev/null
+> +++ b/arch/s390/include/asm/crash_reserve.h
+> @@ -0,0 +1,24 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _ASM_S390_CRASH_RESERVE_H
+> +#define _ASM_S390_CRASH_RESERVE_H
+> +/*
+> + * s390 crashkernel alignment and address limits.
+> + */
+> +
+> +#define CRASH_ALIGN		HPAGE_SIZE	/* matches KEXEC_CRASH_MEM_ALIGN */
+> +
+> +#define CRASH_ADDR_LOW_MAX	(4UL << 30)	/* 4 GB */
+> +#define CRASH_ADDR_HIGH_MAX	ULONG_MAX
+
+[Severity: Low]
+Are these CRASH_* macros needed to satisfy the generic header, as the
+commit message states?
+
+include/linux/crash_reserve.h already provides #ifndef defaults for all
+three macros.  None of them are used by s390's reserve_crashkernel(), and
+defining CRASH_ADDR_LOW_MAX as 4 GB is misleading when s390 has no 4 GB
+low/high split here and ZONE_DMA is 2 GB.
+
+Even if ARCH_HAS_GENERIC_CRASHKERNEL_RESERVATION is kept, these three
+definitions can be dropped and the commit message updated accordingly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207175424.3406=
+224-1-zaslonko@linux.ibm.com?part=3D1
 
