@@ -2,82 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB45660A2605
-	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 21:38:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63F8606A33A
+	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 21:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1AIB3ioY;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NQ3sie3D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kxZOoxa9;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZDe/GRFq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:Cc
-	:To:Subject:From:Message-ID:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:To:Subject:From:References:In-Reply-To:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xB5k5Uf7YXkrq6cocFp3t6oGB490uRx2AXJtmmdhJ7E=; b=1AIB3ioYMEyfuA4VoiFIulDJg0
-	GPfXgldKh57NFctoXTh8RBwZB30iUP7oqfOzM0UI8wqrUHiUyz119cBP3CxSG5/YXvlbme2TAi15E
-	+XBz4cOpHZmpl3Wabis6Ol03a1G4KXggUfaQ4d+DGFLrLrogd+n2RndoZ5+ExXRRI6HG17QO5zqe5
-	NQFZkMQuI8I+ApMn0DnIIBVKeEl3fWKeZmqmedUe0GV0zptjCHK8VyAX9eRgw3hr1i35wfXd8pI4V
-	k8YzT/+LpUvT2ZUS70Me2oFN/z0JgdSdlPXT1WzSFckWxy19aSL8DooZcYunDGEzyiO7C3vH349xe
-	EWQNFcfA==;
+	bh=SJyi9kW5JSmmAcSQ6fbnjP9UUouDRx7dXpCshsBVOj8=; b=kxZOoxa9OyNd6ytZaxvP/JYmXB
+	C+Ta+xUCpD00F1KbTuXjO/y/gCjRdXNQMVBX5kiJd+M5fdeCX75RxOt1MUCO1fvRqKrV2zUPcvoQE
+	w/qjHrpzxvt89l3cRO9QSdI3FpsYUiJddqche0bfgY3oTlbGSLZtWXTWB3PpF1VfE7anjwv4+Q3yW
+	EBoDZaPixagg6XzJvtx9tITkYy9/4Dlm1N1T2lvXvLBX0ZYEtA6srN74IN7wxk0yJMQPr6GmQSqqC
+	Y5OKsjlMMTKexNGbH2nH3Km7XbTDIDnWiL0Op+4Ssm2qRI2ppdD43VycZKrsXHdpaUMmFKjpPKTjJ
+	wWKT+upw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2t8-0000000AR6p-1Kqf;
-	Tue, 08 Dec 2026 21:38:18 +0000
-Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
+	id 1xb2tK-0000000ARK0-1p32;
+	Tue, 08 Dec 2026 21:38:30 +0000
+Received: from mail-yx1-xb133.google.com ([2607:f8b0:4864:20::b133])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2t4-0000000AR4O-0qU1
+	id 1xb2t6-0000000AR4t-08VY
 	for kexec@lists.infradead.org;
-	Tue, 08 Dec 2026 21:38:17 +0000
-Received: by mail-yw1-x112b.google.com with SMTP id 00721157ae682-8b5c0d8a835so3576457b3.2
-        for <kexec@lists.infradead.org>; Tue, 08 Dec 2026 13:38:13 -0800 (PST)
+	Tue, 08 Dec 2026 21:38:19 +0000
+Received: by mail-yx1-xb133.google.com with SMTP id 956f58d0204a3-67921b515a7so65430d50.2
+        for <kexec@lists.infradead.org>; Tue, 08 Dec 2026 13:38:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796765893; x=1797370693; darn=lists.infradead.org;
+        d=chrisdown.name; s=google; t=1796765894; x=1797370694; darn=lists.infradead.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xB5k5Uf7YXkrq6cocFp3t6oGB490uRx2AXJtmmdhJ7E=;
-        b=NQ3sie3DYIhikZbUddmdwEW/nrONJ8qVN+cGw3W/r1yIxUIInlIHkfrmiWpFD627L5
-         +PfONOHwaQ2eXjJUlmnXadqaV0bnihu0ff5pzXTNDR0J+1MKIxCsiBSEewS7wYxozFJg
-         Yp1bWhCm9nVRe227gbQ9voA3heg2SIobyj2W0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765893; x=1797370693;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=xB5k5Uf7YXkrq6cocFp3t6oGB490uRx2AXJtmmdhJ7E=;
-        b=g4mqIL1RXTIRIEwLkEGR6VZRfB3EWOFzpNY7F3UjwZ7t9FXHr4J9NwWx9rKjdWcx4F
-         RIvh7EZNzrxOQliqP/jsIH3x5uqYA6Z5yjWYArKjtyRWj6kdNY7kQjDpJdEhWfRDRyut
-         hgVLSH4HoKkhFuaQWXL+hwMgEqv729iFyq9SpuJcPP4GlxEzfq36v8+jV5egvaAPbwPO
-         gtxrGDGXMToJ+Su+AggcOzEcpiWR0PK2puf4xZbWBkAtA/OvcCOg3bXS4IF9InrDe67y
-         4j+LMfONTv7jssaSDL5gRoguuk+cVSoxQhTfDt+kSF02lC3XmX9b8ggJ2sPkpx7rafcG
-         vgYg==
-X-Forwarded-Encrypted: i=1; AL+hErFIo+KcDCXZJY2VrA0xa1m+QC5U5jP+IBUH9jBcxR0VfjRZzZVnwhCZikTj4dkUsrsHNcCvcw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG4ViwgVSJFeJAMGKiM7XjH2eUbec0qB7rWLIoOpZDmPSZFlMT4
-	6js8FSwpuAHhQ/uz2etmcwK/JkLNj4jEQApMTE9GLu4sBoFYvbA9BpmQ9IqhjYLuseE=
-X-Gm-Gg: AZFdTZcWsKCqQDpeY41GOCgOFzyvriDlFDJGeV1omR4AEZE1O1jzA1tPXFgWpXXvkeE
-	5z/KmVpT82ppIqfAhAxn8g/mRvvFBR/yatHrQP+ttfK8Kr1jV4jy/AYfrLIDtkr7rLL6gHhts5I
-	iGRLiOeMnn78QchikG57c0yD7Yp/H+kAtV/HJ7HCK6mHEULS6IJTl5Z/W1pYFaoJSndN6ZWMRQk
-	wfR2G1/HQYIwVsuEk56XPsn3a3MzwNcifCr4QfKgDVArbKppqb81iyEEql20Jx0WtOn9WeVUiDt
-	iHmUlOiC4lTTPywfOBLJ3kcAaXIx1iZUAYfCdlyIO/B8sbdtGmT7vnFwKyB0tgtonph1kafwpXv
-	yfgpkB8Kjr6O//CgCU14fB6EZX1AQ+Y4OO1J0mxpfAiEvqgkUuRjryfgdpXJOzflXmvf6ynG1zb
-	Zsvt3uAq+YYV5UgZ/aJI7pwTT4e2+gdFkjTXzDXyCXj9TFTUYZEKSCY90TG1YQwju2R1L/Wnn/o
-	MjsystBFpLlB3PWtW6UAV79EvsfjgZ1XbQnd7+Ok62XGgdHKQgDcTGdJVZoE7OVv8HrX2VV2k+8
-	Prw+ZnnYhXR2F5rq3JemjzFrVeP7mwDQDoZQU2aYsad7Mccod+lv5cPXaNYxtq+z3NhPwEumB1Q
-	OUrIEVNoUXDtNqy8gZgdGGJdHn7DKiL6XlrrhTOZkvMxjIgHsFoioGiYuYNLKWEJuRxbsrq1GBJ
-	aZJPAZJ3FiOhWzGjihYRbZQEsGWGEm/vn5IArZjhasYREjPw3DaOkVjSf8wuvVQUbubDLeWJ4i/
-	Zem9QGg6wxtQPvbThM=
-X-Received: by 2002:a05:690c:12:b0:8b4:d621:8849 with SMTP id 00721157ae682-8b7359e56cbmr3726257b3.15.1796765892647;
-        Tue, 08 Dec 2026 13:38:12 -0800 (PST)
+        bh=SJyi9kW5JSmmAcSQ6fbnjP9UUouDRx7dXpCshsBVOj8=;
+        b=ZDe/GRFqyjv/tKyFYqctLLocJ0aTQgKyGAX2mGwtACBsKx2AaoyqPhDjytq8Wn1euw
+         UjcaXPz3jmxf0HLM+vJrTajUKFIIOTEbAAt4pe2FHUVlIhG0gsSdDi+K+ICfZe5xLeHr
+         u63Fx3RiFt9cG08bDD/lE/mVPBARfpvCkLiF4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796765894; x=1797370694;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SJyi9kW5JSmmAcSQ6fbnjP9UUouDRx7dXpCshsBVOj8=;
+        b=crCUlCwcc0JPiVRxCxt3quY62CGpVGgJdV5HKtPiGOpCbUuzj+bDmHXaORxBRLfV33
+         c2K6BBa2G9B56WQIe43WL1RI86r2M10TrbjBnpBeB7zIaIcnUe+93Z/1D7iKIVGTLGCD
+         XKrS/Y9zKVSv/0JIrXXIJNjlWCCB6CASO9D1FdflElPN1OmK1PCep2caWNi78CXCaKxO
+         IZVMbjSIt/vQbEulQ0afSgnOX7ez/v7FqjkDzBlZ1PvmCqmvRmTYNAygPN/Iyr7cNmJv
+         hWsGxPvfbLDLtuKDdLSEorFtnLWQ9++osCigUQvjIhnEuKKacYx4T0mrxA8u66l73ZNA
+         +ANw==
+X-Forwarded-Encrypted: i=1; AL+hErFtCNO+WJNf5fLC7NIZIbVW9FVBo6e0bQxqGciLhbri4tivEYisAvrGcb2xeuy+g1QHAb3taA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFZ47VYYchRejbegmF8Z2AJp/hgkcKph2mqooNkDA4aR2uqGd/c
+	z7oQ/sZPOWM3eljq3ZX07zOyjOkdd6uB1yCI5hSGE946ph76z+IorgipducRGkkRfnQ=
+X-Gm-Gg: AZFdTZcI/4IIacDd8SbdMdWuSgPEqKBL7jPK1nsQjBp1HFvIENl3VovU0gKeW+77SDF
+	cRFji2zCGBpSlDj/nYbAUmIICN9/gdgoYgv/OuPswdh6f3fGo19tICiJxf6w0s22RzkuLhqp1T1
+	w5SkV3b/NBcXEwF8eiuIXGR8vRBULXFGSglUllHrKAlC8ELKqqis8m2lL221dmmIaPsKuuyoVcJ
+	0I0mh6o0zoekDpejG8h89SRhw4/LcmE/kDGCwQWqHA7HWq8jiUfdsvUbg+WQutVAy3Vh+aML6sh
+	fHCCnS3QD9xvLbFL96QxN6GrycO3rapRMlwK25Con/SlEKWdAW+VrOJjiufOBMsw0EXhPpUvRDb
+	5GCk9QW4L3Dh/tpZDC/5ue5EUfz8OrG4QuCBLdz6vTIkVicfDnE/9xiVS5SozHhER4wFP+uqDrx
+	MLLFECDTDpgwRnelSp/vOL+GSleucdHhACreZDIN/nPfsRA+S7hKUpAgnZnrnyMLdv51WCeRHP/
+	AjCu2Agr7DnhagD5MtUzlJueu1++No4IuZvPMew0DumOXMUlRe34Mm+JNuTzr/XkOe6DkwKvixQ
+	zoctGzfBWWiHuKIYZh8wkH9f6G7Fn4BZL9raphsKHwKMEHa4sRcvbMFNBtPvnrWWPnCXp3knAMe
+	fhwjvhztSPITv1g+3lnLmrBywASPRMGO3FAG7EzfdsFzNgMyIOYoTyEVP8jjJchvji2EbBouJ1Z
+	bAHuR5Gt3LkMaoVNvmBIjjsDPI655kq/6EpaZ2tVUNfo0URYCHzsjCVpyizWzh7PgqV0XQCOz3H
+	H/RuXGAwCa17hbn3DY=
+X-Received: by 2002:a05:690e:13cb:b0:67c:17fb:ec8d with SMTP id 956f58d0204a3-6802daf98c0mr223268d50.27.1796765894028;
+        Tue, 08 Dec 2026 13:38:14 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364e957csm1733217b3.1.2026.12.08.13.38.11
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802c369eb4sm405406d50.1.2026.12.08.13.38.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:38:11 -0800 (PST)
-Date: Tue, 08 Dec 2026 16:38:10 -0500
-Message-ID: <cover.1796764253.git.chris@chrisdown.name>
+        Tue, 08 Dec 2026 13:38:13 -0800 (PST)
+Date: Tue, 08 Dec 2026 16:38:11 -0500
+Message-ID: <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796764253.git.chris@chrisdown.name>
+References: <cover.1796764253.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 0/3] crash: Restore 1M crashkernel offsets on x86 and
- report misaligned ones
+Subject: [PATCH v3 1/3] x86/crash: Reserve crashkernel=size@offset at
+ 1M-aligned offsets again
 To: Andrew Morton <akpm@linux-foundation.org>,
     Baoquan He <baoquan.he@linux.dev>,
     Mike Rapoport <rppt@kernel.org>
@@ -103,8 +106,8 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_133814_258089_D476BDE6 
-X-CRM114-Status: GOOD (  16.38  )
+X-CRM114-CacheID: sfid-20261208_133817_065838_C1F004C9 
+X-CRM114-Status: GOOD (  20.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,68 +119,106 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since v6.7, crashkernel=size@offset on x86 only reserves anything when
-offset is a multiple of 16M, and the kernel just says that the memory is
-in use otherwise. Before that, any 1M-aligned offset worked. The result
-is that unfortunately, some existing crashkernel configs stopped working.
-Of course, they are in the minority, since usually most sensible people
-would set it to powers of two above 16M... but anyway.
+Since x86 moved to the generic crashkernel reservation code in v6.7,
+crashkernel=size@offset fails for any offset that isn't a multiple of
+16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
+easily have over 1G of free memory:
 
-Patch 1 fixes that by asking for 1M alignment again for an explicit
-offset on x86. This is the one that probably should go to stable, given
-this is a somewhat unintended behaviour change.
+    crashkernel=256M@1000M
+    crashkernel reservation failed - memory is in use.
 
-Patch 2 reports misalignment, since previously we just write that it
-failed, with no docs or message to really help the user understand why.
-The new message gives the alignment the offset has to meet, instead of
-claiming that the memory is in use.
+    crashkernel=256M@1024M
+    crashkernel reserved: 0x0000000040000000 - 0x0000000050000000 (256 MB)
 
-Patch 3 documents the alignment. kdump.rst currently says that a
-misaligned offset only wastes the memory below the alignment point, but
-on x86, arm64, riscv and loongarch nothing is reserved at all.
+As you can see, the messaging we give to users here is a bit janky too,
+that's fixed in the next patch.
 
-For context, I ran into this in practice when testing kexec/KHO code,
-and was rather bemused by the error given.
+The bug likely went unnoticed since the usual offsets are multiples of
+16M, but nevertheless this means that a command line that worked up to
+v6.6 may have silently stopped working.
 
-Patches 2 and 3 build on patch 1, but don't need to go to stable.
+Before the conversion, x86's reserve_crashkernel() only used CRASH_ALIGN
+when it searched for a region itself, and asked memblock for 1M
+alignment when the user gave an offset. arm64, riscv and loongarch
+already used their CRASH_ALIGN for both, so x86 is the only architecture
+whose accepted offsets changed.
 
-v3:
+To fix this, let's add CRASH_FIXED_BASE_ALIGN. This is the alignment
+reserve_crashkernel_generic() asks for when the user gives an offset,
+and it defaults to CRASH_ALIGN, so other architectures are unaffected.
+x86 sets it to 1M, which restores the pre-v6.7 behaviour.
 
-- Move how I ran into this from patch 1 to the cover letter (Baoquan)
-- Explain in patch 1 why x86 is the only architecture that needs it
-  (Baoquan)
-- Use plainer English in the docs and changelogs (Randy, Baoquan)
+Fixes: 9c08a2a139fe ("x86: kdump: use generic interface to simplify crashkernel reservation code")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ arch/x86/include/asm/crash_reserve.h | 2 ++
+ include/linux/crash_reserve.h        | 3 +++
+ kernel/crash_reserve.c               | 4 +++-
+ 3 files changed, 8 insertions(+), 1 deletion(-)
 
-v2:
-
-- Fix the s390 note in kdump.rst (Sashiko)
-
-v1: https://lore.kernel.org/r/cover.1796416344.git.chris@chrisdown.name
-v2: https://lore.kernel.org/r/cover.1796675686.git.chris@chrisdown.name
-
-Chris Down (3):
-  x86/crash: Reserve crashkernel=size@offset at 1M-aligned offsets again
-  crash: Don't report a misaligned crashkernel offset as memory in use
-  Documentation: kdump: Mention that the crashkernel offset must be
-    aligned
-
- Documentation/admin-guide/kdump/kdump.rst       | 15 ++++++++++-----
- Documentation/admin-guide/kernel-parameters.txt |  4 +++-
- arch/x86/include/asm/crash_reserve.h            |  2 ++
- include/linux/crash_reserve.h                   |  3 +++
- kernel/crash_reserve.c                          |  9 ++++++++-
- 5 files changed, 26 insertions(+), 7 deletions(-)
-
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+diff --git a/arch/x86/include/asm/crash_reserve.h b/arch/x86/include/asm/crash_reserve.h
+index 047f638a766d..b5dafc771325 100644
+--- a/arch/x86/include/asm/crash_reserve.h
++++ b/arch/x86/include/asm/crash_reserve.h
+@@ -5,6 +5,8 @@
+ /* 16M alignment for crash kernel regions */
+ #define CRASH_ALIGN             SZ_16M
+ 
++#define CRASH_FIXED_BASE_ALIGN  SZ_1M
++
+ /*
+  * Keep the crash kernel below this limit.
+  *
+diff --git a/include/linux/crash_reserve.h b/include/linux/crash_reserve.h
+index 30864d90d7f5..5c8cce363147 100644
+--- a/include/linux/crash_reserve.h
++++ b/include/linux/crash_reserve.h
+@@ -46,6 +46,9 @@ static inline bool arch_add_crash_res_to_iomem(void)
+ #ifndef CRASH_ALIGN
+ #define CRASH_ALIGN			SZ_2M
+ #endif
++#ifndef CRASH_FIXED_BASE_ALIGN
++#define CRASH_FIXED_BASE_ALIGN		CRASH_ALIGN
++#endif
+ #ifndef CRASH_ADDR_LOW_MAX
+ #define CRASH_ADDR_LOW_MAX		SZ_4G
+ #endif
+diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
+index eee37a11380c..d3364242e3a9 100644
+--- a/kernel/crash_reserve.c
++++ b/kernel/crash_reserve.c
+@@ -393,11 +393,13 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
+ 					bool high)
+ {
+ 	unsigned long long search_end = CRASH_ADDR_LOW_MAX, search_base = 0;
++	unsigned long long align = CRASH_ALIGN;
+ 	bool fixed_base = false;
+ 
+ 	/* User specifies base address explicitly. */
+ 	if (crash_base) {
+ 		fixed_base = true;
++		align = CRASH_FIXED_BASE_ALIGN;
+ 		search_base = crash_base;
+ 		search_end = crash_base + crash_size;
+ 	} else if (high) {
+@@ -406,7 +408,7 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
+ 	}
+ 
+ retry:
+-	crash_base = memblock_phys_alloc_range(crash_size, CRASH_ALIGN,
++	crash_base = memblock_phys_alloc_range(crash_size, align,
+ 					       search_base, search_end);
+ 	if (!crash_base) {
+ 		/*
 -- 
 2.56.1
 
