@@ -2,119 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB49606A330
-	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 06:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EBA606A31D
+	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 06:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1I4AwHU;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=p0GGr7en
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q9uYpkRb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrXVrgXi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TrwjEWJQSq6Wo7afQYeREUtwdbVKVExih6FMrEtkPl4=; b=h1I4AwHUNU2DY5
-	EEZf5cxswPk1awrAzAP7i0wQeNieu1NOSkHttjVbS9je8vhM9R9w3DzEpmMzZ4N4fyeg4NwgQlgQM
-	JnJl0+Ac27nCBgFad0w+c6ynlpWBl7cc7/BvPEzKRsiwtbb+bPKSyV1Y5tZQGiDZzSkrjTcYf3fSd
-	ztoIYFGmOg4gXI1H1qT3w1z1VtIutSI9/kUM2KdY5Q4JlngHV4h8oylFiM0JF8jC5/1+wZueapuqA
-	slVjp3DUlyrEm2ry1iWV76tAZJiU+3uc/Urv6trww9qRNcwyXyzj8aVFS+cEzIzq2jW15RW2j3WTj
-	GwszzPezORZ5/l72NzNw==;
+	List-Owner; bh=2nuw5QAADi2ZG6AwqcvdwQzVC4WvwLnZPZ1/XO/CeTw=; b=Q9uYpkRbLf6jLy
+	lHC42K83FBuDxF2Wpi45tXd0xx0tsGFgxQ1rV5L+DQgDWYSZfoK7y4vJQuSf9R5OFK/JW5umUuv98
+	2rWnr3Mr2RSrf5GNvL2D5/ZRjhcbo1J/e5Nlfe1/Ipwi9x917jZC89gA7BKZEyXE/dl+LWHgwocrt
+	VbJxo4HZrqyEjGFRxRbXNZjRQ2x+ky+s8Kp472GDx8wl43AGQEzOdurebcfcE1kXmti0x7MBICQgx
+	BIeY4BZHlUBSgn2IeQfhAQf1mC9GLwZ0+hp4EgU6/hBPO807IpScMpeqkkXefphFUgR7c+W1VC3bq
+	Y3FRrmdEAAs45NpWi3SA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaofb-00000008Hiz-1n2E;
-	Tue, 08 Dec 2026 06:27:23 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xaolk-00000008IQ9-1cZG;
+	Tue, 08 Dec 2026 06:33:44 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaofY-00000008Hgy-3gqV
+	id 1xaolk-00000008IPo-0Oaf
 	for kexec@lists.infradead.org;
-	Tue, 08 Dec 2026 06:27:22 +0000
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JV70s1749868;
-	Tue, 8 Dec 2026 06:27:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=TrwjEWJQSq6Wo7afQ
-	YeREUtwdbVKVExih6FMrEtkPl4=; b=p0GGr7eny92RItD97IOpH/GECkPFbFMTA
-	9g5Wqp0W85//dZSa8kd1t7YSCWW/DpFCTDQMtSCAcMwvsaUMfmJ605ZBTkPjpyx5
-	53RVw32PaT3bHYgA89dV1yBf7E5dcftfukfOg0d2DbiuBIPhkbxUwcUR5VGbvj3t
-	4kGb7upzK4fA3TeVP2ptCUmS+KYqv99bXYZkVC992b5KjMZCy9dvJ78ReLrPpMFr
-	NmBl/ozUsX9q3/65n8zKBHzZlH9+mz+hoOe6VQq+uVWoAGyM6dkRJfyrBnMJRHhq
-	rX74PghbSHldaukJdKODFKFZgoJWSgq0ffJULmb1uKeNk7DWd/gjw==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7hy03-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 06:27:04 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B831so52272483;
-	Tue, 8 Dec 2026 06:27:03 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavsc65-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 06:27:03 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B86Q9cC31064588
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 06:26:09 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 58B475805E;
-	Tue,  8 Dec 2026 06:27:02 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1B3C15805A;
-	Tue,  8 Dec 2026 06:26:58 +0000 (GMT)
-Received: from sapthagiri.in.ibm.com (unknown [9.111.76.189])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 06:26:57 +0000 (GMT)
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Dave Young <ruirui.yang@linux.dev>,
-        Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-Subject: [PATCH 4/5] powerpc/crash: Remove obsolete update_crash_fdt()
-Date: Tue,  8 Dec 2026 11:55:26 +0530
-Message-ID: <20261208062522.536576-11-srikar@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261208062522.536576-7-srikar@linux.ibm.com>
-References: <20261208062522.536576-7-srikar@linux.ibm.com>
+	Tue, 08 Dec 2026 06:33:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2EA6561E50;
+	Tue,  8 Dec 2026 06:33:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C991F0092B;
+	Tue,  8 Dec 2026 06:33:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796711622;
+	bh=2nuw5QAADi2ZG6AwqcvdwQzVC4WvwLnZPZ1/XO/CeTw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SrXVrgXiZJBBxhTS4ZfTVhTsbuaPS8TrejwmgrggtxTScEgI6hecv1/mD2Jq10zY3
+	 qp9f4omT887surQ78XH6vVHHlVeyXjqTkMMQ1twm/qfQTA/Enpl1OF/e5V5mz2D+vA
+	 ZQkJ4a32+A+vK8+FZrVVBwsV4+kbMdfT/GaYrnHbBnoO8OEMOjWtoKEgk8s9+qwJiT
+	 6enbnOTzRE4Grbv406nVgGrMtq/+qJd6PGbqDAiRLqBDn7HgoRwg8YbRqJV+dL2pbG
+	 thbebNsBJib56kaa82g938VqDLEuj9sn+zYp9AqRPWTz1YgmGbqgZN+sZJapoksGzv
+	 1873GsFS2qEZA==
+Message-ID: <sashiko-outbox-255871@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/2] liveupdate: Check the ioctl number before reading
+ the user size
+To: "Chris Down" <chris@chrisdown.name>, "Mike Rapoport" <rppt@kernel.org>, "Pratyush
+ Yadav" <pratyush@kernel.org>, pasha.tatashin@soleen.com
+Cc: "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>, "Pasha
+ Tatashin" <tatashin@kernel.org>, kexec@lists.infradead.org, kernel-team@meta.com
+In-Reply-To: <cover.1796710977.git.chris@chrisdown.name>
+References: <cover.1796710977.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfXz1g13FVtloj6
- vS/XHc7+G17Qtce+HJE/LEdZIHrc0rTQcU1/zOqPYzeRbHQ8JnnbMbOIUj7rdyYiiQFYYKf8BJB
- bhwMkDa9FlqiFI6t6lgO8xwYaEvc6L/SGK4fhUUKVGtEgpX0qDSg+OiF3KmvtJNZfXJLPVIOuYj
- g9Wr3Sr2QBlVr0dTHY8goHn/HCvfKr8173X10v3s2Aoj/K/Qma2e2QtAiTRO6TlnIA8JrUUGxqR
- qNIKhEEzscQCjuMxdEUm0ZYycwxQcOkE8iTQHr2OIY4W2OHkwadEuzM9oAqT3DdpwqFkbbwcdHs
- YTQPXjHNNKYjajF9Va15eCuBqrT0hJ2g6chCKWDHcNGJXevcA8xysRdn0X8A4IPRW+fZHgchRp1
- zOPcorKHjQCskogOKr1bAGEwWphis5WEDcssS7fjUFTeAf0JptHVoFzxguLBGCA9e1+dviJ1RE4
- JQBSThxLHcOcKEWD2Dg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMiBTYWx0ZWRfXwm40pwitklY6
- QFW2IEPCPdIlqYrE6x4fGv5X3gb3GGZsAbAdGoBfJXKfdwH98erelHBXs/1J4CvTsB7g1ydx5Nb
- 08m9MCKkueFullU266CFcsZm15CV854=
-X-Proofpoint-GUID: lk--xkblpLNikNXX7LOJTmV9TxWERbDk
-X-Proofpoint-ORIG-GUID: MRq2bMXspMb0yFnDmrR7yph3mTpJkbLw
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17a338 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=UiIhwAt2Cc2f1gSrlzkA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080022
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_222721_041649_2B83FA08 
-X-CRM114-Status: GOOD (  22.64  )
-X-Spam-Score: -2.6 (--)
+Date: Tue, 08 Dec 2026 06:33:39 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,144 +67,18 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CPU online/offline transitions (which trigger KEXEC_CRASH_HP_ADD_CPU and
-KEXEC_CRASH_HP_REMOVE_CPU in arch_crash_handle_hotplug_event()) do not
-change the set of CPU nodes present in the device tree. FDT /cpus
-entries only change when CPU cores are added to or removed from the
-partition via DLPAR.
+Sashiko has reviewed this 2-patch series and found no issues.
 
-Now that crash FDT CPU node additions and removals are handled directly
-during DLPAR CPU hotplug via crash_update_fdt(), remove the obsolete
-update_crash_fdt() and get_fdt_index() helpers from crash.c and skip
-CPU hotplug events in arch_crash_handle_hotplug_event().
-
-Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
----
- arch/powerpc/kexec/crash.c | 77 ++++----------------------------------
- 1 file changed, 8 insertions(+), 69 deletions(-)
-
-diff --git a/arch/powerpc/kexec/crash.c b/arch/powerpc/kexec/crash.c
-index 775895f31037..c965cbc61937 100644
---- a/arch/powerpc/kexec/crash.c
-+++ b/arch/powerpc/kexec/crash.c
-@@ -16,7 +16,6 @@
- #include <linux/delay.h>
- #include <linux/irq.h>
- #include <linux/types.h>
--#include <linux/libfdt.h>
- #include <linux/memory.h>
- 
- #include <asm/processor.h>
-@@ -555,63 +554,6 @@ static void update_crash_elfcorehdr(struct kimage *image, struct memory_notify *
- 	kvfree(elfbuf);
- }
- 
--/**
-- * get_fdt_index - Loop through the kexec segment array and find
-- *		   the index of the FDT segment.
-- * @image: a pointer to kexec_crash_image
-- *
-- * Returns the index of FDT segment in the kexec segment array
-- * if found; otherwise -1.
-- */
--static int get_fdt_index(struct kimage *image)
--{
--	void *ptr;
--	unsigned long mem;
--	int i, fdt_index = -1;
--
--	/* Find the FDT segment index in kexec segment array. */
--	for (i = 0; i < image->nr_segments; i++) {
--		mem = image->segment[i].mem;
--		ptr = __va(mem);
--
--		if (ptr && fdt_magic(ptr) == FDT_MAGIC) {
--			fdt_index = i;
--			break;
--		}
--	}
--
--	return fdt_index;
--}
--
--/**
-- * update_crash_fdt - updates the cpus node of the crash FDT.
-- *
-- * @image: a pointer to kexec_crash_image
-- */
--static void update_crash_fdt(struct kimage *image)
--{
--	void *fdt;
--	int fdt_index;
--
--	fdt_index = get_fdt_index(image);
--	if (fdt_index < 0) {
--		pr_err("Unable to locate FDT segment.\n");
--		return;
--	}
--
--	fdt = __va((void *)image->segment[fdt_index].mem);
--
--	/* Temporarily invalidate the crash image while it is replaced */
--	xchg(&kexec_crash_image, NULL);
--
--	/* update FDT to reflect changes in CPU resources */
--	if (update_cpus_node(fdt))
--		pr_err("Failed to update crash FDT");
--
--	/* The crash image is now valid once again */
--	xchg(&kexec_crash_image, image);
--}
--
- int arch_crash_hotplug_support(struct kimage *image, unsigned long kexec_flags)
- {
- #ifdef CONFIG_KEXEC_FILE
-@@ -622,16 +564,12 @@ int arch_crash_hotplug_support(struct kimage *image, unsigned long kexec_flags)
- }
- 
- /**
-- * arch_crash_handle_hotplug_event - Handle crash CPU/Memory hotplug events to update the
-+ * arch_crash_handle_hotplug_event - Handle crash Memory hotplug events to update the
-  *				     necessary kexec segments based on the hotplug event.
-  * @image: a pointer to kexec_crash_image
-- * @arg: struct memory_notify handler for memory hotplug case and NULL for CPU hotplug case.
-+ * @arg: struct memory_notify handler for memory hotplug.
-  *
-- * Update the kdump image based on the type of hotplug event, represented by image->hp_action.
-- * CPU add: Update the FDT segment to include the newly added CPU.
-- * CPU remove: No action is needed, with the assumption that it's okay to have offline CPUs
-- *	       part of the FDT.
-- * Memory add/remove: No action is taken as this is not yet supported.
-+ * Update the kdump image.
-  */
- void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
- {
-@@ -639,11 +577,12 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
- 
- 	switch (image->hp_action) {
- 	case KEXEC_CRASH_HP_REMOVE_CPU:
--		return;
--
- 	case KEXEC_CRASH_HP_ADD_CPU:
--		update_crash_fdt(image);
--		break;
-+		/*
-+		 * /cpus device-tree nodes only change via DLPAR, which is
-+		 * handled directly by crash_update_fdt().
-+		 */
-+		return;
- 
- 	case KEXEC_CRASH_HP_REMOVE_MEMORY:
- 	case KEXEC_CRASH_HP_ADD_MEMORY:
--- 
-2.52.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796710977.gi=
+t.chris@chrisdown.name
 
