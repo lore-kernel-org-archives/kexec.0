@@ -2,110 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A26E606A31D
-	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 06:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02EC2606A33B
+	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 06:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W/UdTXMc;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=h2XkTE8G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fmfMHjCf;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XfP+dei9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:Cc
+	:To:Subject:From:Message-ID:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U4Wsx0zjlkyGeVV36IKqEmJtkj2N7J0v+xv/kfq6WLM=; b=W/UdTXMct6LMVDqONz3qgqdZ7V
-	E5I4q/Zxg1TezIxuh+dvUwZgFhqaNGmKzLT117ZqP86W9xVibZ3GIV4DG/X/R8Kn0u/O0Gv/x+NE+
-	EUOaFu6sVAp0h4H3sOZ0afMKIDH+wO/i93ui9KjcczXOsuEkD41rVN1NyxlhJHBem2QIiF1ajQ0G2
-	fSAns5sn0UDktdfUoSg5uKnZ0e+bGYIC9gRPfC1O3/xUHvNKLtc5smdpX9zZinh336fQG67V6ydG5
-	XqARQtC9f0E2v9soaLGs/HtAccvUVJeFCecNQREbgamsqs/BaiBKuZmYx0KepxYQjMHXuYzcZ12Ik
-	n0Vc9zdg==;
+	bh=ZWgJPp5aJmxlfMWQWP/T5aU89VLFfE4nxZ3Vp1pKkUU=; b=fmfMHjCf5MrSGzv5NQ8yRYmq/2
+	ufgrUSxyX2+7fPUJzYrDHeIZO9KWk9z73zi86nc43ctU4kTaB8heFa14dt/Ez8rTwIsWHq8kinePN
+	Kaj9IzYb/PpoArCq1alAU5bz9fnJV4mKZXcjiVxYQhQQGHbOBnrEZWjqF+EEzW4reC3BoT8YDkK38
+	A9Df3dRKFeORmTKtivonJOm4HPy+eJyp1urZG4WACVMg5PmZlX4xFkLYE+JyKysUQNspjgkMZcw4r
+	YE3fk4reNAMet6Oim3CvQ82o2gnn38lyPC1mEcn/i9o5D48cOw9T26z1ZVfdbQfymulINJ3ozTJAq
+	azVh2+UA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaoXm-00000008GkG-47hK;
-	Tue, 08 Dec 2026 06:19:19 +0000
-Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
+	id 1xaobt-00000008GzP-3NRo;
+	Tue, 08 Dec 2026 06:23:33 +0000
+Received: from mail-yw1-x1132.google.com ([2607:f8b0:4864:20::1132])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaoXg-00000008Gjr-3lBH
+	id 1xaobr-00000008Gyf-2DCU
 	for kexec@lists.infradead.org;
-	Tue, 08 Dec 2026 06:19:14 +0000
-Received: by mail-yw1-x112b.google.com with SMTP id 00721157ae682-8b3402105b9so27723257b3.0
-        for <kexec@lists.infradead.org>; Mon, 07 Dec 2026 22:19:12 -0800 (PST)
+	Tue, 08 Dec 2026 06:23:32 +0000
+Received: by mail-yw1-x1132.google.com with SMTP id 00721157ae682-8b4cd576f2aso31259097b3.0
+        for <kexec@lists.infradead.org>; Mon, 07 Dec 2026 22:23:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796710751; x=1797315551; darn=lists.infradead.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=U4Wsx0zjlkyGeVV36IKqEmJtkj2N7J0v+xv/kfq6WLM=;
-        b=h2XkTE8GSTJ6v058dLXfK8CyRKcJYhDCEu/gso8h2Lm2LJPyS3Eo3o0t5LORvlpzpZ
-         3xftgJI6GbF0j4NE8gNrAV+rk2OiG9X4BM1mV+uDhNKlBVENI54M5eq4cV87hzmDe7qv
-         hrrRVwSd3Cja2OHlT1dWlYSbgkKA4GeyTIjaA=
+        d=chrisdown.name; s=google; t=1796711009; x=1797315809; darn=lists.infradead.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZWgJPp5aJmxlfMWQWP/T5aU89VLFfE4nxZ3Vp1pKkUU=;
+        b=XfP+dei9UKhFNMs7dYSax+W2ajjn0IYqp4U+wM2qQoxD559n4O3PqZW0nJfRsaRkn/
+         MY3uaUPs9xh88SQVDF4R943tvde6MjLftcnsByuruHdKTQzXQzXGfF0XiXggXIWRQ/+2
+         Bc9Oh8Y3umnYvfHTyL+QLIFwExjhZLtpuM/Os=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710751; x=1797315551;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U4Wsx0zjlkyGeVV36IKqEmJtkj2N7J0v+xv/kfq6WLM=;
-        b=p/mZNDQoL0Yn33sp4sGOIvJhGqPf14KjGlyXGS8w44HBctdO1CWbj9gF1Qs2gpxaAT
-         6/zkHHAvfiD9/ViMW/E5eeh0AWEEhmZOLNTIa8ZCS9Tl4BSBopI70oKwLD710N0ZE1uB
-         RtqEa1QZp1PEAJPUfIghAPW03Z66EaKj2oMdkpeQfSONn9ap369QDC1DFPoQCk88qvbV
-         7c1Ff9EhyLLwDhCLXda7ipx3bh9pG0oiIuYml6mI3nQr5tlvCC533WwpGLcDoIfBZkq3
-         nNABwKNZasKjpwxC9Ra9wDrmmqq1T+pf7n9TIVqo/HPexgTXqGKp9J8DG4zxDCuV4+ns
-         szXw==
-X-Forwarded-Encrypted: i=1; AL+hErGGRntoCqX34qzU8ds5CGlVGOcOHCEVjFBc8+TGcopIc4Oxfjt8u1Gfincelc3tXGcykbh90A==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHsJcYWHGAtqW5ko+hE4zy+xWPUZeKiGIZyk0G7rK0wXtnsay6t
-	AhPrOYbBiOlnG2xiowZsgjgz2wXiB0bXQewvPAsUKLFxvqE0NF2S7ZR9widBrY3+b2Q=
-X-Gm-Gg: AZFdTZeDKySQiuTMCFRANSzIwYyyn3Gc89zytY36YqFmFUtzdAqssUFWmmU+lMLmXNx
-	mShJ/q6OVbmWECfjOt7MZpPY+t/obkPztqRMVmGCdSYPB6gWJC8pPVc7cLiOoZRBCsLZheRdl5d
-	DgXYB23gb2jIVNpmVGOtzk/+l9HHS2pK8HBpB1pOHtqNjITLi5vkIHQxU1SRVKgDCK/zUjgctye
-	IocRh7qwPoDxKI6bwRCW2dBJ1VY3F8q84NOkPngDTPhblvf+Awtq+8DqWwFoE4rHL6y7PsU5XNn
-	59yxMAxsBS0+FAbXA+dbSm9lRoFa/lprdHyB3/IXaNYlR9PTpO/xrlI3XKxDV2t6OFtY5PLlC+H
-	lLp/c0yh9olmGRT1hy9nSKFQegn+gWEyqejhNXRpu0vvi0/uFaDg4q/nBIhxjanOeDBL0HbjFxu
-	zi+Z9KYVGhUQMnGwXLDJzwxT1KKkKeCTjPg486XpXjIbmno125LTgagD+pt96teNhlgDXgsF7AF
-	o61iHeXor9THz9F3ZcOykL2ZwhdbixCrJEZ8P/OGbEOuECn997DJbT1II8I0+qHJqa2eGBJGGY1
-	zBzNSoMvQPmxc5ltKJ6w8sNyypf3KI4eNHsR9NQBvM4WY5bVa2PvKTff5nJ4ang5UFrDlJpRatM
-	hMte+xP3/xCJUb0nJYVKzi4cFOz3Gr0FXbwLLKhIADORATm8dflwzWMsP5FFIfiJQQl8awrbKEk
-	t7nMSZkCRo6j4ZqarKMtfpSPOZYlQdebA5FuAMIRhcQzdwwFwCTidROA9ry9D4eQRQezOvXyJce
-	uZTm1wvnRXm4c9W/hBvt2k=
-X-Received: by 2002:a05:690c:6f82:b0:8b5:bc5c:4f8f with SMTP id 00721157ae682-8b660d4f4eamr48607287b3.48.1796710751377;
-        Mon, 07 Dec 2026 22:19:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796711009; x=1797315809;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZWgJPp5aJmxlfMWQWP/T5aU89VLFfE4nxZ3Vp1pKkUU=;
+        b=aorSCGOl9w1N5bA28cNmdLfJClL7nyTWotZiqnbxp7kcT47x/ipExRfo/BaRpG2uhM
+         IJwXS42dKOXdmodLR5Clynt/uSmJsrAnmV5DwJrqPx2XI9AsKoszCF/RAt/eYXLcVIhm
+         fSWqFIvGh8zd5O/4sAtUpO/WKJV4QiZwCUmw4E0ZK5FCPPwMY+FyBVTjxdzIWSF7m2J2
+         Fu2pGsw548YsijE8SuLEtRtJCO6r52e84gB7MqNiGgYiztOHSEtnTLuxTjRh/ntDWioc
+         yw4h3caI+hUnd+Q0p9B8xghSb5Jhyly3TDq8e8Qk8qcUHMaJ33CgqDLG7FPXjSzynKC1
+         00Dw==
+X-Forwarded-Encrypted: i=1; AL+hErH5LrP9S3DsjKfZ4iQUKZyTkO6h9uxeja3EDuMG81pfzt12ycvtZ6BD9wd5RqUsn215WwMAHg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEfy5//S4tozv7W2O+fx0xMnC3Amkf6pJttCX2FPzvBsa9fg3W0
+	Lj1fS+E/nF52tPOuMZvJMM2lSJ7nv2gFn6ogAHICVl1yh4YdRYkxQI7mqnz6epgotl8=
+X-Gm-Gg: AZFdTZfRzYZHVT66hnoB4Lgg/PcM3uAVR1RCc6fPbrsw1VrdQ6MKGxs8xqjyqeHZx39
+	HAb3vIF1CLcBkEZVYavY71fzQZqSmRhix2hCMihwbOARYaXmPCF5BeMCI8Q39LfugrDMHjT/bij
+	yFrUlTj0+RLr1PItgLzl4391NNtsMdBflE0MlbfrYG9I3Cowlt0zHOmeKxtoMsM3vboAKyzPSjb
+	SWDjPgnyXey4Cgi5LeOBt2Bz9OEuwjfeVkB1uBcsGrWpNIlX3PMOFP9C54fEXO7ckYGG5VrWWrZ
+	3ItdlRa5q298DX0udRPrwYx31AytNrHsIMKEGILKMkFoDrqkJVgn99UgtD9dNJ8b9dSC3iK3L7J
+	OteEJijOfjqihl9LjR1yszuOpIphC6Ef1kzmKXttPZflCEreMrnV0LOxIGXrJr/cLx+hvq8Nmx8
+	gkPex2ucgg5H/0FbJ/dfWZ3jPdvrx+YTt6frfy6Wg2pA5Yt4fdHUcv328WdoOKmfjYEmJHkk8UA
+	FZ36R58EQLMI9sjXhOOJYzsDRpj7CKnoslBaXYckSAJUkEN+v3o1beIvwUXEeIduku5HgRxgJkj
+	3e+8unE4qmcdQxtfWm4C+INDSAz/f9ueX4Vn9U2pNxUEK1mKSwQ0UNAZakrTwKbrYxD4O07XdDE
+	YgSEHboxrfbrDB4VKodDrsEawPe58uUrPwuXwN3dg4p/ysEof4Yj1LFpmospth/n+q2KJEeUGgZ
+	denY8NbujBwVTSatzdt7ITz0xHfnMUMiYCMQjt4HLgYnb1ZbGwiv6IfoYQgmel2R2NaE+8elTRH
+	s9XIoq1k4blJqe6XJxg7Cg=
+X-Received: by 2002:a05:690c:6182:b0:8b4:dba5:f101 with SMTP id 00721157ae682-8b660d9a90amr60488027b3.52.1796711009508;
+        Mon, 07 Dec 2026 22:23:29 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6608676d6sm56401167b3.12.2026.12.07.22.19.08
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660868dacsm56369057b3.8.2026.12.07.22.23.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:19:10 -0800 (PST)
-Date: Mon, 07 Dec 2026 22:19:06 -0800
+        Mon, 07 Dec 2026 22:23:28 -0800 (PST)
+Date: Mon, 07 Dec 2026 22:23:26 -0800
+Message-ID: <cover.1796710977.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-To: tarunsahu@google.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com,
-	linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Kairui Song <kasong@tencent.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
-	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org,
-	Frank van der Linden <fvdl@google.com>, Rik van Riel <riel@surriel.com>
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
-	non-CMA -> CMA migration)
-In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
-Message-ID: <axehWlyhEJx5Qd2s@chrisdown.name>
+Subject: [PATCH 0/2] liveupdate: Check the ioctl number before reading the
+	user size
+To: Mike Rapoport <rppt@kernel.org>,
+    Pratyush Yadav <pratyush@kernel.org>,
+    pasha.tatashin@soleen.com
+Cc: Shuah Khan <shuah@kernel.org>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Pasha Tatashin <tatashin@kernel.org>,
+    linux-kselftest@vger.kernel.org,
+    kexec@lists.infradead.org,
+    linux-kernel@vger.kernel.org,
+    linux-api@vger.kernel.org,
+    kernel-team@meta.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_221912_972947_0BD9F6E9 
-X-CRM114-Status: UNSURE (   8.82  )
+X-CRM114-CacheID: sfid-20261207_222331_573095_6940FCE4 
+X-CRM114-Status: UNSURE (   7.67  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
@@ -118,50 +109,37 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tarun,
+luo_ioctl() and luo_session_ioctl() read the size field from the
+argument before they check that the command is one of theirs. So
+another driver's command whose number falls inside their ioctl table
+fails with EFAULT instead of ENOTTY when its argument is NULL, eg.
+TCGETS on /dev/liveupdate.
 
-(Tarun and I discussed this a little elsewhere, but also leaving some
-breadcrumbs here to help future readers.)
+Patch 1 checks the command before calling get_user(), as fwctl already
+does. Patch 2 extends the unknown_ioctl_number selftest with these
+cases.
 
-tarunsahu@google.com writes:
->1. Are others seeing this in production or testing (either with small/
->   moderate CMA like 10% / 64 GiB or large CMA like 90% of RAM)?
+Chris Down (2):
+  liveupdate: Check the ioctl number before reading the user size
+  selftests/liveupdate: Test ENOTTY for foreign ioctls with a NULL
+    argument
 
-We saw this in production at Meta in July [0], and in our case most of the
-CMA in question belongs to KHO.
+ kernel/liveupdate/luo_core.c                    |  7 ++++---
+ kernel/liveupdate/luo_session.c                 |  7 ++++---
+ tools/testing/selftests/liveupdate/liveupdate.c | 17 ++++++++++++++++-
+ 3 files changed, 24 insertions(+), 7 deletions(-)
 
-That was a 7.1-based kernel with KHO on by default booted with
-hugetlb_cma=6G (these are relatively boring and have one NUMA node).
 
-From what I saw it goes something like this:
+base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
+-- 
+2.56.1
 
-KHO's scratch areas are MIGRATE_CMA and 2x the size of what the kernel has
-allocated from memblock, which includes CMA areas (and before Mike's
-3ac98437016c ("kho: fix bootmem sizing") anything allocated on a node was
-counted twice, too). So on 64GiB hosts, which otherwise reserve about
-1.4GiB at boot, I'd expect 4 x (1.4 + 6) = 29.6GiB of scratch. Tellingly
-the reserved count in their boot Memory: line went from about 1.4GiB to
-about 30.7GiB, which with the area itself is over half of the host.
-
-Allocation failure warnings then went up several times over, and as you can
-imagine we then turned KHO off. Most of the reports I've read are plain
-exhaustion with CMA full as well, but at least one looks like your case in
-GFP_ATOMIC:
-
-    Node 0 Normal free:7306324kB ... inactive_file:38532644kB ... free_cma:7216116kB
-
-Going by the code, with Mike's fix the 6GiB area would still add 12GiB of
-bootmem, so I've posted an RFC which leaves hugetlb_cma out of the sizing
-[1], though that only shrinks the problem.
-
-[0]: https://lore.kernel.org/r/axTNg2I4HQ0QUmOm@chrisdown.name
-[1]: https://lore.kernel.org/r/cover.1796592593.git.chris@chrisdown.name
 
