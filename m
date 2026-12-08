@@ -2,62 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EBA606A31D
-	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 06:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A446606A6A2
+	for <kexec@archiver.kernel.org>; Tue,  8 Dec 2026 06:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q9uYpkRb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrXVrgXi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OSfkDuVk;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gpd32ugX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:
+	Content-Transfer-Encoding:Cc:Date:In-Reply-To:From:Subject:Mime-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2nuw5QAADi2ZG6AwqcvdwQzVC4WvwLnZPZ1/XO/CeTw=; b=Q9uYpkRbLf6jLy
-	lHC42K83FBuDxF2Wpi45tXd0xx0tsGFgxQ1rV5L+DQgDWYSZfoK7y4vJQuSf9R5OFK/JW5umUuv98
-	2rWnr3Mr2RSrf5GNvL2D5/ZRjhcbo1J/e5Nlfe1/Ipwi9x917jZC89gA7BKZEyXE/dl+LWHgwocrt
-	VbJxo4HZrqyEjGFRxRbXNZjRQ2x+ky+s8Kp472GDx8wl43AGQEzOdurebcfcE1kXmti0x7MBICQgx
-	BIeY4BZHlUBSgn2IeQfhAQf1mC9GLwZ0+hp4EgU6/hBPO807IpScMpeqkkXefphFUgR7c+W1VC3bq
-	Y3FRrmdEAAs45NpWi3SA==;
+	List-Owner; bh=zaiKp96k//YKXfrJnSzEQlnjOBnxzft3i7W2oxpdh18=; b=OSfkDuVkW06AE1
+	HG6eYJ8ahDDn5Z0IQWblRGA1bSp9DdzqGQbfpqGxOnNcYHBln8PMv+me4pvjVLzBVWSwksovvLa+T
+	fNYvXYQYd9YRLeYle+YiVo6QTFesDhocpihKrw4vHWAWwToN7nuPt45TYglJuhsc2czcgnBm6BqBe
+	qRACwVKZEA+jxZbXWdjhXt+3JZF0+N1DcecK3ek5IThQe3xYTTOnvHDrz7iame90LpY4NQox8e64H
+	41hGFruvyroagoUM5t/4dIFqe3O9drCDv3v7DC5kKZddY4kITRRe9/XIRhB2X037WvmZHmUdpsKZa
+	cu05nG9wWTX7+EKsetCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaolk-00000008IQ9-1cZG;
-	Tue, 08 Dec 2026 06:33:44 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaopQ-00000008Im1-4ADf;
+	Tue, 08 Dec 2026 06:37:32 +0000
+Received: from out-131.mta0.migadu.com ([2001:41d0:1004:224b::83] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaolk-00000008IPo-0Oaf
+	id 1xaopO-00000008IlZ-01SS
 	for kexec@lists.infradead.org;
-	Tue, 08 Dec 2026 06:33:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2EA6561E50;
-	Tue,  8 Dec 2026 06:33:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C991F0092B;
-	Tue,  8 Dec 2026 06:33:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796711622;
-	bh=2nuw5QAADi2ZG6AwqcvdwQzVC4WvwLnZPZ1/XO/CeTw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SrXVrgXiZJBBxhTS4ZfTVhTsbuaPS8TrejwmgrggtxTScEgI6hecv1/mD2Jq10zY3
-	 qp9f4omT887surQ78XH6vVHHlVeyXjqTkMMQ1twm/qfQTA/Enpl1OF/e5V5mz2D+vA
-	 ZQkJ4a32+A+vK8+FZrVVBwsV4+kbMdfT/GaYrnHbBnoO8OEMOjWtoKEgk8s9+qwJiT
-	 6enbnOTzRE4Grbv406nVgGrMtq/+qJd6PGbqDAiRLqBDn7HgoRwg8YbRqJV+dL2pbG
-	 thbebNsBJib56kaa82g938VqDLEuj9sn+zYp9AqRPWTz1YgmGbqgZN+sZJapoksGzv
-	 1873GsFS2qEZA==
-Message-ID: <sashiko-outbox-255871@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] liveupdate: Check the ioctl number before reading
- the user size
-To: "Chris Down" <chris@chrisdown.name>, "Mike Rapoport" <rppt@kernel.org>, "Pratyush
- Yadav" <pratyush@kernel.org>, pasha.tatashin@soleen.com
-Cc: "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>, "Pasha
- Tatashin" <tatashin@kernel.org>, kexec@lists.infradead.org, kernel-team@meta.com
-In-Reply-To: <cover.1796710977.git.chris@chrisdown.name>
-References: <cover.1796710977.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Tue, 08 Dec 2026 06:37:31 +0000
+X-Envelope-To: kexec@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=zaiKp96k//YKXfrJnSzEQlnjOBnxzft3i7W2oxpdh18=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796711846; v=1; x=1797316646;
+ b=gpd32ugXbl8pPB7I+hAivoMr4dFYYVI7SSBllgpEvowhXi/t7XkyhAGpNl0nKUF8dQzVz7LJ
+ KAlcXKlLDPcHw1RdoqRJmAtaW2zIrDrLhvg3kEBk+AZatPa0YZI4oJKZ7XRAl309JOj3qcX7N7J
+ rXqhB00o1gu+EkYdR8nLY+ds=
+X-Envelope-To: kexec@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id f9e09a51913f81af;
+	Tue, 08 Dec 2026 06:37:25 +0000
+X-Mizu-Trace-ID: f9e09a51913f81af
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:33:39 +0000
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [RFC PATCH 2/3] memblock: add memblock_phys_alloc_hugetlb()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <axd2FNBrnj0e2zS3@chrisdown.name>
+Date: Tue, 8 Dec 2026 14:37:08 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ sashiko-reviews@lists.linux.dev,
+ Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Alexander Graf <graf@amazon.com>,
+ kexec@lists.infradead.org,
+ Oscar Salvador <osalvador@suse.de>,
+ Frank van der Linden <fvdl@google.com>,
+ Tarun Sahu <tarunsahu@google.com>,
+ Samiullah Khawaja <skhawaja@google.com>,
+ Suseendran Bhaskaran <suseendranb@google.com>,
+ Changyuan Lyu <changyuanl@google.com>,
+ kernel-team@meta.com
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <DBD5CFB8-41E7-447E-998D-87C0A71BF70D@linux.dev>
+References: <cover.1796592593.git.chris@chrisdown.name>
+ <34cde057de08e05f40a6b0e52e859d33e35f4595.1796592593.git.chris@chrisdown.name>
+ <sashiko-outbox-255195@kernel.org> <axd2FNBrnj0e2zS3@chrisdown.name>
+To: Chris Down <chris@chrisdown.name>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_223730_213238_F6603252 
+X-CRM114-Status: GOOD (  13.63  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,7 +89,6 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -76,9 +97,47 @@ X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sashiko has reviewed this 2-patch series and found no issues.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796710977.gi=
-t.chris@chrisdown.name
+
+> On Dec 8, 2026, at 11:14, Chris Down <chris@chrisdown.name> wrote:
+>=20
+> sashiko-bot@kernel.org writes:
+>> For hugetlb_cma, cma_alloc_mem() searches bottom-up from SZ_4G with =
+size
+>> covering the whole per-node CMA area (tens to hundreds of GiB) and =
+align
+>> as small as 32 MiB on arm64 4K without PUD section support, which can
+>> result in over ten thousand full memblock rescans per node at boot.
+>=20
+> Unless I'm misunderstanding, that doesn't sound right. arm64 with 4K =
+pages
+> always has PUD sections, and on both architectures that support KHO =
+the
+> gigantic page size that hugetlb_cma aligns to is at least 1 GiB. So =
+it's
+
+Hi Chris,
+
+Of course, I'm not entirely familiar with the KHO; I'm just sharing a =
+piece
+of information based on what I know. The arm64 platform supports a 32M
+gigantic page. Because arm64 supports contiguous bits. I'm not sure if =
+Sashiko
+is talking about the issue in this kind of scenario.
+
+Thanks
+
+> about one retry per GiB of the area and the bootmem it overlaps, which =
+I
+> don't think is worth changing kho_bootmem_overlap() to return the area =
+it
+> found. Or what am I missing?
+>=20
+>> Also, both the comment above and the commit message state that =
+retries
+>> scale with the overlap or bootmem size divided by align, whereas they
+>> actually scale with (size + bootmem_size) / align.
+>=20
+> This one is right though.
+
 
