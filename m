@@ -2,65 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3588606A32D
-	for <kexec@archiver.kernel.org>; Wed,  9 Dec 2026 16:08:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134FD606A334
+	for <kexec@archiver.kernel.org>; Wed,  9 Dec 2026 17:38:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zPFqpeuS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVZGAryj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dUW0BxpD;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rW3b6t3d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NczjcmxFnJriCgIfm0S/Ar75lDVNPLB/diWvmPzk3mM=; b=zPFqpeuSFT2KVe
-	u6ZBjbOS37hRBfh7lRh57FKSUyIqzv/7aElBd39RZH2ZVx+ect3H2PMTJ2A3/UAMVWUXT69ln46Wn
-	sbCam3pupMBaDy5EFhS0wYSOxudwjftsVafBLNoVk0NGsB3K67nuG8dVLyuJECOcoPgpfL9l6qtJ/
-	pXU0/KT8TY/UCt7F2q7+Fp9qrz48bvrVOxjs7pdecGVRoTSHqnz1ZB2pYCHj2p7QIPqno9j6d2RPC
-	0vNQ3UuXCptNZWhxuF/feO1ZN0G79TXICQhuCtFeBMKvnCWDUe+jUzKV/9KF9P/sjqu+44PCwbI42
-	KA35fZAxOQpwb72AQtZg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sGVyKr5UdCG2y/VIGwW3/dsUwP/5dQGh3S6/WHgzjZ8=; b=dUW0BxpDzbJ3MueIb1l3eAQXAj
+	7lDwjtTYDnBXD99DTq+sEwO3Oz3a02OBXtJPrNyP2qPtucTdOPOcidPo7WE6Ew2oE/EsxXYEDtcyA
+	06lX/UZW+0nVsSKO1Qi/QExsajTKPdcrkfLmkJuL54XppfFgp+z9HpUGtEembJZkfo8jPLOoO+YCR
+	IQNmJLTAsrKKMbl5aLzMVNBIG+SEs20MY/fyeZbrsTwHI7WzPh2Py6zfMsH4x1u/0Nuk0RveCLuZ3
+	seIggZKZ2JpidBHNGCamlS7qtwG/f6nHzUSU2QsIJcjN5/X+rGufD7l0UOgo5VTn/BB+dWH2fWQMN
+	XZnfReDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKDZ-0000000CaHG-2YRl;
-	Wed, 09 Dec 2026 16:08:33 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbLcn-0000000CsKv-43aV;
+	Wed, 09 Dec 2026 17:38:41 +0000
+Received: from mail-yx1-xb136.google.com ([2607:f8b0:4864:20::b136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKDX-0000000CaH7-35z5
+	id 1xbLcl-0000000CsK9-1VTu
 	for kexec@lists.infradead.org;
-	Wed, 09 Dec 2026 16:08:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F21EA61FAD;
-	Wed,  9 Dec 2026 16:08:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 316791F00936;
-	Wed,  9 Dec 2026 16:08:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832510;
-	bh=NczjcmxFnJriCgIfm0S/Ar75lDVNPLB/diWvmPzk3mM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KVZGAryjlQChb8ZGFk8T6VVJ7Gj2IfmHUM2W8BIHOVZqhTT+jTA8vkB6eXngNIL38
-	 X4d4AB8cCLMEu1jAqqlLZc01Md0GdroU0u8Mwr59isWOTOwasnXtQ98XK0yWrC5sdy
-	 o+vkgu+EAIJHJbP5+EUC8LLJq9mzAPioRSOKwyrQFEa9nfAtEkX+aWKsUETvcQGo8e
-	 lrEBFAQo8JX2EPJ7XrPru51Q1iIdt75go3GVpyiktszAxQyzvx6MFFEJ6q0rTP7TqK
-	 jzNQdyDg5o4lfph7QzSjZ5gOxzZu1zW5WRMgU6oJueA4bxzPKC4F4pg8U0GVyuRGUb
-	 /yRTXrxx8qQdw==
-Message-ID: <sashiko-outbox-259145@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] arm64: kexec_file: register the EFI zboot loader
-To: "Mukesh Pilaniya" <mpilaniy@redhat.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
- Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>, "Pratyush
- Yadav" <pratyush@kernel.org>, "Nick Terrell" <terrelln@fb.com>, "David
- Sterba" <dsterba@suse.com>
-Cc: kexec@lists.infradead.org
-In-Reply-To: <20261209-zboot-loader-v1-2-a2965470b6f1@redhat.com>
-References: <20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com>
- <20261209-zboot-loader-v1-2-a2965470b6f1@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Wed, 09 Dec 2026 17:38:40 +0000
+Received: by mail-yx1-xb136.google.com with SMTP id 956f58d0204a3-67921b515a7so1135151d50.2
+        for <kexec@lists.infradead.org>; Wed, 09 Dec 2026 09:38:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796837918; x=1797442718; darn=lists.infradead.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sGVyKr5UdCG2y/VIGwW3/dsUwP/5dQGh3S6/WHgzjZ8=;
+        b=rW3b6t3drwxlayO8F8+MGoWTL9Qgnyj3JEgyh6imF9+Aw87xkC5Ex5rNHVnctfxmMo
+         1McaQUgYcimPOY+r/Gba/950wFlgQ/ZWod5lhJDHf8iFHfAABaLcSs4d8uYeTy1Sbqfn
+         9r9u5SSpsefj9iJLnPHN/cVZfH0G5So5aozJo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796837918; x=1797442718;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sGVyKr5UdCG2y/VIGwW3/dsUwP/5dQGh3S6/WHgzjZ8=;
+        b=J9ZLcknnRVAXPh+fJVAWb2yZ3uoFHq/lAN3OWzDX2+Wy3OPfVR1CpQn3lBm33cEPgE
+         wUaVU4J7KFCCSUcVUiZf1SFp/BNiOMdl1te3w9B89IUyp1PWKa9JqGuis11o31xerysh
+         aENLlxjLBOdzS/XfIlWR1ONayBqUD2MdSDTnO/oQcXN43hhEhkaiOBZhYx2yh3oi9Jhj
+         rwBQPTsyet8qEM9Mz4hkGDwCDa9WHMs7iisMIwEO2YS76kE557RVhIzCgX5L0s3iK5T/
+         rVoZcf0TttniEa9qUEJFfgHMnhybXOKSMv+8C2zq37RS1mfiLTQWTKMTB+d27SVRUXzN
+         hJYQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5gTsmZBc1E/WJGD+er38vCqlotfi+hYAhJvRg+wyy3foLUqcc7S3NTQ/+d5dxM7RxSewgig==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+aIjCuyTs29DbLZb8svJbUzPIps+8NBoh0/rGZhhUe1TRIpqqD
+	J9wPuwJkKF8gzzQYjwLUOsJwoVufIyvwDLjL3jUMRr1OKb/0jAABAh33nbNvARQfIiQ=
+X-Gm-Gg: AZFdTZcN4B0TUL7nSepIx7zmJ5f3Adl2SqLiOgzbvYpJ7gHPJqCqHN4m6q3DbpPUhR1
+	LjYu3g38MSFJYpd5vm/u0bgaVsLjfLx0pPqZSdupEejTpNsKooRV5/Nl2JMnKKbRh7mKR6fmSUQ
+	H2Bq9J1e7gKBTZuKyZZx6xJYsLZXe9z9Mw1xIk3Clz1f7iq9SFz8w0NgOD7hfo8UwHRnF34RTa7
+	aufgFhcfAgUc9o2Y+9aqqevB6dso5kukDSphcAPZZ12dbGvTgO3Fz7hldgykjnZlsSD3OuvDwAG
+	D6F9jjxIp44jm43+56Nb8D/XIQlltp/+MO8uPUltzjkOKi+s/WqjGcLy7lY4hVdueI+nt5/43z0
+	gTb86IQRV3BcIOOgbupclV0Ncmsd8WdIOV6vNrP0p5brMUpOjuCikt1TBGoCUbcNUTyfSkeZ28M
+	4XUrTnrmxVhwJrQmTwsVyXkpU7fGYIsHMMAZaG8LA3cC4UAgGwmKujPSiPFtIjiSXxEGzVnvzOq
+	SoVjz3Z+JALDHbFhWJODZiaqh94c4rUGvytO/ecKq9+Vk7rkXx8HDRPhqgRWGh2YQ33ISaNNghK
+	rAGUkbuS3OFS0mQT8YdbC569/YAzH08mu+9Ya3220bc2BoIfkdyGhUnm+Y/mVCZ2dVW8eayTVq7
+	EdD25m/JsDMh6/HpL3A1GVAw8wZcGXvNJNT2jGeTvmVMVNWqnNWWTW9uSKRpmSXMpJ376lKF5P0
+	qWcCKU0TU+SHpyVoAWdvNHWs7r1HQXWxzjFqy3WfLd5x5jlvQ+X5wrdNNdRZ+BF6LXNRdQkJtgV
+	RPBWg2U4+h/PrAAyxM=
+X-Received: by 2002:a05:690e:484d:b0:67c:2350:fa6 with SMTP id 956f58d0204a3-6802db16fd4mr889240d50.47.1796837918098;
+        Wed, 09 Dec 2026 09:38:38 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802caf4b83sm1581336d50.16.2026.12.09.09.38.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:38:37 -0800 (PST)
+Date: Wed, 09 Dec 2026 12:38:36 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Mukesh Pilaniya <mpilaniy@redhat.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-doc@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>, kexec@lists.infradead.org,
+ kernel-team@meta.com
+Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+In-Reply-To: <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
+ <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+Message-ID: <axmSHD658nhKrC8r@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:08:29 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_093839_403756_86968B6F 
+X-CRM114-Status: GOOD (  10.14  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,78 +107,45 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: kexec_file: missing cond_resched() in zboot_gunzip()
-  inflate/CRC
---
+Hi Mukesh,
 
-commit 08c5f5e68a40fa84bdebf9eb75816fad71381329
-Author: Mukesh Pilaniya <mpilaniy@redhat.com>
+Mukesh Pilaniya writes:
+>The panic quoted in the changelog is a latent NULL deref in KHO's
+>error path, not a direct memtest fault. kho_memory_init_early() leaves
+>kho_bootmem == NULL while kho_bootmem_cnt is non-zero on its err path;
+>free_area_init() then calls kho_bootmem_overlap(), which dereferences
+>kho_bootmem[i].
 
-arm64: kexec_file: register the EFI zboot loader
+Yes, you're right that the panic itself comes from the error path. That's
+fixed by patch 2 of my "kho: handle failures to reserve preserved memory"
+series [0], which sets kho_bootmem before anything in
+kho_memory_init_early() can fail.
 
-This commit registers kexec_zboot_ops in arm64's kexec_file_loaders[] ahead
-of kexec_image_ops so kexec_file_load() can load and verify signed EFI zboot
-images.
+>So, clearing kho_bootmem_cnt in the KHO error path is the right fix. A
+>NULL check in kho_bootmem_overlap() alone is not enough because it
+>leaves a stale count behind.
 
-> diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/m=
-achine_kexec_file.c
-> index 14f453dd09465..58a8a6e67dca8 100644
-> --- a/arch/arm64/kernel/machine_kexec_file.c
-> +++ b/arch/arm64/kernel/machine_kexec_file.c
-> @@ -23,6 +23,9 @@
->  #include <linux/vmalloc.h>
-> =20
->  const struct kexec_file_ops * const kexec_file_loaders[] =3D {
-> +#ifdef CONFIG_KEXEC_ZBOOT
-> +	&kexec_zboot_ops,
-> +#endif
->  	&kexec_image_ops,
->  	NULL
->  };
+I still don't think that's enough :-) By the time kho_memory_init_early()
+runs, memtest has already overwritten the memory the previous kernel
+preserved, including the handover FDT. So we should still make them not
+selectable together, especially given that memtest= may be carried over
+from the previous cmdline innocently.
 
-[Severity: Medium]
-Can registering kexec_zboot_ops stall the CPU while zboot_gunzip()
-decompresses and verifies large images?
+So unless you have any objections, I think this should still go out, just
+without the NULL dereference in the commit message, if that sounds good?
 
-zboot_load() accepts uncompressed images up to ZBOOT_MAX_IMAGE_SIZE (1 GiB),
-and zboot_gunzip() inflates the entire payload and computes its CRC32 in two
-monolithic calls with no cond_resched():
+Thanks!
 
-arch/arm64/kernel/kexec_zboot.c:zboot_gunzip() {
-    ...
-	rc =3D zlib_inflate(&strm, Z_FINISH);
-	zlib_inflateEnd(&strm);
-	vfree(strm.workspace);
+Chris
 
-	if (rc !=3D Z_STREAM_END || strm.total_out !=3D out_len)
-		return -EIO;
-
-	/* Check the payload against the gzip trailer CRC32. */
-	crc =3D crc32_le(~0, out, out_len) ^ ~0;
-    ...
-}
-
-On CONFIG_PREEMPT_NONE or CONFIG_PREEMPT_VOLUNTARY kernels, loading a large
-kexec or kdump image can monopolize the CPU long enough to cause scheduling
-latency spikes, RCU stalls, or softlockups.  Running crc32_le() in a second
-pass also streams the entire decompressed image back from DRAM.
-
-Decompressing in chunks with Z_NO_FLUSH, updating the CRC32 per chunk, and
-calling cond_resched() between chunks (matching the per-page cond_resched()
-in kexec_core.c) would avoid both the CPU stall and the second DRAM pass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-zboot-load=
-er-v1-0-a2965470b6f1@redhat.com?part=3D2
+[0]: https://lore.kernel.org/r/3984142382337d767194263a4e23ad15c8814a81.1796530230.git.chris@chrisdown.name
 
