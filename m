@@ -2,75 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86146606A32F
-	for <kexec@archiver.kernel.org>; Wed,  9 Dec 2026 02:12:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8E6606A320
+	for <kexec@archiver.kernel.org>; Wed,  9 Dec 2026 02:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tJZMH/g5;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rL/OslcP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m/6RCzCy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akm3Ndf3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Pnz0Uzm7I6trT/hpNinlGUI/rnyv8x6XqRcFvq+UnzY=; b=tJZMH/g5mY2+qNE20ADqXSwuxt
-	7isxDIXrM5DzIAfnF7aFRdbirg9cONFX+jk9cN3gwBJeMXBNu8pWUutDo4bfUuLjpd8TBXtt+dKng
-	klgoRc7YT/0C+xRSBL1z641SOFKosk1xtc7mfXnPT2lKN3fc8rPJk0gF297+/SPFdFDIe5uhAb2s5
-	jqor6JNdJ3JyuaHnLzNFLFAcApbgp6YERlcBOYSMm4cstQ29hdE7nbn0LQX4aNbHhH1k3jmmfQclA
-	kRvCXWjNB97zr4f1wF+VoUOzph++CIcp79CLndr9qE0nnOo9ltSUmQ2r55xPwgkP2BmEavDAZZWWQ
-	mCUAJ+Mg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=MtZ5KqdHV3Wx5BDau3+GHlyNQPfDnAFJeDu2l+Cdcik=; b=m/6RCzCyLGTU6l
+	Rcxi+kDhNZ4UUmu4cYlDlbDQM38i4waS95TKhh3wLHDdgXVrxeeUrWGWJvFvR/MCN1Q8QotO3DwUb
+	K4brR/oetFx762SintHOcmUEpcynuvgO5Ql3W4iYs1s7Ks6En3L1cQERL1jDr0P9rZ4E8h0Bxkqjx
+	oV8viluxbItEPc04kfVy1gG6Vu5eXxTtl54XH/YBhd3dJ4wg6t2O58pgjPUFgycglkSDLDSfulNNg
+	okDTUQhJNAdtZ48W0+9gBG+HCqxO9l3rpIX6D2j0aP9P91hwiwcJQEb8V6A0L2CDJgA5HdHrc7OED
+	sc49BYTLZHcB0UeJ7Cbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb79z-0000000AiRu-3ovB;
-	Wed, 09 Dec 2026 02:11:59 +0000
-Received: from out-245.mta1.migadu.com ([2001:41d0:203:375::f5] helo=mta1.migadu.com)
+	id 1xb7ms-0000000Al9N-40IS;
+	Wed, 09 Dec 2026 02:52:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb79y-0000000AiRY-0FFY
+	id 1xb7mp-0000000Al8v-2xaX
 	for kexec@lists.infradead.org;
-	Wed, 09 Dec 2026 02:11:59 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=NCdgK89cC/C2bUzXDsi8IxumAPuoUVw7fc4Is3ttwH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796782315; v=1; x=1797387115;
- b=rL/OslcPXiQhXt/KriFtvk0N8D8w1YzMhSUpFa6Q9fNqnZez/85EqndsUHvScop/YP5ZgeCx
- GwECEE3Px7nx38jQ9Dws3riPdeV5QCJppGtIKMFhE40z6yJirUL8GuWXz90kJngzxX/XMLwKaAm
- etyXfZZGBtHir2rknR1BMOWg=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id 90cb6096d1921f42;
-	Wed, 09 Dec 2026 02:11:55 +0000
-X-Mizu-Trace-ID: 90cb6096d1921f42
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 10:11:51 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] Documentation: kdump: Mention that the
- crashkernel offset must be aligned
-Message-ID: <axi45_JXhFJUebL6@fedora>
-References: <cover.1796764253.git.chris@chrisdown.name>
- <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
+	Wed, 09 Dec 2026 02:52:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CCAB0605D6;
+	Wed,  9 Dec 2026 02:52:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2991F0092B;
+	Wed,  9 Dec 2026 02:52:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784726;
+	bh=MtZ5KqdHV3Wx5BDau3+GHlyNQPfDnAFJeDu2l+Cdcik=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=akm3Ndf3YWm3k2PozWyWxwZ2q4k+YsBUK9vdPgbJ0PSS4D/F3JzEbZ0aDNgYHemZG
+	 vNrg11UjojTayRriUZ5FiESmMAR6EqTEi3hKOwXnvvObCAz0zwMGhdL6t9fCE6HysS
+	 d2bArWUy/YTbDx/HgTYD0bPccjKCZZah1z5ibNorNI9PuGLdJzkoEhji2uLkmSFpoN
+	 57tLyesBy307q0fD9KptgO09T5+hscGRW++2qduPXBfm8ZF3IhcyqWgwl7QZiDHZFm
+	 OqncG2lzmJeF+hJ/+REe8nkBfHyv9HhGoLeowFIcNKpDemDYgSt7zv7wTjiXDtO6WX
+	 gbLkcOHbt4dqg==
+Message-ID: <sashiko-outbox-257914@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 1/8] riscv: build crash_mem ranges from memblock
+ instead of resource tree
+To: "Wandun Chen" <chenwandun1@gmail.com>, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev, rppt@kernel.org, m.szyprowski@samsung.com
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com, pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com, ruanjinjie@huawei.com, devicetree@vger.kernel.org, kexec@lists.infradead.org, linux-mm@kvack.org, conor+dt@kernel.org
+In-Reply-To: <20261208024932.2843062-2-chenwandun1@gmail.com>
+References: <20261208024932.2843062-1-chenwandun1@gmail.com>
+ <20261208024932.2843062-2-chenwandun1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_181158_261875_F18142D5 
-X-CRM114-Status: GOOD (  29.66  )
-X-Spam-Score: -2.1 (--)
+Date: Wed, 09 Dec 2026 02:52:04 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,91 +66,103 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/08/26 at 04:38pm, Chris Down wrote:
-> kdump.rst says that if the start address in crashkernel=size@offset
-> isn't aligned to the architecture's alignment, the space below the
-> alignment point is wasted. That isn't quite true even for s390, which
-> rounds the start address up, since the reservation then just starts at
-> the next aligned address and the memory below it stays usable. But x86,
-> arm64, riscv and loongarch pass the offset unchanged to
-> reserve_crashkernel_generic(), which actually has different behaviour.
-> It, instead, simply reserves nothing at all, which is quite different
-> from what the docs say.
-> 
-> So, let's document the rules here to avoid confusion and a missing
-> kdump when it's needed.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/admin-guide/kdump/kdump.rst       | 15 ++++++++++-----
->  Documentation/admin-guide/kernel-parameters.txt |  4 +++-
->  2 files changed, 13 insertions(+), 6 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/kdump/kdump.rst b/Documentation/admin-guide/kdump/kdump.rst
-> index 7587caadbae1..b0c270ba66e6 100644
-> --- a/Documentation/admin-guide/kdump/kdump.rst
-> +++ b/Documentation/admin-guide/kdump/kdump.rst
-> @@ -264,10 +264,14 @@ crashkernel syntax
->  
->           crashkernel=256M
->  
-> -   If the start address is specified, note that the start address of the
-> -   kernel will be aligned to a value (which is Arch dependent), so if the
-> -   start address is not then any space below the alignment point will be
-> -   wasted.
-> +   If the start address is specified, it has to be aligned to a value which
-> +   is arch dependent. For example, it is 1MiB on x86, and 2MiB on arm64,
-> +   loongarch, and 64-bit riscv. If it is not aligned properly, nothing will
-> +   be reserved.
-> +
-> +   However, note well that on some architectures like s390, unaligned start
-> +   addresses are rounded up instead, and the reservation starts at the next
-> +   aligned address.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] riscv: arch_crash_populate_cmem() omits inward PAGE_SIZE
+  rounding
+--
 
-Then it sounds like s390 isn't doing a right thing. crashkernel=x@y is
-supposed to be an expert command, means you know very clearly the memory
-layout and occupation of the current system, and you want to reserve the
-memory region exactly as you see. Rounding up will obviously break the
-semantics. Anyway, it's up to s390 dev.
+commit 49bbc3d71715bdf234380df330ac72335a1c7512
+Author: Wandun Chen <chenwandun@lixiang.com>
 
->  
->  2) range1:size1[,range2:size2,...][@offset]
->  
-> @@ -341,7 +345,8 @@ Boot into System Kernel
->  
->     On x86 and x86_64, use "crashkernel=Y[@X]". Most of the time, the
->     start address 'X' is not necessary, kernel will search a suitable
-> -   area. Unless an explicit start address is expected.
-> +   area. Unless an explicit start address is expected. Note that X, if
-> +   explicitly specified, must be aligned to 1MiB (0x100000).
->  
->     On ppc64, use "crashkernel=128M@32M".
->  
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index dce9b8f3ae98..91592d86e998 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -1061,7 +1061,9 @@ Kernel parameters
->  			upon panic. This parameter reserves the physical
->  			memory region [offset, offset + size] for that kernel
->  			image. If '@offset' is omitted, then a suitable offset
-> -			is selected automatically.
-> +			is selected automatically. Some architectures require
-> +			offset to be aligned, and will fail to reserve anything
-> +			if it is not properly aligned.
->  			[KNL, X86-64, ARM64, RISCV, LoongArch] Select a region
->  			under 4G first, and fall back to reserve region above
->  			4G when '@offset' hasn't been specified.
-> -- 
-> 2.56.1
-> 
+riscv: build crash_mem ranges from memblock instead of resource tree
+
+This commit switches arch_get_system_nr_ranges() and
+arch_crash_populate_cmem() from walk_system_ram_res() to
+for_each_mem_range(), and selects ARCH_KEEP_MEMBLOCK when CRASH_DUMP is
+enabled.
+
+> diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/m=
+achine_kexec_file.c
+> index 26cd2a8bd0cd3..dad7f02365d3b 100644
+> --- a/arch/riscv/kernel/machine_kexec_file.c
+> +++ b/arch/riscv/kernel/machine_kexec_file.c
+> @@ -37,39 +37,32 @@ int arch_kimage_file_post_load_cleanup(struct kimage =
+*image)
+>  }
+> =20
+>  #ifdef CONFIG_CRASH_DUMP
+> -static int get_nr_ram_ranges_callback(struct resource *res, void *arg)
+> -{
+> -	unsigned int *nr_ranges =3D arg;
+> -
+> -	(*nr_ranges)++;
+> -	return 0;
+> -}
+> -
+>  unsigned int arch_get_system_nr_ranges(void)
+>  {
+>  	unsigned int nr_ranges =3D 2 + crashk_cma_cnt; /* For exclusion of cras=
+hkernel region */
+> +	phys_addr_t start, end;
+> +	u64 i;
+> =20
+> -	walk_system_ram_res(0, -1, &nr_ranges, get_nr_ram_ranges_callback);
+> +	for_each_mem_range(i, &start, &end)
+> +		nr_ranges++;
+> =20
+>  	return nr_ranges;
+>  }
+> =20
+> -static int prepare_elf64_ram_headers_callback(struct resource *res, void=
+ *arg)
+> +int arch_crash_populate_cmem(struct crash_mem *cmem)
+>  {
+> -	struct crash_mem *cmem =3D arg;
+> +	phys_addr_t start, end;
+> +	u64 i;
+> =20
+> -	cmem->ranges[cmem->nr_ranges].start =3D res->start;
+> -	cmem->ranges[cmem->nr_ranges].end =3D res->end;
+> -	cmem->nr_ranges++;
+> +	for_each_mem_range(i, &start, &end) {
+> +		cmem->ranges[cmem->nr_ranges].start =3D start;
+> +		cmem->ranges[cmem->nr_ranges].end =3D end - 1;
+> +		cmem->nr_ranges++;
+> +	}
+> =20
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can arch_crash_populate_cmem() now emit sub-page-aligned ranges into
+cmem->ranges[]?
+
+Previously, init_resources() rounded System RAM inward to PAGE_SIZE before
+walk_system_ram_res() read it.  for_each_mem_range() returns raw byte
+boundaries from memblock.memory, which memblock_mark_nomap() can split at
+sub-page offsets (for example via arch_reserve_mem_area()).
+
+In the capture kernel, process_ptload_program_headers_elf64() rounds
+unaligned PT_LOAD headers outward to PAGE_SIZE, so copy_oldmem_page() maps
+and reads partial pages shared with adjacent MEMBLOCK_NOMAP regions.  This
+violates no-map semantics and can fault on PMP-protected regions.
+
+Rounding each range inward with PAGE_ALIGN(start) and
+ALIGN_DOWN(end, PAGE_SIZE), and skipping ranges where start >=3D end in both
+arch_get_system_nr_ranges() and arch_crash_populate_cmem(), would preserve
+the previous behavior.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208024932.2843=
+062-1-chenwandun1@gmail.com?part=3D1
 
