@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26DF606A31A
-	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 11:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6964C606A32E
+	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 11:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OF/M5inu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqHopw+E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U/AQM4FK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0x8WPv1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5WRATbDP/eVdnN7sQFWc3qzst8qoxY3zJ7dZn4MkJVg=; b=OF/M5inuwd1FTO
-	TIdmoi5KH/9kBb8PuTmy7V6kBbm/O8NxvDM5NgSavW0DkK8UhrfCBdrvWkBIGyn9PYqcjKiYPIiQN
-	Q8tqCzscBtOF5Ao6hJVQFfw8P1nzPUU/BstiC0imeoWryKxc52jmoWGijAcrugzmzwZl/EncnYKu1
-	s1bPu6OF+FvMha0W7Gv9D+zncWkOaWPXBfAwANWGfWPj8Rr3Nxf0Cib5xjajpzBDl5q0y93wozAQ1
-	0i53twQVd6FCPaz8EUMZjWooIVhUykunrBV1j5QX4RgTW6Rxq2LQy+7wPITk6Ikg8A04raEqTW2r1
-	XXA8ypf9ytVyNFhmAUtw==;
+	List-Owner; bh=1t/9WIonwFSfhx/kdCw1ZGWqW1GFlxB8FxffuvGvY7U=; b=U/AQM4FKE/UlXK
+	q1FWbCO03qAW+Jp7klTgZnnToy6XjPTo+7RLHv3pQlUrmf2SqbJYZeljh0gjsAVmUhq6wUhPT9Sfd
+	355YH27F941B+V02M3LPqdQ2hB42Nki669MakomnTAHRozsKR35UxiCezmK4CKIdUzHNYOiWRcpp2
+	8HXf+NvHe/M6ZXPSV9QVgDFwjqlAkTKNBSdGfNEGwz/fl4csidNQA0pmaKZsd2ergj6KO2aZkSCXG
+	Q0PpnIH+Bw2tv4cXWwj2Ri2KHvCpPbrPaNXfQGQGaqxZJodogfd8z2f8HZcJ+WVj98twWMbZZbN1m
+	PUeRzgFZndZjLe30mZbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcP8-0000000EnCq-3Rez;
-	Thu, 10 Dec 2026 11:33:42 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbcRD-0000000Enut-0Dw9;
+	Thu, 10 Dec 2026 11:35:51 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcP3-0000000EnCh-0QWN
+	id 1xbcRA-0000000EnuF-28x0
 	for kexec@lists.infradead.org;
-	Thu, 10 Dec 2026 11:33:37 +0000
+	Thu, 10 Dec 2026 11:35:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9D1E743E40;
-	Thu, 10 Dec 2026 11:33:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44EBF1F0092B;
-	Thu, 10 Dec 2026 11:33:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 345F743DA6;
+	Thu, 10 Dec 2026 11:35:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B39A1F0092B;
+	Thu, 10 Dec 2026 11:35:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902416;
-	bh=5WRATbDP/eVdnN7sQFWc3qzst8qoxY3zJ7dZn4MkJVg=;
+	s=k20260515; t=1796902548;
+	bh=1t/9WIonwFSfhx/kdCw1ZGWqW1GFlxB8FxffuvGvY7U=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RqHopw+EvjHnO1wZ/nRt3KLXX/dcLpflId3xEpFpVsR6G4Lkr4V25KFuqgBKGUrbG
-	 xXy/SCoQdTPpwlkyegjd692mF+r88xKe6sjxDA3MVfKJGWFd+DBgEYORc779SYAsMo
-	 KGds8WFbV9dBo8HUWH0XbTlJ71q6CHXO61xwDAzbchC7ztjQi0XtRqqlCO7Dut/NKi
-	 iaYejGu3k0c0soyc6wZ5WRPorjXogVW4L33SwRM0jW2m519nhxMfTvPk3HifKqDGZf
-	 m9y355JuxG+ZBcwPGgBwxd/zoCMta7vSu4nWb+WINGPxq6ESLE8VqOane6Wa/OcW68
-	 fdxR5WAn4SGaQ==
-Message-ID: <13507f59-5ae7-4ea8-9fa8-c3bf3be0db73@kernel.org>
-Date: Thu, 10 Dec 2026 12:33:28 +0100
+	b=E0x8WPv1sAbOqeReh0kuqAUX74Ww1hGUQCUm1H7q9mdcAEe0JgserruX8khUrb261
+	 +UuebEIsPiDkXwWPwnRkM7lK7gU907B0HlyL5sSgDIPMQgYxXjVwPqB1ABrD8upZ6z
+	 dy5BPXkFZ6dx/nNZb0Dp8FanIyrfHQAtc7U7ZFC9XoTgSSSM4c3iAuVst6f2Hxg401
+	 gLQJ0s7ULEiwwiVIBFjo2lyxgg7cmJrEOB3ZHI47nrjxw4nS1TO7e47CqrM0+X1tPK
+	 AQSOoOBO8xTKUr+wP4N1vepnZp7ATRX86maXNPZbd6WD9RFdDWCoobD7b1q+4INz+X
+	 iYbRz7zKi7BLg==
+Message-ID: <157a85c7-0742-4ac8-94aa-4d2ce64f4db1@kernel.org>
+Date: Thu, 10 Dec 2026 12:35:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] mm/page_alloc: add release_cma_pageblocks()
+Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
 To: Avi Kivity <avi@lists.scylladb.com>, linux-mm@kvack.org,
  kexec@lists.infradead.org, Alexander Graf <graf@amazon.com>,
  Pratyush Yadav <pratyush@kernel.org>,
@@ -63,7 +63,6 @@ Cc: Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  Avi Kivity <avi@scylladb.com>
 References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
- <20261210-kho-runtime-disable-v3-1-8ea70b1b94a6@scylladb.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -110,7 +109,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261210-kho-runtime-disable-v3-1-8ea70b1b94a6@scylladb.com>
+In-Reply-To: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: kexec@lists.infradead.org
@@ -123,198 +122,29 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/10/26 11:33, Avi Kivity wrote:
-> From: Avi Kivity <avi@scylladb.com>
+> KHO requires a bunch of memory to be migrateable. This conflicts with
+> applications that preallocate and mlock the majority of system memory;
+> they may start, but any reserve they leave for the kernel will be
+> shared with this reserved movable memory, and OOM will not be far away.
 > 
-> Pageblocks handed to the page allocator with init_cma_reserved_pageblock()
-> stay MIGRATE_CMA forever. KHO uses this for its bootmem areas, so that they
-> only ever hold movable allocations, but it has no way to give that memory
-> back for general use when kexec handover is not needed.
-> 
-> Add release_cma_pageblocks() to convert a MAX_ORDER_NR_PAGES aligned range
-> of MIGRATE_CMA pageblocks back to MIGRATE_MOVABLE. Free pages are moved to
-> the movable free lists and zone->cma_pages is adjusted; allocated pages
-> stay in place and are freed as movable later.
-> 
-> Since free buddies can span several pageblocks, all pageblocks of a
-> MAX_PAGE_ORDER chunk that belong to a zone are converted under a single
-> hold of its zone->lock; buddies never straddle zones, so the lock is
-> switched when the zone changes. Isolated pageblocks only get their
-> migratetype updated: their free pages sit on the isolate free list and are
-> moved to the new migratetype on unisolation. Offline pageblocks and
-> pageblocks that straddle a zone boundary are skipped, and memory hotplug
-> is held off while converting.
-> 
-> zone->cma_pages could only change during boot so far. Update it with
-> WRITE_ONCE() and have auto_movable_stats_account_zone() read it once.
-> 
-> The range must not belong to a CMA area managed by mm/cma.c. The number
-> of pages converted is returned, so that the caller can adjust
-> totalcma_pages, which it accounted the range in.
-> 
-> Signed-off-by: Avi Kivity <avi@scylladb.com>
-> ---
->  mm/memory_hotplug.c |  9 ++++--
->  mm/mm_init.h        |  2 ++
->  mm/page_alloc.c     | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 100 insertions(+), 3 deletions(-)
-> 
-> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-> index b9f02bc6ed0d2..83266da20bd77 100644
-> --- a/mm/memory_hotplug.c
-> +++ b/mm/memory_hotplug.c
-> @@ -788,14 +788,17 @@ static void auto_movable_stats_account_zone(struct auto_movable_stats *stats,
->  	} else {
->  		stats->kernel_early_pages += zone->present_early_pages;
->  #ifdef CONFIG_CMA
->  		/*
->  		 * CMA pages (never on hotplugged memory) behave like
-> -		 * ZONE_MOVABLE.
-> +		 * ZONE_MOVABLE. They can be released concurrently by
-> +		 * release_cma_pageblocks(), so read them only once.
->  		 */
-> -		stats->movable_pages += zone->cma_pages;
-> -		stats->kernel_early_pages -= zone->cma_pages;
-> +		unsigned long cma_pages = READ_ONCE(zone->cma_pages);
-> +
-> +		stats->movable_pages += cma_pages;
-> +		stats->kernel_early_pages -= cma_pages;
->  #endif /* CONFIG_CMA */
->  	}
->  }
->  struct auto_movable_group_stats {
->  	unsigned long movable_pages;
-> diff --git a/mm/mm_init.h b/mm/mm_init.h
-> index 0034e37dbabd6..0be00150d261b 100644
-> --- a/mm/mm_init.h
-> +++ b/mm/mm_init.h
-> @@ -40,10 +40,12 @@ struct zone *pfn_to_zone(unsigned long pfn, int nid);
->  void init_cma_reserved_pageblock(struct page *page);
->  #endif
->  
->  #ifdef CONFIG_CMA
->  void init_cma_pageblock(struct page *page);
-> +unsigned long release_cma_pageblocks(unsigned long start_pfn,
-> +				     unsigned long end_pfn);
->  #else
->  static inline void init_cma_pageblock(struct page *page)
->  {
->  }
->  #endif
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index 2fef4092c913c..c6a500a2dc198 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -2050,10 +2050,102 @@ static int move_freepages_block(struct zone *zone, struct page *page,
->  
->  	return res;
->  
->  }
->  
-> +#ifdef CONFIG_CMA
-> +/**
-> + * release_cma_pageblocks - convert MIGRATE_CMA pageblocks to MIGRATE_MOVABLE
-> + * @start_pfn: first pfn of the range, aligned to MAX_ORDER_NR_PAGES
-> + * @end_pfn: end of the range (exclusive), aligned to MAX_ORDER_NR_PAGES
-> + *
-> + * Hand pageblocks set up with init_cma_reserved_pageblock() back to the
-> + * page allocator for general use. Free pages are moved to the movable free
-> + * lists; allocated pages stay where they are and will be freed as movable.
-> + * Pageblocks that are not MIGRATE_CMA, not online, or that straddle a zone
-> + * boundary are skipped.
-> + *
-> + * The range must not belong to a CMA area managed by mm/cma.c. Adjusting
-> + * totalcma_pages is left to the caller.
-> + *
-> + * Return: the number of pages whose pageblocks were converted.
-> + */
-> +unsigned long release_cma_pageblocks(unsigned long start_pfn,
-> +				     unsigned long end_pfn)
-> +{
-> +	unsigned long chunk, pfn, flags, released = 0;
-> +	struct zone *zone = NULL;
-> +	int new_mt;
-> +
-> +	if (WARN_ON_ONCE(!IS_ALIGNED(start_pfn | end_pfn, MAX_ORDER_NR_PAGES)))
-> +		return 0;
-> +
-> +	get_online_mems();
-> +	/* Read under mem_hotplug_lock, which build_all_zonelists() runs under. */
-> +	new_mt = page_group_by_mobility_disabled ? MIGRATE_UNMOVABLE :
-> +						   MIGRATE_MOVABLE;
-> +	/*
-> +	 * Free buddies can span several pageblocks up to MAX_PAGE_ORDER, so
-> +	 * convert all pageblocks of a MAX_PAGE_ORDER chunk that belong to a
-> +	 * zone under a single hold of its zone->lock, to never expose a buddy
-> +	 * that straddles pageblocks of different migratetypes. Buddies never
-> +	 * straddle zones, so the lock can be switched when the zone changes.
-> +	 */
-> +	for (chunk = start_pfn; chunk < end_pfn; chunk += MAX_ORDER_NR_PAGES) {
-> +		for (pfn = chunk; pfn < chunk + MAX_ORDER_NR_PAGES;
-> +		     pfn += pageblock_nr_pages) {
-> +			struct page *page = pfn_to_online_page(pfn);
-> +
-> +			if (!page)
-> +				continue;
-> +
-> +			if (page_zone(page) != zone) {
-> +				if (zone)
-> +					spin_unlock_irqrestore(&zone->lock, flags);
-> +				zone = page_zone(page);
-> +				spin_lock_irqsave(&zone->lock, flags);
-> +			}
-> +
-> +			if (__get_pfnblock_flags_mask(page, pfn,
-> +					PAGEBLOCK_MIGRATETYPE_MASK) != MIGRATE_CMA)
-> +				continue;
-> +			/*
-> +			 * Only zone->lock of the pageblock's first page is held;
-> +			 * leave a pageblock that straddles into another zone as
-> +			 * it is, like move_freepages_block() would.
-> +			 */
-> +			if (!zone_spans_pfn(zone, pageblock_end_pfn(pfn) - 1))
-> +				continue;
-> +
-> +			if (get_pageblock_isolate(page)) {
-> +				/*
-> +				 * Free pages sit on the isolate free list and
-> +				 * will be moved to the pageblock's (new)
-> +				 * migratetype on unisolation.
-> +				 */
-> +				__set_pfnblock_flags_mask(page, pfn, new_mt,
-> +						PAGEBLOCK_MIGRATETYPE_MASK);
-> +			} else if (WARN_ON_ONCE(move_freepages_block(zone, page,
-> +						MIGRATE_CMA, new_mt) < 0)) {
-> +				continue;
-> +			}
-> +			WRITE_ONCE(zone->cma_pages,
-> +				   zone->cma_pages - pageblock_nr_pages);
-> +			released += pageblock_nr_pages;
-> +		}
-> +		if (zone) {
-> +			spin_unlock_irqrestore(&zone->lock, flags);
-> +			zone = NULL;
-> +		}
-> +		cond_resched();
-> +	}
-> +	put_online_mems();
-> +
-> +	return released;
-> +}
-> +#endif /* CONFIG_CMA */
+> Since distributions are moving to default KHO to enabled, add a way
+> to back off without resorting to a lengthy system restart.
 
-I'm sorry, but I will push back against any kho things that affect core-mm in
-ugly ways.
+Find a simple way that does not require any core-mm changes.
 
-This is one of them.
+Like using a cmdline parameter. I know it's nasty, but so is having kho as
+default in distributions.
+
+We won't hack around kho problems in core-mm.
 
 -- 
 Cheers,
