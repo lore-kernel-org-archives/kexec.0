@@ -2,112 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A40606A31A
-	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 20:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675DA606A691
+	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 20:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nz/gh8cS;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IwVvJa3B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X/ApnirT;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=I5k+S4tR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:Cc
+	:To:Subject:From:Message-ID:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=; b=nz/gh8cSm1BSs0poRVOmqC6vHf
-	MolCzgxYBTq1aoFjbXB/6gj+5D4Lxr6yk0W6byuvKN/E37wG9G7rM0NBhhJwbFjty0ArphRWsYXGY
-	JfHYaUy0DiJJwf4kMhONpEqkqk5s33ygZt3onmok6Q+y6ZdVCe9s6t+ZZGWw2QEYRDh1XZuWLHPG8
-	4jouYoopjYM5p526s1QA3PbTQA9yq+J7O/aQYeXG5tG9A0XwDg5i1jv6yMTeqk1X34Wu/UkP8OqpJ
-	F1pVUaH/Uj5oAC0JM8JzJo03Ah/ZFwCKcsPb9JWPrfrLM4HoeW+qoHo0gFA6yYZy15/8OqyEZ1eTM
-	2c+4SzjA==;
+	bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=; b=X/ApnirTRuZljkIXMiTj1f43WD
+	5I/I/1AL3FVblI/yH+QlmRUPySoKRoWPJqyKzAkaUPVIs2gzy9fIxyE4Ul6rvcO430cnHaMdKGvvc
+	2IsQ6jW1DdbrN7iMSVTw0SjyNgJXKxY1Bzcplugxeb4qb1TwSbDsM1M5cVtx3I/9oCt0EwGmFHSGs
+	ZHpQ55irSQv0AqrSalhkS0zQnUxpZioU1fBMc47SeCj6NDDeBAKyFA3WF0AYpTw08HK5xrnEfNxjK
+	E7ilFR5BNOaTFJZNzY6aXtGNse831rS1gT9/QyBiYR53P2cYKmhFc9eAhSPZMIaXpKmcC7reZrYGm
+	Yf3GCgOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkss-0000000GYD7-00XE;
-	Thu, 10 Dec 2026 20:36:58 +0000
-Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a])
+	id 1xbkt8-0000000GYIl-0TXb;
+	Thu, 10 Dec 2026 20:37:14 +0000
+Received: from mail-yw1-x1129.google.com ([2607:f8b0:4864:20::1129])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbksp-0000000GYCD-0RWO
+	id 1xbkt5-0000000GYHc-27na
 	for kexec@lists.infradead.org;
-	Thu, 10 Dec 2026 20:36:56 +0000
-Received: by mail-pg1-x52a.google.com with SMTP id 41be03b00d2f7-ce17949ca90so201490a12.3
-        for <kexec@lists.infradead.org>; Thu, 10 Dec 2026 12:36:54 -0800 (PST)
+	Thu, 10 Dec 2026 20:37:13 +0000
+Received: by mail-yw1-x1129.google.com with SMTP id 00721157ae682-8b4c2da74c0so1859517b3.1
+        for <kexec@lists.infradead.org>; Thu, 10 Dec 2026 12:37:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796935014; x=1797539814; darn=lists.infradead.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-        b=IwVvJa3Bpq18PF+QWAhe7xpjQdx2i7m6w5WityI0n4AL5jYhVRZ9tuqZyOEKFJJPVy
-         YNW0cmJYOwfgkKhKXNS2z4qM7I+PFS/EJI+46ZfqDqs4tB/boUkGYSOFfpHq4rLMt9rl
-         9Tp1FCTSopwLcUrpAVbLnDPkQz8QPd4Sy3dUcdW1Na9jO/zqAoSgjVgmklRaoNgGI4O8
-         +wz/h4ZQ6BE8LbWu7DFIbM9CtHuGOqdrB3p8HpW9IpsxB31B6VXTCZMZpq5pK6htizom
-         RXLXgXDB4Nr9ZwVsEWBCoNAj0yqVjiLiSmZ5/ATSe+BXdFxoLuJgPQDMxneh3h9lbhZ/
-         aXQg==
+        d=chrisdown.name; s=google; t=1796935030; x=1797539830; darn=lists.infradead.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
+        b=I5k+S4tRcZYRS7qsOhZlWvjhVKGRV4B9xi71nrTVa1BCzPvX9mCFX+uRJDT4LDRyA9
+         Skd62XG1ypieUmg0yTfkGFuAlqp+B3i4D6MB2ywm7WKhrbKu9ZNGcqzeiXY8504XDMnF
+         VW1AnHLuuZJ3sDSIra3Ho49jqUj06osOwir1I=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796935014; x=1797539814;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-        b=XQHpJWQHpNQLyTyS9X72TOfyWWRYs3neXvRj5G0CZOpljL4iw2rhO94hMxVXOO26P6
-         3I7oy+keSvwRG8SDHH0XDrHNmNvrdBR9dPZoRoifV0F4Mb+g6gJiBhK2jxk9Or7yE+oe
-         CBcNPxcAv+ysgacXAgBTHFdDq5xi89E3wAnfkhI6gltlW/6E2/cA/P8VQpOUOSrXwDVE
-         9dydrjsymgSzWvcwPjggEuV9/ArVYSib44Dtq1dWN1OGyH5UpgaEkea588AGiqrfJ/6A
-         uFNrEMH84BBkgxzKkj4Rwkd24wJEyUfhC7846H2v1VGEW/bueYNcjJTR083f4ICeNlFb
-         0sbA==
-X-Forwarded-Encrypted: i=1; AL+hErG8KuO7v7wtheFlN98btVeGjcP26K7JPYlafzrRiIswBgjU5QaKPlVB8hBbieat2BGcTdNHkw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8DKD/2SL9NsLLMC9PPbFK1KM7ZBdadrWiEWAcziLcEsxKuRui2
-	b2ev1vjoCsg01gW1dzZ/dzXLBAqeEt6/9t+NNUB3nEfiepbwDX5P6OoHA/J0ns9Dzqk=
-X-Gm-Gg: AZFdTZdUkyQbni75aZqf81ijVp+UrffvwTwXnAoPmMzGH7oGiqiTF6O505t668+9NzJ
-	J7y9aF3FimBwzUyDUXlTVYg15ZKHbBwFds/0+3x+3xHjVeShvt1FDd5t7zunTt3b6/z6Ww6Q59J
-	NHuLxff1AVCDo6wVFYDAyw7q+QGOp2vUN4wqfrL8LqbV2s+gqwMZhpzREV4IM38coeTvwjxBkRk
-	9Ay/fe2VGUvKX41LKqy80tnzehLZPruE+EgOYKIm/G6aL+FAy+2SpWFNKoqLqTG6+SJdGGosfq/
-	iyzG9VPPQxG6ldQYcedNhx818Qy63sg1no4hMCihipz2Devmd4Xg0YXew6ak8IPU5DjeVK3vNYq
-	Qh7C3/nNCmnyqdWc970UaEv2G2yIEvFW+N32kEHgzB3ZCylwFlb9bqEatMJh5hsbXvkFu4CA0Dl
-	iAmmEX6Jys6+DzCoR+Q4goR1l6nTCRR/wToZI9KRotrL/ZGCOjHnVN3wyInhDKafKiCwtVS3zH+
-	ImOkEjig1VLUFcEti69JUijXggwaH1NFyhz/1IWLZYi4IsHJRHIiAtpIVK7/vA99uz6kMdryu3O
-	3T9D0cV/dvWyN5iKu54fleZ77Q==
-X-Received: by 2002:a05:6a20:c903:b0:400:3d5a:46c3 with SMTP id adf61e73a8af0-41f336cdbe8mr375392637.70.1796935014126;
-        Thu, 10 Dec 2026 12:36:54 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce195be3b29sm98336a12.3.2026.12.10.12.36.53
+        d=1e100.net; s=20260707; t=1796935030; x=1797539830;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
+        b=RzaVap6uIidqoLL0FBj+lyC4IFiV5n9d8JKx2mI48yOzdYwEMk80rzfd1tXK4ZH3fL
+         dsEsiovaL/7M4++f276IPoAa9qqNykQo00Mez7jlX2zj6n28/swPzbfRW8uT+rFrwjjL
+         yKsQbPLYxgRFY0xuJzOZg2cfqIb32sdGGf/X4Ov3IokK8mM4+jTFMyzNuynLYHWpunTo
+         CpGRn54tKw5jPJWRV5wY/qKFB2xYM9Xjg/xVWkdS7pADXQTY6myZScivTrmH76sqKkBS
+         N1qHpsy0DH93+SaSZB6OH4X3uMmjPUfpwLOEK8vdgSedVkdhFSH3ThdtJEjDzSbiSyfi
+         Yadg==
+X-Forwarded-Encrypted: i=1; AL+hErGUlNWDlti+St0/LEVlyiMVRjmdrVGL9Jz7B2T8u9zHanoIxBv8SWZQry1SxQLEoqkFG8PDog==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+OjRqB3c6KHMeoS9Q3i23Mbufsf4KsssfaXbsMzz4X6M+W8yhh
+	iGZlm5jo9Dmj/UzWpgL00EVygbvHd+MehKdAdQltoHW94I6xynnPl7UjLQdelIekCnU=
+X-Gm-Gg: AZFdTZdBknD+KQReRG7V11vpc0j6b36aKYFwzvyibxa76yPiU8Ai95kjk9EVz+2JJD0
+	g2/OxbK4EtNeeZtU9mFb3+Jjo8dxp7H2992N916wDxJAjPxkWYq51jJ/dWzGevv7DvI44JosheA
+	dQrQTaQkQmjlK/1yqKUED+mYb2bnfLE6rBdWoyDLnZMrf3hullB9GSkmBavtG2Q8gYT6zUXaD4L
+	7HJkT53p9ZmZIL65Wl98iJ6qV2T+IMbu98fZ1m3aswAf5TOgX41H0vV4sh6clh4Wlr6zIsV68M6
+	Sru/BiwyYYvSPQ3aFD8ugosFUyWqLiRKPUL8nrBxKvamPNiXhHDk44CoWRyu5pDA9ZB+obin6Tw
+	/rtvFHvCE4jOAPv0ltKwMky877vlS3Qg8mhJ/NyJIdqIg1F0DwqyBVYmk8o9ZmIEw43Cx67nKX0
+	GbrZCckXR34StMqcXkROrQIGd5yFpHw7N2Mq4UANgJkqkUA5W4IEoZDOYQSyUVUkiOBegbUZ74f
+	w8aXofDTGRFgJMWISudEatFI/BPYsPbUTCb5IA9mRMAN20ENTfCt0DA+YF0MZOUlNqhDPIMWlCu
+	ttuMKRl/g8XgX4w1oWfN91diOCdJomhq8pqd55eF1GZc0vAaZOnOAyr+hxrbO3PFaCcS/5WPnfi
+	ogsl5ObkGYgRTX7O7Tu63By7hVyLz075z2/RxOYa6hyuynxWOU652hHXqAUwNlWArWaKtE9BJy2
+	BYgtcfbgC7o59aDbzUUOFf2hrHoncv/qFVt4N5nzy6jNVEk4TxOiBZwlSTRNkUcpj+rRLMLBO0w
+	KyM4x5lendDcScIfcs=
+X-Received: by 2002:a05:690c:e154:b0:8b4:ce75:d141 with SMTP id 00721157ae682-8b75eb16cacmr730227b3.57.1796935029914;
+        Thu, 10 Dec 2026 12:37:09 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebc71adsm948337b3.29.2026.12.10.12.37.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:36:53 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Yao Zi <me@ziyao.cc>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH 0/5] riscv: kexec: fix kexec_file with CMA-backed segments
-In-Reply-To: <7ho6asnbpj.fsf@baylibre.com>
-References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
-	<7ho6asnbpj.fsf@baylibre.com>
-X-Rvlab-Draft: True
-Date: Thu, 10 Dec 2026 12:36:53 -0800
-Message-ID: <7hik10na8q.fsf@baylibre.com>
+        Thu, 10 Dec 2026 12:37:08 -0800 (PST)
+Date: Thu, 10 Dec 2026 15:37:07 -0500
+Message-ID: <c290893412df36aae1ce31d2abc0e9cbefaf0f1e.1796934988.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] kho: docs: note that early allocations use memory without
+ preservations
+To: Jonathan Corbet <corbet@lwn.net>,
+    Mike Rapoport <rppt@kernel.org>,
+    Pasha Tatashin <tatashin@kernel.org>,
+    Pratyush Yadav <pratyush@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    Alexander Graf <graf@amazon.com>,
+    linux-doc@vger.kernel.org,
+    kexec@lists.infradead.org,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_123655_143084_4F29ABF8 
-X-CRM114-Status: UNSURE (   8.45  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_123711_583834_B055A0FE 
+X-CRM114-Status: GOOD (  15.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,38 +109,73 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Kevin Hilman <khilman@baylibre.com> writes:
+The boot memory regions section says that after kexec the new kernel
+only allocates from bootmem until the page allocator is up. That stopped
+being true with commit 14773e2aa4c5 ("kho: extend scratch"). Once
+kho_discover_noprsrv() has marked each 1 GiB block with no preserved
+memory MEMBLOCK_KHO_NOPRSRV, memblock allocates from those blocks as
+well as from bootmem. HugeTLB pages that memblock allocates at boot are
+kept out of bootmem altogether, and since commit fdd843f2be1a ("kho:
+exclude hugetlb memory from scratch size calculation") they are not
+counted when sizing it.
 
-[...]
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+This is based on the liveupdate tree's next branch, since it needs
+8bf088cb4aa5 ("kho: docs: update description of bootmem regions") from
+liveupdate-7.5, which mainline doesn't have yet.
 
-> A SiFive HiFive Unleashed A00 still hangs the same way with the series
-> when built with clang, but works with GCC, and also works with the
-> clang-built kernel when its purgatory.ro is swapped for the GCC-built
-> one.  So there's something else in the clang-built purgatory that the
-> FU540 doesn't like; still looking into that one.
+ Documentation/core-api/kho/index.rst | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Correction: it's not a hang.  The clang-built purgatory on the HiFive
-Unleashed is just very slow: verifying the sha256 of the ~42 MB of
-segments takes about 3.5 minutes, vs. under 15 seconds with a
-GCC-built purgatory
+diff --git a/Documentation/core-api/kho/index.rst b/Documentation/core-api/kho/index.rst
+index b09547e10ba2..92860ed1bdd2 100644
+--- a/Documentation/core-api/kho/index.rst
++++ b/Documentation/core-api/kho/index.rst
+@@ -47,8 +47,8 @@ Boot Memory Regions
+ 
+ To boot into kexec, we need to have a physically contiguous memory range that
+ contains no handed over memory. Kexec then places the target kernel and initrd
+-into that region. The new kernel exclusively uses this region for memory
+-allocations before during boot up to the initialization of the page allocator.
++into that region. The new kernel uses this region for memory allocations
++during boot up to the initialization of the page allocator.
+ 
+ We guarantee that we always have such regions through the boot memory regions:
+ On first boot KHO allocates several physically contiguous memory regions. Since
+@@ -63,9 +63,19 @@ Regions that would be empty are not allocated. For example, there is no low
+ memory region when ``ARCH_LOW_ADDRESS_LIMIT`` covers all memory, and there is
+ no global region when ``CONFIG_NUMA`` is disabled.
+ 
++The boot memory regions are not the only memory that early allocations can use
++after kexec. Right after ``setup_arch()``, the new kernel finds every 1 GiB
++block that holds no preserved memory and marks it ``MEMBLOCK_KHO_NOPRSRV``.
++From then on, memblock allocates from these blocks as well as from the boot
++memory regions. HugeTLB pages that memblock allocates during boot only come from
++these blocks and never from the boot memory regions, because they can be
++preserved. Allocations made from ``setup_arch()``, such as the area reserved for
++``cma=``, happen before this and can only use the boot memory regions.
++
+ By default, the size of the boot memory regions is calculated based on the
+-amount of memory allocated during boot. The ``kho_bootmem`` kernel command line
+-option may be used to explicitly define the size of the boot memory regions.
++amount of memory allocated during boot, not counting those HugeTLB pages. The
++``kho_bootmem`` kernel command line option may be used to explicitly define the
++size of the boot memory regions.
+ 
+ The boot memory regions are declared as CMA when the page allocator is
+ initialized so that their memory can be used during system lifetime. CMA gives
 
-It looked like a hang because my boot test was only waiting 60 sec.
-With a longer timeout, kexec_file works there too with patches 1-4, so
-add the SiFive HiFive Unleashed A00 to the list of boards tested.
-
-The slowness is unrelated to this series.
-
-Why the clang-built sha256 is so slow on the FU540 needs further
-investigation.
-
-Kevin
-
+base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
+-- 
+2.56.1
 
 
