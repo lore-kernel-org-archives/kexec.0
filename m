@@ -2,70 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED10606A685
-	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 08:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576F0606A32D
+	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 10:00:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UrbGdPSs;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nW35t7sV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2P/WlVMc;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vq+KsfIv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=bN8kwIzNgUlRpF8xaXnP9TNnbrhetN0qh20nj7yTrbY=; b=UrbGdPSsPbMduelzcUtys1O/J2
-	ZRp493ibDuZlY7+ayxf73FBEGh4GXhmcSkTjWGVu78fgBKftCHv5K+zyi1dhhv2Demw6c89ZjLmp5
-	eDZkP/dZQYm+dCL9ZvR/rNIujbeHu5cKKeBax4XQvQyMoUwt0+2Dtju6bLjQilk0u6SPjfjeW2voc
-	NVmt5BKfq1mTkDIZRiwgYm/vVnfo7C01KoBQH6EQOFAJNj6KC8w35KQHQkYHP+BkE7A0SeTbO6fV5
-	1aV/b06VZM0/7bgNJSnvDOo3iHEDD7KR7DCBUJkrpJWdFbkPyzUUQ23d1AXk+HNM0g/BYJ9oCFUOt
-	vLw+Zoug==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=; b=2P/WlVMcNov0Kx
+	N2kENbu0axwKFAlxPe2KSAu10LLTrDpKGBL2dqtJlirSalxNllUzO6lZjC++9lgcOq+zcnsVTV+mx
+	fenzpuWwLq+2urkD87hXVFIT2qyy0w0PtpemN/B6PPpYfmXV7hz5XaJX19RG3k2vVAjPuLu0tc+G8
+	WHyXS1ZpC1/FoYveuHTSI6BZYahz71X+mSRDrSxMJUp9CRiSDimeZ8r1kR56OLXo4o0Q1vmYj+ooC
+	blAEm1+8cuTLLFnrCDqJsU6XkKnhWmVbw7zALcEb4smhCd8KqqrtoUnda3Gl5PYnahOyqqdeFO+sl
+	T7nQFA0/aYf8JFS44EUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZcw-0000000E9mm-2alV;
-	Thu, 10 Dec 2026 08:35:46 +0000
-Received: from out-164.mta0.migadu.com ([2001:41d0:1004:224b::a4] helo=mta0.migadu.com)
+	id 1xbaxK-0000000ERv9-1DJC;
+	Thu, 10 Dec 2026 10:00:54 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZcs-0000000E9jQ-0MBl
+	id 1xbaxH-0000000ERsv-3IMY
 	for kexec@lists.infradead.org;
-	Thu, 10 Dec 2026 08:35:44 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=+PG3NXIdfTc2FSHcYOaePL89Abe4iuBrrf8Ju8LN3EE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891736; v=1; x=1797496536;
- b=nW35t7sVIWGx3x0aK//u/pSdIKQAbUY+FpD3HfJzcOVgPcrF7+RWr3KTy/ebD6fT59fHl8wk
- s+PXfUBdmg5tjIbe8r4jNZ3yrg9Bp0fcF8jbguGIbd34MOnjEkZU3Vt6UwGiWi/6RAhym01yOxE
- Jm8da23/EMq5+tyaYSIA0UsY=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by mta11.migadu.com with ESMTPS id dd34303e25647ee0;
-	Thu, 10 Dec 2026 08:35:30 +0000
-X-Mizu-Trace-ID: dd34303e25647ee0
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 16:35:22 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Dave Young <ruirui.yang@linux.dev>, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, vschneid@redhat.com,
-	sourabhjain@linux.ibm.com, srikar@linux.ibm.com,
-	kernel-team@meta.com
-Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
- reboot
-Message-ID: <axpkSs_EJASEZmI6@fedora>
-References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
+	Thu, 10 Dec 2026 10:00:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796896849;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
+	b=Vq+KsfIvujltdyP3JxFOLjBNpp19fpZ1Yij+nSEmmlZxVLYIL9/lof3Jz/N4BgxoZ/13/e
+	ymYmkOHaAGnYsWBTY0YR+wF1vMMOzlJoD/YMahT+JdoU3MmxgONz3lhQTYU81wDpfsHgca
+	N+1mY8aeGUQPIUCXAmur+fGfGnCFG8s=
+X-MC-Rep: binary re single
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
+ [209.85.216.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-215-NOw9UnPNPD2xbp4M_RQkyQ-1; Thu, 10 Dec 2026 10:00:47 +0000
+X-MC-Unique: NOw9UnPNPD2xbp4M_RQkyQ-1
+X-Mimecast-MFC-AGG-ID: NOw9UnPNPD2xbp4M_RQkyQ_1796896847
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b421417c3cso513618a91.0
+        for <kexec@lists.infradead.org>; Thu, 10 Dec 2026 02:00:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796896846; x=1797501646;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
+        b=17sziEYiaJdJEa7DSaqGoVr/98B8yKVQ84hkWyWbwAezVDGrBtmBDqGtUyZVrWfEuF
+         p9Yrw9tcHsKR/TWcX4WvSmgUiYWevseTxRyhvfpc/XylybxvHmZX1yWVEFm3QfLq8nxD
+         S8kIeDGIAyQqXq5cssQbcLiuquE+MIwXjOFfa+aK/z51eUDiXqoPieH1QDP67SNcX7Zg
+         UFt2y/xrkVNV3I1LqRgJS97G/30Qq3kI63oUsy6FuzrXT6z4rqph15zcylv1BcV5xfzd
+         CHgmV3zLpoN9eCwzCwD3zgzgGjY9ASWCw9hswFwZXVkLe5thBV0095IlE3UY0H3vEP7V
+         swdQ==
+X-Forwarded-Encrypted: i=1; AL+hErGxzrowSuF8OlOv95imSjaqq8wUdrzgYLQwvPLhKp/olOfKVc8Sp/or51tAOdQjBG1vr763kg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFGgTIfHDHWML18IX/NChDfvLukvD4LQBnL6TxMP94ShCuhIzGD
+	dM99I1JOKYidQhRav5TKyM1JFOkxYsbQpJ/LQSPZBQbh9QSWTB2Ki9WBk417MQ5j35Pov9UCUcR
+	3M9RTck69o+SSjMp7+xBLDcnz/DDBCwYAT8a4DKKgx0jYwj88INfOyLuxLyzBZQ==
+X-Gm-Gg: AZFdTZf/Zdt0zg9SK8nUxE9yYDM2by3BPQD96sotQ66TQn8pLSlQJczV1XziXJm7qcq
+	e+dE++tPqld2ic6lhZkDaNAaj2zGKi13Jf794BBalR0D4lkyXILrKT62Mcb4brMosFvqE7nE2QU
+	n1SEmeev6gclGvuQF92oMRGUZ1NPeDCkKkzZzoKtjEmT0rg7BITiimG4T+zdjNMfhCp7Sn6xpPV
+	MzvlBedJuHW8VEySrdK1E0npYWKtbS5KZ/v9XX/Vi3jujPmqQLdC0+nervt/QSAnQZTdMDoCwjt
+	jKz0OFlWUB3NAWnvQWKbeHZx/03Og4fh0pCRaudBW6uc3pDTorgQa1pOCgLgD3PP6jCbA4yUL5J
+	CtGVz0YwLm+XiQESaysTVh1fVALdhOd8LPxbBwQd2bjW+yDE1mPqvJpk9Cc/TC6jXk2nw
+X-Received: by 2002:a17:90b:4ad1:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b86f32deaemr5942685a91.31.1796896846516;
+        Thu, 10 Dec 2026 02:00:46 -0800 (PST)
+X-Received: by 2002:a17:90b:4ad1:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b86f32deaemr5942645a91.31.1796896845955;
+        Thu, 10 Dec 2026 02:00:45 -0800 (PST)
+Received: from [10.76.99.122] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc86859esm3527151b3a.48.2026.12.10.02.00.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 02:00:45 -0800 (PST)
+Message-ID: <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
+Date: Thu, 10 Dec 2026 15:30:39 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-doc@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>, kexec@lists.infradead.org,
+ kernel-team@meta.com
+References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
+ <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+ <axmSHD658nhKrC8r@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <axmSHD658nhKrC8r@chrisdown.name>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: AxWr_VycPL34Q--p_Uhfmk2jvb_8j2b8WukidD58_Zk_1796896847
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_003542_328338_8D1EE7E7 
-X-CRM114-Status: GOOD (  48.17  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_020051_901598_A65671A3 
+X-CRM114-Status: GOOD (  15.78  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,252 +117,55 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Chris,
 
-On 12/09/26 at 02:10am, Chris Down wrote:
-> kernel_kexec() holds kexec_lock for the whole of a kexec reboot, from
-> the reboot notifiers and device_shutdown() through to machine_kexec().
-> __crash_kexec() trylocks the same lock so that kexec_load() can't
-> replace the crash kernel under a panic, and if that fails, it simply...
-> does nothing. :-)
+On 09/12/26 11:08 pm, Chris Down wrote:
+> Hi Mukesh,
 > 
-> So the upshot of this is that any panic during a kexec reboot will skip
-> kdump, even though a crash kernel is loaded and kernel_kexec() doesn't
-> even touch it.
+> Mukesh Pilaniya writes:
+>> The panic quoted in the changelog is a latent NULL deref in KHO's
+>> error path, not a direct memtest fault. kho_memory_init_early() leaves
+>> kho_bootmem == NULL while kho_bootmem_cnt is non-zero on its err path;
+>> free_area_init() then calls kho_bootmem_overlap(), which dereferences
+>> kho_bootmem[i].
 > 
-> Shutdown is a relatively common place for things to go wrong, such as a
-> driver oopsing in ->shutdown() with panic_on_oops set, or
-> device_shutdown() hanging long enough to trip hung_task_panic. This
-> issue means that, compared to a plain reboot, those that are upgraded by
-> kexec lose the dump in all of these cases.
-> 
-> To reproduce this one can have usermodehelper_disable() sit out its 5
-> second timeout and let the hung task detector panic in the meantime:
-
-I understand this can be reproduced with some steps. BUT I don't think
-dumping vmcore during kexec reboot is an expected functionality, I never
-heard people use it, never heard people complain about it. I am happy
-with one lock to only allow one to do the loading, jumping at one time.
-I am not fan of being for a rarely used case while introducing a new lock
-to make it perfect. If this blocks your work, or you did see a crash during
-kexec reboot and try to debug it with vmcore dumping, please let us know.
-
-Thanks
-Baoquan
+> Yes, you're right that the panic itself comes from the error path. That's
+> fixed by patch 2 of my "kho: handle failures to reserve preserved memory"
+> series [0], which sets kho_bootmem before anything in
+> kho_memory_init_early() can fail.
+I hadn't checked your other patch at the time. Feel free to use
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
 > 
->   # cmdline=$(sed 's/crashkernel=[^ ]*//' /proc/cmdline)
->   # kexec -p -s bzImage --append="$cmdline nr_cpus=1 irqpoll reset_devices"
->   # kexec -l -s bzImage --append="$cmdline"
->   # printf '#!/bin/sh\nsleep 60\n' > /tmp/slow-modprobe
->   # chmod +x /tmp/slow-modprobe
->   # echo /tmp/slow-modprobe > /proc/sys/kernel/modprobe
->   # ip link add name kh0 type nosuchkind &
->   # sysctl -w kernel.hung_task_timeout_secs=1 kernel.hung_task_panic=1
->   # kexec -e
+>> So, clearing kho_bootmem_cnt in the KHO error path is the right fix. A
+>> NULL check in kho_bootmem_overlap() alone is not enough because it
+>> leaves a stale count behind.
 > 
->   INFO: task kexec:101 blocked for more than 1 seconds.
->   [...]
->    __usermodehelper_disable+0xd5/0x1b0
->    kernel_restart_prepare+0x31/0x40
->    kernel_kexec+0x78/0xc0
->   [...]
->   Kernel panic - not syncing: hung_task: blocked tasks
->   CPU: 1 UID: 0 PID: 33 Comm: khungtaskd Kdump: loaded Not tainted [...]
->   [...]
->   Rebooting in 5 seconds..
+> I still don't think that's enough :-) By the time kho_memory_init_early()
+> runs, memtest has already overwritten the memory the previous kernel
+> preserved, including the handover FDT. So we should still make them not
+> selectable together, especially given that memtest= may be carried over
+> from the previous cmdline innocently.
 > 
-> Note that, with "reboot -ff" instead, the same panic will boot the
-> capture kernel, which is much better.
+> So unless you have any objections, I think this should still go out, just
+> without the NULL dereference in the commit message, if that sounds good?
 > 
-> This goes back to commit 3ab835213782 ("kexec jump"), when
-> kernel_kexec() started taking kexec_lock rather than xchg()ing the image
-> out.
+> Thanks!
 > 
-> To fix this, let's give the crash image a lock of its own,
-> kexec_crash_lock, another NMI-safe atomic.
+> Chris
 > 
-> With this applied the reproducer boots the capture kernel and
-> /proc/vmcore is readable. Before v6.9 __crash_kexec() was in
-> kernel/kexec_core.c, so backports to 6.6 and older need doing by hand.
-> 
-> Fixes: 3ab835213782 ("kexec jump")
-> Cc: stable@vger.kernel.org # see patch description, needs adjustments for <= 6.6
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  kernel/crash_core.c     | 12 +++++++++---
->  kernel/kexec.c          |  8 ++++++++
->  kernel/kexec_core.c     |  1 +
->  kernel/kexec_file.c     |  8 ++++++++
->  kernel/kexec_internal.h | 22 +++++++++++++++++-----
->  5 files changed, 43 insertions(+), 8 deletions(-)
-> 
-> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-> index d0bd2d0cf899..dcc5e7acac88 100644
-> --- a/kernel/crash_core.c
-> +++ b/kernel/crash_core.c
-> @@ -126,7 +126,7 @@ static void crash_cma_clear_pending_dma(void)
->   */
->  void __noclone __crash_kexec(struct pt_regs *regs)
->  {
-> -	/* Take the kexec_lock here to prevent sys_kexec_load
-> +	/* Take the kexec_crash_lock here to prevent sys_kexec_load
->  	 * running on one cpu from replacing the crash kernel
->  	 * we are using after a panic on a different cpu.
->  	 *
-> @@ -134,7 +134,7 @@ void __noclone __crash_kexec(struct pt_regs *regs)
->  	 * of memory the xchg(&kexec_crash_image) would be
->  	 * sufficient.  But since I reuse the memory...
->  	 */
-> -	if (kexec_trylock()) {
-> +	if (kexec_crash_trylock()) {
->  		if (kexec_crash_image) {
->  			struct pt_regs fixed_regs;
->  
-> @@ -144,7 +144,7 @@ void __noclone __crash_kexec(struct pt_regs *regs)
->  			crash_cma_clear_pending_dma();
->  			machine_kexec(kexec_crash_image);
->  		}
-> -		kexec_unlock();
-> +		kexec_crash_unlock();
->  	}
->  }
->  STACK_FRAME_NON_STANDARD(__crash_kexec);
-> @@ -665,6 +665,10 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
->  		return;
->  	}
->  
-> +	/* Keep a panic from using the image while it is being updated */
-> +	if (!kexec_crash_trylock())
-> +		goto out_kexec;
-> +
->  	/* Check kdump is not loaded */
->  	if (!kexec_crash_image)
->  		goto out;
-> @@ -727,6 +731,8 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
->  	/* Errors in the callback is not a reason to rollback state */
->  out:
->  	/* Release lock now that update complete */
-> +	kexec_crash_unlock();
-> +out_kexec:
->  	kexec_unlock();
->  	crash_hotplug_unlock();
->  }
-> diff --git a/kernel/kexec.c b/kernel/kexec.c
-> index 90756dc6339b..152c0c88e43c 100644
-> --- a/kernel/kexec.c
-> +++ b/kernel/kexec.c
-> @@ -103,6 +103,12 @@ static int do_kexec_load(unsigned long entry, unsigned long nr_segments,
->  	if (!kexec_trylock())
->  		return -EBUSY;
->  
-> +	/* Keep a panic from using the crash image while it is replaced */
-> +	if ((flags & KEXEC_ON_CRASH) && !kexec_crash_trylock()) {
-> +		kexec_unlock();
-> +		return -EBUSY;
-> +	}
-> +
->  #ifdef CONFIG_CRASH_DUMP
->  	if (flags & KEXEC_ON_CRASH) {
->  		dest_image = &kexec_crash_image;
-> @@ -174,6 +180,8 @@ out:
->  
->  	kimage_free(image);
->  out_unlock:
-> +	if (flags & KEXEC_ON_CRASH)
-> +		kexec_crash_unlock();
->  	kexec_unlock();
->  	return ret;
->  }
-> diff --git a/kernel/kexec_core.c b/kernel/kexec_core.c
-> index 9b1193099463..96c128580ff4 100644
-> --- a/kernel/kexec_core.c
-> +++ b/kernel/kexec_core.c
-> @@ -51,6 +51,7 @@
->  #include "kexec_internal.h"
->  
->  atomic_t __kexec_lock = ATOMIC_INIT(0);
-> +atomic_t __kexec_crash_lock = ATOMIC_INIT(0);
->  
->  /* Flag to indicate we are going to kexec a new kernel */
->  bool kexec_in_progress = false;
-> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
-> index 23300bc4d475..5077621bdb51 100644
-> --- a/kernel/kexec_file.c
-> +++ b/kernel/kexec_file.c
-> @@ -386,6 +386,12 @@ SYSCALL_DEFINE5(kexec_file_load, int, kernel_fd, int, initrd_fd,
->  	if (!kexec_trylock())
->  		return -EBUSY;
->  
-> +	/* Keep a panic from using the crash image while it is replaced */
-> +	if (image_type == KEXEC_TYPE_CRASH && !kexec_crash_trylock()) {
-> +		kexec_unlock();
-> +		return -EBUSY;
-> +	}
-> +
->  #ifdef CONFIG_CRASH_DUMP
->  	if (image_type == KEXEC_TYPE_CRASH) {
->  		dest_image = &kexec_crash_image;
-> @@ -467,6 +473,8 @@ out:
->  		arch_kexec_protect_crashkres();
->  #endif
->  
-> +	if (image_type == KEXEC_TYPE_CRASH)
-> +		kexec_crash_unlock();
->  	kexec_unlock();
->  	kimage_free(image);
->  	return ret;
-> diff --git a/kernel/kexec_internal.h b/kernel/kexec_internal.h
-> index 228bb88c018b..6dcbebe8a47f 100644
-> --- a/kernel/kexec_internal.h
-> +++ b/kernel/kexec_internal.h
-> @@ -15,11 +15,6 @@ void kimage_terminate(struct kimage *image);
->  int kimage_is_destination_range(struct kimage *image,
->  				unsigned long start, unsigned long end);
->  
-> -/*
-> - * Whatever is used to serialize accesses to the kexec_crash_image needs to be
-> - * NMI safe, as __crash_kexec() can happen during nmi_panic(), so here we use a
-> - * "simple" atomic variable that is acquired with a cmpxchg().
-> - */
->  extern atomic_t __kexec_lock;
->  static inline bool kexec_trylock(void)
->  {
-> @@ -31,6 +26,23 @@ static inline void kexec_unlock(void)
->  	atomic_set_release(&__kexec_lock, 0);
->  }
->  
-> +/*
-> + * Whatever is used to serialize accesses to the kexec_crash_image needs to be
-> + * NMI safe, as __crash_kexec() can happen during nmi_panic().
-> + */
-> +extern atomic_t __kexec_crash_lock;
-> +static inline bool kexec_crash_trylock(void)
-> +{
-> +	int old = 0;
-> +
-> +	return atomic_try_cmpxchg_acquire(&__kexec_crash_lock, &old, 1);
-> +}
-> +
-> +static inline void kexec_crash_unlock(void)
-> +{
-> +	atomic_set_release(&__kexec_crash_lock, 0);
-> +}
-> +
->  #ifdef CONFIG_KEXEC_FILE
->  #include <linux/purgatory.h>
->  void kimage_file_post_load_cleanup(struct kimage *image);
-> 
-> base-commit: f37797b0fc77d9813bf935495bd5d9c025f54b9f
-> -- 
-> 2.56.1
-> 
+> [0]: https://lore.kernel.org/r/3984142382337d767194263a4e23ad15c8814a81.1796530230.git.chris@chrisdown.name
+
+-- 
+Regards,
+Mukesh Pilaniya
+
 
