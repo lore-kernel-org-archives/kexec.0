@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22245606A32D
-	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 02:30:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526FD606A6A9
+	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I41KbzAP;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Ow8o6REb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nylOfxRX;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tGwDuzpi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SfTTBhiDulY1PdibQhzWvW+TKx6IzZPbOmUshvyPf2I=; b=I41KbzAP0YFCp5lIAog04yoAtW
-	topCF+pV1371Xc+zOg8r4H5Kv9EHiUvbJtLBBDoXDrvh3pzzu/1jO7z+e2HlZmTZBdfqmHejN0Aq4
-	Ifw4ov8HDF4aKCElodwZB4Pi5oa5waEzjcOgUvLriTjArFf7YN699+A38pg/OCF+heLxYGCaOb7dK
-	OmcyrWsKqWK3ZtEUdW45Y1138ObM3PXGskBZ8O7dG3oATw7rNshEm93lSsPbNcLirnE/HQ6gIUGlf
-	KTPkLEF28C5RHguaoFax6izm65XL6rqDWBNp/MXw+snCCCzIJU53J6/agZpOL/aLKYWIz2sW89E/4
-	hdbY05EA==;
+	bh=YL2GozmJYGu14OZ/LGh3fbrEBpWtG3RjLJY5lYP52PI=; b=nylOfxRXFkmWd0TlrAPSlIfxUF
+	xjanNCdxv6thYof+ZwtOHzxy0z+EMzKVs+nOq1HXV3lSRKPtXIfyiz0++uu2TN7cVRAISXcCQEwA6
+	OiPyhqpxCRLv7fV714+I6ULH/8kbivsAo316TlftTjhVOsg4MpSMULs96nU4+PjxMwnpLqIBlSbXV
+	8/RVYNZWdur+qk5ePIOqRFFd7+iZm18aT51tNHQR/+AhVLQlfHxgx076fIG07hY2a/dhJzj7IQtpc
+	U7Q2kKVYsqQda0X7Wgqo5XNdhq9nvMMlwxnL8171hK2MIDWcTqKKY3kwdt5LcusDshAxKnXKaEBZ+
+	+zqW6Rzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTvQ-0000000Di0b-2H2W;
-	Thu, 10 Dec 2026 02:30:28 +0000
-Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
+	id 1xbTvR-0000000Di2c-3sJ9;
+	Thu, 10 Dec 2026 02:30:29 +0000
+Received: from mail-yw1-x1132.google.com ([2607:f8b0:4864:20::1132])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTvK-0000000Dhwv-2v49
+	id 1xbTvM-0000000Dhxy-40Mj
 	for kexec@lists.infradead.org;
-	Thu, 10 Dec 2026 02:30:23 +0000
-Received: by mail-yw1-x112d.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so12123897b3.2
-        for <kexec@lists.infradead.org>; Wed, 09 Dec 2026 18:30:22 -0800 (PST)
+	Thu, 10 Dec 2026 02:30:26 +0000
+Received: by mail-yw1-x1132.google.com with SMTP id 00721157ae682-8b5f67966adso1271207b3.3
+        for <kexec@lists.infradead.org>; Wed, 09 Dec 2026 18:30:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796869821; x=1797474621; darn=lists.infradead.org;
+        d=chrisdown.name; s=google; t=1796869823; x=1797474623; darn=lists.infradead.org;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SfTTBhiDulY1PdibQhzWvW+TKx6IzZPbOmUshvyPf2I=;
-        b=Ow8o6REbsct6u57ZIQWrygFZzeLqDVp91wYcOdMa/eretw+N+D0AqC/hPcNLQSb1Km
-         xwuBdPLrVwTrZy+dHYYXXh3exPuNqTxlu+/upy2m9AwHFGi1ECmtzQ9i959Ewzw3KHMw
-         ubWmedn5a7XPV1DPs2eb36EG7nClBAVANUGDY=
+        bh=YL2GozmJYGu14OZ/LGh3fbrEBpWtG3RjLJY5lYP52PI=;
+        b=tGwDuzpikd7w+h8vsvZcxoFxFTpbr/qKl++vGU/YgIv7pEq5RxiWbG3A6d4ZAdmnD6
+         jFUvRpT8Cn4CDCLObb8quzVZFMfPmsZ88h00oBJ2NZDA1ptlVba6vrxf5MdPcipIQ5JZ
+         e0sUwcmT3pQBxPQGOyFHOmc50u9pFLVXNYqU8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869821; x=1797474621;
+        d=1e100.net; s=20260707; t=1796869823; x=1797474623;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SfTTBhiDulY1PdibQhzWvW+TKx6IzZPbOmUshvyPf2I=;
-        b=Ixsk7OK/L5YynHRswmgOLqnKD2cY+ddSOHSygbUKLTC7IuMbcGOWVHLmKn+xpq3qOl
-         B1Gta0aGVJNAEdzqlpJVwDsIhuC1zvwIJnboq6YiVyoPk6adr3y8oP8/oOxDmLS28ro0
-         XxnC4gD2HpRqcqC+VuM0KoC9XGDzEFowEfSBhlhZs9QONJ9o4azL39ROC4+qAD6GZndR
-         8Mj5kMdVeEo3SXfBzQsddegJ6W7z64VNWrp0ybfIuxv1dok6G45CE2WVSqwBVTvene/i
-         V1I9G+q5C0eSBLfJ6RUJDMzAuQbo5Q8gf+9GBg8CEG+HuTEVgX6rTK76Q9/W1yEpWgPX
-         zvjQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNfr1g5wZtdO4YbZIC1Z8wdiw1AiNkcPwNo6PC9X6rLt6q13XbvjrLEOzht6BBzR5JGz7ZLQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/qx8wkUuEG82ePQpwd2AXFPEomGuk88OmchSi0Tof+v820AWwf
-	zdZsOsnvzQonfMEtDcDuZaDJLoj1GafJBKnyES+CAwc3XvO+C4jfIQwS3cAYyAJzGhw=
-X-Gm-Gg: AZFdTZcmQYjo85k16KjNsfSjyx0wCmgzYPDhqcHyFeZmfVB73A6xERhr7cu7ufM+wn2
-	+7iBfR/a9+QrRwXMYrprEmrn07abQ0RauW33X8Kwp8zTYKYexpzk75G3HxykhbYwJSW2zNftMrh
-	0nDkj3xJNtMiGwqMgeGMpQKZJJ9HU9jVaYALUpMyBvdiz9+jien9vbCJwaFzfKVMuKjadEzOv8Z
-	X8y8vmOkgLn/LZhr8a7kjs3EcnB2eRmrr6KrXTxWSqbyp7S305e500Nhl+BG/IczpbrtqM/vC4T
-	ZE96K/25IYPJNWAFbOHzjCw5tsPfQZuG5nnc/9hcJw4pFYx9X/6wzL5fXL2iWaz8epmq9bPYMqX
-	fRhTH1THSIIlrbR87lKZBtGlgvQSPrh0/6t5pXmtsEASivn12a5j3gdNa4ictakksB8dlRKmxFT
-	ANAPag0YlyieLtHR++w34SuX8gTIkfN29nqzkCCbRZcN1+kT537lOWXM5prcyJqUy41JEubV6Nf
-	OQXoxRayHCk9+2MX1QTIJuyGNIQeNFF2F+QHVIHh47sAVfg6QkicEElgF3K7QwaGowdRKz0dJMt
-	o4J6Wwm5Ry4aIMeBJsMmacHPU8GlixrsH2QxT6wgXlK0caFTxbYjqs4JnojhtmsFwCw8/WugPmn
-	jyByFj8uoFmZZbae28D5ZvTiZKt9HfAJn8+p4F0yJHhj+0C8KidGNgr3HKCA98kh7KAOkbP5aPo
-	mBatpSQclw6lVFLMA/lQJjaiQWHz+PMN7TNc5Y0Gp9CC6CJUDY0aTeD+zSpw+aFoGDV/hEnREm8
-	E6iRfznh3Kyz/+WFkU=
-X-Received: by 2002:a05:690c:6611:b0:8a8:c69e:5144 with SMTP id 00721157ae682-8b735afbaecmr22467077b3.14.1796869821288;
-        Wed, 09 Dec 2026 18:30:21 -0800 (PST)
+        bh=YL2GozmJYGu14OZ/LGh3fbrEBpWtG3RjLJY5lYP52PI=;
+        b=hXPMKnPyjGtl6c0sawpm6t+tJaxFy7/g008LT4N1ZATxjL5w7Qq00ZNrsu+u/t8bLO
+         nI94M3RTxOLaWWMt+SS3KY+GJwfHc1q0Env+tk42DFt5NApglmnXHIB2GMm4+LgiBPto
+         qf0VAwYMTbjnVkhCzESLvYD1PJCNyX1werfCmoLTmHkeRGG0RY601bEmMzSSLXgWEcSd
+         RaFZAVHj8F2+4CC6jsyIW/MKm73t/7bZhkD9iZ4/8RA3PRkvArnirg4vaXpvRPxUWEuj
+         ge8JcNpL02t/rQs9CZhHiqObsKEPMGIspAQaNetfiE84mSb09OaNsNum0RXdS6zrNXxe
+         X90g==
+X-Forwarded-Encrypted: i=1; AL+hErHHRB+y7bZfA3AvtUO0OrzfzAzOOxFDQWaQRWtkFr9w/40hdlJOF1Z6uxTK6hJsTYFNzKREgQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Tm5DuKKMgCS2At887QRZrco8nKQGqpS3C/NBL8vTQtZ2jBii4
+	UF4USD/n1uVRYcDMKVTkHT2wpmHpPF/iiPurMNo/9fWjR66pd54p0Suz63lMW1GBfJs=
+X-Gm-Gg: AZFdTZeWp1V7rbFPk2M2aRjvRasOsG1GXilO9dUpPIgmQh+JSX2z68Dt+vgyaxBdqxH
+	dzkcrip3QZapwDqCoJkDX48vIsSC/r8OpRej5xS2ZWmnwxNnistMjh6LXvdxFIjtafDxjx4WAn0
+	yUGTzg8K+KnqsiEBbzTxpm4/KLpp7CqGwB8qFJ+Q0NuqVUORtZx3aQn2EJnmVI15HJT0IGVgSqt
+	eeftAYSkxvRedlnLi7J8PBsL7Xl728yoF8XpoEUizPdr8xplAnv4Rp0rcqjpn6rsoG5+mX9DxKZ
+	DmixviD6vAQ7ebmc9b9S4WEvw+U7fELK0xeJ2At3qi59XYucakhd9xRmyFF9zOjcrv1+B2IpYcm
+	N7daIuRJiVV0vSrdvCjKzKtaBFwWwxYF+Ktl40FvZ9EdNgQxdkTsNdRCQvEE/7tGdcBj1uwjjU4
+	riXvC4vVB/1pRMfmhuthIse2U9xRuzNWXKdSSJgyeU6Eic9gmtMZYgqd1c4nn1+7GKN/w1ug5Dz
+	0i5ZI/xkdD1mbrL8cIWpHLRCFyRN9T9yYkWoCpKeQYFYYmyX04HG7s73rHl+e7qYogGESEFJWlU
+	uoYadBfOo98K9ICtlb+tvxM4dfnp5Mf/prCVsIaArCxBj0uEw2TitC2iOEA3Jwq8DPTGlGoNL8c
+	UsInDuGpgU470xsdwWAgE3Q12naGEtEJRUtrvAJU3TPCaxYgpg2hvZg7U12oXXFMebvVRsW0XI4
+	w1nnzraB6EBq4zRYzePqZnvvho9tfY5ITP9oHFJtfKQeIK77STwHmrYbuZjbZJHc/mNlD4mkh5Z
+	MIrBHAnyR3e0vvsifwS
+X-Received: by 2002:a05:690c:5:b0:8b3:416:b1ae with SMTP id 00721157ae682-8b735aa522fmr24156457b3.16.1796869823410;
+        Wed, 09 Dec 2026 18:30:23 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366f1999sm18370887b3.39.2026.12.09.18.30.18
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736675752sm18635797b3.16.2026.12.09.18.30.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:30:19 -0800 (PST)
-Date: Wed, 09 Dec 2026 21:30:17 -0500
+        Wed, 09 Dec 2026 18:30:22 -0800 (PST)
+Date: Wed, 09 Dec 2026 21:30:20 -0500
 From: Chris Down <chris@chrisdown.name>
 To: Mukesh Pilaniya <mpilaniy@redhat.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
@@ -84,19 +84,19 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  Pratyush Yadav <pratyush@kernel.org>, Nick Terrell <terrelln@fb.com>,
  David Sterba <dsterba@suse.com>, linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org, kexec@lists.infradead.org
-Subject: Re: [PATCH 2/3] arm64: kexec_file: register the EFI zboot loader
-In-Reply-To: <20261209-zboot-loader-v1-2-a2965470b6f1@redhat.com>
+Subject: Re: [PATCH 3/3] arm64: kexec_file: support zstd zboot images
+In-Reply-To: <20261209-zboot-loader-v1-3-a2965470b6f1@redhat.com>
 References: <20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com>
- <20261209-zboot-loader-v1-2-a2965470b6f1@redhat.com>
-Message-ID: <axoOucFwdb5wnE0X@chrisdown.name>
+ <20261209-zboot-loader-v1-3-a2965470b6f1@redhat.com>
+Message-ID: <axoOvAk5RNbx4Qly@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_183022_769400_46F908C7 
-X-CRM114-Status: UNSURE (   5.35  )
+X-CRM114-CacheID: sfid-20261209_183025_052082_2353ECA0 
+X-CRM114-Status: UNSURE (   7.84  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
@@ -109,14 +109,33 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+Hi Mukesh,
+
+Mukesh Pilaniya writes:
+>+	/* Uncompressed size: payload's last 4 bytes (gzip ISIZE or zstd). */
+> 	isize = get_unaligned_le32(payload + payload_len - 4);
+
+This is wrong for zstd because the size is only in the frame header:
+
+    kexec_file(zboot): Implausible decompressed size 3460855772
+
+>+	if (in_len <= ZBOOT_ZSTD_SIZE_LEN)
+>+		return -EINVAL;
+>+	in_len -= ZBOOT_ZSTD_SIZE_LEN;
+
+For the same reason, this cuts the end off the frame. You can probably use
+zstd_get_frame_header() and fall back to the le32 at payload + payload_len
+for older images.
+
+Thanks,
+
+Chris
 
