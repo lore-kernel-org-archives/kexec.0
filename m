@@ -2,68 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A089F606A329
-	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 12:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44CE606A327
+	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 12:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tbf9oAyu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnFHJExS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sVtzt5t2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOsduwgm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7g6W/h+k89qrK8sI05MKGXQgL9UW/1HFKgKhWTfe8QQ=; b=tbf9oAyuxvdTpZ
-	5pz1PHtv3zBHsA3stt8OLwfgOyJcJYmtRzO3XV04+AvUJv27/Yc1/igHiiwoNqxN3BLbH3VJrSIEP
-	NGagQvOJK6JVGuxOcQrNIT1hbtDWuhjxdLw8J6dCoju6+liDKt/xPpXJXHk/klDvoL3d9Zq88zmtA
-	nUcgcgenbV+iAcMZ/84/vwVWu+2Yh2S61AMZsUY/PGGnZHTDJFMNUw8z+wGUTQrv1ruIBAUs8nz1x
-	3x4V47l5asi6E14Knis7F2Hr0Gc+MGBKjY9f+SpLeHYJxL8vC2Knv8F5V2rfE6btKJwU//jWi5AGO
-	phVzY25m1I36msYpPTRA==;
+	List-Owner; bh=AvSMIWuUTmhVeQKn46f6+EP9+KfIHqaz87DVtfkLZRE=; b=sVtzt5t26h4qfN
+	ktsB+iO079Plf88bkywRMnEzgf1Y8YPYLngsWwlYmQI6ZKN88lwSctit0GbvfZg5GUaQzX74RO9Ty
+	V6WrAk1YbOvYPQ05zW1zcspUbuf35knmoU2/JIiabNVOV0TxySq6VBd9LwkzVXAyvMP0JDgIqvHXB
+	F5V3+u1+pDdcUr/E/Zmo/tyYxun/Ur1t//cbPMS4LT7unI+SzmlFHDr8w8gSbUQuEoXx8bDU6WW/C
+	tRvNV7I9O0IdHtzYa/M1KhbKTM8blfoMSYSMvk/BdXzT4SxuaJddox2akTTazPyZklt5gYV/xAmki
+	tu5s2Z9fJ46U6v9ljw+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdBW-0000000EyZg-1f8Z;
-	Thu, 10 Dec 2026 12:23:42 +0000
+	id 1xbdCD-0000000EygB-2BRd;
+	Thu, 10 Dec 2026 12:24:25 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdBV-0000000EyZY-0kAI
+	id 1xbdCC-0000000Eyg1-0V6f
 	for kexec@lists.infradead.org;
-	Thu, 10 Dec 2026 12:23:41 +0000
+	Thu, 10 Dec 2026 12:24:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9BDA86262C;
-	Thu, 10 Dec 2026 12:23:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061961F00A11;
-	Thu, 10 Dec 2026 12:23:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8CE3F626CE;
+	Thu, 10 Dec 2026 12:24:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E4C1F00936;
+	Thu, 10 Dec 2026 12:24:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905420;
-	bh=7g6W/h+k89qrK8sI05MKGXQgL9UW/1HFKgKhWTfe8QQ=;
+	s=k20260515; t=1796905463;
+	bh=AvSMIWuUTmhVeQKn46f6+EP9+KfIHqaz87DVtfkLZRE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mnFHJExSNrougJBHBkhoFWcyOl6GZK5h/DweprPDbtzkAxAvAQ6gL2qjIRk7i666p
-	 aPLOYWmv9Ry+vATkLy/Qky7YV9B24zDgWM6HK/8CHqc/w5IheXYS2HU2FJMHFin4/V
-	 +/UBgk8IxFyFXUihqmymZQWwe82Qfuiuzp4hlCwXzk6TdbG/SP8hTKfLvGo1twfQvb
-	 wYagqo5t4l7nLopS6uubA2hzhV+BQGBo+BQh2BYMwLo94KGGUCpEdvzsDsLyvW4lAC
-	 uf+2PBrqG8AiW4dik+UG4VmgrySyhM/hBmnzgJa4Y9tGldTDCn8oZyUmOJdxJ9Izjp
-	 j5XsMuPY5rSDQ==
-Message-ID: <5ef17d52-72b3-4f5b-958b-22ddbade88ed@kernel.org>
-Date: Thu, 10 Dec 2026 13:23:30 +0100
+	b=QOsduwgmIBeJOG0OiZ1vNDCKIWFDW6Oo9KdmXdUiunWvmeeHddG4YhVaHYpK6z1xs
+	 SVEsMXl5+HdjwEwX8BJdhOWX1qea+3yxl7qz9v9o0K919r+Hv3vTV+aDf3IVYp1j8N
+	 81/qMDB9T1+74hRsciPQer3czykL8sgL+oFQm4U6e+NuXWRZIYfzl7rODEQUuDFHG9
+	 Pz3+XNDl9yakgO73wS67gTTU+FZNtRmjCcAv0E7HFEAhhdKtyCNmn0Mf1k0MihhYWj
+	 BCY2pVFXH7c0oQmn5M2A9O8/FKmi5n01Ad+9zCBXM9pR+g3rc0vsEnbifxLSaP8IKB
+	 GVEAcFTK2DomQ==
+Message-ID: <8eb84698-1b67-4dba-86e4-e253aed8682f@kernel.org>
+Date: Thu, 10 Dec 2026 13:24:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
-To: Avi Kivity <avi@scylladb.com>
-Cc: linux-mm@kvack.org, kexec@lists.infradead.org,
- Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>,
+Subject: Re: [PATCH v4 0/2] (no cover subject)
+To: Avi Kivity <avi@lists.scylladb.com>, linux-mm@kvack.org,
+ kexec@lists.infradead.org, Alexander Graf <graf@amazon.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
  Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
  Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
  Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
- <157a85c7-0742-4ac8-94aa-4d2ce64f4db1@kernel.org>
- <CAF950WJ0BtwTFJxqKpz04Y+TxNGp8SormHiHzitntjN7TNfP5w@mail.gmail.com>
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Avi Kivity <avi@scylladb.com>
+References: <20261210-kho-runtime-disable-v4-0-1cd6fb99a347@scylladb.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -110,9 +109,9 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CAF950WJ0BtwTFJxqKpz04Y+TxNGp8SormHiHzitntjN7TNfP5w@mail.gmail.com>
+In-Reply-To: <20261210-kho-runtime-disable-v4-0-1cd6fb99a347@scylladb.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,27 +130,33 @@ X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 13:00, Avi Kivity wrote:
-> On Thu, Dec 10, 2026 at 1:35 PM David Hildenbrand (Arm)
-> <david@kernel.org> wrote:
->>
->> On 12/10/26 11:33, Avi Kivity wrote:
->>> KHO requires a bunch of memory to be migrateable. This conflicts with
->>> applications that preallocate and mlock the majority of system memory;
->>> they may start, but any reserve they leave for the kernel will be
->>> shared with this reserved movable memory, and OOM will not be far away.
->>>
->>> Since distributions are moving to default KHO to enabled, add a way
->>> to back off without resorting to a lengthy system restart.
->>
->> Find a simple way that does not require any core-mm changes.
->>
->> Like using a cmdline parameter. I know it's nasty, but so is having kho as
->> default in distributions.
+On 12/10/26 13:22, Avi Kivity wrote:
+> Changes in v4:
+> - replace release_cma_pageblocks(), which took an arbitrary pfn range, with
+>   struct cma_pageblocks handles: the page allocator sets up the bootmem
+>   areas (cma_pageblocks_init_reserved(), or cma_pageblocks_claim() after a
+>   KHO boot), decides then which MAX_PAGE_ORDER chunks can be released, and
+>   undoes exactly that in cma_pageblocks_release() (David Hildenbrand)
+> - KHO no longer touches zone->cma_pages and totalcma_pages, nor looks for
+>   CMA areas inside bootmem
+> - retested in a VM with the same scenarios as v3
+> - Link to v3: https://lore.kernel.org/r/20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com
 > 
-> A command line parameter exists, I'm trying to avoid the associated reboot.
+> kho: allow disabling at runtime
+> 
+> KHO requires a bunch of memory to be migrateable. This conflicts with
+> applications that preallocate and mlock the majority of system memory;
+> they may start, but any reserve they leave for the kernel will be
+> shared with this reserved movable memory, and OOM will not be far away.
+> 
+> Since distributions are moving to default KHO to enabled, add a way
+> to back off without resorting to a lengthy system restart.
+> 
+> This series was developed with the help of an LLM coding assistant
+> (Claude Opus 5.5), which drafted code and changelogs, addressed the v2
+> review comments, and ran the VM tests described below.
 
-IMHO, on ordinary distro kernels kho should default to off, not on.
+yeah, it was schlopped out too fast. Please stop :(
 
 -- 
 Cheers,
