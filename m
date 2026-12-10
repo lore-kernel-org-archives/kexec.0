@@ -2,111 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576F0606A32D
-	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 10:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA542606A32D
+	for <kexec@archiver.kernel.org>; Thu, 10 Dec 2026 10:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2P/WlVMc;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vq+KsfIv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GAULg5/v;
+	dkim=pass (2048-bit key) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=VEz3Kicp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=; b=2P/WlVMcNov0Kx
-	N2kENbu0axwKFAlxPe2KSAu10LLTrDpKGBL2dqtJlirSalxNllUzO6lZjC++9lgcOq+zcnsVTV+mx
-	fenzpuWwLq+2urkD87hXVFIT2qyy0w0PtpemN/B6PPpYfmXV7hz5XaJX19RG3k2vVAjPuLu0tc+G8
-	WHyXS1ZpC1/FoYveuHTSI6BZYahz71X+mSRDrSxMJUp9CRiSDimeZ8r1kR56OLXo4o0Q1vmYj+ooC
-	blAEm1+8cuTLLFnrCDqJsU6XkKnhWmVbw7zALcEb4smhCd8KqqrtoUnda3Gl5PYnahOyqqdeFO+sl
-	T7nQFA0/aYf8JFS44EUg==;
+	List-Owner; bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=; b=GAULg5/vypSqVD
+	tcC2drSKwvIbdqgkFfo6aTsyhBruIdKDhONOWiQX4we41rzeuaUPdKlZ3InFDoCTKsBlWhpSWQW4m
+	1KhoxXwGxAx1VlhS7DWD6GeUuD41yp1ZFxOb6HOVMlD+uWlIm+vjV+gZtyi/HVSQj4roiqBuppsKE
+	m51Knq82umzLddfVuSIZiQnCjs4zD2YEsCjH/6s/q0091kAWpq4vk+SjYNtQJ+zd/9CIag6DDc55G
+	495PpOFJ7nJQs2nazJnsf/1DvYSx2zqiqYYNmCaD+zzf2XlGIsxK+1VUbB2DM/VoIM+e+3yTDF4sa
+	qnqaK2en6yxL4VqvJRAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaxK-0000000ERv9-1DJC;
-	Thu, 10 Dec 2026 10:00:54 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xbbPQ-0000000EYse-1JM8;
+	Thu, 10 Dec 2026 10:29:56 +0000
+Received: from mail-vs1-xe2a.google.com ([2607:f8b0:4864:20::e2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaxH-0000000ERsv-3IMY
+	id 1xbbPN-0000000EYrp-1MNC
 	for kexec@lists.infradead.org;
-	Thu, 10 Dec 2026 10:00:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796896849;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
-	b=Vq+KsfIvujltdyP3JxFOLjBNpp19fpZ1Yij+nSEmmlZxVLYIL9/lof3Jz/N4BgxoZ/13/e
-	ymYmkOHaAGnYsWBTY0YR+wF1vMMOzlJoD/YMahT+JdoU3MmxgONz3lhQTYU81wDpfsHgca
-	N+1mY8aeGUQPIUCXAmur+fGfGnCFG8s=
-X-MC-Rep: binary re single
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
- [209.85.216.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-215-NOw9UnPNPD2xbp4M_RQkyQ-1; Thu, 10 Dec 2026 10:00:47 +0000
-X-MC-Unique: NOw9UnPNPD2xbp4M_RQkyQ-1
-X-Mimecast-MFC-AGG-ID: NOw9UnPNPD2xbp4M_RQkyQ_1796896847
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b421417c3cso513618a91.0
-        for <kexec@lists.infradead.org>; Thu, 10 Dec 2026 02:00:47 -0800 (PST)
+	Thu, 10 Dec 2026 10:29:54 +0000
+Received: by mail-vs1-xe2a.google.com with SMTP id ada2fe7eead31-7d2d18f1bf5so318104137.0
+        for <kexec@lists.infradead.org>; Thu, 10 Dec 2026 02:29:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796898591; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D71VwPh/mnrDoyf9wUfl6ZRMouq20jdjrghCdCjJ0wCx0mKoiBur1tnvRPzA67G05L
+         75vHXSYwusfGxNWBCTubhaLTWSCMngdWt4Pf2UTxgwmfdBDM9iUI1bmvt1zMqOT2cy/f
+         IebmEMGMAX8SpEAhEQlft4h2xllH9ek2oKNT/7CFY+ytLjbn4qAxNhqLGEfDc+77Hl6a
+         bj9vNwizoKWpRYH1IrRlo0yeMHwz9ODfBmDjCxELxbCHS/4WcpMjxzuWqilgqcLGZ7+9
+         +2ivsQQTz7boUApRNVkw92siy/I1IKlNA1F0trTJBejKVgCBsaGWgGJX6yyiuEqYhmey
+         f9wQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+        fh=FkNjf3AEGm8Gd/uqxFpp2+tam3O4mwaGwOnRl3kJcX4=;
+        b=TKs1TH8S1RN8ojuGVQx0C4AhvSxgTSYNxSnFkkZ6G0fFs5B+HUGLXgQshPb+TzXyEm
+         yicYJLVbbq2RGbdsa3xVioBBMUtXpMnB90oJXvnJA7FN/1cMsuTkglnosJC7xO9tZbCb
+         PDfeRDUyftwy+Xwy/ttzlj4eZQwErIRZxE9+ZgMa24D8gsRZKhsvhYCLGP9Ziy3MQz2N
+         4q4kN9h9fuPegsIdK92gBb87CY3r+qOYPd4ldLvwMt+9HNsPraKE/zGLDp8ZCPYdf5tf
+         xV4HDdGgopwH6AzgoV+6Z/j4/fj/ZBesH4r6NFRdVulzl7j42jDN3XZbuGTJqnKblF7U
+         yqFA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=scylladb.com; s=google; t=1796898591; x=1797503391; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+        b=VEz3KicpDqhzWNeevtUns4F/Qru8crfWp57mpNldMSct7tleoq8bNUPdXsZuEBSLhB
+         u5rlFxPfO5ZeMh+BFhEBeuHoD8HEOSoZFqi3ZG/9aFNkIawsuLwmj5/CxbUjys8keAaw
+         bgtrUwXtJMKz4URhxiuffCecuGQkehUUYsPD4eDKbTSYCp50ZWS+nZyUSSx1x+M7r/p+
+         3QiPhC9mvRgHQZAAibygM2rxDNJCdyrgpE+4QcRiRqXpk6LXeLTKx9JpPgPE+CrJR5ZI
+         nbfCbK4MS1Av5ncn0zhJHhNxjGsASINbpp5DzJzwq7IEWwmHoFaCRr5o/ot47tnvYnvQ
+         zrww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896846; x=1797501646;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
-        b=17sziEYiaJdJEa7DSaqGoVr/98B8yKVQ84hkWyWbwAezVDGrBtmBDqGtUyZVrWfEuF
-         p9Yrw9tcHsKR/TWcX4WvSmgUiYWevseTxRyhvfpc/XylybxvHmZX1yWVEFm3QfLq8nxD
-         S8kIeDGIAyQqXq5cssQbcLiuquE+MIwXjOFfa+aK/z51eUDiXqoPieH1QDP67SNcX7Zg
-         UFt2y/xrkVNV3I1LqRgJS97G/30Qq3kI63oUsy6FuzrXT6z4rqph15zcylv1BcV5xfzd
-         CHgmV3zLpoN9eCwzCwD3zgzgGjY9ASWCw9hswFwZXVkLe5thBV0095IlE3UY0H3vEP7V
-         swdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxzrowSuF8OlOv95imSjaqq8wUdrzgYLQwvPLhKp/olOfKVc8Sp/or51tAOdQjBG1vr763kg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFGgTIfHDHWML18IX/NChDfvLukvD4LQBnL6TxMP94ShCuhIzGD
-	dM99I1JOKYidQhRav5TKyM1JFOkxYsbQpJ/LQSPZBQbh9QSWTB2Ki9WBk417MQ5j35Pov9UCUcR
-	3M9RTck69o+SSjMp7+xBLDcnz/DDBCwYAT8a4DKKgx0jYwj88INfOyLuxLyzBZQ==
-X-Gm-Gg: AZFdTZf/Zdt0zg9SK8nUxE9yYDM2by3BPQD96sotQ66TQn8pLSlQJczV1XziXJm7qcq
-	e+dE++tPqld2ic6lhZkDaNAaj2zGKi13Jf794BBalR0D4lkyXILrKT62Mcb4brMosFvqE7nE2QU
-	n1SEmeev6gclGvuQF92oMRGUZ1NPeDCkKkzZzoKtjEmT0rg7BITiimG4T+zdjNMfhCp7Sn6xpPV
-	MzvlBedJuHW8VEySrdK1E0npYWKtbS5KZ/v9XX/Vi3jujPmqQLdC0+nervt/QSAnQZTdMDoCwjt
-	jKz0OFlWUB3NAWnvQWKbeHZx/03Og4fh0pCRaudBW6uc3pDTorgQa1pOCgLgD3PP6jCbA4yUL5J
-	CtGVz0YwLm+XiQESaysTVh1fVALdhOd8LPxbBwQd2bjW+yDE1mPqvJpk9Cc/TC6jXk2nw
-X-Received: by 2002:a17:90b:4ad1:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b86f32deaemr5942685a91.31.1796896846516;
-        Thu, 10 Dec 2026 02:00:46 -0800 (PST)
-X-Received: by 2002:a17:90b:4ad1:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b86f32deaemr5942645a91.31.1796896845955;
-        Thu, 10 Dec 2026 02:00:45 -0800 (PST)
-Received: from [10.76.99.122] ([115.110.236.142])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc86859esm3527151b3a.48.2026.12.10.02.00.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:00:45 -0800 (PST)
-Message-ID: <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
-Date: Thu, 10 Dec 2026 15:30:39 +0530
+        d=1e100.net; s=20260707; t=1796898591; x=1797503391;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+        b=OB/WwbphmwK6q+1Lf1uX3nhl+UVfLCUM/OnRUSrlu0/lncVEPOjUoZAcIhFGjDfh4b
+         zE1yC/i3sKrI7+KslxOUvfbUVAs3cAdDsXIpoXUTctT+iCkhUUflnwINCEu9suMzYilo
+         doQwZp+GecNh81W1rNuksCvId06VQssOwV8l3GCGiQzF6vPgw/uzo97GZ+x8lRpTwuQK
+         sFPxDlUm59LX8xBxuF/xP7bPALBSSWEK6inZ1r6wy4BNkbk4RR0BZB3Ql1JXOtJ38E/p
+         vtu2UXaBeIiuuAQYQraWKkHnx6zUwziTy/pIeHWefIslYEDiz819MxSqqSM4ob7V89UD
+         melA==
+X-Forwarded-Encrypted: i=1; AL+hErEu2GsoCQSao+VzMvV3fUVSTVUOsYMfSnqpl3J+0fcR80ETOh0AFwEU9oDNPPfVm5pBE5oFEA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHZsq9AzJvFiTEO+i4VixLrhSLkGA0qKE+erZNKodZyBlHDqCJz
+	aR71iE42tUogEb34a63lTlaqqZtwIgOXzL9+Ceb5I0yEQAS9elh4xSR7t+aLbwUCI2rRKC53mBL
+	u0hbhHXtcbqJoxKsDCsQWuLLnZPsk4QFxi/XFkAI5Qw==
+X-Gm-Gg: AZFdTZepbX6xBdze2qvkS4ghPHikfdFcrw9vtIWXuHDBaiJsUR0B72aZTMAlQzRFiCU
+	bc5GbUPWsS1id4NWFCYzWuq2z9u8CI7wG6BrgCV7zlWv9ngQwNUVvP+nrGD/0HEfWxFP2NvykCt
+	ks3OQ1Sxt/ahNxQL2PnQIFWnJuF7NTg3geQ+are7WomQk/hFoYb1dO9zdVaw2SQL7Obw6VbtuzZ
+	M7WiDbJl9kfH3xM2KnlZl6Gmo3OxJYU0DSNZLgRoHyI18q6FIiSzDYEd0dZ/hW33tDpVlXXh/k4
+	4dZasbvFBAdg5G5xoieKIYsMgSFKnxR9XCax24kqoiVvdF0Lob0YX+uefTDoIiLeZGmG206UnMg
+	7kLUvwj76kMxn7PiAUgVkjz/7j49N91YYs0162Wu96YJSpliq/N/bBaFF1RPJKCA0y6Pd+2d9fd
+	Wiw09DYGfbPw==
+X-Received: by 2002:a05:6102:604c:b0:79e:373e:8216 with SMTP id
+ ada2fe7eead31-7db488720cdmr2713409137.0.1796898591662; Thu, 10 Dec 2026
+ 02:29:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
+ <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com> <axoQRC56lORtFIO3@chrisdown.name>
+In-Reply-To: <axoQRC56lORtFIO3@chrisdown.name>
+From: Avi Kivity <avi@scylladb.com>
+Date: Thu, 10 Dec 2026 12:29:40 +0200
+X-Gm-Features: Aa3M54qN3Tstp3qRunNy1hl6Ou61XqeUkKQNvxdJGbYF_NbjylcLgylRjAhf9Zc
+Message-ID: <CAF950WKMTpNP7avSL5atBUHw5civm0erp=viMsQCAzRkpXMX0A@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] kho: allow disabling KHO at runtime
 To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>, Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>, kexec@lists.infradead.org,
- kernel-team@meta.com
-References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
- <17071821-3202-4010-9e69-11786b35192e@redhat.com>
- <axmSHD658nhKrC8r@chrisdown.name>
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <axmSHD658nhKrC8r@chrisdown.name>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: AxWr_VycPL34Q--p_Uhfmk2jvb_8j2b8WukidD58_Zk_1796896847
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Cc: linux-mm@kvack.org, kexec@lists.infradead.org, 
+	Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_020051_901598_A65671A3 
-X-CRM114-Status: GOOD (  15.78  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261210_022953_399373_DF25E1A0 
+X-CRM114-Status: GOOD (  14.79  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,55 +127,58 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chris,
+On Thu, Dec 10, 2026 at 4:36=E2=80=AFAM Chris Down <chris@chrisdown.name> w=
+rote:
+>
+> Hi Avi,
+>
+> This doesn't apply to the liveupdate tree, since 19640f652acd ("kho: use
+> acronym for KHO .c files") renamed kexec_handover.c to kho_core.c there.
+> Could you rebase for v3?
+>
 
-On 09/12/26 11:08 pm, Chris Down wrote:
-> Hi Mukesh,
-> 
-> Mukesh Pilaniya writes:
->> The panic quoted in the changelog is a latent NULL deref in KHO's
->> error path, not a direct memtest fault. kho_memory_init_early() leaves
->> kho_bootmem == NULL while kho_bootmem_cnt is non-zero on its err path;
->> free_area_init() then calls kho_bootmem_overlap(), which dereferences
->> kho_bootmem[i].
-> 
-> Yes, you're right that the panic itself comes from the error path. That's
-> fixed by patch 2 of my "kho: handle failures to reserve preserved memory"
-> series [0], which sets kho_bootmem before anything in
-> kho_memory_init_early() can fail.
-I hadn't checked your other patch at the time. Feel free to use
-Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+Rebased.
 
-> 
->> So, clearing kho_bootmem_cnt in the KHO error path is the right fix. A
->> NULL check in kho_bootmem_overlap() alone is not enough because it
->> leaves a stale count behind.
-> 
-> I still don't think that's enough :-) By the time kho_memory_init_early()
-> runs, memtest has already overwritten the memory the previous kernel
-> preserved, including the handover FDT. So we should still make them not
-> selectable together, especially given that memtest= may be carried over
-> from the previous cmdline innocently.
-> 
-> So unless you have any objections, I think this should still go out, just
-> without the NULL dereference in the commit message, if that sounds good?
-> 
-> Thanks!
-> 
+> Avi Kivity writes:
+> >+      for (i =3D 0; i < cnt; i++) {
+> >+              unsigned long start =3D PHYS_PFN(kho_bootmem[i].addr);
+> >+              unsigned long end =3D start + PHYS_PFN(kho_bootmem[i].siz=
+e);
+> >+
+> >+              release_cma_pageblocks(start, end);
+> >+      }
+>
+> 13bc8f5913b1 ("kho: count bootmem in CmaTotal") in that tree adds bootmem
+> to totalcma_pages, so this needs to take it back out.
+
+
+
+>
+> >+      if (is_kho_boot()) {
+> >+              err =3D -EOPNOTSUPP;
+> >+              goto out_unlock;
+> >+      }
+>
+> While KHO is on, kho_fill_kimage() gives every kexec_file_load() image
+> the KHO FDT, and kexec-tools uses kexec_file_load() by default. So after
+> any kexec reboot, this always fails.
+>
+> d5c7c18635fc ("kho: count bootmem in zoneinfo's cma after a KHO kexec")
+> already fixes the zone->cma_pages part. It looks like skipping the chunks
+> that intersect a CMA area would cover the rest, no?
+
+
+Will be in v3.
+
+>
+> Thanks,
+>
 > Chris
-> 
-> [0]: https://lore.kernel.org/r/3984142382337d767194263a4e23ad15c8814a81.1796530230.git.chris@chrisdown.name
-
--- 
-Regards,
-Mukesh Pilaniya
-
 
