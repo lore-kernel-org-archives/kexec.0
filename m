@@ -2,102 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02EDA606A32F
-	for <kexec@archiver.kernel.org>; Fri, 11 Dec 2026 04:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAF3606A330
+	for <kexec@archiver.kernel.org>; Fri, 11 Dec 2026 04:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gRHzIGAM;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=pGfM9Kc9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G0oJvBag;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEyX5KPf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:To:From:Reply-To:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=; b=gRHzIGAM/6BEEqfjf3f6DFDGOL
-	USQ26sF5qg12QdmwP51LbPSYnKCFxCB5pwxM7XeEfNztle5dNFRYynHgFyx3RMR/dhI+soezX2F4U
-	fuLt7f7jlwU1MBjx3EJ/HLiXPWxTwfvWleVltLQwpn2+3LqcVCblT/wP6QJcnjNmfNsM2BxVJBS4U
-	k+IjcfKFaUpfoxZHyH3qJ4nriCLIvtGn3W4ylO6LzL7NBvawO7J6Xql9wUVMH9RG8VDqfyshP13i5
-	9YCgPLCK6ezL3M46rdNY7laQqHwChpV0KCQQaHGFqHq71f0+7LF7Jyo/tq7SVidXXLpcVDONspsxg
-	vF4lflyQ==;
+	bh=aKXWSlmM7OT47xFRImtP1qUWwyDyIXzjwgbTxmOPiyg=; b=G0oJvBagEwem3DJf18MfZ/LCVo
+	z1Mvlm6aKVXtAY0J2DT7Snn8h0c2pgackQZ4Qah+m0hn4jZX7800F9ddhqhJlo6sUrzmZmsRWqi98
+	K472OJ/7NuUjiaEBvh5eG8/3GEZuxeCJ0C/56FOmZXnrkNZwIz8xU3P8Fgd48Cwkg3bSWu9hhlSMw
+	L2wVfsfPgS7mbbEspPdw389Yac4hZarK9UfOsUKzOtxKsQlCfjHvd63cBhnheuMJTbu7CVjMj0PG2
+	kpFy3sjD4TEXJYxjyrUVBrOMRw1Ac9oqC2dnhuQKBJIOvnbo3nj90XHZzX8jhSTXcJYQkasEINhzu
+	ec8JDzvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbro5-0000000HEOQ-3NzH;
-	Fri, 11 Dec 2026 04:00:29 +0000
-Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
+	id 1xbrt1-0000000HF5s-12jl;
+	Fri, 11 Dec 2026 04:05:35 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbro3-0000000HENm-339X
+	id 1xbrt0-0000000HF5d-03jd
 	for kexec@lists.infradead.org;
-	Fri, 11 Dec 2026 04:00:29 +0000
-Received: by mail-yw1-x1130.google.com with SMTP id 00721157ae682-8b5e346b658so2325717b3.3
-        for <kexec@lists.infradead.org>; Thu, 10 Dec 2026 20:00:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796961626; x=1797566426; darn=lists.infradead.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
-        b=pGfM9Kc9JbAqcd60rL+/S0WzlChLENecZCwKdkKezv/Oi/nea6uUio8JIkfkkn1/8O
-         KyRfoMsi3+4QFX8LcWDYCraBFnwmTDSEsbRKa41zc5ZbYt7/NXSX8I1AvW7VhrW9vYGv
-         fEJ4Wf/Eml4gN/GR0dRzEtbdfSOkfBM6X8QXc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961626; x=1797566426;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=83fUppe3JmhLnRG89nY9zf2DcrcxP1lcFBRyxkbAbPg=;
-        b=g0+iRK8o3o9kBSnl5RwSRPzpw2c/5sA1DRE22rpRhk0HGAzZEB4vb/2Br9OyQWTgYz
-         Rf3e9h6jbrpdXbHSUgvo3Egd4u9EyziD1hHAmW10K94khb3SJ4WAJWPJtS7zxfQl1SsP
-         qM1+oRmj1ir3ASmCAdRkN9byPlWMZIb67rAbhhVN+9f+R1q8cv1ACqm8jE1ElN2gxPhS
-         lTFx6/h4avDjyXuew6fnSzOL8h9h8IJZOZ6rwBgHEUAW+QkUJbt3tycs3Mx2L2vLMK+y
-         H8C5r25vW0ix4Vb1Qqa9N+Rc8GWkO8/czlu6GNVatJPqaQI4jODVQNZRcKVsyGJINyu1
-         QM4g==
-X-Forwarded-Encrypted: i=1; AL+hErFJ67YOQdT9/szNGix3X2VKnBRlK/rFHgdJyv/jJENrGM05AvsNl9+D5I5sVD75ZfBnu5EbTA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/HNhPwivO8f6TJjRTmhtWSyxYfLXywi6pSlYF23Ps+EoFr5YJk
-	8IHnMKiB1MdM2KlZ0/p6VZDsmk227u/sHO2ZqZQfNjpRENL4dUjxGk8opQUVQrwIh88=
-X-Gm-Gg: AZFdTZc9tvcA4+ezZLLOUHMcgH6tQna/gZNynJr8LC83CyLDs4Xa8Jx0NYjQT+Sqam+
-	4WUc0vLST4E30ifg86rIjH7Ikxeh6xYdNeZaJRqrqy6ym5JlYQCYQhlMyxzJrmO1gEtrKwKnEXK
-	s+AXqcfY2lCC/6YtSFIjyCZEu2bpADFvvIOH1dJPYWLKSteXd+JZpslchEYfe/XbgrJ9QN9irnX
-	+sSNrMda870DkIm1jW0q24HsSPsnWcgzKnAw5sLNot8ndOtxsRWyOYObZdmlpwbRkfxDMG07/gT
-	PwuX0ObaI9SpL5jqLUWGXStBxv8KIpMEUUFoOGW9ViOGLQ2uRK97UE5JwQFHyY1wjx4sXnxT9Rg
-	fdl/g82H25Z+SFTOpYag7GB0S4/A+7z0UBc5wQEq2GVVINrTakcuMVxA4k4HoHm4IUx3VQkh5kE
-	roSGVe0U1oUq4HlSGOxOsJ2bWFr48RvHAEBy+p2W4PDh8h21JXKWg8AgUtHY7iDP26Dqgv9tAIX
-	0ey2XJ0ElYjPkiHjV1upu12HX8bYWWwdz8q4Ghhro7O4MZgTMRmADLasMih+9qhEzDv3WR97E0S
-	iHzuW+6ZsBN7nN4AMI6ayL4dQCtMn5FqB8YOi5P14yHSxD5dxoNlLqZmGuciTBjOu1wSUP9f6o7
-	8rxJZbbhouMU73rk5Uy1mpZnsUg/s+viDkROtgEYaVrMDoYxEydwMAAKvmTI+l2LiFdwwJCWr9s
-	WAdmCvyLXK3vXAEjhEOymGKbZPJn1BfcwYN4P8NbTx1fZ/8Ti751VUCpvLgs6MpCj5JcjpWB6j3
-	Li4Xe2q2qBKfkDZuoE=
-X-Received: by 2002:a05:690c:e650:20b0:8b3:47fd:a020 with SMTP id 00721157ae682-8b75ead2f8emr6705007b3.35.1796961625796;
-        Thu, 10 Dec 2026 20:00:25 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb8af31sm5408497b3.19.2026.12.10.20.00.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:00:24 -0800 (PST)
-Date: Thu, 10 Dec 2026 23:00:21 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Dave Young <ruirui.yang@linux.dev>,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, vschneid@redhat.com,
- sourabhjain@linux.ibm.com, srikar@linux.ibm.com, kernel-team@meta.com
-Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
- reboot
-In-Reply-To: <axpkSs_EJASEZmI6@fedora>
-References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
- <axpkSs_EJASEZmI6@fedora>
-Message-ID: <axt1VfnyAg5a-4x-@chrisdown.name>
+	Fri, 11 Dec 2026 04:05:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2481260DB3;
+	Fri, 11 Dec 2026 04:05:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D8CD1F0093B;
+	Fri, 11 Dec 2026 04:05:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796961932;
+	bh=aKXWSlmM7OT47xFRImtP1qUWwyDyIXzjwgbTxmOPiyg=;
+	h=From:To:Subject:Date;
+	b=OEyX5KPfipKTcLZsW6DIlGcG4qZ85DyjRmU4TxpGSnKb+/utC77+JZTscD3uUGcMb
+	 +IwpZYFBfUZEizs5OnSB+C1q7qSoNvLJAK6oOOGaUUfiw2vgLYvWjVOGZU9EgTB5KT
+	 c29QoPPmir2C/5ToB/PVVlg+tOcxTlG0N6gMjmdVFPHXl317McR2BP6X9vJRPCdMFV
+	 2a2DeEsPWKgdzd8MznmvmMtcDEXRtbmHtSxdmR7zJPqRBMZ5ES3XQzqwltC6omPheG
+	 vqgCuY8x9diFNNQ4uwWRQFg3pVwgc99dM5ybCbDtsOu7FKknQmNcL+wdt8DAiEqwWX
+	 mBTtfHG+TBH0w==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	"Andersen, Tycho" <Tycho.Andersen@amd.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Chris Down <chris@chrisdown.name>,
+	David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>,
+	"Heyne, Maximillian" <mheyne@amazon.de>,
+	James Gowans <jgowans@amazon.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>,
+	Sagi Shahar <sagis@google.com>,
+	Tarun Sahu <tarunsahu@google.com>,
+	Vipin Sharma <vipinsh@google.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	"Woodhouse, David" <dwmw@amazon.co.uk>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>,
+	Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	Saravanan D <saravanand@crusoe.ai>,
+	Pranjal Shrivastava <praan@google.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	liveupdate@lists.linux.dev,
+	linux-mm@kvack.org,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [Hypervisor Live Update] Notes from November 30, 2026
+Date: Thu, 10 Dec 2026 23:05:18 -0500
+Message-ID: <20261211040528.193294-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_200027_782394_B1A32045 
-X-CRM114-Status: GOOD (  12.57  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,49 +97,336 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Baoquan,
+Hi everybody,
 
-Baoquan He writes:
->I understand this can be reproduced with some steps. BUT I don't think
->dumping vmcore during kexec reboot is an expected functionality, I never
->heard people use it, never heard people complain about it. I am happy
->with one lock to only allow one to do the loading, jumping at one time.
->I am not fan of being for a rarely used case while introducing a new lock
->to make it perfect. If this blocks your work, or you did see a crash during
->kexec reboot and try to debug it with vmcore dumping, please let us know.
+Here are the notes from our Hypervisor Live Update call held on November 30.
+These notes are intended to bring those who could not attend up to speed
+and to keep the momentum going between meetings.
 
-I should be more explicit that yes, we've seen this in practice, and it is
-relatively problematic for future debugging :-)
+----->o-----
+Upstream Review Overview (PCIe, tmpfs, IOMMU, VFIO, KHO & LUO)
 
-Just as one example, since 8bd2fa086a04 ("virtio: break and reset virtio
-devices on device_shutdown()") in v6.15, virtio_balloon's free page
-reporting can run after device_shutdown() has broken its virtqueues, and
-can then hit the WARN_ON_ONCE() in virtballoon_free_page_report().
+* PCIe Core, Save State Refactor, tmpfs & VFIO P2P DMA Selftest (David M):
+  - PCI Core Live Update v11: Merged into liveupdate/next
+    (lu-pci-preservation), along with four follow-up fixup patches (mostly
+    comment fixes plus one small bug fix on the freeze patch) applied by Mike
+    Rapoport. All required tags are in place, and no further churn is
+    expected ahead of the Linux 7.5 pull request:
+    https://lore.kernel.org/all/20261118223704.3286085-1-dmatlack@google.com/
+  - PCI Capability Save State Refactor v2: Prerequisite for Vipin Sharma's
+    VFIO preservation series. Beyond light review from Pasha Tatashin, it
+    still needs reviews from the live update group before David pings Bjorn
+    Helgaas for Acks. Pranjal Shrivastava volunteered to review it, and Vipin
+    will also prioritize reviewing it:
+    https://lore.kernel.org/all/20261106004218.604799-1-dmatlack@google.com/
+  - tmpfs File Preservation v5: A smaller revision compared to v4; most
+    non-selftest patches already hold Reviewed-by/Acked-by tags from Pasha
+    and Pratyush Yadav (only 1-2 patches remaining). Once internal reviews
+    finish, David will give VFS maintainer Christian Brauner (who was
+    supportive of the v4 approach) 1-2 weeks to reply before pinging him for
+    an Ack:
+    https://lore.kernel.org/all/20261123233924.3970932-1-dmatlack@google.com/
+  - VFIO P2P DMA Selftest RFC: Nice-to-have test infrastructure that does not
+    block current work; it will be useful when adding dma-buf preservation
+    and peer-to-peer DMA across live update:
+    https://lore.kernel.org/all/20261111192411.4133780-1-dmatlack@google.com/
 
-Now, that was fixed in v7.3 [0]. But you can see the general class of issue
-that we lose kdump support for. This is not the only kind where we have
-trouble on shutdown, driver shutdown ops are also a common cause of issues,
-given we run so many types of hardware in the fleet, and this loses us a
-lot of debugging visibility for that.
+* NVIDIA mlx5_core Non-VFIO Driver Live Update Interest: David Matlack and
+  Samiullah Khawaja met before Thanksgiving with an NVIDIA engineer looking
+  to propose upstream live update support directly in the mlx5_core kernel
+  driver (non-VFIO), with a follow-up meeting planned for late this week or
+  next week (Pranjal Shrivastava asked to join). Key points raised:
+  - David and Pasha stressed that driver support must remain driven from
+    userspace via LUO file preservation (e.g., a dedicated character device
+    FD or generic PCI device FD) rather than introducing an opaque
+    kernel-driver-only preservation model.
+  - Pasha emphasized compatibility with Orphaned VMs as a key requirement.
+  - Samiullah noted that because mlx5_core uses the kernel DMA API
+    (dma_alloc_*) rather than VFIO, preservation may be trickier.
+  - Pranjal asked why mlx5_vfio_pci cannot be used; David noted they are
+    still evaluating the use case and will check whether Jason Gunthorpe is
+    involved.
 
-Re: the lock, I think this can be done without a second one. kernel_kexec()
-doesn't touch the crash image, so it can hold kexec_lock in a state that a
-panic is allowed to take it from, up until machine_shutdown(). Loading,
-unloading and hotplug could then be left as they are today.
+* IOMMU Persistence v8 & Landing Strategy (Samiullah Khawaja):
+  https://lore.kernel.org/all/20261123044949.3610702-1-skhawaja@google.com/
+  - In v8, Samiullah dropped the dependency on Vipin's VFIO series (basing on
+    linux-next / targeting the iommu tree) and added an iommufd-only test to
+    trigger preservation.
+  - Removing the out-of-tree VFIO dependency unblocked Sashiko bot reviews,
+    which caught three issues (one known style item and two others that
+    Samiullah will fix in v9).
+  - Landing strategy (discussed with Will Deacon): finish Reviewed-by tags on
+    the core IOMMU subsystem and Intel VT-d patches first (most are already
+    done via Baolu Lu, with 1-3 patches left after minor v8 tweaks), then
+    ping Jason Gunthorpe on the iommufd plumbing patches. Pranjal noted that
+    at LPC Jason deferred iommufd review to Nicolin Chen (who already did an
+    initial pass finding only minor/style issues); Pranjal is reviewing v8 at
+    highest priority and offered to nudge Nicolin for a second pass. The
+    group aligned on targeting Linux 7.6.
 
-Would that be more acceptable to you?
+* Early Session Freeze v6 & Linux Caretaker Decoupling (Pasha Tatashin):
+  https://lore.kernel.org/all/20261118212845.2855249-1-pasha.tatashin@soleen.com/
+  - Pasha received review comments from Mike Rapoport on
+    LIVEUPDATE_SESSION_FREEZE v6 and will reply shortly.
+  - Pasha is working on decoupling Read-Only KHO and Read-Only LUO from CPU
+    preservation (a larger separate series expected from the team in roughly
+    a month, needed to boot the Linux Caretaker cleanly) and will send an
+    updated overall design proposal to the KVM and Live Update communities
+    for the Linux Caretaker pivot.
 
-Thanks again for your thoughts!
+* VFIO PCI Live Update v6 -> v7 (Vipin Sharma):
+  https://lore.kernel.org/all/20261102153656.1431701-1-vipinsh@google.com/
+  - Vipin is incorporating David Matlack's review feedback on v6 (including
+    per-VFIO-context bit verification, restoring can_finish() to simplify the
+    series, and smaller cleanups) and aims to send v7 by the end of this week
+    or early next week.
+  - For noiommu mode, the only remaining in-flight dependency is David's PCI
+    capability save state refactor v2 (no IOMMU dependency), allowing VFIO
+    and IOMMU to make progress independently.
 
-Chris
+* Other Upstream Updates & Logistics:
+  - Pratyush Yadav was unable to attend; his kho: housekeeping patches 1-5
+    and recent memfd_luo fixes (keep memfd frozen until finish v3 and don't
+    use memfd_pin_folios() v4) have been applied. Deep dive on the KHO map
+    RFC is deferred to the next call.
+  - Chris Down: Pasha plans to invite Chris to the call; highlighted his
+    KHO/LUO observability v2 series and recent KHO fixes:
+    https://lore.kernel.org/all/cover.1795857773.git.chris@chrisdown.name/
+  - Mike Rapoport: His recurring biweekly scheduling conflict has been
+    resolved, and he will begin attending starting next meeting (Dec 14).
+  - Debugfs sub_fdts removal (7.4-rc5): Merged into mainline, removing
+    incoming sub-blob contents from debugfs to avoid unnecessary
+    use-after-free risks caused by subsystem-managed lifetimes (sub-trees
+    remain accessible via the base KHO tree if needed, and most subsystems
+    now use C structs directly):
+    https://lore.kernel.org/all/20261129084308.610545-1-rppt@kernel.org/
+  - RISC-V KHO v4: Applied to liveupdate-7.5, bringing supported
+    architectures to three (x86, arm64, RISC-V) with selftests updated
+    accordingly. Going forward, changes should be tested across all three
+    architectures:
+    https://lore.kernel.org/all/20261118091603.979-1-cp0613@linux.alibaba.com/
 
-[0]: https://lore.kernel.org/r/20260624140846.2616797-1-den@openvz.org
+----->o-----
+Cross-Subsystem Versioning (kho_header_ser v4)
+
+* Optional Features Debate: On v4, Pratyush Yadav and David Matlack are
+  continuing a mailing-list debate on whether optional feature bits are
+  needed at all. Resolution remains open on the list:
+  https://lore.kernel.org/all/20261110050202.529473-1-tarunsahu@google.com/
+
+* Default Policy vs. Collection Structs (memfd_luo_folio_ser, pci_dev_ser):
+  Tarun Sahu asked whether homogeneous array/block element structs allocated
+  separately from their parent (memfd_luo_folio_ser, pci_dev_ser) should
+  carry their own kho_header_ser or rely on feature bits in their parent
+  struct (memfd_luo_ser, pci_ser). David noted that per-element headers waste
+  space on arrays and an extra intermediate collection header adds
+  variable-length complexity when the parent header already carries feature
+  bits. Pasha agreed to keep collections simple while avoiding a slide back
+  to coarse global versioning. The group aligned on:
+  - By default, standalone / pointer-referenced serialized structs carry
+    their own kho_header_ser (e.g., arch-specific KVM vCPU structs).
+  - Homogeneous element collections (such as kho_block arrays and folio
+    arrays) are an explicit exception that share their parent struct's
+    feature header, and must include a code comment explaining why the header
+    is omitted and which parent struct owns their feature bits.
+  - A shared collection header can be revisited later if an FLB collection is
+    shared across multiple independent users.
+
+* Error Code for Unsupported Required Features: When incoming state carries a
+  required feature bit unknown to the new kernel, Tarun currently returns
+  -EOPNOTSUPP, which LUO also returns when live update itself is unsupported.
+  -EINVAL was viewed as too generic; Pasha leaned toward keeping -EOPNOTSUPP
+  as the clearest fit while checking errno.h for any more specific code.
+
+----->o-----
+Oracle Engagement, QEMU Integration & Upstream IRC Channel
+
+* Oracle Collaboration: Daniel Kiper (Oracle) joined to express Oracle's
+  interest in joining the KHO/LUO effort and potentially contributing
+  engineering resources, asking for a short list of gaps needing owners.
+
+* Highest-Priority Gaps: Pasha highlighted QEMU integration for LUO
+  file-based preservation (memfd, VFIO, IOMMU, and eventually KVM/vCPU state)
+  as a major gap where Oracle could have strong impact alongside Google's
+  Cloud Hypervisor / internal VMM work and community systemd work. Kernel
+  patch reviews and upcoming Orphaned VMs / Linux Caretaker work were also
+  noted.
+
+* Follow-Up Thread: Daniel will start an offline email thread with Pasha
+  Tatashin, David Matlack, Pratyush Yadav, and Mike Rapoport to build a
+  prioritized short list of missing kernel and QEMU items.
+
+* Upstream IRC Channel: In response to Daniel's question, Pasha agreed to
+  create a dedicated upstream IRC channel and add it to MAINTAINERS.
+  (Post-call update: Pasha posted a MAINTAINERS patch adding #liveupdate at
+  irc://irc.oftc.net/liveupdate:
+  https://lore.kernel.org/all/20261130195743.2953832-1-pasha.tatashin@soleen.com/)
+
+----->o-----
+Crusoe / Cloud Hypervisor Q&A (HugeTLB, VFIO/IOMMUFD UAPI & AMD-Vi)
+
+* hugetlbfs vs. memfd / guest_memfd: Saravanan D (Crusoe) asked whether
+  HugeTLB guest RAM preservation targets memfd or guest_memfd, noting Crusoe
+  backs guest RAM directly with hugetlbfs. Pasha explained that upstream is
+  prioritizing HugeTLB preservation via memfd first (Pratyush's ongoing
+  groundwork). hugetlbfs itself is not currently scheduled, though extending
+  memfd HugeTLB preservation to hugetlbfs should be straightforward once
+  memfd support lands, and upstream contributions are welcome.
+
+* VFIO / iommufd UAPI Consistency Across kexec: Having implemented VFIO
+  device migration (STOP_COPY) in Cloud Hypervisor, Saravanan asked whether
+  VFIO/iommufd UAPIs stay consistent across kernel versions for post-kexec
+  replay. David Matlack and Samiullah Khawaja confirmed the UAPI is largely
+  unchanged (mapping BARs, re-enabling interrupts, remapping guest memory /
+  programming the new HWPT), with one extra iommufd step before LUO finish:
+  replacing the preserved old HWPT with the newly created HWPT.
+
+* AMD-Vi Preservation: Samiullah confirmed AMD engineers have an active
+  AMD-Vi preservation RFC, and Pranjal Shrivastava shared the link in chat:
+  https://lore.kernel.org/all/20261005064018.1558-1-Ankit.Soni@amd.com/
+
+----->o-----
+Guest Memory (guest_memfd), KVM vCPU & TDX Preservation RFC
+
+* Local Implementation Ready for Rebase: Tarun Sahu reported that local
+  end-to-end guest_memfd + KVM vCPU + TDX preservation is ready, awaiting
+  stabilization of KHO map and kho_header_ser before rebasing and posting the
+  RFC.
+
+* Scope & Patch Ordering (TDX vs. Non-TDX): To keep the initial end-to-end
+  flow RFC manageable for KVM maintainers, Tarun is scoping it to x86 + TDX
+  only (deferring ARM CCA and AMD SEV-SNP), with smaller upstreamable series
+  to be extracted afterward. On Tarun and Sagi Shahar's question of whether
+  TDX patches should precede or follow non-TDX vCPU preservation (since
+  preserving the TDX module retains firmware state, making TDX effectively a
+  subset of non-TDX preservation), Pasha advised not to block the combined
+  RFC on patch ordering—either order is fine to illustrate the flow, and
+  ordering can be settled when extracting smaller series for merging.
+
+----->o-----
+Linux Caretaker Memory Mapping (lc-dmabuf Proposal)
+
+* Unified dma-buf Exporter Interface: Pasha Tatashin and Samiullah Khawaja
+  presented a proposal to use a dma-buf exporter API as the sole memory
+  mapping interface inside the Linux Caretaker (LC) when resuming orphaned
+  VMs (covering guest memory memfd, VFIO/PCI BARs, and other preserved
+  memory). Because the LC has no struct folios for preserved host memory—only
+  serialized PFN ranges in subsystem-internal formats—each backing provider
+  can expose an LC dma-buf exporter that parses its preserved state and maps
+  those PFNs.
+
+* PCI BARs & mmap: Pranjal Shrivastava noted that the upstream VFIO dma-buf
+  exporter does not currently support mmap (though a separate series may add
+  it). Samiullah clarified that the LC exporter would provide mmap over
+  preserved BAR PFNs for CPU MMU mappings in the LC, while the normal host
+  kernel continues using existing VFIO BAR info getters (distinct from
+  iommufd P2P DMA mappings).
+
+* Confidential I/O: David Matlack noted that confidential BARs cannot be CPU
+  mmap'd and will eventually require mapping an FD (dma-buf or guest_memfd
+  backed by BAR PFNs, recalling an earlier RFC mentioned by Pranjal) directly
+  into KVM; that upstream mechanism is not yet settled.
+
+* Terminology Clarification ("Read-Only"): Responding to Pranjal's question
+  about "read-only mmap", Samiullah and Pasha clarified that the underlying
+  memory remains writable—only the KHO preserved metadata tree is read-only
+  (the LC cannot preserve or unpreserve additional memory). Pasha proposed
+  calling this lc-dmabuf (or similar) to avoid confusion.
+
+* RFC Status: Answering Ackerley Tng in chat, Pasha confirmed there is no RFC
+  yet; this proposal will be included in the upcoming Linux Caretaker design
+  email.
+
+----->o-----
+Agenda Rotation for Next Meeting
+
+* Deferred Topics First: Because Pratyush Yadav was absent and the Upstream
+  Review Overview, Oracle/Crusoe discussions, KVM/TDX RFC check-in, and
+  lc-dmabuf Linux Caretaker discussion filled the hour, KHO & Boot Memory
+  (including the KHO map RFC), PowerPC/LoongArch/RISC-V KHO Support, and
+  Resource Accounting & Session Handover remain at the start of the next
+  call, followed by a new QEMU & Userspace VMM Integration item.
+
+----->o-----
+Action Items & Next Steps
+
+Pasha:
+* Reply to Mike Rapoport's review comments on LIVEUPDATE_SESSION_FREEZE v6.
+* Send the updated Linux Caretaker overall design proposal (including the
+  lc-dmabuf memory mapping approach) to the KVM and Live Update communities,
+  and continue decoupling Read-Only KHO / Read-Only LUO from CPU
+  preservation.
+* Set up the dedicated #liveupdate upstream IRC channel and add it to
+  MAINTAINERS (patch posted post-call).
+* Reach out to invite Chris Down to the biweekly call.
+
+David M:
+* Collect group reviews on PCI capability save state refactor v2, then follow
+  up with Bjorn Helgaas for Acks.
+* Finish remaining 1-2 reviews on tmpfs preservation v5 and give Christian
+  Brauner 1-2 weeks before pinging him for an Ack.
+* Follow up with NVIDIA on the mlx5_core non-VFIO live update use case (add
+  Pranjal Shrivastava to the next meeting and check whether Jason Gunthorpe
+  is involved).
+
+Samiullah:
+* Address the issues flagged by Sashiko (and any remaining Baolu Lu feedback)
+  on IOMMU persistence v8 and post v9.
+* Continue coordinating landing strategy with Will Deacon, Baolu Lu, Nicolin
+  Chen, and Jason Gunthorpe targeting Linux 7.6.
+
+Pranjal:
+* Review David Matlack's PCI capability save state refactor v2 series.
+* Complete a high-priority review pass on Samiullah's IOMMU persistence v8
+  and nudge Nicolin Chen for a second iommufd pass if needed.
+
+Vipin:
+* Address David Matlack's v6 feedback (per-context bit verification,
+  restoring can_finish(), cleanups) and post VFIO PCI Live Update v7 by late
+  this week or early next week.
+* Prioritize reviewing David Matlack's PCI capability save state refactor v2
+  series.
+
+Tarun:
+* Update kho_header_ser v5 with documented parent-header sharing for
+  homogeneous collection structs (retaining per-struct headers by default),
+  continue resolving the optional-features question with Pratyush Yadav and
+  David Matlack, and finalize the errno choice (-EOPNOTSUPP vs. alternative).
+* Rebase and post the combined x86 + TDX guest_memfd / KVM vCPU preservation
+  RFC once KHO map and kho_header_ser stabilize.
+
+Daniel:
+* Start an email thread with Pasha Tatashin, David Matlack, Pratyush Yadav,
+  and Mike Rapoport to build a prioritized short list of missing kernel and
+  QEMU live update items.
+
+The Group:
+* Test new KHO/LUO changes across all three supported architectures (x86,
+  arm64, RISC-V).
+* Review tmpfs v5, PCI capability save state refactor v2, and IOMMU
+  persistence v8.
+
+----->o-----
+
+Next meeting will be on Monday, December 14 at 8am PST (UTC-8), everybody is
+welcome!
+
+Join Here: https://meet.google.com/rjn-dmzu-hgq
+
+Please let me know if you'd like to propose additional topics for
+discussion, thank you!
+
+Note: We have a new mailing list specifically for live update kernel
+development topics at liveupdate@lists.linux.dev. To subscribe, send an email
+to liveupdate+subscribe@lists.linux.dev.
+
+Best regards,
+Pasha
 
