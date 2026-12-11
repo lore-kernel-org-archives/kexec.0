@@ -2,133 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C75606A327
-	for <kexec@archiver.kernel.org>; Fri, 11 Dec 2026 17:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E034606A31A
+	for <kexec@archiver.kernel.org>; Fri, 11 Dec 2026 18:13:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yq0bCQeP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mod9A3dC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pTnriXCI;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nzaXWUaF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ScEU1zYR2oOLLNfKBcR48jPgFcMPdJRuOm3yEeKxmoc=; b=yq0bCQePOs8fbB
-	/XZngiGsNCoBiZ93TVN30vjZ79pr7glo//JoTjhJV1wHBRFCuQn65r3HS6bOvhdD38y7RjO2bdzP2
-	d6Kfu/nqeQrtJQ6hg+f/CYw5BIiS2xe6yzxJbGsYox6IFaidEfRsv5QAWRCxFxd6tCzds6hdBjqD2
-	5WQRlqNxP/DH1D5T2q1YHHrZ0sI/y5PzQuETu38KVvn/rNV/Nq+jSHMa4Dmy+GxI8YxPO4adbXvZU
-	hfK0FRVsEX0jHOBqAXhzckcRmbtTEgN0PsWPz0HmD996CBhUz82HTmIh16OIsM1EefEnJDP+fGb6F
-	IPIfaLdyOdqaKJclZBqA==;
+	List-Owner; bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=; b=pTnriXCIjPW8eE
+	WpD9W4NrocqIG0yig1yDXMXwtZaZnUvQKLdEO0f7K8gfsw3BvsZskaq5Pw4SpDR1J8Afi/5IKhJUV
+	iEiXRBK9bM/uq+6+St2T/d3fS9zNwR3tiEjrjCQ57sw1Bnjyes7i65/QeNJA8hJinsjGobc2g/dmx
+	r7oL9/jWDuKGnLB4LfPiOxaPia1+7os9hbCkcc8M1v3kY1RXct7oZpJ3/mZfLJBoRmBqoqi4bSs6/
+	JcvvF3NtzAIXLAoSs4FPhrBxFJGRKU5XPB3KsS9lQWTcwNYVXz+2C+/OVM7PMiHukxV0cidOq2tez
+	qwP50aLZCaCkz5X11NHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4L6-00000001Rhp-0wRh;
-	Fri, 11 Dec 2026 17:23:24 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xc57R-00000001agn-2YOi;
+	Fri, 11 Dec 2026 18:13:21 +0000
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4L4-00000001Rh6-1j5T;
-	Fri, 11 Dec 2026 17:23:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A1EF646790;
-	Fri, 11 Dec 2026 17:23:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7A51F01562;
-	Fri, 11 Dec 2026 17:22:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009801;
-	bh=ScEU1zYR2oOLLNfKBcR48jPgFcMPdJRuOm3yEeKxmoc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mod9A3dCThRFBcXRleEWVtJLGGqDBFr8ekZINCuW5RfKixmk5U1lTnoGi526AlNk7
-	 VAkw4KXt50qj5agreQlsYdwIAwac0Rfrl+ZcBnpQYPy7neOYtih+rnbnDk3wssp6UQ
-	 jAD7PkkgSKCnWFyih2k+Ekvj37D2Nfe0sooKjk7e0OUMAyBY7JIuEpDnsNuN/zCFHL
-	 WMupl+YoHj54mIJIogkkq0W02VjnkXvqpBwz2JXKlya/NQd4vLVEEkWqJwAqgnANxr
-	 pGIzGItQwet568ItleC6BEyG9GofSsjSCKbq4DcCAw/EgFeIXQyQLHvy4UJHbVMopR
-	 kP+vmpiNIfrbQ==
-Message-ID: <8868c88a-c326-44a9-a53c-193c0966a05d@kernel.org>
-Date: Fri, 11 Dec 2026 18:22:53 +0100
+	id 1xc57O-00000001afh-2o7b
+	for kexec@lists.infradead.org;
+	Fri, 11 Dec 2026 18:13:20 +0000
+Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f03eeda984so7147515ad.2
+        for <kexec@lists.infradead.org>; Fri, 11 Dec 2026 10:13:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797012796; x=1797617596; darn=lists.infradead.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+        b=nzaXWUaF4O1TZ1hAp6sNoTrv4TzWUJDNrGXRPjuqfMEhjI6rjw9mU23vpZOTw5PgYr
+         LJP6LMNhJJ0jcHyUAY79Qq/D+9J5bAsVFP3jVWSOGTT28p2yTgFaxFono8ThhNU4tcdD
+         vz9TKf7UPrbGXESyAEM2QuEx2xdfrlkRMEwSjxvA0aMkoO5iqSR+8xH+NObfw3ZOuK8X
+         gREu/voYW5FzaN2mCV7ZnGxjZEozWmuj+KKN8Tk05d0kO9kl5LwhK9YcsHlUQu+FgDMq
+         FJgwkuLEtj2Rj/IiXbCJaZ56iSoz3TouWcDJBF6E1Uv9UtcnDtSeH2cFh4U22RoAdOaU
+         OmVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797012796; x=1797617596;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+        b=UNG9+ck1WjltR1o57eYAfJLjZqsexJeVXD6utXqbLgnUTancUawhAUr/T3mrVacV0U
+         fYLCEbI2qFa8ZPwnuZvSE8ltm40zGejM7E1i4qggh3+1HrF+aU1wm4t6tcJw3o96kFUh
+         /MB0BrYas7ZK985s08+EgO3fAABeKWTCXaimm1kUqBdxL2qm2iqebMRMdG274iUGMB/D
+         fsQGlKhmbtdN9+flOzFulP6G1FacDsqaUKeW1yocg7RLdRIMRSg5a7fAF7XZmieUsKIU
+         +iIGFJqay/0f1Y/J3Zj9K60iRVqUeS3q36j5/RNUi+CmMIirzmCYtG+0YhxF9gwXb77L
+         p5rg==
+X-Forwarded-Encrypted: i=1; AL+hErHZ9n18mSV84UraSWgCtycVzSWMZSOUoNWaJmMbC4Yg4JW8MbR420NFmsLVMIX/RCnQGNXbiQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEhQ78m00bDKTchELXS58tCmPs4ut5kAewTDgDaRSNGTzcne86R
+	DZaZEIrtB1VMDQJNng7XEkd1olarKCfSeV8lLcyhcUpuTwudeGfME/l+f1pjV8qTCg==
+X-Gm-Gg: AZFdTZf8L0wT6aawZRZoDOWZegmxmwAM/4zMYmQpKr2y62arwpAeXUdxXnAkEI+nK6u
+	WL93gLH4rFMp9ggFNbuD6Jmrif0Jmrf0L3vhkIs19VLAmy1VBUZxurdWeuV9lgnW2Y1hz9BlcAw
+	da7ZUuVPW5Z/17MF8ltZf/0Tz7btZm5FVjgptCsTBSsMFJJv5WAHF3MNU2Z32KGIS7FfdWBWJVh
+	TlJwSqQASERsy2QK/dGKq4BmMcDyo6EZOWREubOE1IVGYTDRYtGYwqHY39KD6qYRuMuhBwnvZWV
+	AyZsWxTpG/eQKMRx0aBocq8cNTByy0yYKr4oLg9kMbq/qn7qs+RXiKthagmQaZmZ50BLjl27RaO
+	DFOgcP47yMCVPbQ+RSgreJh5Y99opNbJ/iAWw8qtQwH6YxLaIljZIXnSrzHlY4M5oEmkAVl+3/x
+	2bh+zwShshbu6NrkgNUUEvnnlDI5ULTov0e6C176QeFU4wOCb0AX0Z0KxJ71rDhNufvidTcvYfs
+	CZWxyZ+vnGucXOpZkrHwi2M1w3F8z21R0Yf9Z2pWvmlp9ks4uOus2/vsXmyPrFYjHpk0kFb03Xp
+	lPBoOCwMuugei2qb35zKWDzCEvQoP7Q2JQNjNEQzsSK9XbCv1GJEDUw/EBkEnwyu2S6YyaAWcEo
+	kKHmFQ9gGKA==
+X-Received: by 2002:a17:903:2b0c:b0:2f0:4ebf:84e5 with SMTP id d9443c01a7336-2f47bc42876mr39937765ad.45.1797012796141;
+        Fri, 11 Dec 2026 10:13:16 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d0511sm23776465ad.5.2026.12.11.10.13.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 10:13:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-To: Jeff Xu <jeffxu@chromium.org>, Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Alexander Potapenko <glider@google.com>,
- Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>,
- Vincenzo Frascino <vincenzo.frascino@arm.com>, Marco Elver
- <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>,
- Dev Jain <dev.jain@arm.com>, Ian Rickards <ian.rickards@arm.com>,
- Jann Horn <jannh@google.com>, Jeff Vander Stoep <jeffv@google.com>,
- Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>,
- =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
- Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>,
- Will Deacon <will@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Allison Henderson
- <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- linux-mm@kvack.org, kasan-dev@googlegroups.com,
- linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org,
- fuse-devel@lists.linux.dev, kexec@lists.infradead.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org
-References: <20261211002027.1385448-1-jeffxu@chromium.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261211002027.1385448-1-jeffxu@chromium.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 10:13:14 -0800
+Message-Id: <DNI3VD8KKTYH.OUB0S41QAKTU@google.com>
+Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
+ Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
+ "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
+ <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
+ <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
+ <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
+ Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
+ "kexec" <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+From: "David Matlack" <dmatlack@google.com>
+To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
+ <pratyush@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+ <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
+ <axwgO_o0CmKt5Tiu@infradead.org>
+In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_101318_753629_84CE307E 
+X-CRM114-Status: GOOD (  14.19  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,22 +118,46 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 01:20, Jeff Xu wrote:
-> Hi all,
-> 
+On Fri Dec 11, 2026 at 8:09 AM PST, Christoph Hellwig wrote:
+> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
+>> >> it, since that's how drivers like vfio-pci are expected to preserve
+>> >
+>> > The main concert is adding it without a real user, which is a complete
+>> > no-go.  But even with a user like vfio-pci (which should have been par=
+t
+>> > of the series) this looks dangerous enough to not be exported globally=
+.
+>>=20
+>> Why do you say it is dangerous? What's so bad with modules being able to
+>> register with live update?
+>
+> That you can now persist arbitrary state for every piece of loadable
+> code.  This includes every bit of malware.
 
-Just a note that this is something for after the upcoming merge windows.
+For this series, I'll drop this patch in v2 and make the test driver
+built-in instead, as drivers/pci/liveupdate_test.c behind a new
+CONFIG_PCI_LIVEUPDATE_TEST option, so the selftests won't need any new
+exports.
 
--- 
-Cheers,
+This patch is also part of the VFIO [1] and IOMMU [2] Live Update
+series, where vfio-pci and iommufd need these exports. Is your
+preference to use EXPORT_SYMBOL_FOR_MODULES() there?
 
-David
+On the concern itself, couldn't a malicious module that is already
+loaded corrupt the next kernel with or without Live Update, e.g. by
+modifying the kexec image in memory? And that is a broader attack
+surface since it affects normal kexec (withou Live Update) as well.
+
+[1] https://lore.kernel.org/kvm/20261102153656.1431701-1-vipinsh@google.com=
+/
+[2] https://lore.kernel.org/linux-iommu/20261123044949.3610702-1-skhawaja@g=
+oogle.com/
 
