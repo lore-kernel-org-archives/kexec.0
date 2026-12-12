@@ -2,123 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE1D606A329
-	for <kexec@archiver.kernel.org>; Fri, 11 Dec 2026 19:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C0F606A32F
+	for <kexec@archiver.kernel.org>; Sat, 12 Dec 2026 00:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dc2YLbZ9;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RzD6hxhM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BXy9+WHM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POEhOZOz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=pRYkkuxBXnpg1YchwKodGSt8fWaTBkpCKFryP0T6GI0=; b=Dc2YLbZ9o4aC2m8wZCDqgrKzKc
-	rgrHv9oeiu9sFLAPvk1Xek4idmJP9mZ3lgIf2pdGHpPBXIcP8rb8sZOR6OEPpV6hXDMHS3faXg9ys
-	Y0Wy5wzoDVTFaxZ2Y3iWKnM+KFdKi7Q1SQknde1azS6cmFCgs47+AYVSwlKesSYJGxbYaikoWDiS1
-	H68zIxwpZ2U7AEHbcjtsugm8AMCpLLd87ALZKQyrXrT/Q3NTBqEix2dolrUoZATQitjS16+zykinW
-	uJU7cfvWrb9TdxcjumLofqvUQYbu0tWpOEWnBuK9X9YnGrTGy1OaYdQrvnZ/RChCw4mpQPZWEJxKU
-	CKjBj9gQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+wJDiRSwqlL5GlqCnvn+yIud7jI+6jceTDpKVwdSUpY=; b=BXy9+WHMqmd5QR
+	XhYUCcKJEXfJRs0trTlvic/PuN8Sgg1vzwNgKG7DpLhrxDRgIUCrTVXwA11dcv2QX5/eBIw9IcEgF
+	u4/XB529MxMlYnIdifZDOeAA8YAMG6lKmXmLuQQ73WeA/OUVv5zYCbtrBwjRmrjZZghJYsZ48j6pJ
+	Kut+S/ez7H906W3vvP7fjnPeIF2ZouzrNSbcMVkFPN5FHZ/UE4menEKifGQBvSo9F1FcXS+Z85zNn
+	R/WF67ZtcprBfejBqoCzuhMj4cN06uVSwpF0rzjaEaMxe8x5lt+CWwm0zS8EJQxWXP8H9ffC1L7tH
+	OXOicKISoqStTjS7gWxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6kI-00000001rhV-0Bmn;
-	Fri, 11 Dec 2026 19:57:34 +0000
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	id 1xcArC-00000002F2L-3mBd;
+	Sat, 12 Dec 2026 00:20:58 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6kF-00000001rgg-0nfj
+	id 1xcArC-00000002F2C-1Juw
 	for kexec@lists.infradead.org;
-	Fri, 11 Dec 2026 19:57:32 +0000
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH0MeW1908391;
-	Fri, 11 Dec 2026 19:57:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=pRYkkuxBXnpg1YchwKodGSt8fWaTBk
-	pCKFryP0T6GI0=; b=RzD6hxhMvy7DJutnZwR2aJIR7h7zZUstiSAmP8412CYClp
-	4h3rzJZ8QFgPe1M/sWSw6HR2NMOolLCNX/4sdYS7j25mFyYK0K8srzWR3wwVExXI
-	AdCkcQ9HoIvcZ+1NaXAY8V0YMa8nz857J3rkuXJZ/6oJNYeKGkP+rTwZeEcJB8GR
-	hbnduL9548OfLN3e2ua+ZUa4IEGqrAcPkJWsEKwYAyi+ZenMYjlAu8EbYs/x9d0M
-	2nNAmYU4M4dk9DZhU6WDyM2TuwYMGT7Ls/H68ojbLkMENnNaWGoznWOIAF5nS1Iz
-	5mTrPOwXTlu4L34WP0qIxtitEpOpH9mPaqFlByJQ==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4gt26-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 19:57:24 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4QQk2232820;
-	Fri, 11 Dec 2026 19:57:24 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfsmj71e5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 19:57:24 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBJvMJP50790890
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 19:57:22 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ACB015805B;
-	Fri, 11 Dec 2026 19:57:22 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 722E758059;
-	Fri, 11 Dec 2026 19:57:19 +0000 (GMT)
-Received: from osiris (unknown [9.111.53.232])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 19:57:19 +0000 (GMT)
-Date: Fri, 11 Dec 2026 20:57:12 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Mikhail Zaslonko <zaslonko@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Dave Young <ruirui.yang@linux.dev>, Jiri Bohac <jbohac@suse.cz>,
-        Jonathan Corbet <corbet@lwn.net>, Usama Arif <usama.arif@linux.dev>,
-        linux-s390@vger.kernel.org, kexec@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/8] s390/kdump: Add crashkernel CMA support
-Message-ID: <20261211195712.17564C8f-hca@linux.ibm.com>
-References: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
+	Sat, 12 Dec 2026 00:20:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 58679618C4;
+	Sat, 12 Dec 2026 00:20:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E13C1F01562;
+	Sat, 12 Dec 2026 00:20:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797034857;
+	bh=+wJDiRSwqlL5GlqCnvn+yIud7jI+6jceTDpKVwdSUpY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=POEhOZOzBFUW5lq/rsdMl102tB5uksW3zw0UPiazL7BpS8d8+pWxCjJ8HN/mLyS2V
+	 FIES9K5GgMMDE3Asp8nawt2sGqtB8YRMEMGtVpBfZudPQYax1mdwAcrU3hLdaltytZ
+	 rnVoCqXEsCgtHjOROMLeNKG3gEfKSDYno5dTX08lVf41bn3ygnMt4FeZt5rkKRJLQ4
+	 4zBHhxk9Z6ShIEJmHr199VxnZTElOLtzgubCpO3qW/d6yLC2vWlFHwvN2e1vztj0o/
+	 MaGBDZ6leHkzlwGVv1vWqgbduGA3YYv/ek2vgE7fm2vDg/Sg1oPmnDPzS3pA65IjfR
+	 1/n7dp70i6YYA==
+Message-ID: <sashiko-outbox-264782@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] mm/kasan/kunit: add page_alloc_skip_kasan test
+To: "Jeff Xu" <jeffxu@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Andrey Ryabinin" <ryabinin.a.a@gmail.com>
+Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Alexander Potapenko" <glider@google.com>, "Andrey
+ Konovalov" <andreyknvl@gmail.com>, "Dmitry Vyukov" <dvyukov@google.com>, "Vincenzo
+ Frascino" <vincenzo.frascino@arm.com>, "Marco Elver" <elver@google.com>, "Boris
+ Brezillon" <boris.brezillon@collabora.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Chia-I
+ Wu" <olvaffe@gmail.com>, "Dev Jain" <dev.jain@arm.com>, "Ian Rickards" <ian.rickards@arm.com>, "Jann
+ Horn" <jannh@google.com>, "Jeff Vander Stoep" <jeffv@google.com>, "Jeff Xu" <jeffxu@google.com>, "Kees
+ Cook" <kees@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Peter
+ Collingbourne" <peter@pcc.me.uk>, =?utf-8?b?UGllcnJlLUNsw6ltZW50IFRvc2k=?= <ptosi@google.com>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Tomasz Figa" <tfiga@chromium.org>, "Will
+ Deacon" <will@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
+ Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, "Miklos Szeredi" <miklos@szeredi.hu>, "Baoquan
+ He" <baoquan.he@linux.dev>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Allison Henderson" <achender@kernel.org>, "David
+ S . Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
+ Horman" <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, kexec@lists.infradead.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+In-Reply-To: <20261211002027.1385448-3-jeffxu@chromium.org>
+References: <20261211002027.1385448-1-jeffxu@chromium.org>
+ <20261211002027.1385448-3-jeffxu@chromium.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207175424.3406224-1-zaslonko@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX2ALTfPoGjlva
- 5xlOKSwxvLrUw1ElE2JZ5oWxKGSKRtoW5o7gNiiEYcg/J7Gp1sJ/NqfhCu0q8V7Py0K9i1V+7Qp
- Trl1IsHYLr2ymaG3UKeXrr0+BaimM4S1OMMCcz/b1tkcG+K+IZSv5GjL5xl6QHSscRR1EO98xfP
- 7sgR+wz8P0xpBeBC7M0ofan4v5NKyFV+GjVEGeVc67AnOqJjihnJklxs51tkrrxK9bDdP1v115q
- leiI/Kqr+y/56sV3DlHeqqQO5pl3z916aBum4L1v8ltzNs7/KVfUKbtYACug8R4EI6RZ/9RIFsV
- sipXVGnv5K9rq+lub2oy3z/HSKfuZ8lvzxd32bNy4xVdC5ONk5GVg3Du9bcgONY8CN+UWGglAG1
- KHOX+qloSviAip18ZpzrnccpKiberS03OTMhlg66IGfKHBIA2zE5aIan70bOaDA2pwONPC+5/xL
- 7UPekChj1Q4M8bh5wfg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX0dN21vW6TuL7
- wD80xtetTATZoFeU5+dHrSOkuALnKWrscGeYPLB3lyKfkgomj+nZzPUMOjMZc0xSSI5P9qMJ1V/
- Lbzs7xePgjkrjaRm0ubEZ+60I/wzfak=
-X-Proofpoint-GUID: exRtonrxWdcIOPILW1xeKLxalYBTHW7U
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1c55a4 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=3xL1xWIZOhgxzRb9o0EA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: exRtonrxWdcIOPILW1xeKLxalYBTHW7U
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110077
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_115731_237686_B7019CFC 
-X-CRM114-Status: GOOD (  19.08  )
-X-Spam-Score: -2.6 (--)
+Date: Sat, 12 Dec 2026 00:20:53 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,43 +85,92 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 06:54:16PM +0100, Mikhail Zaslonko wrote:
-> This series adds support for crashkernel=size,cma on s390, as already
-> available on x86, arm64, riscv and powerpc. In addition to the regular
-> crashkernel reservation, CMA memory is reserved. The production kernel
-> uses it for movable allocations, and the kdump kernel uses it as
-> additional memory. The regular reservation then only needs to hold the
-> kdump kernel and its initrd.
-> 
-> On s390 the kdump kernel runs in the crashkernel memory, which is
-> swapped to address 0, and its decompressor limits usable memory to the
-> crashkernel size. All other memory belongs to the crashed kernel and
-> makes up the dump. To use the CMA memory, the kdump kernel has to know
-> where it is, and the decompressor has to handle usable memory above
-> that limit.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/kasan: page_alloc_skip_kasan_helper() does not prime
+  non-kernel page tags
+--
 
-...
+commit 3bbb94d3e38a5c8e6c9c44161e4d735495f683b1
+Author: Jeff Xu <jeffxu@chromium.org>
 
-> Mikhail Zaslonko (8):
->   s390/kdump: Enable crashkernel CMA infrastructure
->   s390/kdump: Reserve crashkernel CMA memory
->   s390/kexec: Pass crashkernel CMA ranges to the kdump kernel
->   s390/boot: Allow additional usable memory ranges
->   s390/kdump: Exclude crashkernel CMA memory from vmcore
->   s390/kdump: Use crashkernel CMA memory in the kdump kernel
->   s390/kdump: Skip the crashkernel CMA DMA wait
->   Documentation: kdump: Add s390 to crashkernel CMA
+mm/kasan/kunit: add page_alloc_skip_kasan test
 
-Thanks a lot, this became a bit :) more complicated than thought, but
-looks very good now!
+This commit adds a KUnit test under CONFIG_KASAN_HW_TAGS to verify that
+multi-page allocations with __GFP_SKIP_KASAN reset page_kasan_tag() and
+page_address() tags to KASAN_TAG_KERNEL across all sub-pages.
 
-Acked-by: Heiko Carstens <hca@linux.ibm.com>
+> diff --git a/mm/kasan/kasan_test_c.c b/mm/kasan/kasan_test_c.c
+> index f34163e19bd68..7a19e8b825876 100644
+> --- a/mm/kasan/kasan_test_c.c
+> +++ b/mm/kasan/kasan_test_c.c
+> @@ -380,6 +380,44 @@ static void page_alloc_uaf(struct kunit *test)
+>  	KUNIT_EXPECT_KASAN_FAIL_READ(test, ((volatile char *)ptr)[0]);
+>  }
+> =20
+> +static void page_alloc_skip_kasan_helper(struct kunit *test, gfp_t gfp)
+> +{
+> +	/*
+> +	 * Allocate multiple pages (order > 0) so we verify tag resets on
+> +	 * sub-pages as well as the head page.
+> +	 */
+> +	const unsigned int order =3D 2;
+> +	struct page *pages;
+> +	int i;
+> +
+> +	pages =3D alloc_pages(gfp, order);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, pages);
+> +
+> +	for (i =3D 0; i < (1 << order); i++) {
+> +		/*
+> +		 * __GFP_SKIP_KASAN allocations must carry the match-all tag
+> +		 * in page->flags, and so in page_address(), not a random tag.
+> +		 */
+> +		KUNIT_EXPECT_EQ(test, page_kasan_tag(pages + i), (u8)KASAN_TAG_KERNEL);
+> +		KUNIT_EXPECT_EQ(test, (u8)get_tag(page_address(pages + i)), (u8)KASAN_=
+TAG_KERNEL);
+> +	}
+> +
+> +	__free_pages(pages, order);
+> +}
+> +
+> +static void page_alloc_skip_kasan(struct kunit *test)
+> +{
+> +	/*
+> +	 * On non-MTE hardware or with kasan=3Doff, kasan_suite_init() aborts
+> +	 * the suite before any test runs because kasan_enabled() is false.
+> +	 */
+> +	KASAN_TEST_NEEDS_CONFIG_ON(test, CONFIG_KASAN_HW_TAGS);
+> +
+> +	page_alloc_skip_kasan_helper(test, GFP_KERNEL | __GFP_SKIP_KASAN);
+> +	page_alloc_skip_kasan_helper(test, GFP_HIGHUSER);
+> +	page_alloc_skip_kasan_helper(test, GFP_HIGHUSER_MOVABLE);
+> +}
+
+[Severity: Low]
+Does page_alloc_skip_kasan_helper() reliably test tag resets on sub-pages
+when the allocated pages have not been primed with a non-kernel tag first?
+
+Newly initialized pages already report KASAN_TAG_KERNEL from
+page_kasan_tag().  In addition, the first helper call frees an already-0xff
+order-2 block onto the per-CPU list, which the GFP_HIGHUSER call tends to
+reuse immediately.
+
+If post_alloc_hook() stopped resetting tags on sub-pages, this test could
+still pass on fresh or already-reset pages.  Allocating and freeing an
+order-2 block without __GFP_SKIP_KASAN for the matching migratetype first
+would ensure the pages carry a non-kernel tag before the reset is tested.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211002027.1385=
+448-1-jeffxu@chromium.org?part=3D2
 
