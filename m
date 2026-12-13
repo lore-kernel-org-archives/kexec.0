@@ -2,52 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21917606A339
-	for <kexec@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC51606A6AB
+	for <kexec@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MpUrTRkj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FekEGpVA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUqh79pm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti1hzDyT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KhxcvzbMZCVfKXYyI3IK0UREkIoo4hWVwsY1J1NGACc=; b=MpUrTRkjAIqlZ6
-	WW+zrTPSn6SBfxvDSEqfmO5KFchTbXFKNe7VwoTcAivAC7IMNiEzrp8V7gA5GBLiVF0SUjoA/wsGo
-	7uIBxKU681wbpyqKpJnXk05NwIB8ihMKoeOhmIk/2vtHU7u8nYC/JxjLZfumF0vnw1+XOevop3rSX
-	8jwwKzHOxbHfsUbe+qj5PmAPIOajU4J3xOgVHqnTpcKloCbeFxF/q92rPSiNfGiBC2X7xKyGPaCPF
-	44MJEArk+8QFqk3MCnr8/2KTWVN+rh02UrsZl45MWVpftmLCVPw88qrSLTYbNLgqW/lXcPsTxZwtL
-	BDGWrYP1ulx0gl7qaC7w==;
+	List-Owner; bh=cCIS4lrXTT2QB//Zz283Ho8Xi4t2pboB3B8/PAvjACo=; b=aUqh79pmBRLXjM
+	BdIhGo5vfzhpZ6TLZfJ2PJGJ7IyM1yuo8ZntX0afuQTLRTcTiw9EeT8Zr+2lK055H1NpI9HCjSFO3
+	nGwks5nr61HoWY6rj4aWcbGpxQvcaRbFpBHb/4O/aqOTG065P+VIYlxiRiHIpLQyj0g+/Sc//CAgc
+	OloYAFncNAaY7nDOXIiruX7gHwwMHHzCQFjkgTM2HIHjKJ0lKqax3yZy9Y1I2L7OT/J3Wq9NDyTrH
+	5GW5BpR+Um7oDissRNe/9lawJysQV4rI6iXNaoNIlZes+IYlwlwFb3Pup/JMFyYXqWVJINUIOvG2T
+	VY3wWN/uvxOyvc3EhkhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnzv-00000005W4k-36oD;
-	Sun, 13 Dec 2026 18:08:35 +0000
+	id 1xco01-00000005WDY-2USY;
+	Sun, 13 Dec 2026 18:08:41 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnzf-00000005Vj7-0lb5;
-	Sun, 13 Dec 2026 18:08:19 +0000
+	id 1xcnzg-00000005Vka-3rv6;
+	Sun, 13 Dec 2026 18:08:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8FEFA61362;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5D62161EF8;
+	Sun, 13 Dec 2026 18:08:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9347D1F00936;
 	Sun, 13 Dec 2026 18:08:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C68191F01801;
-	Sun, 13 Dec 2026 18:08:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185298;
-	bh=KhxcvzbMZCVfKXYyI3IK0UREkIoo4hWVwsY1J1NGACc=;
+	s=k20260515; t=1797185300;
+	bh=cCIS4lrXTT2QB//Zz283Ho8Xi4t2pboB3B8/PAvjACo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=FekEGpVAKInomOqpuaPqbUGperOWkOnuZZVR7wc2ED4A0aTiA9go+UtIYvX0HhePC
-	 iE2Q9TIG3qjSjR93qqsxddin0qnOrze9d+00iyInVr0jE7d+sVrtXhYntPFOXXlMlT
-	 kvU4CEiKQzk0f/kV2pucghvOa0L3LZWO7JfnNOH0pZDNN+9tIJkBMZ3ACJGz2r5Qzy
-	 A4ttlTRCrR/YjJrtr7qIIJvtjdxxY7qQXM6YusckilUV5RFicemXErtJQbv0Mb2L24
-	 71j7qdrBB5HDkPmxgVdD+S6ZdgntrkKeIhuKRaez0svwj99yzHCJWhA03jNbL4dMzC
-	 D71na2SlC5zVA==
+	b=Ti1hzDyTkr9R2dFW6qSW31Lc4waVs94WCefMM/OoikWCes4nZ1jE1G86GtXplqoRD
+	 hZKqJJ3vNaCg0oHxFw2ab3cqqH5TjVwpfR9iCHq4+noZil7OK88nyB9ngEtlrp9DG/
+	 qCPxTAVmLYYGhGaE8UY13MhJ+Jl7hxiZVJVDEJYvCxaR2amOiB9QFq0lRW3aKpIv9h
+	 3AuFEiid220bgo4nHaXy8C4cvqbPMXgoKnOXYWpvxJ4nZg2CWkw0IgoC7codhxpn1E
+	 +BSijt6ukCNEFXOWCCM81e0UKIPTqhxsQWVhL+0/NRERE2VUctJWzw5jfk3uzV2OeB
+	 53JuNJEaZ5vHg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 06/18] selftests/liveupdate: Support test definitions
- in vmtest.sh
+Subject: Re: [PATCH 07/18] selftests/liveupdate: Support kernel modules in
+ vmtest.sh
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -63,26 +63,26 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-7-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-8-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-7-dmatlack@google.com>
+ <20261202003955.3607156-8-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527475.320979.10800870345717129838.b4-review@b4>
+Message-Id: <179718527475.320979.7908088563585361013.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=561; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=y9XEap5AEDFkWdw9p510X51nyWjH1Eem0VScvcZYVSQ=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8A9ryYtC2bN+IH2yxFdHq9k8djq3lZp5yh2
- L1Y4LkQ7zOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAAAKCRC7dyhM23N6
- 3sUmD/4jzxzz8XfwMEKhCsWIqFxgPDqap/Tf8pHH2e6lbtrAQNGn3kgS2xf+a7AgH+uu31BPpaT
- ZmnEQEGjkwlNyD3DltuT/g+4KlUraCqH9l18M9KcJDYBa7uYlw3nwq78jaOF1Z6lvoHlR1sVDaX
- BBjFZk7yr7akkTGjJhPLdjKPEh/40WRhEFXr+gWe69ZdgKY8WVeeR8SaZAE1xMnam0XL+J9qdNG
- s6q5Do5BRNBq+amTDWtOAqacl+HGPVR4T+avfOVBE/nhQbzTicrzTXrRy4PVVzHpcqkeO5JxwKV
- 5pcbjQz+mdyOjwNwK3pf8lIoU3VBM+TflkDI0OsGMz67HWj56Tf+kPDbvPPiCtB2PPH34XEenAM
- UP8/GbLGa4fEplWOvLlzT97biMeOpgAUU5xMrPvm9+Rea9wbeoD37m4HQFU2MkarzksXJEbd/pJ
- crueLUcJNTOhnfB2jiSMSxC7ms+yFFYCO8vD4b7SEPmOPsBErD3kGSOLwI9KLE/PjG1xmYpOEsu
- pijKslGjO4ghpcxDD9//+DGiF8nSXQMdgTaWhtSw6mRkZ3sxe3O8KpsR+jN7G5Yf8Ta+xqI+kY/
- sHBh5TJT7nOLz7JNLpl437/0nirAjjqT4QuDNFFanSvCha6A5SMBU+VbpvSQjPUTTUbRwMl4dXY
- DVkQm1Xv7rL20XA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=548; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=ZnYvP3m41uZrZGizc6M1eywXxRrKfbQ0u7aFHgj1LJ4=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8AfkigpKiHBY7fARitnkiYftDCzUU6FzXFe
+ eM4WRLkGO6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAAAKCRC7dyhM23N6
+ 3qYyEACa5MZB4G54WknQfp0GUGYgid7yJJANLSDrilRo0N3RYR9Jw2GuzHPcp7zo4cALF9PcHgs
+ BDmWgZsAQo3heia5zCsnn1sZFKyej2DlES5pK/BMbS77q8oJiWT93b3FaBxaYwT4kZRbR/I9JsP
+ STf2TI7OSBMRqC/M1GKzH+qa58sZyS3fFcBJq2P/Xxv7fm7daxBPEcz2fUnE9yFqhD9c0P2fAvJ
+ cqTGCONIXxF9iyqSHVW0CrHyOv3g/en1CHMoB+Rd0EEqpaH8nwv6WhH0Wt7hudQug6LwUYKrdIH
+ YE5RvmDplpAuQb9voAzKm4cQkrFW0bRaAZ8mGPnM/bCyQr49nsRj7QJqyoQbXWEhFODL1zmbh2U
+ CYsn5Wed302/k8SPKDE7CekFbqsbILwKnAsfV9NZZC7aWUCfq4xV9/1c/ydUsDl1WCRf1rQOefV
+ iVMUGnFngR5pqO3EmyKjRcUSL3OHPEPdXF5rkhI6YQpjAb7muxRvtHqAdTceYWGVbFoyzormRny
+ USh2ozzWOKEWKwTPClgTI+EwmkP+yLD1b0LZNYOtItIzjIvrBcw6xoGz1CasltJitJgDseyKIfd
+ vr82bYWyiySdvqHmXISF/DLn0gx1Rchti/+GOV79qmlWx1Wd8OcdmTKdYM1zTJHZ8FvHynNrIH5
+ 64pGqlOrjsKlmTQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: kexec@lists.infradead.org
@@ -95,25 +95,23 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 00:39:43 +0000, David Matlack <dmatlack@google.com> wrote:
-> Allow a test to be described by a <test>.vmtest.sh file, which
-> vmtest.sh sources. A test definition can set the test binary to run and
-> the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
-> a host-side check to run after the test passes in the VM. vmtest.sh
-> writes the arguments to /test_args in the initrds, and init passes them
-> to the test binary in both stages.
+> Add TEST_MODULES to vmtest.sh test definitions. vmtest.sh builds the
+> modules in the Makefile's TEST_GEN_MODS_DIR against the test kernel,
+> and places the listed modules at the root of both kernels' initrds,
+> where the test binary can load them.
 > 
-> [...]
+> The modules are built with MO= so that their build output goes into the
+> workspace rather than the source tree. The kernel's own modules are
+> built too, since external modules need Module.symvers.
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Oh, I see why patch 1 is needed, let's just keep it in this series.
 
 -- 
 Pasha
