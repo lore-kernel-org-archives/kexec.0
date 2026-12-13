@@ -2,76 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F5D606A31D
-	for <kexec@archiver.kernel.org>; Sun, 13 Dec 2026 15:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E74606A681
+	for <kexec@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z5VexEUo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMwivaaR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TW+1Uk3q;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c26VmDZI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=; b=z5VexEUoqGRFUQ
-	0OUKZYTh2/GNEb8wmOm9+kE9bljs5Q5B9P+ojqCOJTRd1OBktZHFz6yka3KpZDlqOWkLIsBwdF4DI
-	HtXXhE6XQ1KulNHFN7oObbk953aCviRUUpZ2rw64Jar79fZJfUyzZkxJLXyYEn1FWH91w+zMavjVk
-	Q645OSgu9sdp+XAtys/bUIRUz81W//2o3FZTnFolTmW1zMPYun9sFkVmRb8erefcoo9j2h4eiA1fz
-	a8srsp9AzJNacLbPsxl1ex9Rzr8lOr3N0E5ccvkJiZOOJyswIqwWVTQ5XauqSLCmqlHqcl18UmqOO
-	LwYk+vf5zSJhdgLmaXLg==;
+	List-Owner; bh=aC4kiCWFPvt/EJG3vS1TLZCoczrJvzxVy/eq+9j2tcA=; b=TW+1Uk3qCq1GYb
+	B20airU8ws+v+KMsz0vWgqOIzVUQ5RYlsNtCdl43Ei0/UG7Bug+gpL2WHtCn10Yr8rsQ1BRIMIj7C
+	koYftJyX4xrcgTWABah/vUueSK3smczwEed4ksLXoToTlddoBh9qGJvQYbEj5yjyT9aShrcVigWi2
+	AhEOYvnSc/1Ntu2IPlDeySU3PSR5Lqwk8cD8jXlxiIWuLBQGI6MM2Mbv227a5C432bar1r3+pDpB/
+	K2wtnVYKm8aqE4jPin794tJtFr/nhzRlXCRAdLr+rAW5MBAURbv1qRpIALphCemxA1Okp2aDTXoDR
+	uIfkVyJostldxHmsgrEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcla2-00000005Ezc-2FE4;
-	Sun, 13 Dec 2026 15:33:42 +0000
+	id 1xcnzY-00000005VdC-2z0U;
+	Sun, 13 Dec 2026 18:08:12 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xclZz-00000005Ez2-0Qn1;
-	Sun, 13 Dec 2026 15:33:39 +0000
+	id 1xcnzW-00000005VcR-2beD;
+	Sun, 13 Dec 2026 18:08:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 90645611A5;
-	Sun, 13 Dec 2026 15:33:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F531F01562;
-	Sun, 13 Dec 2026 15:33:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A6D89611C7;
+	Sun, 13 Dec 2026 18:08:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C10C41F01562;
+	Sun, 13 Dec 2026 18:08:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176016;
-	bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=mMwivaaRCs0PDPAZUzXJuuDfp10vw1egeNZMsHLNNB1c1X/8qP+lVhSVyahBOSLin
-	 ZM07BoQpRaqUr3OBo08Plgy603zL6IxjmUFDKzO4KytrELvihV7TurNwTVBpUHX52U
-	 vz8uVk45EacrxsIH6KEjpZlVrm/3wnunwpNpjSkaYfIEc6EAWf50bGo1dP2z7gurHz
-	 q3mKG4E+rWv6z8An3wKdiuS1jdmeHvtXEYlhAgUASDkEVdE3EPnbSL5w7WSXiR1giI
-	 hIZjHKNhuhW+VlFRKfyY7xvZHKOwE+tJykniRwiNozXYmh9SAFQUqO9MZtB8xs26xe
-	 RaTZJsm8DIWmg==
+	s=k20260515; t=1797185289;
+	bh=aC4kiCWFPvt/EJG3vS1TLZCoczrJvzxVy/eq+9j2tcA=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=c26VmDZI5nyazAIacBxJ0VrdpoYI34Psp0bpowyySevXtFys2SgM1WmCN0FabJRHX
+	 CfXicjkV7BYsw/yXnYu8XBZRVgUzwGpZC0QDKHtu+VFpH4hCElmnR2Pz/P9ciawv7P
+	 4rSIPEknMAlh+KDOAsREcoXmnwrSyAt0TlcRpM0zDqnxJYJ6e0PwUtqyaHIAKRjtrX
+	 QY4POLBRHzB64KUGoQYHP5Ao/OpHYGpCQu+p0EeuCtc2cIP0/XnYo1FVBQHLIT6INk
+	 P/26M4FdbpRhQXjZDq4Bz+Hq1HfrZqISFlylBNYsvKG0yEdjF3TAYsQ5FF1P3HD7cF
+	 Jew6+mhbA87dw==
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 10:33:33 -0500
-Message-Id: <DNJPQ74VOIOM.3VGBB69O3MLUS@kernel.org>
-Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
- Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
- <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
- Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
- "kexec" <kexec-bounces@lists.infradead.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
- <pratyush@kernel.org>
-X-Mailer: aerc 0.22.0-39-g5d7784875be2
+From: Pasha Tatashin <tatashin@kernel.org>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@nvidia.com>, 
+ Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
+ Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Parav Pandit <parav@nvidia.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Paul Walmsley <pjw@kernel.org>, Pranjal Shrivastava <praan@google.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
+ Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261202003955.3607156-2-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
  <20261202003955.3607156-2-dmatlack@google.com>
- <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
- <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
- <axwgO_o0CmKt5Tiu@infradead.org>
-In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
+Date: Sun, 13 Dec 2026 13:07:54 -0500
+Message-Id: <179718527471.320979.2015667908123658547.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=312; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=h9cqNMGk+mcXep7MEvFuIPsXP8ryzsH57P7dK22js2g=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt79QsJWIP9txQvxjFCRdMjXZm5uiJYCqRaWV
+ qw4IF6g4eOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/QAKCRC7dyhM23N6
+ 3nRHEACQON3QEsF91XNeKSHHreo1fnIaD3d06lipqGgQAHJjKxuZauOSejZ+Xiq9rbh3lel4rYt
+ pG1Rucm9epfel3t8KZeap4qmVXy1KvtWgD6J5yXe2FevqZYjGm67vse6wcQN7gGlTs68JVoFDvt
+ 0z6e39c50JD/dqXWbTLUEZcXR3OaLmWOnUDQL0Nqzln8le2c+Ftl3PbtnxE6R1cbfuihyzjzWhF
+ hlxaGcRKWPmOBJMThxwLycYVfBzN6524GQUNNZGMy/oxpBE7kwSlStXMDt/Aondos+/SdtQjapL
+ oJWG59QJcbrwBjYlGVmyDGh8UFxfUcIrA0veVVM/pHIA3MnaRBzU1pUbX/1pyEmtzUhgzjWHJv9
+ 1oN1Gjqt6oi24azIoJiio0q1lTK+efKAzE4rxKf4PKU4FmSOaJqiegWyX1EjoGzvUkKAT6MP7OY
+ 1Y95gnM4XfbUlbYHQyquP1C9cSOSSKpEvMjn6fBgVbaFoobUW3PKtvjaPaLsb+o66z39gpaz9/0
+ DLW+lZmeAs7VtORNzwOrot/N9TdxzZvR1YrVe1zMsy6T+fFUHXBzLXPRnPH3gUalhjpTR10Qx2V
+ RSrAWaaaa9Z2xL0vhNCCQpv8z8lWZsyik6EKoOKcFiRHNCURqXDQDeg6hjMXiJzXEkZU7r7jzkN
+ 29jHPdQDw5NeXwg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,58 +94,22 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 11, 2026 at 11:09 AM EST, Christoph Hellwig wrote:
-> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
->> >> it, since that's how drivers like vfio-pci are expected to preserve
->> >
->> > The main concert is adding it without a real user, which is a complete
->> > no-go.  But even with a user like vfio-pci (which should have been par=
-t
->> > of the series) this looks dangerous enough to not be exported globally=
-.
->>=20
->> Why do you say it is dangerous? What's so bad with modules being able to
->> register with live update?
->
-> That you can now persist arbitrary state for every piece of loadable
-> code.  This includes every bit of malware.
+On Wed, 02 Dec 2026 00:39:38 +0000, David Matlack <dmatlack@google.com> wrote:
+> Export liveupdate_register_file_handler() and
+> liveupdate_unregister_file_handler() so that drivers built as modules
+> can register Live Update file handlers.
 
-As David said, dropping this export from this selftest series and=20
-landing it together with users vfio-pci or iommufd makes sense to me.
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-On the security model, however, exporting these symbols does not weaken=20
-the kernel in any way, symbol export visibility is not a security=20
-boundary:
-
-1. In kexec (with or without Live Update), there is a chain of trust=20
-where the outgoing kernel acts as the bootloader for the next kernel.=20
-Once malicious code is running in ring 0 of the outgoing kernel, it can=20
-already subvert the next kernel directly. For example, by tampering with=20
-the image loaded via kexec_load()/kexec_file_load() regardless of=20
-whether LUO symbols are exported. Keeping untrusted modules out must be=20
-enforced at module-load time (module signing / lockdown), not via symbol=20
-exports.
-
-2. Registering a LUO file handler does not allow a module to=20
-persist itself or arbitrary state across kexec. LUO does=20
-not preserve or load kernel modules; it only passes serialized state for=20
-specific file descriptors when a process holding a LUO session fd=20
-explicitly requests preservation, where only a privileged agent with=20
-access to /dev/liveupdate can create sessions and decide which processes=20
-to delegate a session fd to. On the incoming kernel,=20
-nothing is restored unless the new kernel independently loads a handler=20
-for the matching compatible string and userspace explicitly retrieves=20
-the session and its file descriptors.
-
-Buttom line: don't load untrusted code into ring 0.
-
---=20
+-- 
 Pasha
+
 
