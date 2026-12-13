@@ -2,65 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FF5606A336
-	for <kexec@archiver.kernel.org>; Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D846606A32C
+	for <kexec@archiver.kernel.org>; Sun, 13 Dec 2026 10:39:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DO3MERxd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoHXVxMi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p7pWpOo5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJZ2kljD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+1cCyQnIQIBqtI1GDwavf4QDQJugx2t3R5R5V299eP4=; b=DO3MERxdW31C44
-	I3DzWWoVVBrN4jFXJ2BKnYoTYEBVdmCdP0Zf8KKjAQbgdlGYYmTTA7nc0zPHCzumolsPzlK4jP8WQ
-	eKVrs5AcCJ5Pt/raIV5FmxTTdJechdyr5eRrR95BIqd4Bq++gmERAcxMHzSbT4NjHAgW0Ti5oaljt
-	KcHjEZ1KVal8+KOxzpZ96EOR2cFisBG+R238U/OFS/GloL/fKtegpkoFzij7SizgNjz9pZiUbcggV
-	mfaAKnyrWnwN/IQkihu9RWbJI8dqzro9au4EbdrnHmTirVwdz0msSGaAfGIeMkZ22FmR2z2nYS0UT
-	e+/Qv23e9OTWm9lqoSkg==;
+	List-Owner; bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=; b=p7pWpOo5ABKimY
+	ins62YhKWTl93hmbJGbdBz5l3m/W362ycpqSSuetSWnK0DxVycriAdbtSVIqw8GfpB+QPp+AHhHjQ
+	AnYtYc19rJMKGPjoEYblKGb89XgGKw/NPspYH0QlnDlRSKLonQFpBXJS70RAlQG62BJbp1ifEbuSc
+	rriwH8Pf/QRtn9VnOzvbe7545I3KfLxTr91SH57p/x3DB39OXWY/RwEV98QZlPDy0S7khuH2bl2j5
+	kyQBy0t469oATC0W0a/EEjwy6Y1OPpU/ZygeI4p4EuQrdQ8iCI6ArKgc9sFyosuAGJBiUG+otkkmr
+	Q2jbzH7VX7hmNMhE1v7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgyx-00000004bfI-3QZd;
-	Sun, 13 Dec 2026 10:39:07 +0000
+	id 1xcgz0-00000004bhH-0Bwo;
+	Sun, 13 Dec 2026 10:39:10 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgyv-00000004beW-3tJY
+	id 1xcgyy-00000004bfn-1Kz9
 	for kexec@lists.infradead.org;
-	Sun, 13 Dec 2026 10:39:05 +0000
+	Sun, 13 Dec 2026 10:39:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AD3AF4352A;
+	by sea.source.kernel.org (Postfix) with ESMTP id 191474352A;
+	Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180991F01562;
 	Sun, 13 Dec 2026 10:39:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D202B1F00936;
-	Sun, 13 Dec 2026 10:39:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158345;
-	bh=+1cCyQnIQIBqtI1GDwavf4QDQJugx2t3R5R5V299eP4=;
+	s=k20260515; t=1797158348;
+	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KoHXVxMiJXqx9pB+f8RrfBbZOf7DQOYLT1d6KOmc8Xcvwkilvqe4FGI4JhJ5m0kFi
-	 XVMuXwgGEGB6Lqyg/o6jHF+IyYvc2yksXOk+hm5RmdYoLsKE5VOvcbBP2DvM0J7pTq
-	 NCAy05GmNRYz5jixK5gmFLyFiqMW0SUJPE5sQ76jwUoAx/u4YoFVHGOnRdQyRjToZV
-	 MNmYM9GkN/2qOtkEfYpdsESL1VLI/FJYaXtsuBt83onNcx3vn5KQZV5xIHvz6vJdkX
-	 k/P2C6s5IlwQ8GMJ+TsHoexOfPIR8bVPucJ5/cFSmEj0Y0ZYl6CRCsHMsl9Ba6CpTG
-	 ZOT1zlRIPnppA==
+	b=gJZ2kljDplZwH4CjVAxijQ29cc1g/G7OAvmFYtahWBMtMZs71n0JGDeXzLwT6VZpz
+	 oTO+i8oeZtcQiMpcjAxmnthkcNcwnPIqVbWuBpO/LQ9K7dRx+Qsh8LJRO4CbZqZKJi
+	 aZCfwYRA9I1WIfHgG7LzRErzx6VihLV4c1NFMp2Pw41oo8bOeuVYByQFOQS6JH7NZT
+	 YLeOTVC7Gov2Q1h0isdy4KlOm3I8csJUYyTqFt7HvVpb7SyCw2/avBxlcfqegeHXYT
+	 8PDXSBcdp4I/ENhO6VOJBdrMDwxumbtf5jCCaaLanmiqL40QiIRIoZKj3vJnMnaadl
+	 S2zalQl+DVR2g==
 From: Mike Rapoport <rppt@kernel.org>
-To: kexec@lists.infradead.org,
-	linux-doc@vger.kernel.org,
+To: linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH] kho: clarify that KHO is an expert feature
-Date: Sun, 13 Dec 2026 12:38:53 +0200
-Message-ID: <179715832013.737179.15516626057112553256.b4-ty@b4>
+	kexec@lists.infradead.org,
+	pratyush@kernel.org,
+	liveupdate@lists.linux.dev,
+	Pasha Tatashin <tatashin@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Subject: Re: [PATCH] MAINTAINERS: update mailing list for live update
+Date: Sun, 13 Dec 2026 12:38:54 +0200
+Message-ID: <179715832015.737179.8439643830619113342.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
-References: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+In-Reply-To: <20261211042352.276765-1-tatashin@kernel.org>
+References: <20261211042352.276765-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -85,20 +81,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-On Thu, 10 Dec 2026 14:13:52 +0200, Mike Rapoport (Microsoft) wrote:
-> KHO can affect workloads even when no KHO kexec is performed, but the
-> documentation and Kconfig help do not warn against enabling it by default
-> on general-purpose systems.
+On Thu, 10 Dec 2026 23:23:51 -0500, Pasha Tatashin wrote:
+> Live Update has a new mailing list at liveupdate@lists.linux.dev.
 > 
-> Make it explicit that KHO is an expert feature for controlled environments
-> where its impact on the system and workloads is understood and tested.
+> Replace kexec@lists.infradead.org with liveupdate@lists.linux.dev in the
+> MAINTAINERS entries for KEXEC HANDOVER (KHO), LIVE UPDATE, and PCI LIVE
+> UPDATE.
+> 
 > 
 > [...]
 
 Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
 
-[1/1] kho: clarify that KHO is an expert feature
-      commit: 65d11c668aa43cb4f0d4f336b39998ca2c365b75
+[1/1] MAINTAINERS: update mailing list for live update
+      commit: 8ad30ce520950c6fe544a38df7762a007ec5b5dc
 
 tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
 branch: liveupdate-7.5
