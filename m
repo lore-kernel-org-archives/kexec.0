@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50465606A331
-	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 22:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D9C606A329
+	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 22:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iPFOuhb5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I6ak8D7v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -13,21 +13,21 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/VdQA5ZCPzM2VAHaov0tHzb61O//bJB/7cS8PQNdxhU=; b=iPFOuhb5uhJaoUQR01jugNEUgL
-	ABNT2uoZymEoJXA8aSDSqixZ3o7PjvgPWWS2IogajwcBHdfoJj4MQyauykrMi7vb4iWvhZmiMpWrO
-	VE1XYE+f9L2glWqAlcEPhXUDwC77Etum6Q1d3/UoIVzkk7/ujMLXkH+vgrcCyM1v6Y7Ka1XSzletG
-	pUwB3tNAzYXxIPkGYDGoqzM0pi6oRavrq9Kd4iLbN6Hl6FfzDMAPaPGA0ABcAmfJRq/a4LFAblPZq
-	WaS1oaPDWRdJuVKNrfWKec2cLz3PsXRXDZRM/WmgFf6UDwHki1qbJMXgtEIJi4VFWKDTL+FS+Db/N
-	Ed5Y6DcA==;
+	bh=GKv/GuUTUHJGesynyWd13l6FZCRq80KgP/8chA+f1j0=; b=I6ak8D7vNpPJU9RV/Ule/d6lDg
+	G9uckqDVFVwStXXGyKFlR9zXGmtpK6O/VKUM7FOKgXSbu8xiz3eTUVYwoTAc8X7laBkgt0tdtdtec
+	GRDsgyBvD+sP9MdYPMis8NO9uRnr8yfrGWWOiqZZQGU2XHecDHTo/31DolB3zHaLS9Vne1iT3CzNP
+	rdjkYAT17APTSyJFrbZewU0QFhos33dtA3kk9ozNR8IAnaBX/otvRWHk+UDdAbbtNiIUVuojWDd9T
+	0j60XJ0CDCIQU4fx6xh4K9Dh2619BZ3MlyX7LCdQ3yQEzyX7vMLX2+GCfsRuK7YpGZTC7RLcza61Z
+	l2t8RWSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEdB-000000094MU-1yJV;
-	Mon, 14 Dec 2026 22:34:53 +0000
+	id 1xdEdm-000000094a9-36Ce;
+	Mon, 14 Dec 2026 22:35:31 +0000
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEdA-000000094LI-0Xsc;
-	Mon, 14 Dec 2026 22:34:52 +0000
-Date: Mon, 14 Dec 2026 17:34:48 -0500
+	id 1xdEdk-000000094YS-44dv;
+	Mon, 14 Dec 2026 22:35:29 +0000
+Date: Mon, 14 Dec 2026 17:35:26 -0500
 From: "Liam R. Howlett" <liam@infradead.org>
 To: Sang-Heon Jeon <ekffu200098@gmail.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
@@ -37,15 +37,15 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Jiri Bohac <jbohac@suse.cz>, kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
 	Vlastimil Babka <vbabka@kernel.org>
-Subject: Re: [PATCH 1/2] mm/cma: fix wrong reserved CMA size in log message
-Message-ID: <nfaw35qd6zjnk7defy664ecr5avjpyznoxy6vccacmjvb2vb7r@l6jc32bpdg32>
+Subject: Re: [PATCH 2/2] crash: fix wrong reserved CMA size in log message
+Message-ID: <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
 References: <20261214174009.95841-1-ekffu200098@gmail.com>
- <20261214174009.95841-2-ekffu200098@gmail.com>
+ <20261214174009.95841-3-ekffu200098@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214174009.95841-2-ekffu200098@gmail.com>
+In-Reply-To: <20261214174009.95841-3-ekffu200098@gmail.com>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,38 +64,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 26/12/15 02:39AM, Sang-Heon Jeon wrote:
-> cma_declare_contiguous_nid() prints the requested size, but the
-> reserved area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
+> reserve_crashkernel_cma() prints the requested size, but the reserved
+> area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
 > 
-> For example, cma=128M on arm64 with 64K pages prints "Reserved 128 MiB"
-> but reserves 512 MiB.
+> For example, crashkernel=128M,cma on arm64 with 64K pages prints
+> "crashkernel CMA reserved: 128 MB in 1 ranges" but reserves 512 MB.
 > 
 > So print the size of the reserved area instead of the requested size.
 > 
-> Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
+> Fixes: ab475510e042 ("kdump: implement reserve_crashkernel_cma")
 > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+This just for a backport?
+
+I think this conflicts on mm-new?
 
 > ---
->  mm/cma.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  kernel/crash_reserve.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/mm/cma.c b/mm/cma.c
-> index de35cfc02340..a380df91417b 100644
-> --- a/mm/cma.c
-> +++ b/mm/cma.c
-> @@ -678,8 +678,8 @@ int __init cma_declare_contiguous_nid(phys_addr_t base,
->  		pr_err("Failed to reserve %ld MiB\n",
->  				(unsigned long)size / SZ_1M);
->  	else
-> -		pr_info("Reserved %ld MiB at %pa\n",
-> -				(unsigned long)size / SZ_1M, &base);
-> +		pr_info("Reserved %lu MiB at %pa\n",
-> +			cma_get_size(*res_cma) / SZ_1M, &base);
+> diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
+> index eee37a11380c..84b8d31cfc55 100644
+> --- a/kernel/crash_reserve.c
+> +++ b/kernel/crash_reserve.c
+> @@ -500,7 +500,7 @@ void __init reserve_crashkernel_cma(unsigned long long cma_size)
+>  			crashk_cma_ranges[crashk_cma_cnt].start +
+>  			cma_get_size(res) - 1;
+>  		++crashk_cma_cnt;
+> -		reserved_size += request_size;
+> +		reserved_size += cma_get_size(res);
+>  	}
 >  
->  	return ret;
->  }
+>  	if (cma_size > reserved_size)
 > -- 
 > 2.53.0
 > 
