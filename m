@@ -2,64 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83214606A327
-	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 04:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCF3606A31D
+	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 04:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I6P6m7YF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niAnVm+1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qlT3BnkQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW2ORJFN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ics9DA0z5Y2R+THDGt12cq+R0UmCw7qJ3LJDuOe0VLg=; b=I6P6m7YF9T3sgp
-	UoghxjfPAPpCExMfp/YA1NEzXzy4KDq+JmQFwiT5Yru6gcH0iAxXYlLSkujripOJ0QG2Txto51O73
-	foEf0H6GwnDOfuTWQnoJQjvP7qHwudrITQF0St1XL5+rHE47xZA7uu8+AAR9+OZldPelfCANJXYu2
-	nE2rr8Z+pjXk/xrnVU901SjvDdjvNLLkX+xVuAcAgLtAHc2CfY8sC43XBgnBIyVDEvkqS9JfFFhbF
-	ZPaTxhudg0XOq6mSxFHNLwqWTUfkv73k/K7kBpTdPNwpVjGk5+NMpTFVRv2hFNRyxQll1h2Gvr7Rp
-	25xEHphkPbMZsRtts31A==;
+	List-Owner; bh=AZiMMXC5l49cQnZJjO6ZXNbbwjHE2IydrZA89Otevf8=; b=qlT3BnkQ9etSws
+	sSXEFFqGti+uQwK/ZaALfuFjKk8hyE5f51QIrHgYBx0hLSetfloNgMRvVS9C+1Ew2J+nkMr0f/gCk
+	Z+3fVOWe+5SDJkTejG3hjZxMHx0TzaqQcmorn8wXkbG0Mt8DmNiJ2UjfFXodf8eIIMKMXluURY4Ca
+	fQ1/0okySdPtIj6jvqNQ8pyfH7LHNNpdsBn3i7gokgSScVwzsLRZs3KZkMqrxwvH18c4wAtNVrUnf
+	Vo0vYAen3DhtVdAVvdsmk+GfLKyAv35oGPTkjTO6VHlaD1c17fc+3mMXhr5OpukiDSqidYCF0CCMH
+	I6NUEqVsIBZSq02rDm2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxio-00000006CTV-0suW;
-	Mon, 14 Dec 2026 04:31:34 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcxkW-00000006CgH-1xAa;
+	Mon, 14 Dec 2026 04:33:20 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxin-00000006CTI-0b35
+	id 1xcxkV-00000006CfR-1EPS
 	for kexec@lists.infradead.org;
-	Mon, 14 Dec 2026 04:31:33 +0000
+	Mon, 14 Dec 2026 04:33:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 80813447EA;
-	Mon, 14 Dec 2026 04:31:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012841F01563;
-	Mon, 14 Dec 2026 04:31:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 61114605EC;
+	Mon, 14 Dec 2026 04:33:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96561F00936;
+	Mon, 14 Dec 2026 04:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797222692;
-	bh=Ics9DA0z5Y2R+THDGt12cq+R0UmCw7qJ3LJDuOe0VLg=;
+	s=k20260515; t=1797222798;
+	bh=AZiMMXC5l49cQnZJjO6ZXNbbwjHE2IydrZA89Otevf8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=niAnVm+1/voS/QrdUMWQmyqcLm3zgwsUDMnoDOGAQny72KgoRQM/wLEPHBmoCgtk9
-	 S0Tm9Rja4Mm5Uyc+yL9hN9vo/ZV6kFA+xtytICnTFwce7tUS4PS5eZsIOr3/6wzSbx
-	 gfYro3q+MmO/SqZH8UzRNIGf2YnVWVs7wO4xnO+G/f20VCFu0ZwiNYnFLBKPgO7GV6
-	 xft48Jw/ou1qe7UXFf6yu5u6P6e6iDUvOTdRNLYeJ+KrWPmEcN6YhbVdrEy2xSi5bU
-	 WwjvS34R/b/NiYFzgaytS6Tyq9wuIIG5fmBzsFmYtNkA9axciWRWY2KEQwT2FOya5k
-	 EkE4Uho43KDDg==
-Message-ID: <sashiko-outbox-267797@kernel.org>
+	b=nW2ORJFN4PmKttw3Zm+0FTH+pX3b7s4PyWmxbf8OCJsssZ15iLchPmx8CsAWjM5oJ
+	 howpdPjLvHyGqYvyGQxoULkhe9KNcgGu2COUyQBzPjcZElrzYcK5Kscsh4OSwAsA48
+	 q0MOg4S9JyRV6Xl5+r19mMcH91ECpFho+ZsuLnq3cyWh88nynaRg+QPXyH/FlsFO/9
+	 SBO+hS76Qf4DqjokmoxTz5Q+VUbELrXIG70BH2NJs4THl0niaGYOPM+eUcD0LLQVr5
+	 qyl/RPPF3yt/lqeqfh59JFOt3eWEZWWMtKVRsXgWsv2fyX0ZOCJDTPAENJntQzMQIb
+	 hIhJ+7EC4Ab3A==
+Message-ID: <sashiko-outbox-267799@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/5] powerpc/crash: Remove obsolete
- update_crash_fdt()
+Subject: Re: [PATCH v3 2/5] powerpc/kexec: Implement ppc_crash_update_fdt()
+ with per-CPU FDT helpers
 To: "Srikar Dronamraju" <srikar@linux.ibm.com>, "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael
  Ellerman" <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>,
  =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
 Cc: "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Chris Down" <chris@chrisdown.name>, "Dave
  Young" <ruirui.yang@linux.dev>, "Hari Bathini" <hbathini@linux.ibm.com>, kexec@lists.infradead.org
-In-Reply-To: <20261214042153.1520534-11-srikar@linux.ibm.com>
+In-Reply-To: <20261214042153.1520534-9-srikar@linux.ibm.com>
 References: <20261214042153.1520534-7-srikar@linux.ibm.com>
- <20261214042153.1520534-11-srikar@linux.ibm.com>
+ <20261214042153.1520534-9-srikar@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 04:31:31 +0000
+Date: Mon, 14 Dec 2026 04:33:17 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,72 +80,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] powerpc/kexec: dead code left under CONFIG_CRASH_DUMP for
-  update_cpus_node()
+- [Low] powerpc/kexec: missing locking documentation for
+  ppc_crash_update_fdt()
 --
 
-commit 1aad69b885a98726efccc697d8d94ffccfe5bd96
+commit 5c9b592ff03e547b7e5d5a98bc9bc9c2edd81504
 Author: Srikar Dronamraju <srikar@linux.ibm.com>
 
-powerpc/crash: Remove obsolete update_crash_fdt()
+powerpc/kexec: Implement ppc_crash_update_fdt() with per-CPU FDT helpers
 
-This commit removes the obsolete update_crash_fdt() and get_fdt_index()
-helpers from arch/powerpc/kexec/crash.c and skips CPU hotplug events in
-arch_crash_handle_hotplug_event(), since DLPAR CPU updates are handled by
-crash_update_hotplug().
+This commit adds add_cpu_node_fdt(), remove_cpu_node_fdt(), and
+ppc_crash_update_fdt() to update a single CPU node in the loaded crash
+kernel's FDT during DLPAR CPU add and remove events.
 
-> diff --git a/arch/powerpc/kexec/crash.c b/arch/powerpc/kexec/crash.c
-> index 775895f310379..605cd5e095d90 100644
-> --- a/arch/powerpc/kexec/crash.c
-> +++ b/arch/powerpc/kexec/crash.c
-
-[ ... ]
-
-> @@ -555,63 +554,6 @@ static void update_crash_elfcorehdr(struct kimage *i=
-mage, struct memory_notify *
+> diff --git a/arch/powerpc/kexec/core_64.c b/arch/powerpc/kexec/core_64.c
+> index 58c13a59b93b5..ad0bb2b966d77 100644
+> --- a/arch/powerpc/kexec/core_64.c
+> +++ b/arch/powerpc/kexec/core_64.c
 
 [ ... ]
 
-> -static void update_crash_fdt(struct kimage *image)
-> -{
-> -	void *fdt;
-> -	int fdt_index;
-> -
-> -	fdt_index =3D get_fdt_index(image);
-> -	if (fdt_index < 0) {
-> -		pr_err("Unable to locate FDT segment.\n");
-> -		return;
-> -	}
-> -
-> -	fdt =3D __va((void *)image->segment[fdt_index].mem);
-> -
-> -	/* Temporarily invalidate the crash image while it is replaced */
-> -	xchg(&kexec_crash_image, NULL);
-> -
-> -	/* update FDT to reflect changes in CPU resources */
-> -	if (update_cpus_node(fdt))
-> -		pr_err("Failed to update crash FDT");
-> -
-> -	/* The crash image is now valid once again */
-> -	xchg(&kexec_crash_image, image);
-> -}
+> +/**
+> + * ppc_crash_update_fdt - Update the FDT of the loaded crash kernel imag=
+e on
+> + *			   DLPAR CPU add or remove.
+> + * @image:		   kimage structure of the loaded crash kernel.
+> + * @arg:		   Pointer to struct ppc_crash_fdt_arg.
+> + */
+> +void ppc_crash_update_fdt(struct kimage *image, void *arg)
+> +{
+> +	struct ppc_crash_fdt_arg *fdt_arg =3D arg;
+> +	int fdt_index;
+> +	void *fdt;
+> +
+> +	if (!fdt_arg || !fdt_arg->dn)
+> +		return;
+> +
+> +	fdt_index =3D get_fdt_index(image);
+> +	if (fdt_index < 0) {
+> +		pr_err("Unable to locate FDT segment in crash image\n");
+> +		return;
+> +	}
+> +
+> +	fdt =3D __va((void *)image->segment[fdt_index].mem);
+> +
+> +	/* Temporarily invalidate the crash image while FDT is updated */
+> +	xchg(&kexec_crash_image, NULL);
+> +
+> +	if (fdt_arg->add)
+> +		add_cpu_node_fdt(fdt_arg->dn, fdt);
+> +	else
+> +		remove_cpu_node_fdt(fdt_arg->dn, fdt);
+> +
+> +	/* The crash image is now valid once again */
+> +	xchg(&kexec_crash_image, image);
+> +}
 
 [Severity: Low]
-Does removing update_crash_fdt() leave update_cpus_node() compiled as dead
-code when CONFIG_CRASH_DUMP=3Dy and CONFIG_KEXEC_FILE=3Dn?
+Should the kernel-doc for ppc_crash_update_fdt() document its locking
+and caller preconditions?
 
-The only remaining caller of update_cpus_node() is setup_new_fdt_ppc64() in
-arch/powerpc/kexec/file_load_64.c, which is only built under
-CONFIG_KEXEC_FILE.  However, arch/powerpc/kexec/core_64.c and
-arch/powerpc/include/asm/kexec.h still guard it with CONFIG_CRASH_DUMP.
+This function is declared publicly in asm/kexec.h, writes directly to
+the FDT segment in crashkernel memory, and swaps kexec_crash_image via
+xchg().
 
-In the same block, add_node_props() is also unused when CONFIG_KEXEC_FILE=
-=3Dn
-and CONFIG_CRASH_HOTPLUG=3Dn.  Guarding update_cpus_node() with
-CONFIG_KEXEC_FILE and narrowing add_node_props() to CONFIG_KEXEC_FILE ||
-CONFIG_CRASH_HOTPLUG would avoid compiling and declaring dead code.
+Calling it outside crash_update_hotplug() -- without crash_hotplug_lock(),
+kexec_trylock(), arch_kexec_unprotect_crashkres(), and verifying image
+matches kexec_crash_image with hotplug_support set -- would write to
+read-only crashkernel memory or corrupt kexec_crash_image.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214042153.1520=
-534-7-srikar@linux.ibm.com?part=3D4
+534-7-srikar@linux.ibm.com?part=3D2
 
