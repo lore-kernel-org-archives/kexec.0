@@ -2,74 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F6A606A327
-	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 06:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD58606A31D
+	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 07:14:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dFo6MH1T;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=c0eZywAK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lNA9QF92;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p5iksDYg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IZQG2gNrG0iPviaQog7SFiapdWI0MVVZiID+HNN0XxU=; b=dFo6MH1T06eGVX
-	63kbwdUCbn9MhAz0O2ybjdQNpizR/F+4e6kebBniUfQKuG0Bp8VAvrHjKC61JIEKsF5Idxm8OUpxv
-	X4/waN+R9Pyq/dZDye725BmR1uuqHMiovGurh4UlaunR6lXKvKp6S0o0QfaUmZuT01gf57JuXZPR7
-	/TYULPrA2NxoAEzGCR6c+xKs82WlPEDFHUBW9ou3jnA8hk/PZsC2sW7kkYbPQus9sUlewgw9HfBMP
-	C6UZS/AhNQzb1C1tFD9w1vR3COlP8ZRbgiGdMZ05SbJN8o77VqWCVfwgEphyLYa8seThYACQbHuBi
-	1u/mmyDnCqQkRkthtitg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XlC7pWX2IuGdbxApgdjhWgVkMAEoAjdb0EdWAJ+JSas=; b=lNA9QF92V5IHFlLsqVgxeSYI27
+	PVZteptfIGdGRTaA1COkguwcHaNbo+Ku75gckr2IHL2M0UUG7KZXXvcoXOvw/xchqM86YmZC23ZHc
+	V/mC4wzF07fMq8hJsvXjsGtet8GXJzh/Q2tmEAivfdbjqgIx9DL0Rfvy8d9RO9JzHLX2GVKZaLOcF
+	7QzU/JvOedK+dZ18+CcjqQWbzdHXPNqLhjld2TVIzJftDHlOx01R9BIoIL2LGXxzKtkcHhYDllxU/
+	8WuXvs95WfHP/fkv2qzDndF0EmOetn1uuR3O5xwrQV8XERiHOuiIPLy549riZhWXx/3c2Zs1nciHa
+	//0dSTTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xczh6-00000006M7J-3Mx5;
-	Mon, 14 Dec 2026 06:37:56 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+	id 1xd0GE-00000006PID-27yV;
+	Mon, 14 Dec 2026 07:14:14 +0000
+Received: from out-3.mta0.migadu.com ([2001:41d0:1004:224b::3] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xczh3-00000006M3d-0MNw
+	id 1xd0G7-00000006PHL-1iwT
 	for kexec@lists.infradead.org;
-	Mon, 14 Dec 2026 06:37:55 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=IZQG2gNrG0iPviaQog7SFiapdWI0MVVZiID+HNN0XxU=;
-	b=c0eZywAKoH6RRoyCS2ExlFSI06twxPkGFN8PNjHY0GlWNidEGqDA5LUYRdQbYribsuF1aN3xn
-	1ttwTYtZihyIGFWJCIGNYJ7I+S7HJ92s6EAyGfQ14MDl+N/oRFVSBeRPOCNte4Y1aMRmJ3H/HkC
-	1FHQuUL9A9vqe1H0NxhukF8=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jnr6k1yZLz1K9Cb;
-	Mon, 14 Dec 2026 14:36:14 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 45FEA40586;
-	Mon, 14 Dec 2026 14:37:45 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 14:37:44 +0800
-Message-ID: <7020550c-a2e3-4308-8758-faf578937aa4@huawei.com>
-Date: Mon, 14 Dec 2026 14:37:43 +0800
+	Mon, 14 Dec 2026 07:14:13 +0000
+X-Envelope-To: kexec@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=DyNfKC05ktNzBndVnb71YBYuBqCPJbrg8tblnIjVmSA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797232441; v=1; x=1797837241;
+ b=p5iksDYg6x+nVQwoXXfs6owWDud7tpOWpJ3C2USNBLj6ctU1xpofTNVOdooUBNbuR9PSLYPG
+ Vz5/zZIg74IxGN+KkAXJniKX1KVyXiAg31U40Sw2nNkHnIjKwad3sxXijpGyYs3aoZl0So/FHcK
+ Yuq2pAfiS79FMNsoVbf8jZ3g=
+X-Envelope-To: kexec@lists.infradead.org
+Received: by mta12.migadu.com with ESMTPS id ef08620fd16d9d7f;
+	Mon, 14 Dec 2026 07:14:01 +0000
+X-Mizu-Trace-ID: ef08620fd16d9d7f
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 15:13:53 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Dave Young <ruirui.yang@linux.dev>, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, vschneid@redhat.com,
+	sourabhjain@linux.ibm.com, srikar@linux.ibm.com,
+	kernel-team@meta.com
+Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
+ reboot
+Message-ID: <ax-XMbd-_PapAX4f@fedora>
+References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
+ <axpkSs_EJASEZmI6@fedora>
+ <axt1VfnyAg5a-4x-@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] selftests/liveupdate: add seal-after-preserve
- kexec test
-To: Mike Rapoport <rppt@kernel.org>
-CC: <pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <shuah@kernel.org>,
-	<akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <20261130023247.2728481-3-longwei27@huawei.com>
- <179716038182.3624414.15183538167807587048.b4-review@b4>
-From: "longwei (I)" <longwei27@huawei.com>
-In-Reply-To: <179716038182.3624414.15183538167807587048.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axt1VfnyAg5a-4x-@chrisdown.name>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_223753_491770_9A659BD7 
-X-CRM114-Status: GOOD (  18.02  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261213_231410_278972_27EA1E0A 
+X-CRM114-Status: GOOD (  26.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,145 +78,68 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mike,
+On 12/10/26 at 11:00pm, Chris Down wrote:
+> Hi Baoquan,
+> 
+> Baoquan He writes:
+> >I understand this can be reproduced with some steps. BUT I don't think
+> >dumping vmcore during kexec reboot is an expected functionality, I never
+> >heard people use it, never heard people complain about it. I am happy
+> >with one lock to only allow one to do the loading, jumping at one time.
+> >I am not fan of being for a rarely used case while introducing a new lock
+> >to make it perfect. If this blocks your work, or you did see a crash during
+> >kexec reboot and try to debug it with vmcore dumping, please let us know.
+> 
+> I should be more explicit that yes, we've seen this in practice, and it is
+> relatively problematic for future debugging :-)
+> 
+> Just as one example, since 8bd2fa086a04 ("virtio: break and reset virtio
+> devices on device_shutdown()") in v6.15, virtio_balloon's free page
+> reporting can run after device_shutdown() has broken its virtqueues, and
+> can then hit the WARN_ON_ONCE() in virtballoon_free_page_report().
 
-Thanks for the review.
+I know the .shudown() thing. Several years ago, I opened a bugzilla
+ticket to request redhat qemu/kvm expert to add .shutdown() methor for
+virtio devices. W/o .shutdown(), devices will be on flight during kexec
+reboot and could corrupt 2nd kernel before that device's init is done.
 
-=E5=9C=A8 2026/12/13 19:13, Mike Rapoport =E5=86=99=E9=81=93:
-> Hi,
->=20
->> Add luo_seal_after_preserve, a kexec test that preserves an unsealed
->> memfd, adds F_SEAL_GROW *after* the preserve (which used to be silentl=
-y
->> lost across the handover), and verifies after the kexec reboot that
->> both the data and the seal survived.
->>
->> The test creates its own memfd instead of using the
->> create_and_preserve_memfd() helper because the helper creates the memf=
-d
->> without MFD_ALLOW_SEALING, which makes it unsealable forever.  It is
->> registered in TEST_GEN_PROGS_EXTENDED and TEST_NAMES so it runs in the=
+In Redhat, I met several this kind of lacking .shutdown() issues, finally
+formal declaration of kexec reboot support was withdrawn. KHO should suffer
+with it too. But the corruption usually happened in 2nd kernel bootup, and
+fixing it is adding .shutdown(), but not fixing kdump. I am very conservative
+about this because I doubt how much we can really benefit from adding lock
+or whatsoever to support vmcore dumping during kexec reboot. Adding a lot of
+code and complexity to make it is not worth.
 
->> vmtest CI.
->>
->> Signed-off-by: Long Wei <longwei27@huawei.com>
->> ---
->>  tools/testing/selftests/liveupdate/Makefile   |   1 +
->>  .../liveupdate/luo_seal_after_preserve.c      | 170 +++++++++++++++++=
-+
->>  .../selftests/liveupdate/run-vmtests.sh       |   1 +
->>  3 files changed, 172 insertions(+)
->>  create mode 100644 tools/testing/selftests/liveupdate/luo_seal_after_=
-preserve.c
->>
->> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testi=
-ng/selftests/liveupdate/Makefile
->> index 634211c666521..03bb09bb98674 100644
->> --- a/tools/testing/selftests/liveupdate/Makefile
->> +++ b/tools/testing/selftests/liveupdate/Makefile
->> @@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED +=3D luo_kexec_simple
->>  TEST_GEN_PROGS_EXTENDED +=3D luo_multi_session
->>  TEST_GEN_PROGS_EXTENDED +=3D luo_stress_sessions
->>  TEST_GEN_PROGS_EXTENDED +=3D luo_stress_files
->> +TEST_GEN_PROGS_EXTENDED +=3D luo_seal_after_preserve
->> =20
->>  TEST_FILES +=3D do_kexec.sh
->> =20
->> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserv=
-e.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
->> new file mode 100644
->> index 0000000000000..19239a55ca371
->> --- /dev/null
->> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
->> @@ -0,0 +1,170 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +
->> +/*
->> + * Copyright (c) 2026, Huawei.
->> + * Long Wei <longwei27@huawei.com>
->> + *
->> + * A selftest to validate that a seal added to a memfd with F_ADD_SEA=
-LS
->> + * after the memfd is preserved is transferred across a kexec reboot.=
+I will not add comment on this issue, while leave it to other reviewers to
+decide. Thanks for your effort.
 
->> + *
->> + * Note: the create_and_preserve_memfd() helper cannot be used here b=
-ecause
->> + * it creates the memfd without MFD_ALLOW_SEALING, which makes the me=
-mfd
->> + * unsealable forever.
->> + */
->> +
->> +#include <errno.h>
->> +#include <fcntl.h>
->> +#include <stdio.h>
->> +#include <string.h>
->> +#include <sys/mman.h>
->> +#include <sys/syscall.h>
->> +#include <unistd.h>
->> +
->> +#include <libliveupdate.h>
->> +
->> +#ifndef F_ADD_SEALS
->> +#define F_ADD_SEALS 1033
->> +#endif
->> +#ifndef F_GET_SEALS
->> +#define F_GET_SEALS 1034
->> +#endif
->> +#ifndef F_SEAL_GROW
->> +#define F_SEAL_GROW 0x0004
->> +#endif
->> +#ifndef MFD_ALLOW_SEALING
->> +#define MFD_ALLOW_SEALING 0x0002U
->> +#endif
->> +
->> +/*
->> + * 32-bit architectures using the generic syscall table only have
->> + * __NR_fcntl64; 64-bit ones only have __NR_fcntl.
->> + */
->> +#ifdef __NR_fcntl64
->> +#define LUO_FCNTL_NR __NR_fcntl64
->> +#else
->> +#define LUO_FCNTL_NR __NR_fcntl
->> +#endif
->=20
-> None of these fallbacks are needed. lib.mk builds selftests with
-> -D_GNU_SOURCE, so <fcntl.h> already provides fcntl(), F_ADD_SEALS,
-> F_GET_SEALS and F_SEAL_GROW, and <sys/mman.h> provides
-> MFD_ALLOW_SEALING. Other selftests, such as drivers/dma-buf/udmabuf.c,
-> just call fcntl(memfd, F_ADD_SEALS, ...).
->=20
-> Please use the libc fcntl() wrapper and drop the #ifndef block and
-> LUO_FCNTL_NR together with <sys/syscall.h>. libc already picks fcntl or=
-
-> fcntl64 as needed on 32-bit architectures, so the problem that v2 fixed=
-
-> goes away too.
->=20
-
-Agreed. I'll drop the #ifndef block, LUO_FCNTL_NR and <sys/syscall.h>, an=
-d
-switch to the libc fcntl() wrapper.
-
-Note that Pasha suggested testing this via a non-kexec case in
-liveupdate.c instead of a new kexec selftest, since the restriction would=
-
-reject F_ADD_SEALS while preserved rather than preserve the seal across
-kexec. If we take that direction, this patch would be replaced rather tha=
-n
-just simplified. I've replied to Pasha separately to clarify the scope. I=
-'ll
-wait for your and Pasha's input before respinning.
-
-Thanks,
-Long Wei
-
+Thanks
+Baoquan
+> 
+> Now, that was fixed in v7.3 [0]. But you can see the general class of issue
+> that we lose kdump support for. This is not the only kind where we have
+> trouble on shutdown, driver shutdown ops are also a common cause of issues,
+> given we run so many types of hardware in the fleet, and this loses us a
+> lot of debugging visibility for that.
+> 
+> Re: the lock, I think this can be done without a second one. kernel_kexec()
+> doesn't touch the crash image, so it can hold kexec_lock in a state that a
+> panic is allowed to take it from, up until machine_shutdown(). Loading,
+> unloading and hotplug could then be left as they are today.
+> 
+> Would that be more acceptable to you?
+> 
+> Thanks again for your thoughts!
+> 
+> Chris
+> 
+> [0]: https://lore.kernel.org/r/20260624140846.2616797-1-den@openvz.org
 
