@@ -2,74 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1629606A33A
-	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 08:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD7B606A32E
+	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 08:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkfgXYd2;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZIpVDGqX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0NNNRkK+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5HJHiMb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=u1Gj/YHL84IEhv59fWwhE8V3JgA6P+iMuCA+SmPzs5k=; b=rkfgXYd2che+phnRgcIjhFG4qj
-	BXWm0YbYC2kK0dKdSBSqI1Mqdtw6LnVmT7uJUWkc3XfqdwWvqI+Srx68l/gF3J3Xelw7mgmJwc0B6
-	V8FFLgczvuATZ3RyLOXqHdXPKaIHQOi+0BxKhVDFMXADFKMUylvdMOxtSF1Tu5DoiBaEFqNjgJrKZ
-	XZvCO6+TQbSPRGTTOOKk2TTGzPT5crDMK2p6bBR54Hr8glb/pIFlSJabtRbsKsvLb9D9X0K5IWdpe
-	5Es0eC955q5rulW3d4aS6nBFNTSXaL3jtvRfausfxwqep8gPT6Uj84jGcNK+7tAAK1BTzYgDwSbcY
-	f6aMSKBA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=XwgUfXqQ/Qw7DZ/O/X4+Fs4DQjFr/2sp+7isc9opr2o=; b=0NNNRkK+5Ee8xN
+	EtUBX7d0MzGN0xAUWLVJmgudJxKvqaW6dVwO51W1w7bwpfCPM2QBGfWjOrSruLGXknjNpCt9MF+yi
+	/B5H/S9eWtRgmJkGFKji/nHMYHMISQ0AFMOtPBPfVCYCr4RDe7aoQxQCwwT46aum98FHbLB0FSjHH
+	TrwKAjIgKXQ7IQcXzc3MvcTDhPqlbZyjUQZof/1qazPHuVzT0zlWQmQ/M8mVg9h0EqapI9z5vskbL
+	VQx0DeKNzqGWZBycgzL6YxHBfJXd12CDM6nLq6xDZOS/g1hos4xqylK8gWy9FbYmPE26mVFbxdCqB
+	b+MoO8C6NYD/KEQ59gGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1iB-00000006l12-3TXN;
-	Mon, 14 Dec 2026 08:47:11 +0000
-Received: from out-40.mta1.migadu.com ([2001:41d0:203:375::28] helo=mta1.migadu.com)
+	id 1xd1iD-00000006l1f-0Fls;
+	Mon, 14 Dec 2026 08:47:13 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1i8-00000006l06-3DYa
+	id 1xd1iC-00000006l11-23FO
 	for kexec@lists.infradead.org;
-	Mon, 14 Dec 2026 08:47:11 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=AGJtcCye/wZ/uC+7OKZSSkfkdaXvZFksqW/4UsSUteI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797238026; v=1; x=1797842826;
- b=ZIpVDGqXBCCKGb6NxuI9bfrZaWVFR5/7ijAVD6HsPmFGrjB93LIm4p90J3lJJ/HE8ll/KIYC
- c8AUCs09JP6Y6fUkk/41+DWRS41XRZEE9QH89iU9PCpzEyYMKBb02/pz74iTISDWVZLJ8xOubYg
- 5IbbmxXtAw5ZBG2F4yVHJghU=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by mta11.migadu.com with ESMTPS id 9a286f4b358e296a;
-	Mon, 14 Dec 2026 08:47:05 +0000
-X-Mizu-Trace-ID: 9a286f4b358e296a
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 16:46:56 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Dave Young <ruirui.yang@linux.dev>, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, vschneid@redhat.com,
-	sourabhjain@linux.ibm.com, srikar@linux.ibm.com,
-	kernel-team@meta.com
-Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
- reboot
-Message-ID: <ax-tAMAatcXGeiUm@fedora>
-References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
- <axpkSs_EJASEZmI6@fedora>
- <axt1VfnyAg5a-4x-@chrisdown.name>
- <ax-XMbd-_PapAX4f@fedora>
- <ax-kTmRfUKAsfytc@chrisdown.name>
+	Mon, 14 Dec 2026 08:47:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 72CE5601F8;
+	Mon, 14 Dec 2026 08:47:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45BF61F01564;
+	Mon, 14 Dec 2026 08:47:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238031;
+	bh=XwgUfXqQ/Qw7DZ/O/X4+Fs4DQjFr/2sp+7isc9opr2o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H5HJHiMbta6qoEr2t2QKSXg+A7UQwfFVJRTSQ1uSyt4Mp7U40aXL/nPUE1SMaLxTL
+	 P+q2xUhOR7qw93UbZjxcSCCgmmXBy5m25AwkxwqL/fUUzTYKkbPK3brBtuphafKHwT
+	 cWKUfY0BogKIPhrzA3FgxZEqTMXELxpleqOGC0pASQKINXsrOTqXBUHiIeJerG8lmF
+	 TpQ1DnQmX2YLknTTGm0ANpB2F5zYJaHoF/FCOt7VS9Gp1/s2iroRBAhq/hAiE3h3xw
+	 qyG23vXCqpgEb9BVp1U+Om/HQCRN5nlgKH5ZFBesuUL9eYH1UiI3Kz7+t5aVhGWSL0
+	 A6V99FzYjCYCg==
+Message-ID: <sashiko-outbox-268151@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/4] powerpc/mmu: do MMU type discovery before
+ crashkernel reservation
+To: "Sourabh Jain" <sourabhjain@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com, hbathini@linux.ibm.com, mahesh@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com, haren@linux.ibm.com, kexec@lists.infradead.org, baoquan.he@linux.dev, pratyush@kernel.org, akpm@linux-foundation.org
+In-Reply-To: <20261214083544.156366-2-sourabhjain@linux.ibm.com>
+References: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
+ <20261214083544.156366-2-sourabhjain@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax-kTmRfUKAsfytc@chrisdown.name>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_004710_019884_ED861E5C 
-X-CRM114-Status: GOOD (  17.09  )
-X-Spam-Score: -2.1 (--)
+Date: Mon, 14 Dec 2026 08:47:08 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,52 +66,78 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 at 08:09am, Chris Down wrote:
-> Hi Baoquan,
-> 
-> Baoquan He writes:
-> >fixing it is adding .shutdown(), but not fixing kdump. I am very conservative
-> >about this because I doubt how much we can really benefit from adding lock
-> >or whatsoever to support vmcore dumping during kexec reboot. Adding a lot of
-> >code and complexity to make it is not worth.
-> 
-> Thanks, that's fair, and I agree that adding the missing .shutdown() or
-> fixing a broken shutdown is the right fix for devices left in flight. The
-> reason I still care is that finding which driver is missing it, or is
-> misbehaving in it, is much easier with a vmcore than without one.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] powerpc/prom: dt_cpu_ftrs_scan() allocates memblock before
+  reservations
+--
 
-I personally do not suggest spending much effort to add code complixity
-because all the on-flight DMA corrupting kernel happened in 2nd kernel,
-usually it was intermittent observed and mostly it corrupted initramfs
-region because it's bigger. We had never met corruption happening in 1st
-kernel during shutting down or jumping. The special handling of virtio
-.shutdown() could cause that failure during shutdown period. If you
-research the virtio device .shutdown() adding and the followup fixing, it
-could be an exceptional one, that's why I said it could be not worth
-solving it.
+commit 976ef5752fda9ca3cb651601ac02b4d062936f82
+Author: Sourabh Jain <sourabhjain@linux.ibm.com>
 
-> 
-> I have an alternative version that I believe is much simpler than this
-> one, and it doesn't add a second lock. Would you be OK with me sending it
-> as v2 so you can judge it on its own?
+powerpc/mmu: do MMU type discovery before crashkernel reservation
 
-And I suddenly noticed you add CC to kernel-team@meta.com when I replied
-to you in last mail, you are probably from Meta. As you know, I have an
-conflict and argument with your colleagues in xswap/vswap thing even
-though we agree to collaborate, who knows. I need to stay out of your
-patch reviwing in case you might think I am against you. You can repost
-with new way anyway, I believe Mike and other maintainers, reviewers can
-have a look. If I like your patch, I will ack. I will mute if if I still
-reserve my opinion.
+This patch splits MMU type discovery out of mmu_early_init_devtree() into
+mmu_early_init_type() and moves CPU feature scanning and MMU type discovery
+earlier in early_init_devtree() so that early_radix_enabled() is usable
+during crashkernel reservation.
 
-Thanks
-Baoquan
+> diff --git a/arch/powerpc/kernel/prom.c b/arch/powerpc/kernel/prom.c
+> index d218c8cc1f736..c4ef8739f619e 100644
+> --- a/arch/powerpc/kernel/prom.c
+> +++ b/arch/powerpc/kernel/prom.c
+> @@ -852,6 +852,22 @@ void __init early_init_devtree(void *params)
+>  	if (PHYSICAL_START > MEMORY_START)
+>  		memblock_reserve(MEMORY_START, int_vector_size);
+>  	reserve_kdump_trampoline();
+> +
+> +	DBG("Scanning CPUs ...\n");
+> +
+> +	dt_cpu_ftrs_scan();
+> +
+> +	/* Retrieve CPU related informations from the flat tree
+> +	 * (altivec support, boot CPU ID, ...)
+> +	 */
+> +	of_scan_flat_dt(early_init_dt_scan_cpus, NULL);
+> +	if (boot_cpuid < 0) {
+> +		printk("Failed to identify boot CPU !\n");
+> +		BUG();
+> +	}
+> +
+> +	mmu_early_init_type();
+> +
+>  #if defined(CONFIG_FA_DUMP) || defined(CONFIG_PRESERVE_FA_DUMP)
+>  	/*
+>  	 * If we fail to reserve memory for firmware-assisted dump then
+
+[Severity: High]
+Can dt_cpu_ftrs_scan() overwrite unreserved firmware or boot memory now
+that it runs before early_reserve_mem() and fadump_reserve_mem()?
+
+On PowerNV systems with ibm,powerpc-cpu-features, dt_cpu_ftrs_scan() ->
+dt_cpu_ftrs_scan_callback() allocates temporary storage with
+memblock_alloc_or_panic(). That allocates top-down and zeroes the pages,
+so the later memblock_free() cannot undo the overwrite.
+
+On bare-metal HV systems, hash__setup_initial_memory_limit() leaves
+memblock.current_limit at MEMBLOCK_ALLOC_ANYWHERE, so allocation starts at
+the top of DRAM.
+
+At this point in early_init_devtree(), early_reserve_mem() has not yet
+reserved OPAL reserved-ranges at the top of RAM (nor the live FDT, initrd,
+or fadump crash area), so zeroing these pages can silently corrupt
+firmware runtime memory and cause boot failure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214083544.1563=
+66-1-sourabhjain@linux.ibm.com?part=3D1
 
