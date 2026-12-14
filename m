@@ -2,61 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092DF606A31D
-	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 08:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C8E606A31D
+	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 08:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PZXtklPg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5VcOUj4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xi5/ssHx;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jvJNcGQR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fVmSZk8AJwPJlirBFkChD36ruJdoD6gtm+PdthD8mCY=; b=PZXtklPgE+A7R3
-	G9r9kTp4u8C8SyHvWWHjPXC6u+OqhkeAlaFC8VtZANq8oljghKkKciQFDT4MpD8bRxOHrjxzf0sBF
-	4+m9Qm+qXQ5+mKTwjSXbETckg+hZOhFEcTJkIp9uf+9WMpRrYxvy/+qT44c/Z3i0eRxIK1LqAbYxT
-	VQ9Vg1jk1WVyiaJc3XHfyJ+va6C+dkE1CfzgFca0YCIxqYMSPAp5uV6OpWC+Vw70PoQMS9pa+aEyx
-	TKsViee4DCZ2TQj7ytwjJ4WekJFHKEnqy71X6DI1qUkD8SKgeMAYAXI5q8gGf5Fl260+7CCextCIM
-	QPd7ISzXmzMvMARKpxug==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=30JinCLieouA6yxCSPNi1OG4qUGBEw2dV4YiyFggCOo=; b=Xi5/ssHxrdrFKQgluyKTFYw288
+	N//0zh9TbP9YzIeCxWKFU6yDsffZraptcdXp1MRmWLldGy7UyCrQDlSr8AlSUCfQv3nz0fJVVgHvz
+	Us6Cg5fd29F+ezMQGnsNAkn16CS33DXG7E76pv5QJWGsxQtKvdMC22k/Uk4xlWEdnhQ0W85AeL+MZ
+	FREKZ3M6zLzogAh6QMQVC4ZSC72qTyLBXGd0JMTe9Ug+KWehc+RoQ6w1jEepBofhhZyYMIDSUHgsE
+	pvqIPhspzKHD1zIU8JSioBfQ5x7mFpJBlazyyP+fO9yW9H4aTet25McMdWogeri3XXTC7wgukCBPt
+	o4yeLtqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1nS-00000006lo5-3BOJ;
-	Mon, 14 Dec 2026 08:52:38 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xd1sQ-00000006mGF-1DjO;
+	Mon, 14 Dec 2026 08:57:46 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1nR-00000006lnn-0b3g
+	id 1xd1sN-00000006mFU-18ji
 	for kexec@lists.infradead.org;
-	Mon, 14 Dec 2026 08:52:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6E293600E4;
-	Mon, 14 Dec 2026 08:52:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04841F01563;
-	Mon, 14 Dec 2026 08:52:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238356;
-	bh=fVmSZk8AJwPJlirBFkChD36ruJdoD6gtm+PdthD8mCY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h5VcOUj4pdYH7J5Ycrkk0oK0FYdg2ggwZLIop0QA0Tyl6qYkD52Cuq4L9rhPQt1MU
-	 /yFey9ZMJnc2b/7ftPMRDIAo2ysLnno7KdsRGJrC62BiZ0cxWknkbonD0VYuweE86V
-	 ZG2ZxeqPf4xla7dvflo1/jPJnaTOHz415F6iO7HRFj7QKvoNNbX8Xl4hS7W7llOLln
-	 1TPnA4oycMpacwBOzsY2yZYwLPEz8zy9OHtQcXpEWJkdpoatKOncetZ2C2UUk0jMvA
-	 hTiPyvqkuXlVzwgI+rZ+Cd+OaA16gfTFK0efTx3El0kvVcCwX8hRLDssutmoLBTDFg
-	 FuGzTECg2hvxQ==
-Message-ID: <sashiko-outbox-268160@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] powerpc/kdump: consider high crashkernel memory
- if enabled
-To: "Sourabh Jain" <sourabhjain@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com
-Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com, hbathini@linux.ibm.com, mahesh@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com, haren@linux.ibm.com, kexec@lists.infradead.org, baoquan.he@linux.dev, pratyush@kernel.org, akpm@linux-foundation.org
-In-Reply-To: <20261214083544.156366-4-sourabhjain@linux.ibm.com>
-References: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
- <20261214083544.156366-4-sourabhjain@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Mon, 14 Dec 2026 08:57:44 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-491846221ffso2086683f8f.3
+        for <kexec@lists.infradead.org>; Mon, 14 Dec 2026 00:57:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797238661; x=1797843461; darn=lists.infradead.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=30JinCLieouA6yxCSPNi1OG4qUGBEw2dV4YiyFggCOo=;
+        b=jvJNcGQR5gbxAnEk5K/LLK56V0XOr6tcOYV3/OTAJ7NcJomswFABoXSFRJ6t7Sgq22
+         Cz5lXDoZ/zUrBZt3kpc6r4pYonCwJOT1i5ZaGTjYHtv/vAQim6tbLkBs74EuyWytcZPA
+         H4208hV3hoFKwaNegL8R2ZmOax/jh6j8MqVjQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238661; x=1797843461;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=30JinCLieouA6yxCSPNi1OG4qUGBEw2dV4YiyFggCOo=;
+        b=Vmp56RbOo2TFz+Ns/Gv+2TGG4t7j91Hb1L4zyGYnJVFUyaMoPYoXI/dcGnUFfe5qYw
+         zUJ1VZFDOzvbVKVIP5OJ5aga1UcISrBRHbukuUSraLqQEsGlR94HjQEqQv3UNUNg9n1o
+         rKaGGkv6QbW5PDbyhK38xZUH/iOuRZn8brsH5lq7Au5+u5pLjNchbkM5UU+OSsVtvZSH
+         QvG0OBFONWO8S617yDld1rhRMHU1tjUZL66aiXiFmjKA8crK7nRss7Q0rpqYUyTklvfU
+         YCBJhv3E77AkQt+NDR5Vmr+3rNRRkNvUGfObnnui8GzvBVjF+hZh4atAu0KAJn/vWtC5
+         7u8g==
+X-Forwarded-Encrypted: i=1; AL+hErGVD6Z9VAEUlK5DGb7CIK67ZsbdM178NEImc+JyFvgY3rAk78n4hxpxw5vhqdy5ijpZwiiRFw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGVKS81RUhBw3yVFDMrv1gVPgmkQcgvyhB7IzQBaMVz9al8rhHm
+	9PXPhXx/4kPo9BLA/TIUEnRXi9piwKxP7X2Oep3XqhCJ2jACvV+G2ELP5ggNHBSb0Dw=
+X-Gm-Gg: AZFdTZfR+RVSFqbndBfQbuREsRhArmjuOmEtPpuZXj2al1tMirWXmIbKj3UyOsHP1HB
+	sFOFtcYcw2/VQzVNHbJHrgSg85wFELQf7F+nwpNyoC1WyniaRjyXyF5WGg8ymR9a8xwtvEyRoI8
+	lzkFEbjudVSjS5CkIa13M495EbHH89ocnHz38yKwysZHqhrTnwyrEFabVPWKAa353lS6FSXYlg0
+	J/ekvKNynNB7QpTKFO318xS0fksznMcS2nWObJEGcG4j9w5KHvNHO6DJeLj2l/UmpuxNU1MvvGc
+	J7zwA9BJRY9w7A4w1QrcrQ1fDmESxWJ/BUo4WI8dxxfFwHS5ezQXmDqt9QyjLrZt4NyEs3cvjwY
+	zW7Y3MKtWSLgRTyhpr87SWc8U2vIl+gRwkebqP/FB91xx01E/NpukgX4di+aPxAukADYJUv20B8
+	KZBrZyQYMNnr7TXCXoNBAA0LIRdzDoENqLrZ6XTpDmwkAGxTS/HHGuAZ8Iz1moWRIeqQ9GrKk/S
+	2B6grRBxMdlcdf/IWkBXnoFzYiRQX827Kxv/w4/Lsbxk0JpSMftPxX2AqWiJSGqOMFMBI/+TUA3
+	2ZUCgHbdstIG1F/UBIsKt9sUFLiZBpePeQsfYUQRcY5KRcCYjobkMXBhFeiDNLc+DkA6wAwYBSW
+	b88aoTUPOtoQYlF6THoCaQNwUxlcGMJXUJs0j+/zCvCEEzMFI7nH9U6O+KoxqUvl/1CsbgTEpIZ
+	Kit2mrcOBBGNn4BYkVVrS/aGbEvu5fqkGkrFXIraowYUBFvHl6BOX/NBkG
+X-Received: by 2002:a05:6000:1a86:b0:4e3:462d:d09d with SMTP id ffacd0b85a97d-4e4e23bf72amr10027014f8f.5.1797238661433;
+        Mon, 14 Dec 2026 00:57:41 -0800 (PST)
+Received: from localhost ([169.150.197.53])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ca77sm8611046f8f.34.2026.12.14.00.57.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:57:40 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:57:38 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Dave Young <ruirui.yang@linux.dev>,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, vschneid@redhat.com,
+ sourabhjain@linux.ibm.com, srikar@linux.ibm.com, kernel-team@meta.com
+Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
+ reboot
+In-Reply-To: <ax-tAMAatcXGeiUm@fedora>
+References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
+ <axpkSs_EJASEZmI6@fedora> <axt1VfnyAg5a-4x-@chrisdown.name>
+ <ax-XMbd-_PapAX4f@fedora> <ax-kTmRfUKAsfytc@chrisdown.name>
+ <ax-tAMAatcXGeiUm@fedora>
+Message-ID: <ax-vgjIsEAzhIJsL@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:52:34 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_005743_337056_4B54F6B0 
+X-CRM114-Status: GOOD (  12.71  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,123 +108,60 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] powerpc/kdump: crashkernel=3DX,high with 0,low exposes all low
-  RAM as usable
-- [Medium] powerpc/kdump: kdump_extra_fdt_size_ppc64() omits
-  crashk_low_res LMB entries
-- [Medium] powerpc/kdump: overlaps_crashkernel() omits crashk_low_res
-  check
-- [Low] powerpc/kdump: commit message contradicts diff on /proc/vmcore
-  exclusion
---
+Hi Baoquan,
 
-commit 6b9200550a0313cc6661917abb35468949d6d9c2
-Author: Sourabh Jain <sourabhjain@linux.ibm.com>
+Baoquan He writes:
+>I personally do not suggest spending much effort to add code complixity
+>because all the on-flight DMA corrupting kernel happened in 2nd kernel,
+>usually it was intermittent observed and mostly it corrupted initramfs
+>region because it's bigger. We had never met corruption happening in 1st
+>kernel during shutting down or jumping. The special handling of virtio
+>.shutdown() could cause that failure during shutdown period. If you
+>research the virtio device .shutdown() adding and the followup fixing, it
+>could be an exceptional one, that's why I said it could be not worth
+>solving it.
 
-powerpc/kdump: consider high crashkernel memory if enabled
+Agreed that a vmcore from the first kernel can't help with DMA corrupting
+the second one. The case I'm after is the first kernel oopsing or hanging
+in a driver's shutdown path, and I don't think there's anything there
+specific to virtio.
 
-This commit updates powerpc64 kdump loading, FDT memory reservations,
-and usable memory ranges to handle split low and high crashkernel
-reservations.
+Just as one example I found from spelunking lei, Sourabh's reported [0]
+nx842_remove() oopsed under device_shutdown() in kernel_kexec() with kdump
+loaded, and the panic went straight to "Rebooting in 10 seconds..".
 
-> The next patch adds high crashkernel reservation support on powerpc, so
-> kdump setup is updated to handle high crashkernel while loading the kdump
-> kernel.
+>And I suddenly noticed you add CC to kernel-team@meta.com when I replied
+>to you in last mail, you are probably from Meta. As you know, I have an
+>conflict and argument with your colleagues in xswap/vswap thing even
+>though we agree to collaborate, who knows. I need to stay out of your
+>patch reviwing in case you might think I am against you. You can repost
+>with new way anyway, I believe Mike and other maintainers, reviewers can
+>have a look. If I like your patch, I will ack. I will mute if if I still
+>reserve my opinion.
 
-[Severity: Medium]
-Should overlaps_crashkernel() in arch/powerpc/kexec/core.c also check
-crashk_low_res?
+Oh, please don't worry about that at all :-) I'm not involved in the
+xswap/vswap work, and kernel-team@ is just on everything I send (it was
+on v1 too).
 
-In early_init_devtree(), arch_reserve_crashkernel() runs before
-early_reserve_mem() reserves initial_boot_params, so
-reserve_crashkernel_low() can overlap the boot FDT.  move_device_tree()
-then relies on overlaps_crashkernel() to relocate it.
+For what it's worth I have never read your replies as being against me.
+You're weighing complexity in code you maintain, which is entirely fair,
+and I'd very much like your view on v2, even if you still think it isn't
+worth it.
 
-If the boot FDT is left inside crashk_low_res, shrinking the crashkernel
-via /sys/kernel/kexec_crash_size frees the live initial_boot_params
-pages (causing use-after-free and FDT corruption), and kdump can
-overwrite them.
+I'll send v2 then.
 
-[ ... ]
+Thanks,
 
->  - Exclude both low and high crashkernel regions from crashkernel memory
->   to prevent them from being exported through /proc/vmcore
+Chris
 
-[Severity: Low]
-Does the commit message match the diff here?  This patch does not modify
-get_crash_memory_ranges() or any /proc/vmcore exclusion code;
-crash_exclude_core_ranges() in kernel/crash_core.c already excludes both
-crashk_res and crashk_low_res.
-
-The third hunk instead updates setup_new_fdt_ppc64() to reserve
-[BACKUP_SRC_END + 1, crashk_low_res.start) in the kdump FDT.
-
-[ ... ]
-
-> diff --git a/arch/powerpc/kexec/ranges.c b/arch/powerpc/kexec/ranges.c
-> index 539061d14a771..b01e314c19ee8 100644
-> --- a/arch/powerpc/kexec/ranges.c
-> +++ b/arch/powerpc/kexec/ranges.c
-> @@ -517,14 +517,26 @@ int get_usable_memory_ranges(struct crash_mem **mem=
-_ranges)
-
-[ ... ]
-
-> +	if (crashk_low_res.end) {
-> +		ret =3D add_mem_range(mem_ranges, 0, crashk_low_res.end + 1);
-> +		if (ret)
-> +			goto out;
-> +
-> +		ret =3D add_mem_range(mem_ranges, crashk_res.start,
-> +				    crashk_res.end - crashk_res.start + 1);
-> +		if (ret)
-> +			goto out;
-
-[Severity: Medium]
-Does kdump_extra_fdt_size_ppc64() in arch/powerpc/kexec/file_load_64.c
-also need to account for the DRMEM LMB entries covering
-[0, crashk_low_res.end]?
-
-Currently it only budgets linux,drconf-usable-memory entries for
-resource_size(&crashk_res).  With 16 MiB LMBs and crashk_low_res.end
-near 1 GiB, [0, crashk_low_res.end] adds up to 1024 unbudgeted bytes.
-
-Combined with other unbudgeted FDT properties, this can exhaust the
-4 KiB FDT_EXTRA_SPACE slack in of_kexec_alloc_and_setup_fdt() and fail
-kexec_file_load() with -FDT_ERR_NOSPACE.
-
-> +	} else {
-> +		ret =3D add_mem_range(mem_ranges, 0, crashk_res.end + 1);
-> +		if (ret)
-> +			goto out;
-> +	}
-
-[Severity: Medium]
-Can this branch expose all low RAM as usable when crashkernel=3DX,high is
-paired with crashkernel=3D0,low?
-
-In that configuration, reserve_crashkernel_generic() allocates
-crashk_res in high memory and skips reserve_crashkernel_low(), leaving
-crashk_low_res.end =3D=3D 0.  get_usable_memory_ranges() then adds
-[0, crashk_res.end] as usable memory.
-
-On multi-GiB pSeries DRMEM systems, kdump_setup_usable_lmb() emits 16
-bytes per LMB across that entire span, failing kexec_file_load() with
--FDT_ERR_NOSPACE.  Even if the FDT fits, the kdump kernel must allocate
-vmemmap pages for all primary-kernel RAM below crashk_res.start.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214083544.1563=
-66-1-sourabhjain@linux.ibm.com?part=3D3
+[0]: https://lore.kernel.org/r/3c239727-6c46-45c2-80e7-d6853427f72c@linux.ibm.com
 
