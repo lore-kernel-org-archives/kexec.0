@@ -2,68 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEEF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E546B606A32E
 	for <kexec@archiver.kernel.org>; Mon, 14 Dec 2026 04:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZnHxex4y;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NWG+JMO2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1OHk/HRI;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fdRcBuoK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Fo8X790zuni3NNw053qaraTfvLy38g7w3NT5AgbWguo=; b=ZnHxex4yDg/fS+
-	qrb/bdihy4y8QMwBAmw2HPU433o3XZoOSc0XfIAkO7znoUcGOctzg23fJ85hsc5qkp+v930pqeduE
-	8F1zJyPW6rCFwuM0HrHKMUsF245s77JWmwZPXSnqqRKvWkhS6Su7Y1UOXykh+IOur4ksfoTdt2oSY
-	YKQDCKeBFhnzWtuvbhwUqCIMrlJUuNnNLVlop/QGQqSOLyMy1KNxrQn0K0wH+2s4vx1wNX2LALGMa
-	VFeW/Eh5BIapbfkSv22dSjtip0tLRSNjBOtljgt/GXOHNhVZxtG03mmMeR2Jtg0IAtoYhCFMBSeJp
-	JMAwiW3Uxnc8CaMfc84g==;
+	List-Owner; bh=9ERDiMKWUv1tamB9LHn9Zo7o59q5LvkWuvBcSStzb0k=; b=1OHk/HRI1Wi/8S
+	f7ujiyuQGUdQUbb47DCzacsdoLTxW+QE1PWyJgPsJncVM5ojeVUxMjTNx5kjQmiRkEuKluqN/M3SV
+	Ydl6qz7IjDvIp/LUUoHbnKYNYuwFqlWsivw1UGys0dqNoxOKFpAT7dTe26ymAUIApckP/kKrhIHSq
+	7Ya8bJT3dzJ+yZAUJw/sKBmb7AmRRZgPYGzucVBSv1BZm3yrCh5lcbB9GJpD4Trxd1KvZB+ruIK3r
+	Grwteo16MwOTUNjh3Sjymb7Mtn0wluscYicmZaby8TyhFufW37ZnkSukxynuU+iLMj5I1sw9GjhgX
+	Kq+kLnU0rF2etoRRkMrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxad-00000006BEg-23Zr;
+	id 1xcxad-00000006BEo-2NK2;
 	Mon, 14 Dec 2026 04:23:07 +0000
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxab-00000006BDS-07sg
+	id 1xcxab-00000006BDo-25wa
 	for kexec@lists.infradead.org;
 	Mon, 14 Dec 2026 04:23:06 +0000
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE40Dxo2939657;
-	Mon, 14 Dec 2026 04:22:50 GMT
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE40C5Y413580;
+	Mon, 14 Dec 2026 04:22:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=Fo8X790zuni3NNw05
-	3qaraTfvLy38g7w3NT5AgbWguo=; b=NWG+JMO2UhgVl9xKUiPEP7/SWH805rHkU
-	pB94x0Q5+HSe8j9UH6QK1tNWj+u8UeIe6K3RSwlKFBvj2VuBE8q+WyhVResPIPnv
-	/VHWHY3OPePZjzBqjz8doE3NSKz8mvypt/Yse4hzwFF2n3FwhP+bmlKtlH5zc8mH
-	tsHuVB8jVae4CDeb9zCgWpub43m+K9xc1cvPeH3fEk7dgR9mEJhFOAwJn2VoCkwi
-	tFam/euNQ7NwbflQaPE9ROT0GGBcdgu9TQ7/NL5s6sZAx+xzAGfFtff9lTwzE41U
-	sTF2ouozyx09hpnMoAVFc0S9thZ4q65Cgl0Gj6t16SM5zbxDBezwQ==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem7hr3-1
+	:mime-version:references:subject:to; s=pp1; bh=9ERDiMKWUv1tamB9L
+	Hn9Zo7o59q5LvkWuvBcSStzb0k=; b=fdRcBuoKl0Jc4jbt7gyd2NY3RV+m9iE/X
+	FIvsfkA+0T8FkpAKNL43cOR75x0Fc17h2Jic8odYyiWtuSJYg21IZNFoxn8N+u4X
+	TEUeeFSmFKzIK9bYQnXeZksEGIqspVoZ3vIx6lki0RlgZzvy84hEh+BzOmAbj/gF
+	BadIBXG0rfan3LPT+/U1kn9/JYgTDi+vaQD4ZHUmKRFGWV+qljTbe7SoULEmKylT
+	88kBPetAFCkedmpLM2craLU45Hv6kCwwqf7uORhRJiYHN7O0xD0qxjADL+ml9Use
+	gfdWfe11DDhOaLEb31RuhfrPhRLQCYSJNvC/a4eouLhoNIV0mFzlg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfvygyx-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 04:22:50 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3nm4Y329673;
-	Mon, 14 Dec 2026 04:22:49 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9yb816-1
+	Mon, 14 Dec 2026 04:22:55 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3nQKf3389775;
+	Mon, 14 Dec 2026 04:22:54 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgb9v7-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 04:22:49 +0000 (GMT)
+	Mon, 14 Dec 2026 04:22:54 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE4LstB6947430
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE4Mr8i30671442
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 04:21:54 GMT
+	Mon, 14 Dec 2026 04:22:53 GMT
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B56A558055;
-	Mon, 14 Dec 2026 04:22:47 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 53E1558055;
+	Mon, 14 Dec 2026 04:22:53 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2CBD25804B;
-	Mon, 14 Dec 2026 04:22:43 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id BD2345804B;
+	Mon, 14 Dec 2026 04:22:48 +0000 (GMT)
 Received: from sapthagiri.in.ibm.com (unknown [9.123.7.94])
 	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 04:22:42 +0000 (GMT)
+	Mon, 14 Dec 2026 04:22:48 +0000 (GMT)
 From: Srikar Dronamraju <srikar@linux.ibm.com>
 To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
         Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -75,9 +75,9 @@ Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
         Chris Down <chris@chrisdown.name>, Dave Young <ruirui.yang@linux.dev>,
         Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
         kexec@lists.infradead.org
-Subject: [PATCH v3 2/5] powerpc/kexec: Implement ppc_crash_update_fdt() with per-CPU FDT helpers
-Date: Mon, 14 Dec 2026 09:51:54 +0530
-Message-ID: <20261214042153.1520534-9-srikar@linux.ibm.com>
+Subject: [PATCH v3 3/5] powerpc/pseries: Update crash FDT on DLPAR CPU add/remove
+Date: Mon, 14 Dec 2026 09:51:55 +0530
+Message-ID: <20261214042153.1520534-10-srikar@linux.ibm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214042153.1520534-7-srikar@linux.ibm.com>
 References: <20261214042153.1520534-7-srikar@linux.ibm.com>
@@ -86,34 +86,34 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfXz1Um26a+u/P5
- Ir2JBv4Q4Jz5uh7P8op+nRNhdwJjEecQkcg41/h9dDVEwuSoIB7h6B2yPxCjjf46Xr0dPq1WR6h
- WgQ8V1jFI8BgeCRmvVX16xRiwSO/BRE=
-X-Proofpoint-GUID: iBJnLfwIJlP2q2AUAwrMMrrQbKEapRJT
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1f6f1a cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b1f6f1f cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=gov48X60ihak4Hp-WoEA:9
-X-Proofpoint-ORIG-GUID: iPepdAQwu7YED5MiGQeoEkUP9bMHwZGx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfXz3PXK7N7v7cW
- kq3cFod0MYF980+z8OYExfrd6oD30/ap7e/pI+Da3FgSNo01uuBe6wCMopXET63iCS3LdNAxjTp
- L+hVFolJD/7f2dwxDMBLTPN8Wi2SqZJm6LUqOcUAf3WcU/FybUusvsPZyXQctbxZddO/6MNE+/8
- NEOCIenO23pn+9tJ2fuINO4giVRWqQS4Y4CqCZi0Uy2XiPYSjvYhGzN8EDVyRL3RhccXoytOPog
- Il38FywYhV3LGvzxOmR0b0+eykwhqnu60Rrpn4fnqCvxLgUOTBh0g2+/7gzdncc3L/eMivHZZ5V
- Yd5MOSXl4EXqm+xH38zpmFTIpUI5uGxOA2kY74Uf8dx1DOJplE26V0hVCyRWLlP+HQpGp2kfYm2
- xK7fqiL/+Q/iJmg8IpZjWqFZZ1V7Qw8ufzGUpk+q93pY+L2sZ3QcMaAvwd3sxJGs71/P0cN6pgj
- +/l+Ze36CWm9NMTKEFg==
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=2n5dDPApPDeGetuoejMA:9
+X-Proofpoint-ORIG-GUID: -B1TzujLlrKTbD3WQ_NFJbJdCTNXWXj5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfXwTyAJMziAnHz
+ vnMSjetkq+EUxsB6tIjcM1gdaZRGLphKFXy7J3ZTtTmZHR6Wn6rzHIpuHLLdECAeNYElOmnD+DZ
+ azy1qKE9h0ZsiRkKKaFN7h5siWPF874=
+X-Proofpoint-GUID: mFhPNyV1WqOh_aAE76JaSK_2GSv0g-D1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfX0YUlozncxBKY
+ KS49DBEiWOpReNwiHTKllMwvf5v0kC0rYpCkuPs/i12ObFhWfXtupcRnIpATNEdFLpmCBgPNvcq
+ HJtiAiya7OLc1/OzHyTDXBjBnoFFEx9VyL27vtomfsvlqVWbOvfYAC4vVJGN23VFC95DHEb2OEa
+ podT0NbJjvPXfB2ZJWPL3bk1JgRh9BpsDU0sXfaQ9QjR7BtDtyrG0eKmTCOdaqIAc985pDbyR3N
+ /ArWp1eAgjc4qc1Ktg28fh3vN1TreFvuMEUQ+Kzlf33PtbpKiSe+zzEEjw89RMvi1gqHGDG78eq
+ llXSUQuqPiEiFxeUt4W3fK9353/lhKr645EL7GRL9dFd8t88lu0sXrfsnd55nHuXCEMMBItica+
+ 4pmZ0XSzpmWcVcYZKbv/PUIpBFnXJZMXv+CSA32UhToI1Rk0d+D3IDFAS2nfBXeh8b3zsG8x5mQ
+ 6uGmaDgsXV6+RR8/71A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140015
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_202305_095491_DED226C4 
-X-CRM114-Status: GOOD (  24.76  )
+X-CRM114-CacheID: sfid-20261213_202305_538173_F5B742DE 
+X-CRM114-Status: GOOD (  14.22  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,214 +132,71 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement add_cpu_node_fdt(), remove_cpu_node_fdt(), and
-ppc_crash_update_fdt() in arch/powerpc/kexec/core_64.c to update a
-single CPU node in the crash kernel's FDT during DLPAR CPU add/remove
-events without rebuilding or reversing the existing /cpus subtree.
+Logical CPU online/offline events do not alter /cpus entries in the
+device tree; FDT /cpus nodes only change when CPU cores are added to or
+removed from the partition via DLPAR.
 
-Validate the FDT segment size against both struct fdt_header and
-fdt_totalsize() before modifying the FDT in place, check specifically
-for -FDT_ERR_NOTFOUND when probing existing subnodes, and temporarily
-invalidate kexec_crash_image via xchg() around the update to protect
-lockless panic-path readers.
+Invoke crash_update_hotplug() from pseries_add_processor() and
+pseries_remove_processor() so the crash FDT is updated only when CPU
+cores are actually added to or removed from the partition.
 
 Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 ---
- arch/powerpc/include/asm/kexec.h |  14 ++-
- arch/powerpc/kexec/core_64.c     | 144 +++++++++++++++++++++++++++++++
- 2 files changed, 157 insertions(+), 1 deletion(-)
+ arch/powerpc/platforms/pseries/hotplug-cpu.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/powerpc/include/asm/kexec.h b/arch/powerpc/include/asm/kexec.h
-index e02710d6a2e1..93d8410764d5 100644
---- a/arch/powerpc/include/asm/kexec.h
-+++ b/arch/powerpc/include/asm/kexec.h
-@@ -50,6 +50,15 @@
- #define KEXEC_STATE_REAL_MODE 2
+diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+index bc6926dbf148..49c2a64ffcd0 100644
+--- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
++++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+@@ -24,10 +24,12 @@
+ #include <linux/cpu.h>
+ #include <linux/of.h>
+ #include <linux/slab.h>
++#include <linux/kexec.h>
+ #include <asm/prom.h>
+ #include <asm/rtas.h>
+ #include <asm/firmware.h>
+ #include <asm/machdep.h>
++#include <asm/kexec.h>
+ #include <asm/vdso_datapage.h>
+ #include <asm/xics.h>
+ #include <asm/xive.h>
+@@ -217,6 +219,7 @@ static int pseries_add_processor(struct device_node *np)
+ 	int rc = 0;
+ 	cpumask_var_t cpu_mask;
+ 	const __be32 *intserv;
++	struct ppc_crash_fdt_arg arg = { .dn = np, .add = true };
  
- #ifndef __ASSEMBLER__
-+#include <linux/types.h>
+ 	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -283,6 +286,9 @@ static int pseries_add_processor(struct device_node *np)
+ 	}
+ 
+ out:
++	if (!rc)
++		crash_update_hotplug(ppc_crash_update_fdt, &arg);
 +
-+struct kimage;
-+struct device_node;
-+struct ppc_crash_fdt_arg {
-+	struct device_node *dn;
-+	bool add;
-+};
+ 	cpu_maps_update_done();
+ 	free_cpumask_var(cpu_mask);
+ 	return rc;
+@@ -299,6 +305,7 @@ static void pseries_remove_processor(struct device_node *np)
+ 	int len, nthreads, i;
+ 	const __be32 *intserv;
+ 	u32 thread;
++	struct ppc_crash_fdt_arg arg = { .dn = np, .add = false };
+ 
+ 	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+ 	if (!intserv)
+@@ -322,6 +329,8 @@ static void pseries_remove_processor(struct device_node *np)
+ 			printk(KERN_WARNING "Could not find cpu to remove "
+ 			       "with physical id 0x%x\n", thread);
+ 	}
++	crash_update_hotplug(ppc_crash_update_fdt, &arg);
 +
- #include <asm/reg.h>
- 
- typedef void (*crash_shutdown_t)(void);
-@@ -151,6 +160,9 @@ unsigned int arch_crash_get_elfcorehdr_size(void);
- int machine_kexec_post_load(struct kimage *image);
- #define machine_kexec_post_load machine_kexec_post_load
- 
-+void ppc_crash_update_fdt(struct kimage *image, void *arg);
-+#else /* CONFIG_CRASH_HOTPLUG */
-+static inline void ppc_crash_update_fdt(struct kimage *image, void *arg) { }
- #endif /* CONFIG_CRASH_HOTPLUG */
- 
- extern int crashing_cpu;
-@@ -202,7 +214,7 @@ static inline void crash_ipi_callback(struct pt_regs *regs) { }
- static inline void crash_send_ipi(void (*crash_ipi_callback)(struct pt_regs *))
- {
+ 	cpu_maps_update_done();
  }
--
-+static inline void ppc_crash_update_fdt(struct kimage *image, void *arg) { }
- #endif /* CONFIG_CRASH_DUMP */
  
- #if defined(CONFIG_KEXEC_FILE) || defined(CONFIG_CRASH_DUMP)
-diff --git a/arch/powerpc/kexec/core_64.c b/arch/powerpc/kexec/core_64.c
-index 58c13a59b93b..ad0bb2b966d7 100644
---- a/arch/powerpc/kexec/core_64.c
-+++ b/arch/powerpc/kexec/core_64.c
-@@ -559,3 +559,147 @@ int update_cpus_node(void *fdt)
- 	return ret;
- }
- #endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_DUMP */
-+
-+#ifdef CONFIG_CRASH_HOTPLUG
-+/**
-+ * add_cpu_node_fdt - Add the node of a CPU to the /cpus node of the FDT.
-+ * @dn:		      Device node associated with the CPU core.
-+ * @fdt:	      Flattened device tree to update.
-+ *
-+ * Returns 0 on success (or if already present), negative errno on error.
-+ */
-+static int add_cpu_node_fdt(struct device_node *dn, void *fdt)
-+{
-+	const char *name = kbasename(dn->full_name);
-+	int cpus_offset, node_offset, ret;
-+
-+	cpus_offset = fdt_path_offset(fdt, "/cpus");
-+	if (cpus_offset < 0) {
-+		pr_err("Error reading /cpus node: %s\n", fdt_strerror(cpus_offset));
-+		return cpus_offset;
-+	}
-+
-+	/* Do nothing if node already exists in FDT */
-+	node_offset = fdt_subnode_offset(fdt, cpus_offset, name);
-+	if (node_offset >= 0)
-+		return 0;
-+
-+	if (node_offset != -FDT_ERR_NOTFOUND) {
-+		pr_err("Error finding %s subnode: %s\n", name,
-+		       fdt_strerror(node_offset));
-+		return node_offset;
-+	}
-+
-+	node_offset = fdt_add_subnode(fdt, cpus_offset, name);
-+	if (node_offset < 0) {
-+		pr_err("Unable to add %s subnode: %s\n", name,
-+		       fdt_strerror(node_offset));
-+		return node_offset;
-+	}
-+
-+	ret = add_node_props(fdt, node_offset, dn);
-+	if (ret < 0) {
-+		pr_err("Unable to add properties to %s: %s\n", name,
-+		       fdt_strerror(ret));
-+		fdt_del_node(fdt, node_offset);
-+	}
-+
-+	return ret;
-+}
-+
-+/**
-+ * remove_cpu_node_fdt - Remove node of a CPU from the /cpus node of the FDT.
-+ * @dn:			 Device node associated with the CPU core.
-+ * @fdt:		 Flattened device tree to update.
-+ *
-+ * Returns 0 on success (or if already absent), negative errno on error.
-+ */
-+static int remove_cpu_node_fdt(struct device_node *dn, void *fdt)
-+{
-+	const char *name = kbasename(dn->full_name);
-+	int cpus_offset, node_offset, ret;
-+
-+	cpus_offset = fdt_path_offset(fdt, "/cpus");
-+	if (cpus_offset < 0) {
-+		pr_err("Error reading /cpus node: %s\n", fdt_strerror(cpus_offset));
-+		return cpus_offset;
-+	}
-+
-+	node_offset = fdt_subnode_offset(fdt, cpus_offset, name);
-+	if (node_offset < 0) {
-+		if (node_offset == -FDT_ERR_NOTFOUND)
-+			return 0;
-+
-+		pr_err("Error finding %s subnode: %s\n", name,
-+		       fdt_strerror(node_offset));
-+		return node_offset;
-+	}
-+
-+	ret = fdt_del_node(fdt, node_offset);
-+	if (ret < 0)
-+		pr_err("Failed to delete %s subnode: %s\n", name,
-+		       fdt_strerror(ret));
-+
-+	return ret;
-+}
-+
-+/**
-+ * get_fdt_index - Loop through the kexec segment array and find
-+ *		   the index of the FDT segment.
-+ * @image:	   kimage structure of the loaded crash kernel.
-+ *
-+ * Returns FDT segment index on success, -1 if not found.
-+ */
-+static int get_fdt_index(struct kimage *image)
-+{
-+	void *fdt;
-+	int i;
-+
-+	for (i = 0; i < image->nr_segments; i++) {
-+		if (image->segment[i].memsz < sizeof(struct fdt_header))
-+			continue;
-+
-+		fdt = __va((void *)image->segment[i].mem);
-+		if (fdt_check_header(fdt) == 0 &&
-+		    fdt_totalsize(fdt) <= image->segment[i].memsz)
-+			return i;
-+	}
-+
-+	return -1;
-+}
-+
-+/**
-+ * ppc_crash_update_fdt - Update the FDT of the loaded crash kernel image on
-+ *			   DLPAR CPU add or remove.
-+ * @image:		   kimage structure of the loaded crash kernel.
-+ * @arg:		   Pointer to struct ppc_crash_fdt_arg.
-+ */
-+void ppc_crash_update_fdt(struct kimage *image, void *arg)
-+{
-+	struct ppc_crash_fdt_arg *fdt_arg = arg;
-+	int fdt_index;
-+	void *fdt;
-+
-+	if (!fdt_arg || !fdt_arg->dn)
-+		return;
-+
-+	fdt_index = get_fdt_index(image);
-+	if (fdt_index < 0) {
-+		pr_err("Unable to locate FDT segment in crash image\n");
-+		return;
-+	}
-+
-+	fdt = __va((void *)image->segment[fdt_index].mem);
-+
-+	/* Temporarily invalidate the crash image while FDT is updated */
-+	xchg(&kexec_crash_image, NULL);
-+
-+	if (fdt_arg->add)
-+		add_cpu_node_fdt(fdt_arg->dn, fdt);
-+	else
-+		remove_cpu_node_fdt(fdt_arg->dn, fdt);
-+
-+	/* The crash image is now valid once again */
-+	xchg(&kexec_crash_image, image);
-+}
-+#endif /* CONFIG_CRASH_HOTPLUG */
 -- 
 2.52.0
 
