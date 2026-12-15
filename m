@@ -2,117 +2,156 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54286606A33B
-	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 02:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41913606A322
+	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SkNIU4x9;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SffrOQT+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OptFuTiW;
+	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=au7MyHt5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=; b=SkNIU4x9WY4bDb
-	ki4SN8NUmdtbpywVPYiCCbdw3aW9UEXR/T+1nUlloyeX2T73edB/YkmxbOhCmWnKbjOMDAYJvvfBD
-	OU09NuoTS9kQYnVwhLqHJtmf7CQyROKJR497lUjA13bCungniV1ECC+Me8nV9Xo+k4h8Ie/9J4fia
-	y6fguG3j07e897fdLLXYIYUhxjNdXOS2vtYhR/8MzZTg1G3Q35MW7SarYb3Ud8BkvE4w1hFx5ZL/t
-	ru0RZr3aMVaiwcTR/D3d2H4xDbgIa4g6A8uWdNqMFcd90jSQeho+/oop1FP+hImECN7Dd8opQ6NOc
-	4b5Zt7g6+k8uBNRc2d8g==;
+	List-Owner; bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=; b=OptFuTiW44Nqf3
+	uWRUTNBlxMPzn5Lf8tbZ31eOCk8ezK+TrsL6LYutKTCXe5hGEFIp/UPRwoJgMuNfXtav+9Su0G4iD
+	LvPD3T0e4oLJY6xOFKcUYquB7Fi/rWeaHoO82GrN8Rd3W1GTnb833HkSjkDWP1sysG80UfCQ4Drv9
+	PRT0ViN8zu8DpdD7bNbuzuI76vQVJ3ZFeTLXxs+aWAagbVXa0x1tC06OH6pnPVl+iUKLbfBmMAkhu
+	uYBP+0D5CS+dDa0z7b1hZztJf6QppcdjcOlfzSNA91xloMmmFqpVpSc0iYrkp8HXzBDLQftobBcON
+	jBwKAQqH8zstWBIMJi7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdINK-00000009S8F-1JVJ;
-	Tue, 15 Dec 2026 02:34:46 +0000
-Received: from mail-yx1-xb12a.google.com ([2607:f8b0:4864:20::b12a])
+	id 1xdLoF-00000009hlM-48YZ;
+	Tue, 15 Dec 2026 06:14:47 +0000
+Received: from mail-pf1-x430.google.com ([2607:f8b0:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdINH-00000009S7l-3h6P
+	id 1xdLoC-00000009hl1-2xDU
 	for kexec@lists.infradead.org;
-	Tue, 15 Dec 2026 02:34:45 +0000
-Received: by mail-yx1-xb12a.google.com with SMTP id 956f58d0204a3-67db3a48dc6so282492d50.3
-        for <kexec@lists.infradead.org>; Mon, 14 Dec 2026 18:34:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797302082; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WsU6EINxfs1q4PLP3hcS3sQCYUb6pnUlPt0jdO3xz2j978Xlssb1IPHgMTOSWLQB93
-         wtbhfvKs7/9dJpPIbGjRHokUhO1+O8OpsVi1RISjWYZfQpEZrUhqJcQak7PgFq0y5qUB
-         FpDYzwG6O8nvQ6HKTn1hC6a1ATWjk87IUTDIj7jYE6sfXNFCwfhEFJWgJIRsTJXcDVRC
-         lCMGerWVr6MBFQvWr3EI19R2MgkesSmGeaZAY40s7gBwj7xflZx7UBVkGTA31DY3in2L
-         XJCUf8Iz5R+f3S2VrS7TTkBPNDU3+Pik6mQT3a/AYBcHKXHuAvoTjEERYLy0XArrGqME
-         9qGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-        fh=2xTsvI18fYPVis3705R0oIdC8JlrBuzxxdb76omg2ok=;
-        b=bV1eMZLzzy5KkKBZ65ixUwVMy+Mvtt4t0GYf7cRpQ7dfb2l45Y7JpNJVHjSLwto7lQ
-         cBJPnD7xQY9uTbYfQGP7c0q5mfUIPXVUaiNB/cN1CKFgULBqm843Og8SrMnOZvbxy4uj
-         6i4/SzoaAqhlM70qqlElkeUCuhpERlOca88FlTcUztseneNWrZ22zFrfhnyCeWoWO0VD
-         7dT192Fr2eahShPawF9RAB5lWxFzUxooRDSMILfTi/hrX5j9vXWPnIZhckNyHbQJR7WY
-         SFmIQP99UBMd6fzkqEzqSl8G2Niqm7bwFXg8ulyMKVJdeXs8lYAGK1F02iHmCyDDk/Qw
-         Z0wQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Tue, 15 Dec 2026 06:14:46 +0000
+Received: by mail-pf1-x430.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so295739b3a.0
+        for <kexec@lists.infradead.org>; Mon, 14 Dec 2026 22:14:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797302082; x=1797906882; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=crusoe.ai; s=google; t=1797315283; x=1797920083; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-        b=SffrOQT+OJF6fZ18xx2jIUTHkFaDnaxzHEv/k4iOipfdbopO168IeqIobyu+/KVPZM
-         pRn4ZBiUBoz6ZIeY1l4Tdke4w29xoyt4Iz/JxHUuhheQzduU9ny02qCAUNlt7CcjVa3K
-         qDhk9/xViZUwbQxyVr27d5znbtaDmtj46xxX9CaSWZLSM2UWa17VpAynkEbBhTHLet2d
-         2d4HaFEzrXi25feMhxxOa/2kI9Nj1p41fQ3ZoP3sl+tDnb4GuL9wZZVwdzjyOBV2teFj
-         Fs+Olj9bNS1JojbHB3JcWmXnFjVnhcDaQgsRIa55+4hzlXwplgZ2Q6AQEjFCM/JNItiP
-         y9gQ==
+        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
+        b=au7MyHt5pd/Grs0OWYHEm9kjvnAtlWxaLz+JAe8mCjg3tSkcQLzgw4pe2e1FBQTAk0
+         8k4Gon4Rn3f/tW315LzyIMtaLBP+0hnpMQBTHJCmOoHmBilmGthDk4+8XKIfFxP71+NF
+         IAHpyaaLTjmmicsdj6M8UcZJs8EI/EVy4JRSzOgM/cojIKhtI5V60eMoOleQGPRvjHT6
+         Ut20VW6cls3xFlBUMYLWvZWwgovlrlsaDtYozAi2owZXv+vGKiytZGGcvwu5dYNUyfTg
+         k6VkyBaspmBB2Kxo/0Qm7TPRW7iqp4khOmSKHY7clRpt8HQ+wtk7/aA5K0E1uAn0Gbul
+         M/Cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797302082; x=1797906882;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797315283; x=1797920083;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-        b=KC3N8SC8CSVU+lKVw8e7Mp+gwrOXo0H1sB/cOniGioVFHoHOkoMmXlGsFWhTGVyxKb
-         z2ZkbpPZoH/iTfp09EvzJ6cgfO2g6fj6qN4PN7IQZgieORZ/vSljaEb6SwtXQm63bm+w
-         poYf6bcA8I1MpuBeMD+DWE7v3g4TlJdf+/T/qdf5ouW1X862QMA+c5+k1t9lwii7oVTn
-         ILyfGKiKPq894hw0Vhx8BtHlvnNl3GtMmDXVCFN/Ke+6oLV8kdylMjey1Cq1W8AnLHec
-         zoTPhuJYOFOFlRU6E+qOcAmnh+0TfYo1/RuJhPzV4yuxF60pR5UeMMNiBieWPW52r0VT
-         cYww==
-X-Forwarded-Encrypted: i=1; AL+hErGUAkHolwHrPvIV093uCJhDh4hBwkw2/RS9O9vGkPnAoYnBRL84N2Hs7kAfcqmRqDORvSuu5A==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHJ6DRAyFUVSmK4ESb0XvXpaEBEyivyri35cTr15K/gDDEXZrLS
-	rALSsvLQ+qATItmok+G7B3LqmYidPkcff3pQCMHkkwDu2NplU0wtUrrwLMJwV67tnzEzRto4ps6
-	uGad78I+MkdYJ4F9tT6teW0Nz1JuOiL0=
-X-Gm-Gg: AZFdTZcA5PkM5/m8jqUXAlgT/h6yDWPlDGBU0P5Y0rbKSQJDsBNJkrCpL1mZ2b1TNiA
-	7IlHQQqrmZPqOITAd7Q4jpKwCdA/h9bYD/ww0nTKw7wZ8oMgNfs7PBulHOvAv4yxhgUGs1hBQ8L
-	J5V1AkQ6tHB74Pd81Wi1xYlPgAcxnGRHC/X9IFdqykEKE/6IwkFKENqcl9Dpm5W5E8SCnhimEMR
-	bL3hkZIKRCbmcUKn+qbZzufeV6ijOWVnfdGVt+7EKuo2b8v9li0RiACG+zRMLtd4B7oT5aZfp46
-	vymsq4Zkp24wcCsxSTqQ3pWz3N345lRPvMidxWjeosn0xxF4N72PtO1a5Fk8kkTRj9k+k668L2Y
-	xHeiKK7HDdICz1J1StJixGq5BzsezjZ+ZdZJ/pvjJs7WPbaOA+TGygChwvwHkq3DokYQ3/nCBdg
-	oJ/Za6O1YJQIV4gJVUWlOUwm+OwYJ9msqlkQcfOxSEd9OsWNOZQLBn9JgXV/0dLRjxiz4e
-X-Received: by 2002:a05:690e:4791:10b0:67b:e78c:43da with SMTP id
- 956f58d0204a3-68067e1f8a1mr1705653d50.122.1797302082331; Mon, 14 Dec 2026
- 18:34:42 -0800 (PST)
+        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
+        b=D4SEfQNq0A+7xgLeXqPBaGcjU9pDoD35O8I9i+/V1+XrOBZqo87XuTZMIlx6TURdaL
+         mL1cZ5kuiQa7fUxA/ngHu20kmL9edcHwqkDZ9ozqTASl/+j7XM92r0G+z4DHicuLbTMk
+         K6AcaR7BoQHGamNkKwOBXnfbzERHuWC4F94ulKJsSCowav8HoEx00DAmQmpoF5+oqbaC
+         g69nywY0elq5vXl0Ju5ic/kE7UDgDMdcwm7kJCEYLRnDJOqxG1XndReLhEUiuPnLl37y
+         YIPr+Mj+uZbyqhgbeuUD1tjwXwCLw9GkPldquI2HkcLNjqXiOOk1LF8Z/GVfcZiqbILt
+         cpsw==
+X-Forwarded-Encrypted: i=1; AL+hErGkKKG4EMlEcJfL7D3GXzMIqrhk+jtibK5L0hbuzSWkrwqR/AxNcPJ6crnIuelWBeQJcAJhWw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFgVkwfuFlUrrmVc9KjcjzPKnvZ92vShfE9aZHpJf2X6mjOBdrf
+	LQZUZkjTmb4oppJhJhYVcuR9JLw+AD5YgaHgJLZ97/941mCTwF63G9U8y13LjGMoefM=
+X-Gm-Gg: AZFdTZfODO/9+FyYw697u3Yg1VVsMGlTp+t4e6m3ylyhjHF92R6NAfgdpBg41PlvK32
+	td2Bbn8jfoVyCjVB/6pRWWdXsHSSMKuoviSWBOehuw4fiZMFM4lASxVGfbUxxvkuiBF7ZNrsxMH
+	TWxwTsR3Mlm18nxwH0kouvQlTL6s9nhRoWaOqVYsLIdKQRUYcioSiugqk9VQEQaHZqbVsWoAeO2
+	ErhWRJC2NPq85JCN5a5/GdYLoY7pfR1ziRpK1tPOvt2o6hfwT6eODnC7cdPRh9zcNkahdi/Z3U7
+	Ao+X2CrrLFw8U8jw1lrMnyYI8vpLCHHo3EcFTi70Ig7bHKmASRjTfHXSXQKU2xiWBhLTr1JjuqT
+	m9eSrWMvIkcmuBqHWXaiH/+M2V4ezyYHXcWWSwqVKyX0fzsxPp4fgD+TG8DcnjSA3x3crh7REFF
+	X8Oich5SswAhxPcHtCxMSHWofW4phydtyjkGA4f31pj9qz7v+lnldKOYXhgyODLyQnlGpyD3W2F
+	nvGqIGl/qsDJ7hTePZNQx2yZ4tFNHeyw4GNrURodh2cQKT9YvmQHcxvloS+xJ+G650/LW3iJ/El
+	LZIIJRc0f7V4m0AzzTUgsbD8kSZ5v7bxB55hqigD5sEbJbGura9QxhjJfRpMOvGG4lMOSBKWK+4
+	bheLywUZ60wHlDVSgH4F/0PhezGc=
+X-Received: by 2002:a05:6a00:182a:b0:8e0:91dc:9944 with SMTP id d2e1a72fcca58-8e9ea5d81bcmr6524119b3a.25.1797315282996;
+        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
+Received: from MBP-Saravanan-D.civet-hops.ts.net ([2405:201:e012:b159:a1:2265:a312:b8e3])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703a0esm827891b3a.17.2026.12.14.22.14.20
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
+From: Saravanan D <saravanand@crusoe.ai>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	liveupdate@lists.linux.dev,
+	Ackerley Tng <ackerleytng@google.com>,
+	Alexander Graf <graf@amazon.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>,
+	Chris Down <chris@chrisdown.name>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	James Gowans <jgowans@amazon.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Maximillian Heyne <mheyne@amazon.de>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>,
+	Sagi Shahar <sagis@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Tarun Sahu <tarunsahu@google.com>,
+	Tycho Andersen <Tycho.Andersen@amd.com>,
+	Vipin Sharma <vipinsh@google.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paul Turner <pjt@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sean Christopherson <seanjc@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	x86@kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Chao Gao <chao.gao@intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	James Morse <james.morse@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Will Deacon <will@kernel.org>
+Subject: Re: [RFC v2] OrphanVM: The Caretaker approach for Live Update
+Date: Mon, 14 Dec 2026 22:14:11 -0800
+Message-ID: <20261215061416.27322-1-saravanand@crusoe.ai>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207040844.3940737-1-tatashin@kernel.org>
+References: <20261207040844.3940737-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214174009.95841-1-ekffu200098@gmail.com> <20261214174009.95841-3-ekffu200098@gmail.com>
- <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
-In-Reply-To: <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Tue, 15 Dec 2026 11:34:31 +0900
-X-Gm-Features: Aa3M54rhNzsvn47M3X09URhP5H7j9CSse7iIl4Y_HYsQUw0Xihiak3DuOjkayTo
-Message-ID: <CABFDxMHJm3EzA8oZGZUXfuqM2f8Pha366MdLA2-d+P46X+z0UQ@mail.gmail.com>
-Subject: Re: [PATCH 2/2] crash: fix wrong reserved CMA size in log message
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Frank van der Linden <fvdl@google.com>, Jiri Bohac <jbohac@suse.cz>, kexec@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Michal Hocko <mhocko@suse.com>, Vlastimil Babka <vbabka@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_183443_934555_DBDE418B 
-X-CRM114-Status: GOOD (  21.53  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261214_221444_769434_99A792AA 
+X-CRM114-Status: GOOD (  35.21  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,66 +162,128 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Liam
+Hi Pasha,
 
-2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=EC=A0=84 7:35, =
-Liam R. Howlett <liam@infradead.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On 26/12/15 02:39AM, Sang-Heon Jeon wrote:
-> > reserve_crashkernel_cma() prints the requested size, but the reserved
-> > area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
-> >
-> > For example, crashkernel=3D128M,cma on arm64 with 64K pages prints
-> > "crashkernel CMA reserved: 128 MB in 1 ranges" but reserves 512 MB.
-> >
-> > So print the size of the reserved area instead of the requested size.
-> >
-> > Fixes: ab475510e042 ("kdump: implement reserve_crashkernel_cma")
-> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
->
-> This just for a backport?
->
-> I think this conflicts on mm-new?
+Thanks for writing this up. I raised this on Dec 14,2026 Hypervisor Live
+Update call and I am following up here so the questions are on the list
+with the relevant parts of the RFC next to it.
 
-Oh, I just missed the conflict with Usama's work [1], which is already
-in kexec-next. I don't think a backport is needed for this. Please
-drop this patch.
+On Sun, Dec 06, 2026 at 11:08:43PM -0500, Pasha Tatashin wrote:
+> Management Gap: the interval in which the host has no functioning
+> control plane: from MO1 starting kexec until MO2 is ready to take the
+> VMs back. With LC1..LCn, the VMs keep running through it.
 
-Sorry for the noise and Thanks for the review :)
+[...]
 
-[1] https://lore.kernel.org/all/20261106165142.2847916-1-usama.arif@linux.d=
-ev/
+> The invariant keeps the rest of the design simple. Device, IOMMU and
+> interrupt-remapping state have exactly one owner chain, MO1 -> KHO ->
+> MO2, and LC is not on it.
 
-> > ---
-> >  kernel/crash_reserve.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-> > index eee37a11380c..84b8d31cfc55 100644
-> > --- a/kernel/crash_reserve.c
-> > +++ b/kernel/crash_reserve.c
-> > @@ -500,7 +500,7 @@ void __init reserve_crashkernel_cma(unsigned long l=
-ong cma_size)
-> >                       crashk_cma_ranges[crashk_cma_cnt].start +
-> >                       cma_get_size(res) - 1;
-> >               ++crashk_cma_cnt;
-> > -             reserved_size +=3D request_size;
-> > +             reserved_size +=3D cma_get_size(res);
-> >       }
-> >
-> >       if (cma_size > reserved_size)
-> > --
-> > 2.53.0
-> >
+[...]
 
-Best regards,
-Sang-Heon Jeon
+> LC services the data plane. It cannot perform control-plane hardware
+> accesses: PCI config-space writes, FLR or reset, MSI-X vector
+> reconfiguration, host-backed storage or network I/O, and host-managed
+> guest memory allocation (page faults on unpopulated or overcommitted
+> memory).
+
+The three cases that follow this paragraph are all requests that the
+guest or the VMM starts, and each one is either deferred, absorbed by a
+guest retry or blocks a vCPU until MO2 is back.
+
+I could not find the case where the device itself asks the host for
+service while the guest runs. An SR-IOV virtual function is the example
+I have in mind, and mlx5 is where we have seen it.
+
+We pass ConnectX-7 InfiniBand VFs to guests with vfio-pci. The RDMA data
+path of such a VF needs nothing from the host, which fits the LC model
+well. The RDMA control path is different. When a guest creates a queue
+pair or a completion queue, or registers a memory region, the guest's
+mlx5 driver sends CREATE_QP, CREATE_CQ or CREATE_MKEY on the VF's own
+command queue. The VMM does not trap any of this. Because the on-chip
+SRAM is very small, the firmware then needs somewhere to store the new
+context, and it stores it in host memory. When the pages it already
+holds run low, it raises a PAGE_REQUEST event on the PF's event queue
+that names the VF's function id and a page count. The PF driver in the
+host answers by allocating those pages from host memory and giving them
+to the firmware.
+
+This is the steady path for a running guest and not something that only
+happens when the VF is enabled. We have traced it from guest verbs down
+to the host page allocations, and on our hosts the firmware pages held
+for VFs grow with the RDMA objects the guests create. A large memory
+registration alone can ask for many thousands of pages.
+
+During the Management Gap the PF has no driver. MO1 has started kexec
+and MO2 has not probed the PF yet, and the LC cannot stand in because
+it has no PCI subsystem and is not on the owner chain. So a guest that
+registers memory or opens a connection in that window causes a page
+request that nobody answers. The mechanisms in Section 4.5 do not seem
+to apply either, because the request never passes through the VMM. It
+goes from the guest driver to the firmware and from the firmware to
+the PF.
+
+> MO1 keeps only its housekeeping CPU(s) and executes kexec into MO2 while
+> LC1..LCn keep running their VMs. MO2 boots as it would boot normally
+> during live update, skips preserved pCPUs in smp_init(), initializes
+> host devices, and adopts the preserved PCI/VFIO/IOMMU/IRTE state without
+> resetting active pass-through devices. The duration of this phase does
+> not affect guest execution; it only bounds how long the control-plane
+> limits of Section 4.5 apply.
+
+For a VF this is where I am unsure. The guest's mlx5 driver is waiting
+on a firmware command that cannot complete until the PF driver gives
+pages, so the length of the gap does reach the guest, through the
+command timeout in the guest driver. I do not know what the firmware
+does with a page request that stays unanswered, and that may be a
+question for the mlx5 maintainers.
+
+1. Is a device initiated request to a host PF driver meant to be a
+   fourth case in Section 4.5? If so, is the expectation that the
+   device holds the request and MO2's PF driver picks it up after it
+   adopts the PF ?
+
+2. Does the design expect the PF driver to prepare before MO1 starts
+   kexec, for example by giving the firmware enough pages for its VFs
+   ahead of time, and would that be a new step for PF drivers in the
+   freeze path ?
+
+3. Is there a bound on the Management Gap that a PF driver or a guest
+   VF driver can rely on?
+
+4. Or is the expectation that an RDMA guest gets the PF itself, so the
+   guest's own driver gives the firmware its pages and nothing is
+   needed from a host driver during the gap ? That would take the PF
+   away from the host, and we use the PF today to limit the firmware
+   pages each VF can consume.
+
+>  | T3.7 | VFIO live-device preservation and BAR dma-buf preservation     |
+>  |      |   Keep bus mastering and DMA active without reset at freeze;   |
+>  |      |   preserve PCI config state, resizable BARs, SR-IOV PF/VF and  |
+>  |      |   iommufd domains (ATS, PASID); VFIO BAR dma-buf handler for   |
+>  |      |   P2P and LC exposure                                          |
+
+I read this, and item 5 of David's PCI roadmap [1], as preserving the
+PF's SR-IOV configuration from MO1 to MO2 so the VFs are not torn down.
+The November 30 notes [2] also mention NVIDIA looking at live update in
+mlx5_core. All of that is about carrying state across the kexec. My
+question is about the time in between, which a plain live update does
+not have to think about because the guest is paused for it.
+
+For us this decides whether the caretaker can run RDMA guests through
+the gap or whether those VMs have to stay paused.
+
+Thanks,
+Saravanan D.
+
+[1] https://lore.kernel.org/all/20261001232133.560284-1-dmatlack@google.com/
+[2] https://lore.kernel.org/all/20261211040528.193294-1-tatashin@kernel.org/
 
