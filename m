@@ -2,90 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06482606A336
-	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 10:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8548D606A31D
+	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 11:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ieDVjTz2;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zm1KP4ie;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F2qkf60H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bbBUWyzBME80CqICLHE+NSUtqOb//rkseijNf0ho5VI=; b=ieDVjTz2bgrpB9
-	9NfBsLFe72vszCbaxEh+d3BX2OV4Wf6MFovh9dKOsgXjPoUi35hwR3iU0jR9Iz330P9Txkt7jliyB
-	PwPtB0n9awDuCJBSs5PYaqr8y6P/JZJF133cWLMcpRxtt5LxpAzPrhhVBsmKp0UovQWdnYHxeKC/l
-	9KlhoMqrKJzGLBF6/067KjG1ZCqrPafH1cqMnVRlD/J1uNYs57mAPNIytMdt7xPpS8QKDEZQAG5Ww
-	PRM0YrGDHJY3HLRlLwpvcpyMu6sjlDnKicXRJaCqQVnfy2Srgfzc198ApZIfo0tr4LGjieKdz+UKm
-	thxcJkyYeUc+F0j8VCXA==;
+	List-Owner; bh=4FBEUJWjTqa4kfL3rIV1w4iXML0O1tfA4jMyjshrpyY=; b=zm1KP4ieAwRaYh
+	LElhgj8uGaSttAnYu89Wb4CFjYW1MFuV/A6MEurITNFQHyeozFglLAGZ32BnWsD7W5iSY4QEw5LR0
+	4wluQ+zLRUcLx+RBhPjcKOcP4HKtj4oLHfsQl/DtHjTJ4TAQVhxPDhbjOv77Wfu7OR0nYCgQmli9T
+	a3eLVZBfYpgUgREU/IEsu8ZRw7/CH/e5FqLGh7QwHQZy/IEMgCsHJhCNIsPVz9XgwPP5CcHB95U58
+	tG8eHEhCoCaeV1YyJJja8yX9LN/Etb164sen3Bd44sRYvMpcxejnnEnNsgWGVl5DpaNfP0DSAVbzd
+	CJQXiqwh1hbaaK5/d6Hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPoP-0000000A9w4-2jbA;
-	Tue, 15 Dec 2026 10:31:13 +0000
-Received: from out-95.mta1.migadu.com ([2001:41d0:203:375::5f] helo=mta1.migadu.com)
+	id 1xdQaS-0000000AJS4-0gLY;
+	Tue, 15 Dec 2026 11:20:52 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPoJ-0000000A9vG-2zbV
+	id 1xdQaQ-0000000AJRQ-0g4I
 	for kexec@lists.infradead.org;
-	Tue, 15 Dec 2026 10:31:11 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=/IDlpU36lyJT95bX+RgLqcebJW+dRX0oMu+R6gpXmhQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797330665; v=1; x=1797935465;
- b=a1b7NTTHkXvMdgUB8eqtTZAVgKO7Ly6D0zExsZ+p9yzV24XZFOL4DBRnxBsWEKH7oZQT5cKl
- DDSlBjmTUxNNIyleHQgv7nJZHvzZt/0jn6+z++QXId2zmPdI6OaozbDwBuZqmNRX234k8f42pwZ
- LVs/mhAAOO22xMDPyAmp2oB4=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 45e68bae0576a9c0;
-	Tue, 15 Dec 2026 10:30:38 +0000
-X-Mizu-Trace-ID: 45e68bae0576a9c0
-X-Migadu-Flow: FLOW_OUT
-From: Hongfu Li <hongfu.li@linux.dev>
-Date: Tue, 15 Dec 2026 18:29:39 +0800
-Subject: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
- no owner
+	Tue, 15 Dec 2026 11:20:51 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797333647;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4FBEUJWjTqa4kfL3rIV1w4iXML0O1tfA4jMyjshrpyY=;
+	b=F2qkf60HbLgP1Jjr+UzAnoYeVl//pt1wmFW3M8k/nHYcYOdmh+fai9g4ptFhSk+GhYszKk
+	/OVGf4KiGh3U/OVVeqHZDkubykzTjMzTo1YfBj1yympIDjHN1gQu/JPaKtzw0jqF/tfsou
+	0zI79lMz/MrWZZl8b50iV9r1TX4cy9A=
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
+ [209.85.214.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-414-59vs4r_yOkifS9yEsjho1Q-1; Tue, 15 Dec 2026 11:20:45 +0000
+X-MC-Unique: 59vs4r_yOkifS9yEsjho1Q-1
+X-Mimecast-MFC-AGG-ID: 59vs4r_yOkifS9yEsjho1Q_1797333645
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f053f95aadso8327275ad.2
+        for <kexec@lists.infradead.org>; Tue, 15 Dec 2026 03:20:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333645; x=1797938445;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4FBEUJWjTqa4kfL3rIV1w4iXML0O1tfA4jMyjshrpyY=;
+        b=eXNUxnjQnKc9tVtvLSKgY6x5oz81150dAHlZ3fOSEijgoaXJpr1lRWd3d4EQhVYB9Q
+         /h0dGbFur618bZUEUtEodoMOMPpuijLE0Plh1wllrTjuKZYegaN15IWBtef7fgmca+kH
+         tJbrrbnOfwTWQvJkbeG/SMfZjV31Szo2Ihz8aN2yIDNa1n/xsj03Kk56UKdiNhZVSUVO
+         1yy4M0Hoe215eq901TB4ffaCivZXigxk5z9+vEqALyHX2IvH1uO9FlA/c+jgpgkogj4b
+         YlhAMmKplqTb7Eh8OIdKLen6EhOqJrzW3Rq5lQJGBQBxq/YyP/S2H/J0fVX+LCej6wtb
+         Kx6Q==
+X-Gm-Message-State: AB4q+uGl2Lhm4eOj59g5w5QyE1ha/v1IOXtIK4PcFDpYjp7KQNa8K8M5
+	rEDUf83s2/DD4ru6Tsc/lguvESzHlL/3frDTBWMzsi6uiuf78KtM5rf3A1RxM85UAsUqKiXrlpV
+	ZEtx0/jAKVSbZVuMGpqggsqnD+qMFVan5UzmTPlPfHRsM9wX6Um3zNONdJ4OScg==
+X-Gm-Gg: AZFdTZfojclsvG158lMw/+/UWU3TrLwQsDIJWrOecMbD80RZkcirQAB7LU6y01fK2Sp
+	owEA/adIRyTh2UlvdqsSki5GzxrCZ4hSa7C9n74ICmG+ZFiEoCGehEZ8EU9wJFhnpvYHXaVL9vV
+	uReDgbiNY0Ru8QPTq/Ii4ocAYeI+NpcHCb55UnQByxMazm3NtxMxUuA0mpETMggyh239Q5XWSPl
+	Y2KKy4DUECOdMMxssqBQCmsf9Spda4bPUEDXIWVIT+3qIpvnXiZ9W37wjMNEuqLlF53Xw9l757r
+	Sr2nV2d5pvQIyaJQgF8Fyr8LGNiYYo3muvg7YRgAGUXO3gV16s9Cnq7+xZ/uEe30bwAP7PVhBxO
+	EZrznAcacr0O36GpzU/5XKqBES5+fgyM0ahqr7Bnt6u7eFDt+3kIxAIs5LnTX+Xoc27LmWtNZO4
+	ekjBYt8n1yZ1xj8DBTSz09JtQd7HFRiGvZXzYsEK/kIi/EkXOgUk26TLE=
+X-Received: by 2002:a17:902:e889:b0:2f1:2761:b2d4 with SMTP id d9443c01a7336-2f504420c0bmr18344195ad.1.1797333644766;
+        Tue, 15 Dec 2026 03:20:44 -0800 (PST)
+X-Received: by 2002:a17:902:e889:b0:2f1:2761:b2d4 with SMTP id d9443c01a7336-2f504420c0bmr18343895ad.1.1797333644265;
+        Tue, 15 Dec 2026 03:20:44 -0800 (PST)
+Received: from ?IPV6:2401:4900:1f29:b5c5:b0a4:46e7:3e87:8cb1? ([2401:4900:1f29:b5c5:b0a4:46e7:3e87:8cb1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9adbdsm16100585ad.49.2026.12.15.03.20.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 03:20:43 -0800 (PST)
+Message-ID: <f92620d2-8349-43e1-a1e5-8f5dd2a04ca4@redhat.com>
+Date: Tue, 15 Dec 2026 16:50:38 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memfd_luo: avoid invoking OOM killer when migrating
+ folios out of CMA
+To: Tarun Sahu <tarunsahu@google.com>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>
+Cc: kexec@lists.infradead.org, chris@chrisdown.name,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+References: <20261210074617.442306-1-tarunsahu@google.com>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <20261210074617.442306-1-tarunsahu@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: dXuJG7dnKdHbeA9vaQX-Iga5H-UBiNBU9j_nLRWHIC0_1797333645
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-To: Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- "Gregory Price (Meta)" <gourry@gourry.net>, 
- Dave Airlie <airlied@redhat.com>
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797330584; l=1977;
- i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=gPRe4z7KAudLuvh51LycXjlNsi7gOuuJ/gWFo2tEZ54=;
- b=IBYo14jhzIH+LjuWmRoqRDEKoPZTDIEMvUygNKn/f/zNtYs6hJFtFOg0xaSdABEt4M747/Cmg
- qbROWmtC0lxDdEkFDKS+Kz4Md21/PlxPKpnqYdeTUjuAorve7YiFTdh
-X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
- pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_023107_910334_ADDCACD3 
-X-CRM114-Status: GOOD (  11.90  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_032050_278960_8B8D4EC2 
+X-CRM114-Status: GOOD (  25.48  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,65 +114,95 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hongfu Li <lihongfu@kylinos.cn>
+Hi Tarun,
 
-When the mm has no owner, hugetlb_cgroup_from_mm() returns NULL and
-__hugetlb_cgroup_charge_cgroup() fails with -ENOMEM.
-mm_update_next_owner() clears mm->owner when the owner exits or execs
-and no other task can take over the mm. The mm_struct can still outlive
-its owner because other references keep it alive: iommufd records the mm
-that set up an IOMMU_IOAS_MAP_FILE mapping in iopt_pages->source_mm,
-held with mmgrab(), and passes it to the allocation when a kernel thread
-populates the mapping. The mapping can outlive the process that created
-it, for example when that process exits after the iommufd and mdev fds
-were inherited or passed to another process, or when it execs with those
-fds still open, leaving source_mm without an owner.
+I read the patch against linux-next; I did not run it.  The flag looks
+right for the migration target, but the comment and changelog promise a
+bit more than the patch does.
 
-For such a mapping, the charge would fail with -ENOMEM even though the
-mapping can still be used. Fall back to root_h_cgroup for the hugetlb
-cgroup charge, and drop the now unreachable NULL check in
-__hugetlb_cgroup_charge_cgroup().
+On 10/12/26 1:16 pm, Tarun Sahu wrote:
+> memfd_luo_migrate_folio() migrates existing folios out of ZONE_MOVABLE
+> and MIGRATE_CMA (including KHO bootmem) before preservation using
+> GFP_USER | __GFP_NOWARN.
+> 
+> Because neither __GFP_RETRY_MAYFAIL nor __GFP_NORETRY is set, an order-0
+> migration target allocation (including order-0 folios produced after
+> splitting a large folio) can enter __alloc_pages_may_oom() and invoke
+> the global OOM killer when non-CMA ZONE_NORMAL has no reclaimable pages
+> left.
+> 
+> Preservation is a recoverable control-plane operation. If non-CMA memory
+> cannot be freed through direct reclaim and compaction, failing
+> preservation with -ENOMEM allows userspace to handle the failure
+> gracefully instead of killing unrelated tasks.
+I think that is true for the migration target, not for preservation as
+a whole.  memfd_luo_get_folio() fills every hole with an order-0
+shmem_get_folio(..., SGP_CACHE) allocation; under PF_MEMALLOC_PIN it is
+GFP_HIGHUSER with direct reclaim and no __GFP_RETRY_MAYFAIL, so both
+OOM paths are still reachable.
 
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
----
- mm/hugetlb_cgroup.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+The vmalloc array/realloc and the KHO metadata allocations are
+GFP_KERNEL and OOM-eligible too.  If OOM picks the caller there,
+.preserve() never returns and a memfd that another task still has open
+stays frozen (SHMEM_F_MAPPING_FROZEN).  Could the changelog be narrowed
+to the migration target, or the other sites covered too?  Skipping holes
+with SGP_NOALLOC would also remove the biggest source.
 
-diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-index 67446ad41757..51a62f4c4f09 100644
---- a/mm/hugetlb_cgroup.c
-+++ b/mm/hugetlb_cgroup.c
-@@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
- 	if (mm)
- 		task = rcu_dereference(mm->owner);
- #endif
--	return task ? hugetlb_cgroup_from_task(task) : NULL;
-+	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
- }
- 
- static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-@@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
- again:
- 	rcu_read_lock();
- 	h_cg = hugetlb_cgroup_from_mm(mm);
--	if (!h_cg) {
--		rcu_read_unlock();
--		ret = -ENOMEM;
--		goto done;
--	}
- 	if (!css_tryget(&h_cg->css)) {
- 		rcu_read_unlock();
- 		goto again;
+FWIW, migrate_longterm_unpinnable_folios() in mm/gup.c uses the same
+mask, and before that commit memfd_luo went through memfd_pin_folios(),
+so this was OOM-eligible before the Fixes commit too.
+> 
+> Add __GFP_RETRY_MAYFAIL to mtc.gfp_mask so the allocator still attempts
+> full direct reclaim, compaction, and retries, but skips the OOM killer
+> and returns -ENOMEM to the caller.
+-ENOMEM is right, since migrate_pages() failing does return it. But the
+comment makes reclaim sound more complete than it is;
+__GFP_RETRY_MAYFAIL just retries while reclaim is making progress.
+
+> 
+> Fixes: db8da4fd667e ("mm/memfd_luo: don't use memfd_pin_folios()")
+> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+> ---
+>  mm/memfd_luo.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+> index b8b995f65e8c..91aa938299b8 100644
+> --- a/mm/memfd_luo.c
+> +++ b/mm/memfd_luo.c
+> @@ -138,8 +138,12 @@ static int memfd_luo_migrate_folio(struct folio *folio)
+>  {
+>  	struct migration_target_control mtc = {
+>  		.nid = NUMA_NO_NODE,
+> -		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
+> -		.gfp_mask = GFP_USER | __GFP_NOWARN,
+> +		/*
+> +		 * Not movable, so the target is neither in ZONE_MOVABLE nor
+> +		 * CMA. Exhaust reclaim and compaction, but fail with -ENOMEM
+> +		 * instead of invoking the OOM killer.
+> +		 */
+> +		.gfp_mask = GFP_USER | __GFP_NOWARN | __GFP_RETRY_MAYFAIL,
+For an order-0 source this holds.  For a large one,
+alloc_migration_target() swaps in GFP_TRANSHUGE, which carries
+__GFP_MOVABLE; the target stays out of ZONE_MOVABLE/CMA only because the
+memalloc_pin_save() scope in memfd_luo_preserve_folios() strips it.
+Could the comment say so?  The OOM part still holds
+(__GFP_RETRY_MAYFAIL is not in __GFP_RECLAIM), and moving the pin scope
+here would be worse: the hole allocations before it need the same scope.
+>  		.reason = MR_LONGTERM_PIN,
+>  	};
+>  	LIST_HEAD(source);
 
 -- 
-2.54.0
+Regards,
+Mukesh Pilaniya
 
 
