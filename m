@@ -2,105 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8509606A31F
-	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 15:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130FF606A31F
+	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 17:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XTiAIwnY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ag6KLjnq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ofQAW5Sx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcfrB++p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
+	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fqqTwTqE+FQbtzh7QIGIyj/I7df8Pv7vtPqBAmCC1CA=; b=XTiAIwnYj6qnVW
-	rebz6VFz5ww+H6oTIj2GMLuqYKycoKAFhWqY6QHyN2WxuE7ykzPcNL2IMqadNeqmU2DGZfkKRYraZ
-	NoBkFRMNg6XRi0tFXpFLeTlXqTp5RCXUV7unipLYnUXft9InHV/mhUxM8Dhzm3am7055LuTn4w0rX
-	OCNphKFZDEyHkiHp2orF4LUIe3iFl4Frwi728nQRc+h78rlNh98Zrvr8xESXJrHkZxEHqTo7pqZXD
-	dMaCT+tKJY84EjAND1K69/BY4G+uK53czlhTYktoNSawf7CcHFs7sSxcf3oPOE1QkVPBybCgAgza2
-	Jd4tJBkSkhwM+a2wzJrg==;
+	List-Owner; bh=Opjbi2qD1DGE9HhECWWmuOWRVkDjtRo5ZlG6/iX6iCs=; b=ofQAW5SxqOV0vU
+	437cRuhFdooNpx0W/37BLy9kCcrkYc1uMEtMmbBMEeEVGh2NSSWWYI/qhjEsSXYZ98l0fKZ98hz2+
+	hYy8BVbqyRxsfukUtxoIEx6ryu2qsY8fhPlQ4SV+G8qK/KeWSUsTEcFfmtbPZXZdrxir7hTAS8PBe
+	t2Bu7rGuKFQfyEGJB68jzEBBPt4d49IM5kDVWKN+fqc+uJiQZbJtUr3a0916+a5v12VTPfOChCcwt
+	HFPh5oyglm5offzvuOgXVX/ymcgWuriJxFs7Vw0opnTfg7jZUAampy1V7qRuBzRZGit5VNDZRjbhm
+	crWncHcAjBOfL0+b38PA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUJ6-0000000B01i-2gAQ;
-	Tue, 15 Dec 2026 15:19:12 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdWW8-0000000BJT0-331M;
+	Tue, 15 Dec 2026 17:40:48 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUIz-0000000B01P-3qTh
+	id 1xdWVz-0000000BJOR-16ev
 	for kexec@lists.infradead.org;
-	Tue, 15 Dec 2026 15:19:06 +0000
+	Tue, 15 Dec 2026 17:40:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3E7AF43A53;
-	Tue, 15 Dec 2026 15:19:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93D421F01569;
-	Tue, 15 Dec 2026 15:19:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 91F5A625E1;
+	Tue, 15 Dec 2026 17:40:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A853B1F01564;
+	Tue, 15 Dec 2026 17:40:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347945;
-	bh=fqqTwTqE+FQbtzh7QIGIyj/I7df8Pv7vtPqBAmCC1CA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ag6KLjnqGrYHZTU0tQn/s1B9wrkNkmtyqC1V6BS3UFjH6kTvSOhZu6ObGo5kXvBE4
-	 /xew71cjPm/rQ1BODT964eQSIuXpDWn8CiER7wOUSY6Xv2TCpEdYRIuaDbxZnMtCVc
-	 BqWoJIgNye2dSjYvMgD+CSp8jV50c2swAiTqi1R02RdG8ATaJuttOpbbiQ8nmLeseT
-	 Spy56kCVCzsXhtji5YYrPeVAKs74fYLCmhNkEhSLodQM3tS8G4uxyQXoG56jCvNWix
-	 23TsJah01uVT4vXH0vEYCa2+3XU8qwYfRB0DzhDurSpWCPtN1cYB0a7jZWmB853NMi
-	 8RtDw0vGYwv1A==
-From: SJ Park <sj@kernel.org>
-To: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	david@kernel.org,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	peterx@redhat.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	tatashin@kernel.org,
-	pratyush@kernel.org,
-	linmiaohe@huawei.com,
-	nao.horiguchi@gmail.com,
-	osalvador@suse.de,
-	gourry@gourry.net,
-	ziy@nvidia.com,
-	joshua.hahnjy@gmail.com,
-	rakie.kim@sk.com,
-	ying.huang@linux.alibaba.com,
-	matthew.brost@intel.com,
-	byungchul@sk.com,
-	apopple@nvidia.com,
-	hannes@cmpxchg.org,
-	surenb@google.com,
-	brendan.jackman@linux.dev,
-	harry@kernel.org,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-cxl@vger.kernel.org,
-	sudaraja@quicinc.com,
-	sukadev@quicinc.com,
-	pdaly@quicinc.com,
-	obabatun@quicinc.com,
-	djakov@kernel.org
-Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within a node
-Date: Tue, 15 Dec 2026 07:18:50 -0800
-Message-ID: <20261215151851.84985-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
-References: 
+	s=k20260515; t=1797356438;
+	bh=Opjbi2qD1DGE9HhECWWmuOWRVkDjtRo5ZlG6/iX6iCs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TcfrB++p64A1XHlIXD2vuyUscbhqvpPaAY4mt6P24KIzs1vpknM8qetURsTm8sMml
+	 bkar/4uimsIfYnMm9TWJgsjRgpCo0mow0QC8Vrk+uRVhHq0fQjbUT6seTB0kt93/dt
+	 kHn+23/VmuKO3XrLlzzgEVKa7O57ahWvBCQzOgl0UWzuj4yhguDNe/OfFRtJuqvep+
+	 yDREdWXv54o62EXVdyh64XnEAzErJ2oXQRGJCZIU3GlC0UTf+ZXvEMz9tNM6rg0uqh
+	 DRekzexspfCdI4yWZFEQFRa+l8oHblG9w2tsYh4Ik90YgqdfaQXbvhi6f69Uh15/cp
+	 GVxyOZ7v4j7yg==
+Message-ID: <sashiko-outbox-271178@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] mm/cma: fix wrong reserved CMA size in log message
+To: "Sang-Heon Jeon" <ekffu200098@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Baoquan
+ He" <baoquan.he@linux.dev>, "David Hildenbrand" <david@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>
+Cc: "Frank van der Linden" <fvdl@google.com>, "Jiri Bohac" <jbohac@suse.cz>, kexec@lists.infradead.org, "Liam
+ R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, "Michal Hocko" <mhocko@suse.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>
+In-Reply-To: <20261214174009.95841-2-ekffu200098@gmail.com>
+References: <20261214174009.95841-1-ekffu200098@gmail.com>
+ <20261214174009.95841-2-ekffu200098@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 17:40:37 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,76 +70,61 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Georgi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/cma: cma_get_size() overflows 32-bit unsigned long on 64-bit
+  phys_addr_t
+--
 
-On Tue, 15 Dec 2026 03:37:55 -0800 Georgi Djakov <georgi.djakov@oss.qualcomm.com> wrote:
+commit e2d58bf3fe02795df7563818217a6b9e92aa4b18
+Author: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-> This series lets a DAMOS migrate_{hot,cold} scheme move pages into a
-> specific zone of a node, so that occupancy can be rebalanced between
-> sibling zones of the same node under a user-defined policy.
-> 
-> 
-> Motivation
-> 
-> On single-memory-node systems that use ZONE_MOVABLE for power management
-> (e.g. phones and other embedded devices that offline and online memory
-> blocks to save power), a hotremove+hotadd cycle leaves the zones of the
-> node badly balanced. Offlining migrates the movable pages down into
-> ZONE_NORMAL; when the block is later onlined again as ZONE_MOVABLE, the
-> movable zone comes back almost empty while ZONE_NORMAL stays full of the
-> displaced anonymous pages. Allocation requests that must come from
-> ZONE_NORMAL then run into reclaim even though there is plenty of free
-> memory one zone over.
+mm/cma: fix wrong reserved CMA size in log message
 
-Thank you for sharing this interesting motivation.
+This commit changes cma_declare_contiguous_nid() to log the actual reserved
+CMA area size via cma_get_size(*res_cma) instead of the requested size.
 
-> 
-> Nothing corrects this automatically - the page allocator fills zones in a
-> fixed order and kcompactd only compacts within a zone, never across zones.
-> 
-> This RFC adds a generic "migrate into zone X" capability driven by DAMON
-> policy. It does reuse the generic DAMON/DAMOS machinery and adds a new
-> capability as the existing node-to-node mechanism cannot express an
-> intra-node zone target (e.g move page from ZONE_NORMAL to ZONE_MOVABLE
-> of the same node).
+> diff --git a/mm/cma.c b/mm/cma.c
+> index de35cfc023404..a380df91417b1 100644
+> --- a/mm/cma.c
+> +++ b/mm/cma.c
+> @@ -678,8 +678,8 @@ int __init cma_declare_contiguous_nid(phys_addr_t bas=
+e,
+>  		pr_err("Failed to reserve %ld MiB\n",
+>  				(unsigned long)size / SZ_1M);
+>  	else
+> -		pr_info("Reserved %ld MiB at %pa\n",
+> -				(unsigned long)size / SZ_1M, &base);
+> +		pr_info("Reserved %lu MiB at %pa\n",
+> +			cma_get_size(*res_cma) / SZ_1M, &base);
 
-I will let MIGRATION developers to comment about the migration side change.
+[Severity: Low]
+Can cma_get_size(*res_cma) overflow 32-bit unsigned long on systems with
+CONFIG_PHYS_ADDR_T_64BIT?
 
-DAMON side change looks good and reasonable to me.
+cma_get_size() computes cma->count << PAGE_SHIFT in unsigned long, while
+__cma_declare_contiguous_nid() aligns size in 64-bit phys_addr_t and
+cma_new_area() stores the page count in cma->count without truncation.
 
-[...]
-> TODO:
+An unaligned request just below 4 GiB (such as 4095 MiB with 4 MiB
+alignment) rounds up to 4 GiB, so cma_get_size(*res_cma) wraps to 0 and
+prints "Reserved 0 MiB" instead of 4096 MiB, regressing requests that
+previously logged 4095 MiB.
 
-It would be nice and helpful if you could share measurements of the benefits
-that you can get from this change.
+Computing the size in MiB without shifting into a 32-bit byte count, such as
+(unsigned long)(PFN_PHYS((*res_cma)->count) / SZ_1M), avoids the overflow.
 
-> - Document target_zone (ABI + admin-guide), add sysfs selftest
-
-Thank you for calling these out.  I wouldn't mark these as strict blockers.  It
-is fine to document ad add tests later, in my opinion.  Especially selftest
-could be added later.
-
-> - The vaddr path not wired yet — only paddr migrate supports target_zone;
->   vaddr weighted multi-dest path stays node-only
-
-It is ok to have some DAMON features that not supported on specific operation
-set.  We don't ask all operation sets to support all the features.
-
-Hence, if you have no plan to use this feature with vaddr, I wouldn't mind
-keeping it unsupported on vaddr.
-
-
-Thanks,
-SJ
-
-[...]
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214174009.9584=
+1-1-ekffu200098@gmail.com?part=3D1
 
