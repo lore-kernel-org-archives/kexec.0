@@ -2,156 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41913606A322
-	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58682606A31F
+	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 06:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OptFuTiW;
-	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=au7MyHt5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z07u9fU8;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gsRRyvio
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=; b=OptFuTiW44Nqf3
-	uWRUTNBlxMPzn5Lf8tbZ31eOCk8ezK+TrsL6LYutKTCXe5hGEFIp/UPRwoJgMuNfXtav+9Su0G4iD
-	LvPD3T0e4oLJY6xOFKcUYquB7Fi/rWeaHoO82GrN8Rd3W1GTnb833HkSjkDWP1sysG80UfCQ4Drv9
-	PRT0ViN8zu8DpdD7bNbuzuI76vQVJ3ZFeTLXxs+aWAagbVXa0x1tC06OH6pnPVl+iUKLbfBmMAkhu
-	uYBP+0D5CS+dDa0z7b1hZztJf6QppcdjcOlfzSNA91xloMmmFqpVpSc0iYrkp8HXzBDLQftobBcON
-	jBwKAQqH8zstWBIMJi7A==;
+	List-Owner; bh=aYjlhqw+ABoZYmjPxTvcqsMGqUTMPU0/U3LALD7OWqk=; b=z07u9fU8qXw8OI
+	GKoLdoGN0dqbmRtGqO7HfV5Ph557gEaUiMxHt5bzcQC138T0jeUv8kUf/W8cNto2O3gwqqFWEIDg+
+	d0NgNfctGR+gWJvqxtZd1NZzMp9NHdNNaY4IbZh6p2W8XMghnh31RRrqey5bj9Ax9E5obctGE9p36
+	qOUZGB89h9oconGqxy+nTJe8YkcCM+nWx9jZIu5zF1wjIyZqQTlnyJtCzd3LBa4JaVhq+8RId7bOa
+	dN+Y8/UUg0AwuBn7J6RVhPYtJgYh8OAPAFrQM0TMQGUdOnAqV3+9+H3Bxc1qDNDoaTLvhMQ7Dtcuz
+	/Lf1gSpA2KQPkoeMZLTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdLoF-00000009hlM-48YZ;
-	Tue, 15 Dec 2026 06:14:47 +0000
-Received: from mail-pf1-x430.google.com ([2607:f8b0:4864:20::430])
+	id 1xdLt1-00000009iD8-45U2;
+	Tue, 15 Dec 2026 06:19:43 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdLoC-00000009hl1-2xDU
+	id 1xdLsy-00000009iBs-0bJ7
 	for kexec@lists.infradead.org;
-	Tue, 15 Dec 2026 06:14:46 +0000
-Received: by mail-pf1-x430.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so295739b3a.0
-        for <kexec@lists.infradead.org>; Mon, 14 Dec 2026 22:14:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=crusoe.ai; s=google; t=1797315283; x=1797920083; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-        b=au7MyHt5pd/Grs0OWYHEm9kjvnAtlWxaLz+JAe8mCjg3tSkcQLzgw4pe2e1FBQTAk0
-         8k4Gon4Rn3f/tW315LzyIMtaLBP+0hnpMQBTHJCmOoHmBilmGthDk4+8XKIfFxP71+NF
-         IAHpyaaLTjmmicsdj6M8UcZJs8EI/EVy4JRSzOgM/cojIKhtI5V60eMoOleQGPRvjHT6
-         Ut20VW6cls3xFlBUMYLWvZWwgovlrlsaDtYozAi2owZXv+vGKiytZGGcvwu5dYNUyfTg
-         k6VkyBaspmBB2Kxo/0Qm7TPRW7iqp4khOmSKHY7clRpt8HQ+wtk7/aA5K0E1uAn0Gbul
-         M/Cg==
+	Tue, 15 Dec 2026 06:19:42 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797315578;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aYjlhqw+ABoZYmjPxTvcqsMGqUTMPU0/U3LALD7OWqk=;
+	b=gsRRyvioZh28+wth03pncT/yZwFtKVqN6PxdGDFnU5FN93eYjsFLZ0g2xzUg3INF7qOIo6
+	xObf04mgGNEyEktnAbmZssYQVLW8j3w1zkTJpof+ko9IQJCPjLsweVmT1iUOXimpRRMQ40
+	Y1bwgxtJ57FC4r1vWceC6lepkvNEmVw=
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
+ [209.85.216.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-133-VvnKB6qgMjGRNSRgpYwulA-1; Tue, 15 Dec 2026 06:19:36 +0000
+X-MC-Unique: VvnKB6qgMjGRNSRgpYwulA-1
+X-Mimecast-MFC-AGG-ID: VvnKB6qgMjGRNSRgpYwulA_1797315576
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso396997a91.1
+        for <kexec@lists.infradead.org>; Mon, 14 Dec 2026 22:19:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797315283; x=1797920083;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-        b=D4SEfQNq0A+7xgLeXqPBaGcjU9pDoD35O8I9i+/V1+XrOBZqo87XuTZMIlx6TURdaL
-         mL1cZ5kuiQa7fUxA/ngHu20kmL9edcHwqkDZ9ozqTASl/+j7XM92r0G+z4DHicuLbTMk
-         K6AcaR7BoQHGamNkKwOBXnfbzERHuWC4F94ulKJsSCowav8HoEx00DAmQmpoF5+oqbaC
-         g69nywY0elq5vXl0Ju5ic/kE7UDgDMdcwm7kJCEYLRnDJOqxG1XndReLhEUiuPnLl37y
-         YIPr+Mj+uZbyqhgbeuUD1tjwXwCLw9GkPldquI2HkcLNjqXiOOk1LF8Z/GVfcZiqbILt
-         cpsw==
-X-Forwarded-Encrypted: i=1; AL+hErGkKKG4EMlEcJfL7D3GXzMIqrhk+jtibK5L0hbuzSWkrwqR/AxNcPJ6crnIuelWBeQJcAJhWw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFgVkwfuFlUrrmVc9KjcjzPKnvZ92vShfE9aZHpJf2X6mjOBdrf
-	LQZUZkjTmb4oppJhJhYVcuR9JLw+AD5YgaHgJLZ97/941mCTwF63G9U8y13LjGMoefM=
-X-Gm-Gg: AZFdTZfODO/9+FyYw697u3Yg1VVsMGlTp+t4e6m3ylyhjHF92R6NAfgdpBg41PlvK32
-	td2Bbn8jfoVyCjVB/6pRWWdXsHSSMKuoviSWBOehuw4fiZMFM4lASxVGfbUxxvkuiBF7ZNrsxMH
-	TWxwTsR3Mlm18nxwH0kouvQlTL6s9nhRoWaOqVYsLIdKQRUYcioSiugqk9VQEQaHZqbVsWoAeO2
-	ErhWRJC2NPq85JCN5a5/GdYLoY7pfR1ziRpK1tPOvt2o6hfwT6eODnC7cdPRh9zcNkahdi/Z3U7
-	Ao+X2CrrLFw8U8jw1lrMnyYI8vpLCHHo3EcFTi70Ig7bHKmASRjTfHXSXQKU2xiWBhLTr1JjuqT
-	m9eSrWMvIkcmuBqHWXaiH/+M2V4ezyYHXcWWSwqVKyX0fzsxPp4fgD+TG8DcnjSA3x3crh7REFF
-	X8Oich5SswAhxPcHtCxMSHWofW4phydtyjkGA4f31pj9qz7v+lnldKOYXhgyODLyQnlGpyD3W2F
-	nvGqIGl/qsDJ7hTePZNQx2yZ4tFNHeyw4GNrURodh2cQKT9YvmQHcxvloS+xJ+G650/LW3iJ/El
-	LZIIJRc0f7V4m0AzzTUgsbD8kSZ5v7bxB55hqigD5sEbJbGura9QxhjJfRpMOvGG4lMOSBKWK+4
-	bheLywUZ60wHlDVSgH4F/0PhezGc=
-X-Received: by 2002:a05:6a00:182a:b0:8e0:91dc:9944 with SMTP id d2e1a72fcca58-8e9ea5d81bcmr6524119b3a.25.1797315282996;
-        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
-Received: from MBP-Saravanan-D.civet-hops.ts.net ([2405:201:e012:b159:a1:2265:a312:b8e3])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703a0esm827891b3a.17.2026.12.14.22.14.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
-From: Saravanan D <saravanand@crusoe.ai>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	liveupdate@lists.linux.dev,
-	Ackerley Tng <ackerleytng@google.com>,
-	Alexander Graf <graf@amazon.com>,
-	Anthony Yznaga <anthony.yznaga@oracle.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Chenghao Duan <duanchenghao@kylinos.cn>,
-	Chris Down <chris@chrisdown.name>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	David Hildenbrand <david@kernel.org>,
-	David Matlack <dmatlack@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	James Gowans <jgowans@amazon.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jork Loeser <jloeser@linux.microsoft.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	Maximillian Heyne <mheyne@amazon.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Praveen Kumar <kpraveen.lkml@gmail.com>,
-	Sagi Shahar <sagis@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Tarun Sahu <tarunsahu@google.com>,
-	Tycho Andersen <Tycho.Andersen@amd.com>,
-	Vipin Sharma <vipinsh@google.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	Zhu Yanjun <yanjun.zhu@linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Rientjes <rientjes@google.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paul Turner <pjt@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	x86@kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Chao Gao <chao.gao@intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	James Morse <james.morse@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Will Deacon <will@kernel.org>
-Subject: Re: [RFC v2] OrphanVM: The Caretaker approach for Live Update
-Date: Mon, 14 Dec 2026 22:14:11 -0800
-Message-ID: <20261215061416.27322-1-saravanand@crusoe.ai>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207040844.3940737-1-tatashin@kernel.org>
-References: <20261207040844.3940737-1-tatashin@kernel.org>
+        d=1e100.net; s=20260707; t=1797315576; x=1797920376;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aYjlhqw+ABoZYmjPxTvcqsMGqUTMPU0/U3LALD7OWqk=;
+        b=o71kf8O19SXpiGs0D9TtXsDftfPXYK2LJvkWerYQxG5q1lP+Fi7bx3u0L5pjgkJvZF
+         ZluO0J6f8Khpa6ewnLQeeGNkPr73k+/rL4sAnuFkEHt3+vR5FVWFp4619e+p6i9w0qPa
+         9H8xik1KAc72A3xolkSrPEVxSIQoFDp0la9mjClxZjlIcGW3lry5QUKw5uoY6ogO0OtE
+         mjiPEtRkWWn04MVYJ1OSsIRWd1x4oppkPVI04KnlPzPNVRrTHM5MykYZza3gY3gaCqux
+         A3t0Xcwf8c/O5Z3T3QGhzvOQecOH5LfkPKWF2tpjdhc14JmQivPupuny1tNZ/CtOX17g
+         BiQA==
+X-Forwarded-Encrypted: i=1; AL+hErE0BMlsn/M/tcNbJWVmMA3dYmE9kavroc8SysQZzM6a/amIpz8MjXuV0KOoKYbjPWD1TZIPaA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEVY5o7FiWJIl0whybl3tuM3Rs6jEE8LPPfVXIcRD3I5amsJ5j9
+	B8Pv20FtbJYv/YHvZCgy7VgxchMxKlWOPIbSDi7du2oA5Cd/lmwblvX+kbW3W/JDQRtwTVl0hgV
+	EPEfQklOxGJkmtFlGrt7v8OWij0pQK83E+JWGL+8XuMqKItmczTFdYhSmE3CHSA==
+X-Gm-Gg: AZFdTZcSYBAWRknSGFOyWlh+0dJ+afN9m7czzpUQxwKbZZrOQqFZ6Y+c+mz7EGrKT8m
+	43l5j5DjbRb1BeSPyARWWWdt9edf8ieeSQq6KPUxlvyJYzWOkw1XnPxxQ3XXSqC7IPQWzUsXaMO
+	DSBPJZA/zWxeXF5fD5G5W7l80m9fpn3cktK12+TmMfYcG2oeeRbHNOpmIqAEdpLbwhOaIWSB6nT
+	aByogkhNPacSyWYyKKkkMyLtrmVf0GvPVMBrFyP7II/Oy58Hvg/mka5Mf8iA6Ops0p0XNj2W21H
+	jHtgsChtsS9YyBaIYo87nUAEpLPLJ5+fpPlVcb8P9sRz7NXjhY4ev/0FOYGJphsy9ZrhbRChIHh
+	c/wH9Dww0Byy+/S7mLbHYve1UlRRNllp1tyZKnSg6CrQAEIVOEUqWYQnMGXlUJ/+e6MLyeWaVm6
+	juixBxInbmOhnVHgMhYa4bx+ybcgoUDUDMklt1qwuOVjArv/Vp02SWnXk=
+X-Received: by 2002:a17:90b:4f90:b0:3b0:a831:5acc with SMTP id 98e67ed59e1d1-3b8ea02cb14mr6684736a91.42.1797315575515;
+        Mon, 14 Dec 2026 22:19:35 -0800 (PST)
+X-Received: by 2002:a17:90b:4f90:b0:3b0:a831:5acc with SMTP id 98e67ed59e1d1-3b8ea02cb14mr6684707a91.42.1797315574738;
+        Mon, 14 Dec 2026 22:19:34 -0800 (PST)
+Received: from ?IPV6:2401:4900:1f29:b5c5:b0a4:46e7:3e87:8cb1? ([2401:4900:1f29:b5c5:b0a4:46e7:3e87:8cb1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm13293259a91.2.2026.12.14.22.19.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 22:19:34 -0800 (PST)
+Message-ID: <d853ad68-cf18-4d94-89a2-d1a137a6693d@redhat.com>
+Date: Tue, 15 Dec 2026 11:49:25 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] powerpc/kdump: Support high crashkernel
+ reservation
+To: Sourabh Jain <sourabhjain@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
+ hbathini@linux.ibm.com, mahesh@linux.ibm.com, adityag@linux.ibm.com,
+ venkat88@linux.ibm.com, stable@vger.kernel.org, haren@linux.ibm.com,
+ kexec@lists.infradead.org, baoquan.he@linux.dev, pratyush@kernel.org,
+ akpm@linux-foundation.org
+References: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: qNj68wYth2AecnL-4DaRwx-egQi7dnkaSlFl2MHYRUU_1797315576
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_221444_769434_99A792AA 
-X-CRM114-Status: GOOD (  35.21  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_221940_268591_C7D2D4A7 
+X-CRM114-Status: GOOD (  29.84  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,128 +115,153 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
+Hi Sourabh,
 
-Thanks for writing this up. I raised this on Dec 14,2026 Hypervisor Live
-Update call and I am following up here so the questions are on the list
-with the relevant parts of the RFC next to it.
+On 14/12/26 2:05 pm, Sourabh Jain wrote:
+>  Content preview:  Add support for reserving crashkernel memory in higher address
+>     ranges using the crashkernel=xxM,high command-line option. With this feature,
+>     most of the crashkernel memory for kdump is reserved in high memory regions,
+>     while only a small portion (64 MB) is reserved in low memory for RTAS usage.
+>     This helps free up low memo [...] 
+>  
+>  Content analysis details:   (-2.6 points, 5.0 required)
+>  
+>   pts rule name              description
+>  ---- ---------------------- --------------------------------------------------
+>  -0.0 SPF_PASS               SPF: sender matches SPF record
+>   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+>  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+>   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
+>  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
+>                              [score: 0.0000]
+>  -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
+>                              trust
+>                              [148.163.158.5 listed in list.dnswl.org]
+>  -0.0 DMARC_PASS             DMARC pass policy
+>   0.0 RCVD_IN_MSPIKE_H5      RBL: Excellent reputation (+5)
+>                              [148.163.158.5 listed in wl.mailspike.net]
+>   0.0 RCVD_IN_MSPIKE_WL      Mailspike good senders
+> X-BeenThere: kexec@lists.infradead.org
+> X-Mailman-Version: 2.1.34
+> Precedence: list
+> List-Id: <kexec.lists.infradead.org>
+> List-Unsubscribe: <http://lists.infradead.org/mailman/options/kexec>,
+>  <mailto:kexec-request@lists.infradead.org?subject=unsubscribe>
+> List-Archive: <http://lists.infradead.org/pipermail/kexec/>
+> List-Post: <mailto:kexec@lists.infradead.org>
+> List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
+> List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
+>  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+> Sender: "kexec" <kexec-bounces@lists.infradead.org>
+> Errors-To: kexec-bounces+mpilaniy=redhat.com@lists.infradead.org
+> 
+> Add support for reserving crashkernel memory in higher address ranges
+> using the crashkernel=xxM,high command-line option.
+> 
+> With this feature, most of the crashkernel memory for kdump is reserved
+> in high memory regions, while only a small portion (64 MB) is reserved
+> in low memory for RTAS usage. This helps free up low memory for other
+> components that require allocations in that region.
+> 
+> For example, if crashkernel=2G,high is specified, the kernel reserves
+> 2 GB of crashkernel memory near the end of system RAM and an additional
+> 64 MB of low memory (below 1 GB) for RTAS to function properly.
+> 
+> Currently, this feature is supported only on PPC64 systems with:
+> - 64-bit RTAS support
+> - Radix MMU enabled
+> 
+> HASH MMU is currently not supported because kexec segments are loaded
+> into higher memory by default when using high crashkernel reservation,
+> and HASH MMU does not support booting kernels loaded at higher memory
+> addresses.
+> 
+> To support this feature:
+> 
+> - CPU feature discovery is moved before crashkernel reservation so the
+>   MMU type is known before selecting crashkernel regions. (Patch 01/04)
+> - RTAS argument handling, allowing RTAS to correctly return to kernel
+>   addresses above 4 GB. (Patch 02/04)
+> 
+> This patch series leverages the new firmware capability property
+> ("ibm,rtas-64-capable") to enable 64-bit RTAS support and significantly
+> changes RTAS call handling. Feedback is requested, particularly on the
+> overall approach and implementation of the 64-bit RTAS support.
+> 
+> - The approach used for enabling 64-bit RTAS support
+> - The handling and conversion of RTAS arguments for 64-bit RTAS calls
+> - The RTAS call flow and MSR handling in 64-bit mode
+> 
+> The new DT property "ibm,rtas-64-capable" is currently not described in
+> PAPR.
+> 
+> Changelog:
+> ----------
+> v4:
+> - Do not introduce a new device tree property, linux,rtas-64.
+>   ibm,rtas-64-capable property is sufficient. (02/04 – Haren)
+> - Update the comment to clarify that the first memory block
+>   added is usable memory. (03/04 - Haren)
+> - Rebase the series on top of v7.4-rc7.
+Sashiko has flagged several issues. I haven't had a chance to go through
+all of them yet, but some appear to be legitimate, could you please take
+a look?
 
-On Sun, Dec 06, 2026 at 11:08:43PM -0500, Pasha Tatashin wrote:
-> Management Gap: the interval in which the host has no functioning
-> control plane: from MO1 starting kexec until MO2 is ready to take the
-> VMs back. With LC1..LCn, the VMs keep running through it.
+> 
+> v3:
+> https://lore.kernel.org/all/20260824081202.264913-1-sourabhjain@linux.ibm.com/
+> - Fix minor format issues 1/4
+> - Handle the kexec where prom_init() is not called 2/4
+> - Single API to find high crash kernel support 4/4
+> 
+> v2:
+> https://lore.kernel.org/all/20260708143357.673251-1-sourabhjain@linux.ibm.com/
+> - Detect 64-bit RTAS capability using "ibm,rtas-64-capable" instead of
+>   relying on instantiate-rtas-64 failure handling
+> - Add proper 64-bit RTAS argument structure conversion and return value
+>   handling
+> - Add dedicated 64-bit RTAS entry path
+> - Read the actual "linux,rtas-64" DT property value instead of checking
+>   only property presence
+> - Simplify rtas_64 initialization and tracking
+> 
+> v1:
+> https://lore.kernel.org/all/20251027151338.819957-1-sourabhjain@linux.ibm.com/
+> 
+> Sourabh Jain (4):
+>   powerpc/mmu: do MMU type discovery before crashkernel reservation
+>   powerpc/rtas: Add support for 64-bit RTAS
+>   powerpc/kdump: consider high crashkernel memory if enabled
+>   powerpc/kdump: add support for high crashkernel reservation
+> 
+>  arch/powerpc/include/asm/book3s/64/mmu.h |  1 +
+>  arch/powerpc/include/asm/crash_reserve.h |  6 +++
+>  arch/powerpc/include/asm/kexec.h         |  1 +
+>  arch/powerpc/include/asm/mmu.h           |  1 +
+>  arch/powerpc/include/asm/rtas-types.h    |  8 ++++
+>  arch/powerpc/include/asm/rtas.h          | 10 +++++
+>  arch/powerpc/kernel/prom.c               | 29 ++++++++------
+>  arch/powerpc/kernel/prom_init.c          | 17 ++++++--
+>  arch/powerpc/kernel/rtas.c               | 48 ++++++++++++++++++++--
+>  arch/powerpc/kernel/rtas_entry.S         | 17 +++++++-
+>  arch/powerpc/kexec/core.c                | 51 ++++++++++++++++++------
+>  arch/powerpc/kexec/elf_64.c              | 10 +++--
+>  arch/powerpc/kexec/file_load_64.c        |  5 ++-
+>  arch/powerpc/kexec/ranges.c              | 22 +++++++---
+>  arch/powerpc/mm/init_64.c                | 26 +++++++-----
+>  15 files changed, 200 insertions(+), 52 deletions(-)
+> 
 
-[...]
+-- 
+Regards,
+Mukesh Pilaniya
 
-> The invariant keeps the rest of the design simple. Device, IOMMU and
-> interrupt-remapping state have exactly one owner chain, MO1 -> KHO ->
-> MO2, and LC is not on it.
-
-[...]
-
-> LC services the data plane. It cannot perform control-plane hardware
-> accesses: PCI config-space writes, FLR or reset, MSI-X vector
-> reconfiguration, host-backed storage or network I/O, and host-managed
-> guest memory allocation (page faults on unpopulated or overcommitted
-> memory).
-
-The three cases that follow this paragraph are all requests that the
-guest or the VMM starts, and each one is either deferred, absorbed by a
-guest retry or blocks a vCPU until MO2 is back.
-
-I could not find the case where the device itself asks the host for
-service while the guest runs. An SR-IOV virtual function is the example
-I have in mind, and mlx5 is where we have seen it.
-
-We pass ConnectX-7 InfiniBand VFs to guests with vfio-pci. The RDMA data
-path of such a VF needs nothing from the host, which fits the LC model
-well. The RDMA control path is different. When a guest creates a queue
-pair or a completion queue, or registers a memory region, the guest's
-mlx5 driver sends CREATE_QP, CREATE_CQ or CREATE_MKEY on the VF's own
-command queue. The VMM does not trap any of this. Because the on-chip
-SRAM is very small, the firmware then needs somewhere to store the new
-context, and it stores it in host memory. When the pages it already
-holds run low, it raises a PAGE_REQUEST event on the PF's event queue
-that names the VF's function id and a page count. The PF driver in the
-host answers by allocating those pages from host memory and giving them
-to the firmware.
-
-This is the steady path for a running guest and not something that only
-happens when the VF is enabled. We have traced it from guest verbs down
-to the host page allocations, and on our hosts the firmware pages held
-for VFs grow with the RDMA objects the guests create. A large memory
-registration alone can ask for many thousands of pages.
-
-During the Management Gap the PF has no driver. MO1 has started kexec
-and MO2 has not probed the PF yet, and the LC cannot stand in because
-it has no PCI subsystem and is not on the owner chain. So a guest that
-registers memory or opens a connection in that window causes a page
-request that nobody answers. The mechanisms in Section 4.5 do not seem
-to apply either, because the request never passes through the VMM. It
-goes from the guest driver to the firmware and from the firmware to
-the PF.
-
-> MO1 keeps only its housekeeping CPU(s) and executes kexec into MO2 while
-> LC1..LCn keep running their VMs. MO2 boots as it would boot normally
-> during live update, skips preserved pCPUs in smp_init(), initializes
-> host devices, and adopts the preserved PCI/VFIO/IOMMU/IRTE state without
-> resetting active pass-through devices. The duration of this phase does
-> not affect guest execution; it only bounds how long the control-plane
-> limits of Section 4.5 apply.
-
-For a VF this is where I am unsure. The guest's mlx5 driver is waiting
-on a firmware command that cannot complete until the PF driver gives
-pages, so the length of the gap does reach the guest, through the
-command timeout in the guest driver. I do not know what the firmware
-does with a page request that stays unanswered, and that may be a
-question for the mlx5 maintainers.
-
-1. Is a device initiated request to a host PF driver meant to be a
-   fourth case in Section 4.5? If so, is the expectation that the
-   device holds the request and MO2's PF driver picks it up after it
-   adopts the PF ?
-
-2. Does the design expect the PF driver to prepare before MO1 starts
-   kexec, for example by giving the firmware enough pages for its VFs
-   ahead of time, and would that be a new step for PF drivers in the
-   freeze path ?
-
-3. Is there a bound on the Management Gap that a PF driver or a guest
-   VF driver can rely on?
-
-4. Or is the expectation that an RDMA guest gets the PF itself, so the
-   guest's own driver gives the firmware its pages and nothing is
-   needed from a host driver during the gap ? That would take the PF
-   away from the host, and we use the PF today to limit the firmware
-   pages each VF can consume.
-
->  | T3.7 | VFIO live-device preservation and BAR dma-buf preservation     |
->  |      |   Keep bus mastering and DMA active without reset at freeze;   |
->  |      |   preserve PCI config state, resizable BARs, SR-IOV PF/VF and  |
->  |      |   iommufd domains (ATS, PASID); VFIO BAR dma-buf handler for   |
->  |      |   P2P and LC exposure                                          |
-
-I read this, and item 5 of David's PCI roadmap [1], as preserving the
-PF's SR-IOV configuration from MO1 to MO2 so the VFs are not torn down.
-The November 30 notes [2] also mention NVIDIA looking at live update in
-mlx5_core. All of that is about carrying state across the kexec. My
-question is about the time in between, which a plain live update does
-not have to think about because the guest is paused for it.
-
-For us this decides whether the caretaker can run RDMA guests through
-the gap or whether those VMs have to stay paused.
-
-Thanks,
-Saravanan D.
-
-[1] https://lore.kernel.org/all/20261001232133.560284-1-dmatlack@google.com/
-[2] https://lore.kernel.org/all/20261211040528.193294-1-tatashin@kernel.org/
 
