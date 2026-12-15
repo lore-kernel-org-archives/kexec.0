@@ -2,85 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DEB606A32C
-	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 13:42:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9726C606A321
+	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 15:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PvsS5pyD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4AWJHjXS;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4Vm/aUo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=; b=PvsS5pyDsLh2J8emeff3RRG4bu
-	MnAk2Oyx9CePN15+2e18TsNMTk4qvXY7Mp+H8VxzOrlyU2IFfyllMQslSmu/TEmEvKEQD5A6hBEQe
-	5ziyVUVaZZDYSv1D9GPk1UJteB2zrcJBgH8rcOwIceqZZnJJyOUoCm7cvx+G0s0dr3t7Em65NTyjH
-	UU5CKbzuTzy/dxB3YZS+Nf0Yly8/lxmNYGw/cYZ29mMG/ZItEidUidfe+e3ITM9nENX2QMf1HQc4y
-	TGc3KC1tz7PuedogTuOdbO7GaFpJ3nF8boLTip34t93QQPoEJZ9cPFl2Y2Fg8X2B5j8SlHrsO7Pm+
-	M52L70Uw==;
+	bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=; b=4AWJHjXS72znyoSHrLCD2wpT66
+	5ICIBDtNfJna1kj9yTK5GMZ/6s68IxVW9uxBvQAUEVAYjxt4KH4ehLOfwgyk04YbZbV+/NsiV3Us+
+	ToH0jTM4x2mDT3bSV0BpP2OkwYiNCB4cv/EdYQD4Aquuuz8FEu+PPBZzpVFGa9KAdr1ZF8ol27U7D
+	Pp6j4AwKEkZRSUJq5ropUOxDwA5tKsFnQzviaRHaUaBfPkxVb7bwWYupHkiBLp1K8mi6e84Kf4BHQ
+	SgQFq3lrNCB4g2VttVU2t96hkm7k5AC/TBFtkHhyLGY8UrBPPyyZLYPFyfdOCRdS5qgTXQZHWPlso
+	ERrxVNFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSnk-0000000Ah1q-0g2F;
-	Tue, 15 Dec 2026 13:42:44 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdUBd-0000000Ayau-2ANj;
+	Tue, 15 Dec 2026 15:11:29 +0000
+Received: from mail-yx1-xb129.google.com ([2607:f8b0:4864:20::b129])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSnj-0000000Ah1K-1jce;
-	Tue, 15 Dec 2026 13:42:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D969F4344C;
-	Tue, 15 Dec 2026 13:42:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE85E1F00936;
-	Tue, 15 Dec 2026 13:42:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342162;
-	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GnhtiKSF2rrh5cXaoY2/TujefuWGr31+vAJbFXX4Z9xvQsVVgDITegrYD4O2b5uDa
-	 N51WChf4EqkOf92CYsbKtuA4HPM5NMXycEylPoa82+qi/5Urw1BA2b1wJRwhTIzz0h
-	 0TvrQtOhNn9GB3METpVOqYwzRWc2cK12Ycu76WqhTUzuPinok+9D2+6PCcNXo9/DPM
-	 S184jtN12x+D+OgobOWkRGv3Vst+CSpyb7NmlF15hgCzvZkSh6QbSkhAquBOvUqQiA
-	 gLb3zmEUEiiOU+tMf58qF7krlnFKhKJhgQtAiQxk20jvtMlM1OWhRhj75I3j1Snwlp
-	 WIGEJ+bqmY/qQ==
-Date: Tue, 15 Dec 2026 07:42:36 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: chleroy@kernel.org, catalin.marinas@arm.com, sshegde@linux.ibm.com,
-	akpm@linux-foundation.org, shradhagupta@linux.microsoft.com,
-	sohammetha01@gmail.com, yeoreum.yun@arm.com, arnd@arndb.de,
-	tzimmermann@suse.de, seanjc@google.com, bp@alien8.de,
-	piliu@redhat.com, mpilaniy@redhat.com, pjw@kernel.org,
-	me@linux.beauty, linuxppc-dev@lists.ozlabs.org, kas@kernel.org,
-	linux-kernel@vger.kernel.org, npiggin@gmail.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, gaohan@iscas.ac.cn, alex@ghiti.fr,
-	thuth@redhat.com, rppt@kernel.org, kernel@xen0n.name,
-	palmer@dabbelt.com, leitao@debian.org, guoren@kernel.org,
-	sourabhjain@linux.ibm.com, maddy@linux.ibm.com,
-	mclapinski@google.com, will@kernel.org, tangyouling@kylinos.cn,
-	graf@amazon.com, devicetree@vger.kernel.org, Yeking@red54.com,
-	blum@kernel.org, pasha.tatashin@soleen.com, mhklinux@outlook.com,
-	x86@kernel.org, ben@cressey.dev, loongarch@lists.linux.dev,
-	ebiggers@kernel.org, baoquan.he@linux.dev, coiby.xu@gmail.com,
-	chenhuacai@kernel.org, linux-arm-kernel@lists.infradead.org,
-	kexec@lists.infradead.org, bradley.morgan@linux.dev,
-	linux-riscv@lists.infradead.org, prudo@redhat.com,
-	mpe@ellerman.id.au, rick.p.edgecombe@intel.com,
-	ritesh.list@gmail.com, hpa@zytor.com, vishal.l.verma@intel.com,
-	qirui.001@bytedance.com, hbathini@linux.ibm.com, mingo@redhat.com,
-	saravanak@kernel.org, mark.rutland@arm.com, aou@eecs.berkeley.edu,
-	pratyush@kernel.org, hui.wang@canonical.com,
-	ionut.nechita@windriver.com, ardb@kernel.org
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-Message-ID: <179734215526.129132.92345955034163302.robh@kernel.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
+	id 1xdUBa-0000000AyaK-2kw9
+	for kexec@lists.infradead.org;
+	Tue, 15 Dec 2026 15:11:28 +0000
+Received: by mail-yx1-xb129.google.com with SMTP id 956f58d0204a3-680956596cbso653021d50.0
+        for <kexec@lists.infradead.org>; Tue, 15 Dec 2026 07:11:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797347485; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hfnoYriTeuidLxcl2ZTSeBOlTMGXaS6pYzjxGn5M9st6J4/X7SrcchWImQ0N2KOR8M
+         mFLP+dH+NRhPSDsiZT1ZHMgzafsZb0YTHKlfWufH6vpcttojleKPySVDryVgXOqNC8eu
+         +BY66mgc+cE+oGsI8git48C79Zl11y4WGCk+i3eyOOo/05Ag93Vyz9AnRQzbzyc10Pjo
+         zqEE8kIQzBtD1ljUZOLUy4fI0Sry4pS3cVP+bDJhNUT/Lo4O5oqy0lkiSm3Mj4CLzvrs
+         d9oj8OcJy+PyDug3nJ8PMwDlPJph80cG3vyT8zJOZ6/BON4MqZFCzmEaglUC0BkX98yb
+         CAFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+        fh=tXlpSw+yUk3UpwwMyK3VCYiaOk6tMgwSOWhVVxYh+oQ=;
+        b=e3NT9qVgdUfSK5svHBbj4fynN/5glsztq1edMKjKaG/I79uqexzk7xApCfAa2acJVg
+         8V68x1UN9OlWdcM3kCRqUXabutVGhvob42CfnAG46B/c5FGT87hedy8pkqXDHAvDcYXU
+         xdRqITmbuKPrCUzBf9nWE7ZZ6fBaLTxRt4UwdREru09bsNU04Mjme6N27kYUqYMrsOpF
+         fbJepkeLrxBzMsUmwb4yEkXa1n9rgbHd6Wr1XYaGD30P5ziHZX0i+KirOrEtCFkgCTd7
+         F2OvjjTceoYyZnDvgLq+FB3lHzW0Lu7I5D097v/hGUVgnUIxjeaE2LC7fgai+iFrIEtK
+         t/RA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797347485; x=1797952285; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+        b=z4Vm/aUou5/vkV1AE5Pnby6/lIwL5A8dScKudC872dfqfArqQwxumAsxzh/D/NSu9r
+         xBXtmRp3jV/Ajdan3nLkn+DE503ENCJ3NipeLdnmUcuyVYBQQ7EBABswMYK+rifgFIxS
+         35gyDz0Hur1w1IU13Htch7qWy3RhXhTUxaV36Qmy9ngMlMWYoKEP8GBEsDN6TQWXvyvI
+         UrNiqoNGyJxkoQar01bGDNPVJGcKe7N+BHHgX5+PSoUiRJ5pqScOhhYBRzDEVCzZSgtW
+         m3l0xzcCIrw1MjB3JbMqQjUdgS4InfHLIQsC0QkrN0k1EQUknl8qe90+Ebwh+AyiW6Yl
+         Ax7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347485; x=1797952285;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+        b=OGuwZcqV+m4WYTCdf8fsdcN4kNxCnbHRPN98kh/7iwHUA8/IBFd7ZtOpLsFq9RR3ym
+         S7Lb3HTcqmkQGUceviDELRfXzW0gqOeFLqdwgjjZ22lEXoseQLh2vZ5TE6wIIIBZFuE9
+         LfICgowCLpAGDTAY0CuSa+UXWNB1f5Ahz+e53uuSNYUzrieQ2P4LAI82/E6Rt63pmm7n
+         tzscu23R0JBzifNwqL+ICEXWDuiFvb0blMTtXRRnr9vGKSEftxXI1MYRYcMyu1TjbSeO
+         tE9j7ZOhAX7wZsC2YdbegHMnzjgiuV6T5CzhmXfauvKebIP5EfQVbAp4PwMewenxs6Gr
+         tlIw==
+X-Forwarded-Encrypted: i=1; AL+hErE4TPy4l6eUzDMzjOQeAgTGLP6FjBiAXUWKBd3vbtyWcUeOLgldukGOJYev9ElDOSDsT0igew==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEZmgrY0HmSO/I3OmHucdkmp+Jm2cCzYDeXYPSbjQ+/kiUazB05
+	VwcxknMRvMfISoQseMZDePz8shSLO7eA6V7Pi67qCi1zPtMfbOLPZ9EAPx+nmitqIDvVfNQBz35
+	iyzBOXynSUXY1FID3OElX7XF1aI0RtOs=
+X-Gm-Gg: AZFdTZcV3qDQFNotdHptKQuo4kYu9ssvoWNbDH5vkKm42guwyi05GU4EqT+qOCLQLMc
+	QzFoeAOviUSBqLjblaUXwh1xuBlB+GRRNKVT/Rx7StvhzDPV7ZV5ws0Y81r5OKHqhOzsVwofNs2
+	7TkdvQrgDUmGcMb5HdusO+gILFimL3VAlga0ltWrK1IoQ3RcBnXHEBjOCRBQXULffh/5G2HdkDx
+	Ymby+Ro/MYltu+s0xAuwSPQJIjnKSjJhOjNskWPwr4AcfQ4uv+xoTTIHB+dKU20m18GLxUm7J7q
+	25EKcu32gkNQ55WPsz0oj9kxQt33sdhVGm6c+f8D9kEXzdHNakkOD5aUXi+nbV+baWcHN5OzX1C
+	BjqFxhLQQ/PnHHekgL8dsZTsDHleAmux+Pg==
+X-Received: by 2002:a05:690e:1202:b0:679:9e0b:dc48 with SMTP id
+ 956f58d0204a3-68093de3518mr1316741d50.102.1797347484511; Tue, 15 Dec 2026
+ 07:11:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-3-ruanjinjie@huawei.com>
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+From: Jin Jo <jinjooo0321@gmail.com>
+Date: Wed, 16 Dec 2026 00:11:13 +0900
+X-Gm-Features: Aa3M54qldcl-ta08nJnA46qCqWd9fqbAsMl9thY2oKiLtubBjLWN7sXN85PoXo0
+Message-ID: <CAJBmuSge1pyBKs1xBDC6Fz-u6tacw=sPJG2fck6y69uGXhsgAQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within
+ a node
+To: georgi.djakov@oss.qualcomm.com
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+	linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, 
+	peterx@redhat.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+	mhocko@suse.com, tatashin@kernel.org, pratyush@kernel.org, 
+	linmiaohe@huawei.com, nao.horiguchi@gmail.com, osalvador@suse.de, 
+	gourry@gourry.net, ziy@nvidia.com, joshua.hahnjy@gmail.com, rakie.kim@sk.com, 
+	ying.huang@linux.alibaba.com, matthew.brost@intel.com, byungchul@sk.com, 
+	apopple@nvidia.com, hannes@cmpxchg.org, surenb@google.com, 
+	brendan.jackman@linux.dev, harry@kernel.org, kasong@tencent.com, 
+	baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
+	axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
+	baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com, 
+	pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_071126_739121_3786F109 
+X-CRM114-Status: UNSURE (   7.74  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,49 +131,27 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Georgi,
 
-On Fri, 27 Nov 2026 18:09:16 +0800, Jinjie Ruan wrote:
-> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
-> initrd by hand, and arm64 and RISC-V also build the device tree for the
-> kexec kernel and place it as a segment.  Add helpers for them so that
-> every architecture keeps its own placement policy, which the caller
-> puts into the kexec_buf:
-> 
-> - kexec_prepare_elf_core_header() builds the header once per image and
->   returns the number of memory ranges, which x86 needs to size its
->   crash hotplug reservation.
-> 
-> - kexec_add_elf_core_header() places the prepared header as a segment.
->   The caller provides the kexec_buf with its placement policy and the
->   size to reserve: x86 and powerpc put their crash hotplug reservation
->   there, the other architectures the header size.
-> 
-> - kexec_add_initrd() places the initrd from the image.
-> 
-> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->   it and places it.
-> 
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->  include/linux/kexec.h |  6 +++++
->  include/linux/of.h    |  4 +++
->  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 105 insertions(+)
-> 
+> Figure out if "ceiling" the right exposed semantic, or should it be an
+> exact target that fails rather than falls back
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+I think an exact target would be more appropriate for the
+ZONE_NORMAL -> ZONE_MOVABLE use case. If allocation falls back to
+ZONE_NORMAL and the migration succeeds, we incur the cost of copying
+the folio within the same zone. With an exact target, if allocation
+in ZONE_MOVABLE fails, the folio stays in place and no copy is needed.
 
+Is there a DAMOS use case where falling back to a zone below
+target_zone would be useful?
+
+Thanks,
+Jin Jo
 
