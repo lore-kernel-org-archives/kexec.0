@@ -2,120 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3EEC606A31F
-	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 11:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35241606A339
+	for <kexec@archiver.kernel.org>; Tue, 15 Dec 2026 13:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KNkHiLGN;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NWCV/rfH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iDhtmEGi;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LLq2QuRH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MP6A6CVbft4bTYP+E0k7Pk4QVSwBS3f64fbUHI+huEU=; b=KNkHiLGNsFu3rk
-	nxU7FAU+BQndiRHp1qfs2DvxUzgqEkDQb3DvTVv1xRZLCJZ3gUq7FqVUang8NfaqVa2v+JJ8K5sCX
-	IeUNMSYD98R+RdZYxTC+lA8i2TW6M+CpGk3vMTmrtpBB93JKmJmgXBkM6iKNzbsD64alSPICuL/65
-	azxirAze1ik/VpzskLz4PJb094unr0OR/knlXSHbpNiguY3jm3wTOWXkO+buvLT6uxgVigvNtUG72
-	RB0TbGKdCvStXIBM8ubIvULgCeqv3nij6EgM4VvvuLWVhXTc61lIEyZBaLfb0UX4ODGFMUggLVZD2
-	+WTiUhO+VhQlE33JbUYA==;
+	List-Owner; bh=7kpnUZhDKXMWhz1E2pHN5KDRYjmLQV7ttbwGWbHuIKw=; b=iDhtmEGiX/xh0x
+	1hfYX+LoFXh/hoCSMmsgZkHB086xFeY/UK0GHsLxsuO9PZIRIjqwlG/crDjuX7bPbKZpeupd71LpD
+	6NHgU/BtKMMeuL1FQyH6osAerv81BznkPcDdu1bhoPHiQzUhGco6AUoaqGONCyY31vPSSfj6paXAm
+	+W/Nov3BcE6Hll+fA6Cpz7Z+T3LD8I1h94vCHtZK5th1LKr1oUbovVoN7eIIzlbOHoDPfkOPI8sk8
+	Z19FrzHYWhjTcfXHbgXQLf1cIPRDJ5EG3z2f2O50NsVitfG5HUDTzeHS/dJw08OKPDrCpsjzI9dcc
+	a+RYohEGolQSXHYNJXsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQzC-0000000ALss-1aN4;
-	Tue, 15 Dec 2026 11:46:26 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xdSY0-0000000ActI-47OG;
+	Tue, 15 Dec 2026 13:26:28 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQz5-0000000ALrc-3tNN
+	id 1xdSXv-0000000AcqJ-1UbS
 	for kexec@lists.infradead.org;
-	Tue, 15 Dec 2026 11:46:25 +0000
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UK5f3546530;
-	Tue, 15 Dec 2026 11:46:18 GMT
+	Tue, 15 Dec 2026 13:26:25 +0000
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0Dbj604830;
+	Tue, 15 Dec 2026 13:26:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=MP6A6C
-	Vbft4bTYP+E0k7Pk4QVSwBS3f64fbUHI+huEU=; b=NWCV/rfHGMT0+3lTVFWfjD
-	JrpHUF8AfB/ByzF7csrVjcc4tDZ2Z+bpsy+T3CiyzfykrW0CCXrP94nmdURUsEbd
-	jaivcvEHRJkXiZIHJgi3yx49xYbmZFPeO0KGy7k8Ht8dHg140n1IgXUKCByySSjg
-	j23n28JasDC0ERPedXC4OfbolwuWPOrpw20WQEwPd6Jls7G4ufvSCpXJC28B4hdj
-	FbwIIQ0hnJo88RzmNDGQfxN4rFcHtJuL9Oi1hmVKQfsP2hkPHZl5cNxhsx4XEM6L
-	xrv0MgdGQg5AiPAJzkzXQFpHS0v5HC/vfF/73EfSlhDKJZfVuJHWenmFwNNbKzXw
+	:message-id:mime-version:references:subject:to; s=pp1; bh=7kpnUZ
+	hDKXMWhz1E2pHN5KDRYjmLQV7ttbwGWbHuIKw=; b=LLq2QuRHu2weS4AaDcs2aw
+	Hx4cjHk56eqVmC3dQvr7X1umsYb/rcIeJpntFZYLoGJaPhwCZosHv7TFSsJU6Fgd
+	ywl6b/KgkzgWpEfgSDJsUkXEuBTfWao7JA8bhfz4BaIxj5Qz+8gv2vPlsiDOL914
+	DvVpldJXPGnapCGnDWRt6Ro2BkwUgd2+8u1BQ9vD1oSOH5j2XZESLGqd9hNfXMbn
+	IPlOY+8Kk7Cu5jjXIyYn5WgM0Ve+G8Di4I2w1yvjr1JBZrq8uti09H5fMM1vf5V+
+	jtMFwudFuLzhu7RCsQbJcO1QQrgLO5i0A69AFD7ScO9RI0KFrPy8B/vegfL/N82A
 	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmecme-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw7gmg-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 11:46:18 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFABRbe3766158;
-	Tue, 15 Dec 2026 11:46:17 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k308x2-1
+	Tue, 15 Dec 2026 13:26:09 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4RF62507256;
+	Tue, 15 Dec 2026 13:26:09 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9yh9sh-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 11:46:17 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFBkGrq65929550
+	Tue, 15 Dec 2026 13:26:08 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFDQ6LF24838856
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 11:46:16 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1E8AF58045;
-	Tue, 15 Dec 2026 11:46:16 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8694A58054;
-	Tue, 15 Dec 2026 11:46:15 +0000 (GMT)
-Received: from ltc.linux.ibm.com (unknown [9.5.196.140])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 11:46:15 +0000 (GMT)
+	Tue, 15 Dec 2026 13:26:07 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AF90358059;
+	Tue, 15 Dec 2026 13:26:06 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B7D9558058;
+	Tue, 15 Dec 2026 13:25:58 +0000 (GMT)
+Received: from [9.43.33.217] (unknown [9.43.33.217])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 13:25:58 +0000 (GMT)
+Message-ID: <c50c866c-167a-489b-8f1c-c8fefe3476af@linux.ibm.com>
+Date: Tue, 15 Dec 2026 18:55:56 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:16:15 +0530
-From: Jyoti Gupta <jyoti@linux.ibm.com>
-To: =?UTF-8?Q?HAGIO_KAZUHITO=28=E8=90=A9=E5=B0=BE=E3=80=80=E4=B8=80?=
- =?UTF-8?Q?=E4=BB=81=29?= <kazuhito.hagio@nec.com>
-Cc: kexec@lists.infradead.org, Venkat Rao Bagalkote
- <venkat88@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v4] ppc64: fix vtop translation when a page table spans
- multiple pages
-In-Reply-To: <TYKPR01MB592895EAAA6DA7363D6105B1EA84532@TYKPR01MB592895.jpnprd01.prod.outlook.com>
-References: <20261201094941.388732-1-jyoti@linux.ibm.com>
- <TYKPR01MB592895EAAA6DA7363D6105B1EA84532@TYKPR01MB592895.jpnprd01.prod.outlook.com>
-Message-ID: <8a51f646666c90e3dc3f59e787a9eb50@linux.ibm.com>
-X-Sender: jyoti@linux.ibm.com
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] powerpc/kdump: Support high crashkernel
+ reservation
+To: Mukesh Pilaniya <mpilaniy@redhat.com>, linuxppc-dev@lists.ozlabs.org,
+        maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
+        hbathini@linux.ibm.com, mahesh@linux.ibm.com, adityag@linux.ibm.com,
+        venkat88@linux.ibm.com, stable@vger.kernel.org, haren@linux.ibm.com,
+        kexec@lists.infradead.org, baoquan.he@linux.dev, pratyush@kernel.org,
+        akpm@linux-foundation.org
+References: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
+ <d853ad68-cf18-4d94-89a2-d1a137a6693d@redhat.com>
+Content-Language: en-US
+From: Sourabh Jain <sourabhjain@linux.ibm.com>
+In-Reply-To: <d853ad68-cf18-4d94-89a2-d1a137a6693d@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b21288a cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=JfrnYn6hAAAA:8 a=vj-BuH0yYZl5lqQm7HAA:9 a=CjuIK1q_8ugA:10
- a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-ORIG-GUID: n15akR-ujTXqDgj4E5snHG3-kc-xxJ3y
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NSBTYWx0ZWRfX5hApxiEVUpru
- e2vi9yMhvS2Gyxzn/LU8zPA4Q+zwAttYnVXrK0oPq4eN8oys5/8/DNfvMyU93pJeBxYVhnfrUFc
- MquUwsNSEMWth2zi2bzWhN2kwHG62T4=
-X-Proofpoint-GUID: n15akR-ujTXqDgj4E5snHG3-kc-xxJ3y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NSBTYWx0ZWRfX/J4wtMDPORBK
- a0nPjsbs+o4bAAbYbpqiRf9nJA9j5euFyEnBPIhSYw2E8W3pwG5IA5b6PT/oOK25J0w2XbJtI1g
- X653t7h6JjIdqjjp89SsQgLXTNjNVP4PpUfgG1bwi6SuexQmUjmB1+aT/Im1W3lglkUfkg+0K+w
- dXfH25GRIa4k9hhtD/f7ZRgBj38rR4BAI0Z2A0mSidGqHvnLR6y9M5Rbp3duH5LwoxSPG6Ex9q5
- +tNWNl8nG81Xb8zdGtUxbjVk3uxZCO3FqLwKunX2VVU55gmiHFcjVoyTfwxZKQwKJxQquNoDaAW
- 3cpz68Y6KEt6h/hyj0aP3A76rEGeMNJ0SRa5+VVYVtAt54Wng9oMH1MGiZ0spyoyLXzF8SYwu/Z
- WhdiqXiShI0LZ5xapWMsUzWO3b7rfgZ1R1PK2y7xQCs0kz8XfiJYYDg6wT40LusNpNHQldnnvrb
- xzM8H9oTK0qZZTGjG2A==
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b213ff2 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Q9gjguzfAAAA:8
+ a=JfrnYn6hAAAA:8 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=92T6KlIqAAAA:8
+ a=3KkEyyzgXh61swlaBO0A:9 a=lqcHg5cX4UMA:10 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=fRmZstU1dMpfLDatDf21:22 a=1CNFftbPRP8L7MoqJWF3:22
+ a=dAVT6Dem0QRoua7Y0Xd5:22
+X-Proofpoint-ORIG-GUID: -WV_n76a3aXG6KoVa-KN-jTIsa7Z82hs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX1fW3s+tsFOVA
+ RjogFqyQyE5zMBvPP8Hqoe3VwMmRJc8RPaFhpMUR9XUi42BBqW8nGjFRiAsZgLdd1KgX6dEqRPI
+ +wTYW/Rfn8GaBKi/7kUrOIUfOk5Sn7M=
+X-Proofpoint-GUID: RncjyLDuTSeU0SkEgLSM3KYlLQshZOXI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX72TjpVmlVgOY
+ LTs5F2sFpbqb/AVbh2N+0wYZX5YmF3dEuErnxiGZgrzCESP0PpitWu4w4MVzXcIOntLfDVw+EPI
+ 1FJ/I8szFxe63DKdcIqA5esOmDCiEb+5PlLrYKjk0PAsIyJWLl4rQZMDFtGhJvNV/mrt9K8RYyP
+ 6RRw9MiOGOHZa6sb3r3n1U05amxTVaY1kFtZOLM58IUBRa1l4jMbV5BRKMLMR6M1VlK89EEmidw
+ 4aIub2BwgYELNifDmRXB3xJE5JGFLpR+c/3JV6GNYdyct6OcJklFT0r8BmqDXvoPDwuN8kiF4Gm
+ ySHS4TR9XeM1IvYe01C7OKlZKI1kNoL5CXwKylFNDBVGyYq02TCVFDRvlO3LeGHlkAFqF7J7zv4
+ k59UezMuJOyqCGmm0J5cZGJz8PK0Spez/2SJFLgel/eH1f9BOO7SpNG0yPqtIebv5BoxqeWoOtP
+ 2sCZ2ACMbFJCLRa3gMA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150045
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150051
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_034620_112883_613F5E96 
-X-CRM114-Status: GOOD (  37.62  )
+X-CRM114-CacheID: sfid-20261215_052623_415160_621FEE38 
+X-CRM114-Status: GOOD (  26.60  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,213 +131,160 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-11 08:25, HAGIO KAZUHITO wrote:
-> Hi Jyoti,
-> 
-> thank you for the patch.
-> 
+Hi Mukesh,
 
-Hi Kazuhito,
+On 15/12/26 11:49, Mukesh Pilaniya wrote:
+> Hi Sourabh,
+>
+> On 14/12/26 2:05 pm, Sourabh Jain wrote:
+>>   Content preview:  Add support for reserving crashkernel memory in higher address
+>>      ranges using the crashkernel=xxM,high command-line option. With this feature,
+>>      most of the crashkernel memory for kdump is reserved in high memory regions,
+>>      while only a small portion (64 MB) is reserved in low memory for RTAS usage.
+>>      This helps free up low memo [...]
+>>   
+>>   Content analysis details:   (-2.6 points, 5.0 required)
+>>   
+>>    pts rule name              description
+>>   ---- ---------------------- --------------------------------------------------
+>>   -0.0 SPF_PASS               SPF: sender matches SPF record
+>>    0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+>>   -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+>>    0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
+>>   -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
+>>                               [score: 0.0000]
+>>   -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
+>>                               trust
+>>                               [148.163.158.5 listed in list.dnswl.org]
+>>   -0.0 DMARC_PASS             DMARC pass policy
+>>    0.0 RCVD_IN_MSPIKE_H5      RBL: Excellent reputation (+5)
+>>                               [148.163.158.5 listed in wl.mailspike.net]
+>>    0.0 RCVD_IN_MSPIKE_WL      Mailspike good senders
+>> X-BeenThere: kexec@lists.infradead.org
+>> X-Mailman-Version: 2.1.34
+>> Precedence: list
+>> List-Id: <kexec.lists.infradead.org>
+>> List-Unsubscribe: <http://lists.infradead.org/mailman/options/kexec>,
+>>   <mailto:kexec-request@lists.infradead.org?subject=unsubscribe>
+>> List-Archive: <http://lists.infradead.org/pipermail/kexec/>
+>> List-Post: <mailto:kexec@lists.infradead.org>
+>> List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
+>> List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
+>>   <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+>> Sender: "kexec" <kexec-bounces@lists.infradead.org>
+>> Errors-To: kexec-bounces+mpilaniy=redhat.com@lists.infradead.org
+[...]
+>>
+>> Add support for reserving crashkernel memory in higher address ranges
+>> using the crashkernel=xxM,high command-line option.
+>>
+>> With this feature, most of the crashkernel memory for kdump is reserved
+>> in high memory regions, while only a small portion (64 MB) is reserved
+>> in low memory for RTAS usage. This helps free up low memory for other
+>> components that require allocations in that region.
+>>
+>> For example, if crashkernel=2G,high is specified, the kernel reserves
+>> 2 GB of crashkernel memory near the end of system RAM and an additional
+>> 64 MB of low memory (below 1 GB) for RTAS to function properly.
+>>
+>> Currently, this feature is supported only on PPC64 systems with:
+>> - 64-bit RTAS support
+>> - Radix MMU enabled
+>>
+>> HASH MMU is currently not supported because kexec segments are loaded
+>> into higher memory by default when using high crashkernel reservation,
+>> and HASH MMU does not support booting kernels loaded at higher memory
+>> addresses.
+>>
+>> To support this feature:
+>>
+>> - CPU feature discovery is moved before crashkernel reservation so the
+>>    MMU type is known before selecting crashkernel regions. (Patch 01/04)
+>> - RTAS argument handling, allowing RTAS to correctly return to kernel
+>>    addresses above 4 GB. (Patch 02/04)
+>>
+>> This patch series leverages the new firmware capability property
+>> ("ibm,rtas-64-capable") to enable 64-bit RTAS support and significantly
+>> changes RTAS call handling. Feedback is requested, particularly on the
+>> overall approach and implementation of the 64-bit RTAS support.
+>>
+>> - The approach used for enabling 64-bit RTAS support
+>> - The handling and conversion of RTAS arguments for 64-bit RTAS calls
+>> - The RTAS call flow and MSR handling in 64-bit mode
+>>
+>> The new DT property "ibm,rtas-64-capable" is currently not described in
+[...]
+>> PAPR.
+>>
+>> Changelog:
+>> ----------
+>> v4:
+>> - Do not introduce a new device tree property, linux,rtas-64.
+>>    ibm,rtas-64-capable property is sufficient. (02/04 – Haren)
+>> - Update the comment to clarify that the first memory block
+>>    added is usable memory. (03/04 - Haren)
+>> - Rebase the series on top of v7.4-rc7.
+> Sashiko has flagged several issues. I haven't had a chance to go through
+> all of them yet, but some appear to be legitimate, could you please take
+> a look?
 
-Thanks for the review and the suggestion.
-
->> -----Original Message-----
->> From: kexec <kexec-bounces@lists.infradead.org> On Behalf Of Jyoti 
->> Gupta
->> Sent: Tuesday, December 1, 2026 6:50 PM
->> To: kexec@lists.infradead.org
->> Cc: Venkat Rao Bagalkote <venkat88@linux.ibm.com>; Sourabh Jain 
->> <sourabhjain@linux.ibm.com>
->> Subject: [PATCH v4] ppc64: fix vtop translation when a page table 
->> spans multiple pages
->> 
->> ppc64_vtop_level4() reads the page containing the start of each page
->> table (PGD/PUD/PMD/PTE) into info->page_buf and then indexes into it
->> using PAGEOFFSET() of the entry address. This is only correct when the
->> whole table fits within a single page. For a larger table, an entry
->> beyond the first page is read from the wrong place, giving a bad
->> translation.
->> 
->> This happens at the PGD level on ppc64 with the Radix MMU and 4K 
->> pages,
->> where the PGD has 8192 entries * 8 bytes = 64KB (16 pages). For the
->> vmemmap address 0xc00c000018000000:
->> 
->>   PGD index    = (vaddr >> 39) & 0x1fff = 6144
->>   Entry offset = 6144 * 8 = 49152 (13th 4KB page of the PGD)
->> 
->> makedumpfile reads only the first 4KB page, which holds entries 0-511,
->> and indexes it with PAGEOFFSET() = 0, so it picks up entry 0 instead 
->> of
->> entry 6144. With 64K pages the PGD is exactly one page, so the bug is
->> not seen, though it could be if the kernel increases the number of PGD
->> entries.
->> 
->> Fix this by reading the page that actually contains the entry being
->> looked up, rather than the page at the start of the table.
-> 
-> This looks good, but I thought of another way.  Is it possible to 
-> remove
-> the info->page_buf and just read the entry size?
-> 
-> It looks like info->page_buf is used only in ppc64_vtop_level4() and 
-> each
-> page is used for ULONG() only once.  The other architectures read just
-> ulong size.
-> 
-> readmem() internally reads a whole page after all, but the size of 
-> memcpy()
-> will be reduced.  (Maybe it will not be different in time.)  Probably 
-> the
-> code will be simpler, ones for the other tables (PUD, PMD and PTE) will
-> also be consistent naturally.
-> 
-> What do you think?
-
-Yes, I think that is a better approach. As you noted, page_buf is used
-only in ppc64_vtop_level4() and each page is used for a single ULONG(),
-so reading just the entry is enough.
-
-For v5, I plan to:
-  - read each PGD/PUD/PMD/PTE entry directly with readmem() using the
-    entry address and sizeof(ulong)
-  - remove info->page_buf completely: the allocation in
-    ppc64_vtop_level4(), the field in makedumpfile.h and the free() in
-    makedumpfile.c
-
-I will send v5 once that is done.
+Yes I will go through the reported issues and will address them in them
+in the next version.
 
 Thanks,
-Jyoti Gupta
+Sourabh Jain
 
->> With the current index sizes the PUD, PMD and PTE tables always fit in
->> one page, so the problem cannot be triggered at those levels. They are
->> changed as well to keep all levels consistent and robust against 
->> future
->> changes in table sizes or page-size configurations; there is no change
->> in behavior at those levels today.
->> 
->> Before the fix (Radix MMU, 4K pages):
->> 
->>   # ./makedumpfile -c -d 31 /proc/vmcore /tmp/vmcore
->>   The kernel version is not supported.
->>   The makedumpfile operation may be incomplete.
->>   Checking for memory holes                         : [100.0 %] |
->>   WARNING: Invalid free page order: pfn=234383, 
->> order=2305843009213693953, max order=12
->>   WARNING: Invalid free page order: pfn=3c0c5b, 
->> order=3319433498405634048, max order=12
->>   WARNING: Invalid free page order: pfn=5b0950, 
->> order=3319433532765372416, max order=12
->>   readpage_elf: Attempt to read non-existent page at 0x18000000.
->>   readmem: type_addr: 0, addr:c00c000018000000, size:32768
->>   __exclude_unnecessary_pages: Can't read the buffer of struct page.
->>   create_2nd_bitmap: Can't exclude unnecessary pages.
->> 
->>   makedumpfile Failed.
->> 
->> After the fix:
->> 
->>   # ./makedumpfile -c -d 31 /proc/vmcore /tmp/vmcore
->>   The kernel version is not supported.
->>   The makedumpfile operation may be incomplete.
->>   Copying data : [100.0 %] / eta: 0s
->> 
->>   The dumpfile is saved to /tmp/vmcore.
->> 
->>   makedumpfile Completed.
->> 
->> Reported-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
->> Closes: 
->> https://lore.kernel.org/all/c6b26023-c629-4f09-a449-dffeaba06082@linux.ibm.com/
->> Suggested-by: Sourabh Jain <sourabhjain@linux.ibm.com>
->> Signed-off-by: Jyoti Gupta <jyoti@linux.ibm.com>
->> ---
->> Changelog:
->> v3->v4:
->>  - Update Closes: tag to point to the lore.kernel.org thread.
->> 
->> v2->v3:
->>  - Add before/after makedumpfile output (Radix MMU, 4K pages).
->>  - Add Suggested-by tag.
->> 
->> v1->v2:
->>  - Expand the commit message: explain the Radix MMU 4K-page PGD case
->>   with the vmemmap address example.
->>  - Explain that PUD/PMD/PTE are changed only for consistency, with no
->>   behavior change today.
->>  - Add Reported-by: and Closes: tags.
->> 
->> Testing:
->>  -Tested on both 4K and 64K page size configurations.
->> ---
->>  arch/ppc64.c | 16 ++++++++--------
->>  1 file changed, 8 insertions(+), 8 deletions(-)
->> 
->> diff --git a/arch/ppc64.c b/arch/ppc64.c
->> index 8ad9d6e..53b0004 100644
->> --- a/arch/ppc64.c
->> +++ b/arch/ppc64.c
->> @@ -397,8 +397,8 @@ ppc64_vtop_level4(unsigned long vaddr)
->> 
->>  	level4 = (ulong *)info->kernel_pgd;
->>  	pgdir = (ulong *)((ulong *)level4 + PGD_OFFSET_L4(vaddr));
->> -	if (!readmem(VADDR, PAGEBASE(level4), info->page_buf, PAGESIZE())) {
->> -		ERRMSG("Can't read PGD page: 0x%llx\n", PAGEBASE(level4));
->> +	if (!readmem(VADDR, PAGEBASE(pgdir), info->page_buf, PAGESIZE())) {
->> +		ERRMSG("Can't read PGD page: 0x%llx\n", PAGEBASE(pgdir));
->>  		return NOT_PADDR;
->>  	}
->>  	pgd_pte = swap64(ULONG((info->page_buf + PAGEOFFSET(pgdir))), swap);
->> @@ -418,8 +418,8 @@ ppc64_vtop_level4(unsigned long vaddr)
->>  	if (info->l3_index_size != 0) {
->>  		pgd_pte = pgd_page_vaddr_l4(pgd_pte);
->>  		page_upper = (ulong *)((ulong *)pgd_pte + PUD_OFFSET_L4(vaddr));
->> -		if (!readmem(VADDR, PAGEBASE(pgd_pte), info->page_buf, PAGESIZE())) 
->> {
->> -			ERRMSG("Can't read PUD page: 0x%llx\n", PAGEBASE(pgd_pte));
->> +		if (!readmem(VADDR, PAGEBASE(page_upper), info->page_buf, 
->> PAGESIZE())) {
->> +			ERRMSG("Can't read PUD page: 0x%llx\n", PAGEBASE(page_upper));
->>  			return NOT_PADDR;
->>  		}
->>  		pud_pte = swap64(ULONG((info->page_buf + PAGEOFFSET(page_upper))), 
->> swap);
->> @@ -438,8 +438,8 @@ ppc64_vtop_level4(unsigned long vaddr)
->> 
->>  	pud_pte = pud_page_vaddr_l4(pud_pte);
->>  	page_middle = (ulong *)((ulong *)pud_pte + PMD_OFFSET_L4(vaddr));
->> -	if (!readmem(VADDR, PAGEBASE(pud_pte), info->page_buf, PAGESIZE())) 
->> {
->> -		ERRMSG("Can't read PMD page: 0x%llx\n", PAGEBASE(pud_pte));
->> +	if (!readmem(VADDR, PAGEBASE(page_middle), info->page_buf, 
->> PAGESIZE())) {
->> +		ERRMSG("Can't read PMD page: 0x%llx\n", PAGEBASE(page_middle));
->>  		return NOT_PADDR;
->>  	}
->>  	pmd_pte = swap64(ULONG((info->page_buf + PAGEOFFSET(page_middle))), 
->> swap);
->> @@ -456,8 +456,8 @@ ppc64_vtop_level4(unsigned long vaddr)
->>  	pmd_pte = pmd_page_vaddr_l4(pmd_pte);
->>  	page_table = (ulong *)(pmd_pte)
->>  			+ (BTOP(vaddr) & (info->ptrs_per_l1 - 1));
->> -	if (!readmem(VADDR, PAGEBASE(pmd_pte), info->page_buf, PAGESIZE())) 
->> {
->> -		ERRMSG("Can't read page table: 0x%llx\n", PAGEBASE(pmd_pte));
->> +	if (!readmem(VADDR, PAGEBASE(page_table), info->page_buf, 
->> PAGESIZE())) {
->> +		ERRMSG("Can't read page table: 0x%llx\n", PAGEBASE(page_table));
->>  		return NOT_PADDR;
->>  	}
->>  	pte = swap64(ULONG((info->page_buf + PAGEOFFSET(page_table))), 
->> swap);
->> --
->> 2.55.0
+
+>
+>> v3:
+>> https://lore.kernel.org/all/20260824081202.264913-1-sourabhjain@linux.ibm.com/
+>> - Fix minor format issues 1/4
+>> - Handle the kexec where prom_init() is not called 2/4
+>> - Single API to find high crash kernel support 4/4
+>>
+>> v2:
+>> https://lore.kernel.org/all/20260708143357.673251-1-sourabhjain@linux.ibm.com/
+>> - Detect 64-bit RTAS capability using "ibm,rtas-64-capable" instead of
+>>    relying on instantiate-rtas-64 failure handling
+>> - Add proper 64-bit RTAS argument structure conversion and return value
+>>    handling
+>> - Add dedicated 64-bit RTAS entry path
+>> - Read the actual "linux,rtas-64" DT property value instead of checking
+>>    only property presence
+>> - Simplify rtas_64 initialization and tracking
+>>
+>> v1:
+>> https://lore.kernel.org/all/20251027151338.819957-1-sourabhjain@linux.ibm.com/
+>>
+>> Sourabh Jain (4):
+>>    powerpc/mmu: do MMU type discovery before crashkernel reservation
+>>    powerpc/rtas: Add support for 64-bit RTAS
+>>    powerpc/kdump: consider high crashkernel memory if enabled
+>>    powerpc/kdump: add support for high crashkernel reservation
+>>
+>>   arch/powerpc/include/asm/book3s/64/mmu.h |  1 +
+>>   arch/powerpc/include/asm/crash_reserve.h |  6 +++
+>>   arch/powerpc/include/asm/kexec.h         |  1 +
+>>   arch/powerpc/include/asm/mmu.h           |  1 +
+>>   arch/powerpc/include/asm/rtas-types.h    |  8 ++++
+>>   arch/powerpc/include/asm/rtas.h          | 10 +++++
+>>   arch/powerpc/kernel/prom.c               | 29 ++++++++------
+>>   arch/powerpc/kernel/prom_init.c          | 17 ++++++--
+>>   arch/powerpc/kernel/rtas.c               | 48 ++++++++++++++++++++--
+>>   arch/powerpc/kernel/rtas_entry.S         | 17 +++++++-
+>>   arch/powerpc/kexec/core.c                | 51 ++++++++++++++++++------
+>>   arch/powerpc/kexec/elf_64.c              | 10 +++--
+>>   arch/powerpc/kexec/file_load_64.c        |  5 ++-
+>>   arch/powerpc/kexec/ranges.c              | 22 +++++++---
+>>   arch/powerpc/mm/init_64.c                | 26 +++++++-----
+>>   15 files changed, 200 insertions(+), 52 deletions(-)
+>>
+
 
