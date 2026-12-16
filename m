@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9C8606A31F
-	for <kexec@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C78606A320
+	for <kexec@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JJIpJETo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASuZIp3o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zJU5ImW/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+FTLz8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MEKJIzFaNjIosZ3exNRx8kX5YqrXi9lFQeSbYwE5HKI=; b=JJIpJEToayHz/E
-	5DEXyi1TjW44m2FnKtTmX05koCDsd0uxeRDu0kxAD+vEJhGScloa5vwd7cMJtVYann6rWDbwjsBts
-	4RZ7+DRszx0ZgvN2+VNDXf9b3JUlNm+/mJR0eGRm7xV/T4AXSTgrUgs8Q6BGLW5GFQmQSRBKsFO+L
-	h9vhp23KRsvG6yeiFGbSoxUoY04sk+r0oMt2RaqMSXimX6NKV+4dEJGGcc1xw9S6cHpegA5tHtnuF
-	7gzXdFGTUU8+JUU2uVEiV9o/rMvUAjOyB3SsybqhyVEQm7tr/H+tZ4+KpN72VcRo+b6JIi2MjZcmT
-	i9AgBDonaUJzkj+/8sNQ==;
+	List-Owner; bh=7zznfqacyFYr6uGsnnjRNQLsPM4n4WLv7qvFIr/LZ7g=; b=zJU5ImW/as6JwJ
+	nmVgjvJLSQSI/7dBYxDNuAEDi7jRWbsAO0cdOrzSN/1i3FA04osrUAU9MU97GEotBnN9c2A0ll4vD
+	3VYZD881hBr/V53glAWohQ9/d3pUQ1jplJR24PEe1SjUs3EzHPMY501Rye/UMs/Gv2bA8CP2lkB/Q
+	6IViOr/XisU13QmeqcwcFDMg2ZgIvZiqXFFVcFuAhBtMxascK0TMGRUprPQv5nE6/XqytilVqkR18
+	Bwz9w6HQkTcB+KkO3O8KBqAO4BCobdKdMrmoVx1vHWEXSGFTb+uOCtSsXN3zTbjIxb5v63epyK7u9
+	SI17kw+lcZTGFSKG8SVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmOF-0000000DPuN-29bH;
-	Wed, 16 Dec 2026 10:37:43 +0000
+	id 1xdmOG-0000000DPwl-3HZo;
+	Wed, 16 Dec 2026 10:37:45 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmO8-0000000DPta-0obF
+	id 1xdmOB-0000000DPuW-0vf5
 	for kexec@lists.infradead.org;
-	Wed, 16 Dec 2026 10:37:36 +0000
+	Wed, 16 Dec 2026 10:37:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A1AFF623B6;
+	by tor.source.kernel.org (Postfix) with ESMTP id A613562445;
+	Wed, 16 Dec 2026 10:37:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5321F00936;
 	Wed, 16 Dec 2026 10:37:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0126F1F00936;
-	Wed, 16 Dec 2026 10:37:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417455;
-	bh=MEKJIzFaNjIosZ3exNRx8kX5YqrXi9lFQeSbYwE5HKI=;
+	s=k20260515; t=1797417458;
+	bh=7zznfqacyFYr6uGsnnjRNQLsPM4n4WLv7qvFIr/LZ7g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ASuZIp3oxPmNOEIylgVJ2zW9rinKPyLzAO7eRvW6EzvUN3NRexRzB3TAqlhoko6cN
-	 jLXoY/L6ayykDDK7RReJlDLKSjoAioCqZxatYet7O+U1RDcoa+ykIuB7mcF8CcoUcX
-	 O2n+o7DCAtBI9OFxms+snaPWYR9gl6Yjiar2lTEPvb7bRbAg36VpGmWF7t7ChP+1Gp
-	 NCNeE8QuuiXv7ouIsoWeJ7yy0b3ao2uq6kmdmtZlY26VlOZu44R5VmlOINXLSramn0
-	 RRnzhqQ7KLo0WQkjXcfHPxeq3A8RnSZJsGfQhFwwXgrVmFVjDAc5kZItuVleK3oQnV
-	 YQ8E47aAq1HHg==
-Message-ID: <sashiko-outbox-272769@kernel.org>
+	b=mP+FTLz8xg3GTPWGTpIMKV5N4/7Yrva//OmUWTyyvQxvQfhe74LN6IXUgjBjGJdCe
+	 Fu6GVuU/hZfis8ZrfPWZ1Nygme6p8BTEVbj/kLht2B5ZAzIygFIvfOXv3l6xkOK8Cp
+	 YhjNZKC2jt0SuZmcEcon02jwlXXhRoCxGeUyKqi47iUKn9xsdQuR5uzlnyKV7aYVZw
+	 N1x29oK7H6axOTVUFKTjfX875EG3oGd5jnVvugkuiLgw28K5Jgiq90oGbcN4aTBdJ5
+	 GQVaz6pwVgQEplRnejp5D7Oji/TGe6TLfdyCgujkgBVz5oWiG9NTN2WYISmPcnX1d/
+	 bGAi69XIbfLMA==
+Message-ID: <sashiko-outbox-272770@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] mm/memfd: charge shmem memfd folios to the mapping
- owner
+Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm
+ has no owner
 To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>, "Vivek
  Kasireddy" <vivek.kasireddy@intel.com>, "Sumit Semwal" <sumit.semwal@linaro.org>,
  =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
@@ -63,14 +63,14 @@ To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>, "Viv
  Airlie" <airlied@redhat.com>
 Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kexec@lists.infradead.org, "Hongfu
  Li" <lihongfu@kylinos.cn>, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-2-124d43ed4e63@kylinos.cn>
+In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
 References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-2-124d43ed4e63@kylinos.cn>
+ <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:37:33 +0000
+Date: Wed, 16 Dec 2026 10:37:35 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,110 +85,77 @@ Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mm: memfd_alloc_folio() charges root_mem_cgroup on exited mm
-  with NULL owner
-- [Medium] mm: hugetlb memfd_alloc_folio() charges root_mem_cgroup on
-  exited mm
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
+  limits
 --
 
-commit e8983dac6aae45e48fb0466b8fb09d6405c011f0
+commit 0e8b7876cefb8cc561d577cf657073e58370e6df
 Author: Hongfu Li <lihongfu@kylinos.cn>
 
-mm/memfd: charge shmem memfd folios to the mapping owner
+mm/hugetlb_cgroup: fall back to root when the mm has no owner
 
-This commit derives the memcg from the mapping owner's mm in
-memfd_alloc_folio() and wraps shmem_read_folio() in set_active_memcg() so
-shmem memfd allocations do not depend on current->mm.
+This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
+of NULL when mm->owner is NULL, and removes the resulting NULL check in
+__hugetlb_cgroup_charge_cgroup().
 
-> diff --git a/mm/memfd.c b/mm/memfd.c
-> index 5247001cd301a..a151699cbdc5d 100644
-> --- a/mm/memfd.c
-> +++ b/mm/memfd.c
-
-[ ... ]
-
-> @@ -75,8 +77,9 @@ static void memfd_tag_pins(struct xa_state *xas)
->  struct folio *memfd_alloc_folio(struct file *memfd, pgoff_t idx,
->  				struct mm_struct *mm)
->  {
-> -#ifdef CONFIG_HUGETLB_PAGE
-> +	struct mem_cgroup *memcg, *old_memcg;
->  	struct folio *folio;
-> +#ifdef CONFIG_HUGETLB_PAGE
->  	gfp_t gfp_mask;
-> =20
->  	if (is_file_hugepages(memfd)) {
-
-[Severity: Medium]
-Can the hugetlb branch in memfd_alloc_folio() charge folios to
-root_mem_cgroup when mm->owner is NULL?
-
-Commit "iommufd: charge memfd folios to the mapping owner's cgroups" passes
-iommufd's pages->source_mm to alloc_hugetlb_folio_reserve().  If the creator
-of an IOMMU_IOAS_MAP_FILE mapping forks and exits, or execs with the fd ope=
-n,
-mm_update_next_owner() clears source_mm->owner while mmgrab() keeps it aliv=
-e.
-
-Because pfn_reader_user_pin() skips mmget_not_zero() for file-backed
-mappings, this exited mm reaches mem_cgroup_charge_hugetlb().  When
-hugetlb_cgroup is disabled with cgroup v2 memory_hugetlb_accounting enabled,
-get_mem_cgroup_from_mm(mm) returns root_mem_cgroup instead of current->mm.
-
-A confined process with a delegated passthrough device can bypass memory.max
-and drain the shared hugetlb pool, regressing userspace pinning paths that
-previously charged current->mm.
-
-The follow-up commit "mm/hugetlb_cgroup: fall back to root when the mm has =
-no
-owner" widens this bypass to default CONFIG_CGROUP_HUGETLB=3Dy configuratio=
-ns
-for both hugetlb_cgroup and memcg.
-
-[ ... ]
-
-> @@ -170,7 +173,13 @@ struct folio *memfd_alloc_folio(struct file *memfd, =
-pgoff_t idx,
->  		return ERR_PTR(err);
->  	}
+> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
+> index 67446ad417571..51a62f4c4f09b 100644
+> --- a/mm/hugetlb_cgroup.c
+> +++ b/mm/hugetlb_cgroup.c
+> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(=
+struct mm_struct *mm)
+>  	if (mm)
+>  		task =3D rcu_dereference(mm->owner);
 >  #endif
-> -	return shmem_read_folio(memfd->f_mapping, idx);
-> +
-> +	memcg =3D get_mem_cgroup_from_mm(mm);
-> +	old_memcg =3D set_active_memcg(memcg);
-> +	folio =3D shmem_read_folio(memfd->f_mapping, idx);
-> +	set_active_memcg(old_memcg);
-> +	mem_cgroup_put(memcg);
-> +	return folio;
+> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
+> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
 >  }
+> =20
+>  static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_page=
+s,
+> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, u=
+nsigned long nr_pages,
+>  again:
+>  	rcu_read_lock();
+>  	h_cg =3D hugetlb_cgroup_from_mm(mm);
+> -	if (!h_cg) {
+> -		rcu_read_unlock();
+> -		ret =3D -ENOMEM;
+> -		goto done;
+> -	}
+>  	if (!css_tryget(&h_cg->css)) {
+>  		rcu_read_unlock();
+>  		goto again;
 
 [Severity: High]
-Does this charge shmem memfd folios to root_mem_cgroup when mm->owner is
-NULL?
+Does falling back to root_h_cgroup allow an unprivileged process to bypass
+hugetlb cgroup limits?
 
-Through the same exited pages->source_mm path from pfn_reader_user_pin(),
-get_mem_cgroup_from_mm(mm) sees a non-NULL mm with a NULL owner, skips the
-current->mm fallback, and returns root_mem_cgroup.  Passing that to
-set_active_memcg() overrides current->mm inside shmem_read_folio().
+Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
+deliberately failed the charge when mm->owner is NULL because root_h_cgroup
+cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
 
-A confined process with a delegated passthrough device can populate a sparse
-shmem memfd billed to root_mem_cgroup and exhaust host memory, bypassing
-memory.max.  On userspace pinning paths this is a regression, since
-shmem_read_folio() previously charged current->mm.
+A confined process can create a hugetlb memfd, fork a child that maps it
+with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
+process_vm_writev() while the child exits.  mm_update_next_owner() then
+clears mm->owner to NULL while the mm and VMA remain alive.
 
-RLIMIT_MEMLOCK does not stop this because iopt_pages_rw_slow() does not che=
-ck
-it, and domain attach allocates the folios into page cache before
-pfn_reader_update_pinned() checks the limit.
+Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
+alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
+page cache, letting the parent use those hugepages with zero charge to its
+cgroup and exhaust the global hugetlb pool.
+
+For the iommufd case described in the commit message, userspace can already
+transfer pages->source_mm across exec or fd handoff via
+IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-for-mem=
-fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D2
+fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D3
 
