@@ -2,98 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF42606A33A
-	for <kexec@archiver.kernel.org>; Wed, 16 Dec 2026 21:06:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C34B606A321
+	for <kexec@archiver.kernel.org>; Wed, 16 Dec 2026 22:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=INkg0shb;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=USVMfv5L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LuyncTii;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l62VqpnW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=; b=INkg0shbFGe4jAf6DZC8NrhiKz
-	h8CrA5a4i7w3treo4/jAf99hhd5pDh/mK1YGUBX4Uvygay50PMmYe2pfWBqf9/bTMfn3hQE62FWi6
-	P4b50M4NYlnU5KKzeIp89/f7+Jqakp4vjRBrSHcV4bJ8F9u1GDRvdOrgoa0ckuerdXP+6XPIu3qbo
-	H2tv+jvj/y5GJVzho8w4Yg6r2zmYu7ZoyipoEzu90wL9Jn/FauG6eyEi3JL9ZYcWoWlCLQDUSlVBC
-	F18Hx6UdjhV0j70qeUpLTJt/z2yqvn7a0R/i1ITTlf15AGDJSP6WOdecDib71kEdsyTg2WwIt8gMR
-	BvvqEvTQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+UPOH/cC+qRkj4U+4wEldGpNNG+lLY6vt0JD5oLZn8E=; b=LuyncTiiDR9TrK
+	jbo8bXOq0u3FA/HFq6IF+VBWhMaU1bXkQOkn/r0nrBM3KXyW9x7iZ1AV//GHPq1mL/Pg/orMMnpEo
+	+W8fPYnqH2nRfWilfWPVjwtow+f6XEQkiBiba8yGGmVo9zhaRZ2XmWzzOdkbHwHctoxzN+L7Lm3EX
+	N2n5bXCNHiAI1y7kaBopCfs0MyK/qffyKxCgBfDQ8C4lFv2+lNjI12fdQw5zkOPLwGEIfbE4CE523
+	O/+sjDwiQQKGABFDALCoGpO+/VULML6/dhVyI9p90t9tP6Nlvy3/7T3VrMwO1S0wsov8DWPq/gfqT
+	our6CS9/QbVnE20B7d8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwDA-0000000FC41-28LE;
-	Wed, 16 Dec 2026 21:06:56 +0000
-Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+	id 1xdxTk-0000000FIBz-1YyZ;
+	Wed, 16 Dec 2026 22:28:08 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdwD7-0000000FC3Q-2r1T
+	id 1xdxTi-0000000FIBQ-3ihA
 	for kexec@lists.infradead.org;
-	Wed, 16 Dec 2026 21:06:55 +0000
-Received: by mail-pl1-x62c.google.com with SMTP id d9443c01a7336-2f048bc09d7so25565ad.0
-        for <kexec@lists.infradead.org>; Wed, 16 Dec 2026 13:06:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797455211; x=1798060011; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
-        b=USVMfv5LKGL+WcKJIcY7w3QQ7oHYfwelKLdnLmyShtBTxFPQJssswbuD+BsyncVuFR
-         RKwrhclCYnqKY6bNwZktq8yBLrVQqiD1ja8WNM4QE3/djxgL6D5UCj6fRcoG+NGDTTyQ
-         WvEwxXU+wDH8zvDTlyDDhhsswiMJxPUy6wBC73p/ps4PPTXyaftyPV6FRHgK+nxY5ErW
-         oh/Pvrx+zreaCpscLCuuoeO1BDzg5EOS1u/0kt+MSOgJoKDAx0yvx44heU/mm0Yg/rEn
-         eBwRBUw03bipODJcR91pwM2kdrPHLejx0LeR+bXT+uGnsJyvvDK4T8mA+P4ohzzASuTt
-         09UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455211; x=1798060011;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dyHNOV8T4ZI3E8Bmn8CEgmlh6uoADJtxis2ZQX5aSKU=;
-        b=wymI5ZXz97InIXAtw5TIXd+ucQZeCQsJpsj/mpiNqORfeJbqdlGWVyKulklnyvZkXN
-         aY8YnyLvRG91cQLluz2ODzdf/tcg7fbx7oHT4TczOkc4jp3puP3gqDQVIesKTJp8S4oV
-         3dPEluGWREEzlMu3aguKQdExdkK+k1TDlBynpaQSYBTG+9rIhcxtEAgkA4TN1EwBmSxV
-         +2KDjuUMvP9vdSpoAOa0oIjXmQuHVQl5ru7L0hkTm9pO2BbuXwizbDB9OFcmX2tyZ15u
-         sHMiWKo0aabtmphHMtSsCmW7EHwY/wLB5AoDW4XiF71AZ44/Bb8K3mzeK/fIvR29peL0
-         R6oA==
-X-Forwarded-Encrypted: i=1; AL+hErEdFHxX2QuYy8FIfsJTz1aPpg/dzZbPLu6/foIMTsmBai6iZ76yuwpBibPXYqd2ErWiEpcSAA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGwDNXBxPMgBkd7LVFk8oqeQxRtXfs672D/FPbOGZTi983d/MZR
-	qa/SPsuMt2mr1Umrw8YjEVHTB4hrje8okWC1L2A9yRfpExxJGDPLtkSMULrZqNWP3w==
-X-Gm-Gg: AZFdTZcMxu6IKHpjTYa1Pogx7vFwtED7aTijKR0VfFCvbyQkcpwlJmzOs3w4Qo8MxA2
-	iHDi0R3Q4PN3t5/KuLZxZbFUTynvOu0z5a/IlrwnnCQBQldbhbaXHJEVis67kmxNv3M22eIJMU2
-	9HtFkJ2jIVF2TxELt5Y7GD6Ngl3Alhf3drwYNgYYyxwFQ86bMBtHKl42qa+vpUS1g2Qn8zGbeqW
-	97IYgogTb0F559bWz/pM+sesDlZ6jC0RWEfbvX/PCiP7DzLefFfR6/wVzmtzjzi59s60kBjWMub
-	lsSh34ereCr3D6koSlYytDRPOcLPwXP4HoL1gE2hJi0uFbjGfzj/VkCR/kGhhV+lOLU66YurziC
-	kbVEKsibPQdDcB1qV3iSdg/twCjHV7tUyhdUruyLpKY0WRKs4aSWXITvo/kVCM60RmsryCu17iL
-	qHotyYOJWH1lLw9Juvz2JmMRWtxu6fMLI1VG5qiG/t+JA+7Es7i9Lx/DqfBMv7EphO/QBE4SUkt
-	w4D9LVwxs6unjsdBGouq18gjkNFLaXnbfolFJ/SsUCLUJIebgjuNCshsZfa7M46uje1Dg9rpjNp
-	mKwnKV5QzvBV6GK/0dQFCz5pMeEeUTYwV1zf4AcjaUWwaC+GaKGwRWLaeoLTcuZr6vJah12W3Qw
-	9SKdXQMT2/ytpdn1Dl8U1ABfLgRoNyQ3Yu+UfS+H2t/uTAwvGvNU22+6N4pA4RjCd
-X-Received: by 2002:a17:902:f683:b0:2e5:9bdf:6b65 with SMTP id d9443c01a7336-2f53d93da46mr897015ad.0.1797455210832;
-        Wed, 16 Dec 2026 13:06:50 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm6128243b3a.5.2026.12.16.13.06.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:06:50 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:06:47 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, David Matlack <dmatlack@google.com>, kexec@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] liveupdate: Serialize the number of files using an FLB
-Message-ID: <ayL8OcNuyCXTCpuB@google.com>
-References: <20261216010411.1220204-1-skhawaja@google.com>
- <ayLgasbsQEZZdj1P@chrisdown.name>
+	Wed, 16 Dec 2026 22:28:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 61EBE4196E;
+	Wed, 16 Dec 2026 22:28:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768631F00936;
+	Wed, 16 Dec 2026 22:28:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797460086;
+	bh=+UPOH/cC+qRkj4U+4wEldGpNNG+lLY6vt0JD5oLZn8E=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=l62VqpnWRIbztrd9jsFUvn82Au1Ehr9QUjzLd2NRQ2m83/BAYlRmGurchTU42cCZJ
+	 UugtF+/vWBFLs8TgfhU6Gmjqo54gHoK6MoBOVUe9nZ/M7VMetB97FI+BHiEpKBM2s/
+	 0qyvst40IzAOrC+ZaVIzFr3IBD8v4CtkjzX616ixOlbfZVpvBT76LSNmTF2UdZODJx
+	 FBNxeG1fb5iRz9OuDxWHrUOqG4OHCqjCgVmxhCKRqxms9LXtpJV8+lm6sJ++tJ9NG1
+	 xgj/M/kT8S8+IimutMrul9nI3O41mMwRRBifeVKxwBUnuIXsnD/mKvdQ+8pRj37zbg
+	 vya4IQGSq/Iug==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <ayLgasbsQEZZdj1P@chrisdown.name>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_130653_750005_228B6953 
-X-CRM114-Status: GOOD (  11.46  )
-X-Spam-Score: -14.3 (--------------)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after
+ preserve at freeze
+From: Pasha Tatashin <tatashin@kernel.org>
+To: "longwei (I)" <longwei27@huawei.com>
+Cc: Pasha Tatashin <tatashin@kernel.org>, rppt@kernel.org, 
+ pasha.tatashin@soleen.com, pratyush@kernel.org, shuah@kernel.org, 
+ akpm@linux-foundation.org, linux-mm@kvack.org, kexec@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ hewenliang4@huawei.com
+In-Reply-To: <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
+ <179721961025.2127881.7900370718141885444.b4-review@b4>
+ <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
+Date: Wed, 16 Dec 2026 17:28:04 -0500
+Message-Id: <179746008421.365485.9323261742568399381.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3050; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=Az69jKupQBcjuCKPgidUVEZ5mMv6kUpM1JkgfLm3gnc=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrIxB0WDQqOVodNn5z9NMG5TOjciUQV+R1sB4wt
+ ZNPKZsVTbWJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayMQdAAKCRC7dyhM23N6
+ 3o4gD/9hvYpiPl9uKH7feZAwW2e9UYdNKRisKLc0XziQLdeQmXINfrCAdHKoc2d2QfXQhIq1pxK
+ wq5BdEGKQem35yJiiyqYFpYl0su6hdIuwzYvaZHu8HaO/h2+wqTuOHu+LqE/LgtbPSZlQCuNgfQ
+ sW5P94+LYh0hCqn888SpmEKaLxHADL8CpVMLjHWMdFRwy1rqbp6MSNJ+TcEGbtnILmEmR6MhVSN
+ TYX0xeL25mHNx32A82HIw7YRuGGqC5IxqMzqPB272hr6MeGC4EdLVFEswnRvGgxxq3LoL55Va9t
+ zA/JzlY/4NvsQyuuEbOrlOq6sxTF1RXaRg26zmcr8Qi8k0wuGReyZ6dPnSBf5cp9pAEm5z+n3sB
+ RRxrxDDTwy8OeCh8zrGm6P2OYICV3zu2dyMyqsjWCXsnQKuKL00v1sBM9tzItkw+x2n16DIB8QK
+ ui0mmhIrYiC4sgDlqcdgif45gCcIzYDr/9KPtGkhq2CAYdhWOG49dnbdm9ov2e1Zf+tguu057NH
+ cecpvQK5ObX1jruqzCV8y1Rc9z/+z0gwgnusuDIIUQXWyjboVM1he/xeDNxsJfMkjFTpI6aSNMq
+ CQLHB6Xs1RYK5LpW5emgxkyKUR385ku9IL4xh6MhsoXx5fSNwKXbAc6zWs6QkVLMUUvI2+RcuRv
+ 8CuvBYIsBv6HIYw==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,35 +89,60 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 07:03:06PM +0000, Chris Down wrote:
->Hi Samiullah,
->
->Thanks, I've reproduced .finish() going AWOL in the next kernel when
->holding liveupdate_flb_get_outgoing() across kexec, and have verified that
->this patch fixes it.
+On 2026-12-14 14:37:14+08:00, longwei (I) wrote:
+> Hi Pasha,
+> 
+> Thanks for the suggestion. I agree with the general direction: consistently restricting what can be done to a preserved memfd would remove this class of corner cases altogether, instead of chasing each of them individually.
+> 
+> Looking at the current tree, much of this is already in place: SHMEM_F_MAPPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec, at finish) already makes ftruncate, fallocate and writes past EOF fail with -EPERM while a memfd is preserved. So the remaining gaps are seals added after preserve, and in-range writes / writable mappings.
+> 
+> Before I start on an implementation, a few points to confirm:
+> 
+> Should in-range writes and writable mappings also be blocked while preserved, or stay allowed? The folios are already captured at preserve, so later in-range writes would be carried over naturally; I want to know whether the intended invariant covers content as well, or only properties like size and seals.
 
-Thanks for testing.
->
->But that said isn't it basically the same in intent as this patch from
->Pasha [0]?
+The invariant is about keeping the index-to-folio mapping and serialized 
+properties (size, seals) immutable while preserved, not freezing the 
+contents. Workloads (e.g., VMs backed by memfd) preserve their memory 
+while still running and need to keep reading and writing the existing 
+folios right up until kexec (and after retrieve before finish). Since 
+the folios are already preserved in place and marked dirty, content 
+writes carry over naturally.
 
-I think that patch is moving the FLB serialization early out of reboot
-so it can be done in early freeze, so intent is maybe different. Also I
-looked at the code and it seems it is still using the shared count, so
-that might not fix it.
->
->Chris
->
->[0]: https://lore.kernel.org/all/20261118212845.2855249-5-pasha.tatashin@soleen.com/
+> 
+> Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? Note that adding F_SEAL_WRITE already fails today with -EBUSY because preserve holds references on the folios; if the frozen check comes first, that errno becomes -EPERM. I'd lean toward -EPERM for consistency with the other frozen-path failures, unless you prefer otherwise.
 
-Thanks,
-Sami
+Actually, -EBUSY is better than -EPERM for F_ADD_SEALS. On F_ADD_SEALS, 
+-EPERM would signal a permanent condition.
+
+
+> 
+> Since the restriction rides on the same frozen flag, it would also apply after retrieve() until finish(), like the existing restrictions. I assume that interval is intended for seals too, and will make the selftest cover it; please confirm.
+
+Yes, that interval is intended too.
+
+> 
+> For implementation I would put the check in memfd_add_seals() itself, keyed on the shmem frozen flag (generic shmem state, so no LUO internals leak into mm/memfd.c). Any preference against that?
+
+I would say, that's the right place.
+
+A small memfd_file_is_frozen() helper in mm/memfd.c (mirroring
+memfd_file_seals_ptr() and calling a shmem helper in
+include/linux/shmem_fs.h) keeps LUO internals out of mm/memfd.c.
+
+> Once the scope is clear, I'll replace the freeze-time re-sampling patch with one that rejects these operations while preserved, and convert the selftest to a non-kexec case in liveupdate.c as you suggested.
+> 
+> I've also replied to Mike's review of the current patches separately and mentioned this direction.
+
+Sounds good, thanks!
+
+-- 
+Pasha
+
 
