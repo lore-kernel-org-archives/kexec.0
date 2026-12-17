@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37743606A329
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F74606A32F
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q5nOJDoR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz8waYY6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0liqigxZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNyY1n+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=f93Ahvu0YtwSLR8nmY6o0dzGY81lvWqo6bfuuO6yhV8=; b=q5nOJDoRDmAcLe
-	iaVDraDUXYeeEmneyVdUAImmcZyh6b963A75c6Oi9fHM0T2GAtX8JxRiW087+zl5tGHMwlgSELWto
-	RH/shddVUFN/dhbNTdyfuoxlmw0QSc5NNMriQ25ZidfzlQHmYCbUsIYLMQsEBvBHWOu1aGFj9TsHF
-	u8F7oepKA6wiVvWLtEnG0lIrllihvvMh9B6Fcv7/FNsJdP4Wcl2XHKp3zqKRXjO3T1EhfFgiT95bt
-	Q50YCe+ZdBAOw4gLXFa/NWuMt9ciU/jpChN7NJGHJksxvt2NU/r8Pt0Zc8e72l29SV4j6p9/aqBEk
-	iycMZ5GfIntYRm8CLZCg==;
+	List-Owner; bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=; b=0liqigxZOy+hDk
+	luYNg1MeeAh1D1B2i1jMhVc40mVKCd+k0R9T4tggQAudkCkpGcjiWpKre1sQKF35iRxyrAXlWCBxO
+	3hDoRccUPmIkE5s0XeOa09A2wMOEVOGgQmGDRkoTmckOQ6cqexZ7ttfLtxcvnNgJBB3oR5dRbGkQk
+	asu8s3s+p+swyBoB3Q/CZvqhbOZXU2LNUe7s8rakcZBlrs+pNadHGoC0/QD2028ppJJft3TTFA6NL
+	dxY9UDU0Ql5j0imYBIubaz+JQs57+9pFqRMahpRuPlzmTM+w2JzbWmUoYlNrNeodQFm9Ov5lNGEMe
+	dZWKy4xMN6T+F+BEtl8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHlL-00000000KU7-0U5p;
-	Thu, 17 Dec 2026 20:07:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeHlN-00000000KUn-0rDV;
+	Thu, 17 Dec 2026 20:07:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHlH-00000000KTX-1Y0e
+	id 1xeHlL-00000000KUE-2zPb
 	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 20:07:35 +0000
+	Thu, 17 Dec 2026 20:07:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0C08143D97;
+	by tor.source.kernel.org (Postfix) with ESMTP id 2B5846247D;
+	Thu, 17 Dec 2026 20:07:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6083B1F000D9;
 	Thu, 17 Dec 2026 20:07:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086851F000D9;
-	Thu, 17 Dec 2026 20:07:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538054;
-	bh=f93Ahvu0YtwSLR8nmY6o0dzGY81lvWqo6bfuuO6yhV8=;
+	s=k20260515; t=1797538058;
+	bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yz8waYY6yVFAnSf4CFX9ZgmWDPtfOBykMgP1rFgbK7MMqkabnIwDIKvdyqdT3/j+I
-	 AspE211jdGgbdLq5VjfdW/ujUnQwMoqGIT98ZpVQgPCtSi7u5ILYjLyj8P5sz5bG3Y
-	 ukoftH6pLhZR5XFNo1fzhRnVjyqD7KmoJfJM7r2V/2w5CW0LcuPiRwFf9FckoFvCHS
-	 ZlNsoHkJ9vRxtLUhmxnp1h4jS6kquIFOWskOqBBmTc+iOHVaM5G0VH2Q09lw7aHhqp
-	 GK+S2eM2zyj+tYzcsRq09F3U6P+MDlXrxibHirKhhOEsdXJxC7EYEL7f7cBuQANnQl
-	 5yjCNM2KutGRg==
-Message-ID: <sashiko-outbox-276120@kernel.org>
+	b=lxNyY1n+TY86aFp+88yQg85ik9leu+mK7gzdmEqXisR9xrvVppO/76fbpTnOPblyn
+	 4QdLGo9nnMQ/6+bRMsLgU0oknJgDy20HKvBWXd8B/gBa/eHERjonLx1QvtiqLP0JSy
+	 D8XV6pQQdLY5U6A+niyFJJTL8IuU0LEoOW3I/GVBwWO+mFuXjgafxiUdAtSfybamj/
+	 gCNgb92vwMn0kOnsZ8Nbt7xHNkQkJbHiako1cx/RLge7dURZnYmauQV3Ofj8hMjoks
+	 t0cJyyydFpzGEeV9PdZJ7LE+bL4FnaQnyUm5Ily2PwohyLhqimLL54gJTZFBiChLJS
+	 7A9EgDMxHHRvw==
+Message-ID: <sashiko-outbox-276125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 08/26] btrfs: use btrfs_alloc_folio_array() for
- folio allocation
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
 To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
  R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
@@ -63,16 +63,15 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
  Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
  Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "David
- Sterba" <dsterba@suse.com>, "Chris Mason" <mason@kernel.org>, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-8-ee31b3b253a3@nvidia.com>
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-8-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:32 +0000
+Date: Thu, 17 Dec 2026 20:07:35 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,79 +86,102 @@ Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] btrfs: alloc_eb_folio_array() drops bulk allocation and
-  changes NUMA policy
-- [Low] btrfs: redundant stack folio_array and copy loop in
-  alloc_eb_folio_array()
+- [Medium] mm: non-atomic __SetPageFolio() race in
+  memfd_luo_retrieve_folios()
+- [Medium] mm: duplicate tail-page pass and un-hoistable loop in
+  page_rmappable_folio()
 --
 
-commit 29c0f887eb8b0ebe6d5a3267496a845fe85746c5
+commit 67f268e3c05aa827b62f509390a5bc69ca92d30c
 Author: Zi Yan <ziy@nvidia.com>
 
-btrfs: use btrfs_alloc_folio_array() for folio allocation
+mm: add PG_folio for rmappable folios except hugetlb
 
-This commit changes alloc_eb_folio_array() to allocate order-0 folios
-directly via btrfs_alloc_folio_array() instead of calling
-btrfs_alloc_page_array() and converting pages with page_folio().
+This commit defines PG_folio along with PageFolio(), __SetPageFolio(), and
+folio_test_rmappable(), sets PG_folio on every page of a folio in
+page_rmappable_folio(), and propagates PG_folio when splitting large folios.
 
-> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-> index b2739838c6462..8b88164c6b48e 100644
-> --- a/fs/btrfs/extent_io.c
-> +++ b/fs/btrfs/extent_io.c
-> @@ -708,16 +708,16 @@ int btrfs_alloc_page_array(unsigned int nr_pages, s=
-truct page **page_array, gfp_
->   */
->  static int alloc_eb_folio_array(struct extent_buffer *eb, gfp_t gfp)
+[ ... ]
+
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(str=
+uct page *page)
 >  {
-> -	struct page *page_array[INLINE_EXTENT_BUFFER_PAGES] =3D { 0 };
-> +	struct folio *folio_array[INLINE_EXTENT_BUFFER_PAGES] =3D { 0 };
->  	int num_pages =3D num_extent_pages(eb);
->  	int ret;
+>  	struct folio *folio =3D (struct folio *)page;
 > =20
-> -	ret =3D btrfs_alloc_page_array(num_pages, page_array, gfp);
-> +	ret =3D btrfs_alloc_folio_array(num_pages, 0, folio_array, gfp);
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
 
 [Severity: Medium]
-Does switching to btrfs_alloc_folio_array() regress metadata allocation by
-dropping bulk allocation?
+Can __SetPageFolio() race on page->flags.f when page_rmappable_folio() is
+called from memfd_luo_retrieve_folios()?
 
-btrfs_alloc_page_array() uses alloc_pages_bulk() to grab all order-0 pages
-under one PCP lock on numa_mem_id().  btrfs_alloc_folio_array() loops over
-folio_alloc() per page, repeating mempolicy lookup, watermark checks, and
-PCP locking on every uncached multi-page extent buffer.
+Unlike callers using page_rmappable_folio_unfreeze(),
+memfd_luo_retrieve_folios() calls page_rmappable_folio() directly on a
+folio from kho_restore_folio().  kho_init_folio() already runs
+set_page_count(page, 1) without PG_reserved, so the folio is live:
 
-Because folio_alloc() also honors current->mempolicy per page,
-MPOL_INTERLEAVE scatters an extent buffer's pages across NUMA nodes.  That
-forces page_contig to false in alloc_extent_buffer(), leaving eb->addr
-NULL and disabling the contiguous access fast paths.
+CPU0                                CPU1
+memfd_luo_retrieve_folios()
+  kho_restore_folio()
+    kho_init_folio()
+      set_page_count(page, 1)
+  page_rmappable_folio()
+    __SetPageFolio(p)               memory_failure()
+      __set_bit(PG_folio, ...)        TestSetPageHWPoison(p)
+                                        <-- PG_hwpoison update lost
 
-Neither change is mentioned in the commit message; preserving bulk
-allocation would require a bulk folio allocator.
+Because __SetPageFolio() uses non-atomic __set_bit(), it can clobber a
+concurrent atomic flag update on any head or tail page.
 
->  	if (ret < 0)
->  		return ret;
-> =20
->  	for (int i =3D 0; i < num_pages; i++)
-> -		eb->folios[i] =3D page_folio(page_array[i]);
-> +		eb->folios[i] =3D folio_array[i];
+A concurrent PFN walker such as do_migrate_range() can also succeed on
+folio_try_get() before the loop finishes and see PG_folio missing or only
+partially set, with no release barrier ordering the stores before
+_refcount becomes non-zero.
 
-[Severity: Low]
-Can folio_array and this copy loop be dropped by passing eb->folios
-directly to btrfs_alloc_folio_array()?
+Restoring KHO folios frozen and unfreezing them via
+page_rmappable_folio_unfreeze() would close both races.
 
-All callers allocate eb with kmem_cache_zalloc(), so eb->folios is already
-zeroed, and btrfs_alloc_folio_array() resets entries to NULL on failure.
-Passing eb->folios directly avoids 128 bytes of stack usage on 64-bit
-4 KiB-page systems and the redundant copy loop.
+[Severity: Medium]
+Does this loop add avoidable hot-path overhead to every rmappable folio
+allocation by reloading folio_nr_pages(folio) on each iteration and
+making a second pass over tail pages?
+
+folio_nr_pages() checks PG_head via a volatile test_bit(), while
+__SetPageFolio() runs __set_bit() (asm volatile with a memory clobber on
+x86).  The compiler cannot hoist the loop bound, so even order-0
+allocations reload folio->flags.f and branch repeatedly.
+
+For large folios, hot allocators such as __folio_alloc_noprof() already
+sweep all tail pages in __prep_compound_page() right before
+page_rmappable_folio_unfreeze().  A second loop re-dirties every struct
+page cacheline (32 KiB for an order-9 THP).
+
+Setting PG_folio on page 0 first and branching once on folio_test_large()
+with a cached count avoids the repeated loads on order-0, and folding
+PG_folio into compound tail preparation would avoid the duplicate pass.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D8
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D13
 
