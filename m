@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130C0606A31D
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 02:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60319606A326
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 02:45:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aYJXAN3U;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EpWK9HJ8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wb9avKic;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kH7U/GcF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Subject:Cc:To:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0PyyHXInwoHlaP07SbdgybglS/6BRdFMxq05lWCS8u0=; b=aYJXAN3UvDBY5YRNCEhuk+3sP2
-	MMvHWd0bupZiEXQFjIKz1O0pk0wzbpWq9YxnKf8lc5Dl3vUxPcLQN0PqdZ78hFpn5Q1AoX5bpBwi0
-	k+e6H6rIRZ+B7nycCtlfOpaeHbDqg/MYOh+Xbb7rRI0n+PpyvJAv5IneeNDRKAOhi8nsVHOIytrY2
-	QjOmQGG75iLDu9fAa+N4yySZlG5r7Genu3KBwMghwNYkjXkW3iKLULuEp9JLIt0OnWdlhXc6B9myY
-	Mv05BAhAGQI+C0rJljGivOoYXMrv+X3YsQNVUpQ29TfYuhzK/vhpIDvJ1g4x//8csugvHC7kSoZon
-	KNfMqYlA==;
+	bh=RaiXRwflylecXwS0Ex3jG8NyE9tXoChABlFksNxc4Mg=; b=wb9avKicGBqYquORk0S/ud5wKl
+	dVTOqIeh0OUrYtvGt1eRhjE1pKHL+zlmz621mgkC+bSGFu3RDyCjq99m6xm/pJ5ga2tZEt6fbHLR3
+	edqGNyRDqu1gFNzqkdR+HCVqtFUTRJEa+wNwleKcgIxOn+VXT1hEr2eN//PIjfynpEO6Gbzgw6VKr
+	qbJl4/1s/GXv2u/kSs7Ljam2CGvYWVBlof/gwFZsc+60ONNC6oO1HeubODSUKUGTDL+V5+fDlXU6z
+	7vsW3zfx8o/9qwnRXUZ/xKYrE9FeP94ilKMlcBVaSi0pY1mgmzaciJUfvjhcASkpT5lm/Ipoz/FwU
+	8X3x252g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe1UJ-0000000Faat-3qN2;
-	Thu, 17 Dec 2026 02:44:59 +0000
+	id 1xe1UM-0000000FacB-0CdG;
+	Thu, 17 Dec 2026 02:45:02 +0000
 Received: from mgamail.intel.com ([192.198.163.8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe1UF-0000000FaZs-2KX6
+	id 1xe1UH-0000000FaZs-0ZL9
 	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 02:44:57 +0000
+	Thu, 17 Dec 2026 02:44:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797475495; x=1829011495;
+  t=1797475497; x=1829011497;
   h=date:from:to:cc:subject:message-id;
-  bh=0PyyHXInwoHlaP07SbdgybglS/6BRdFMxq05lWCS8u0=;
-  b=EpWK9HJ8mrcfI21SNp0g1J6xHIid3CYsZ2SIMDBrBvowG3dSnZZWWkOn
-   +1AfYZRll1crj7FYyIhjYD7qRfNEXIXY22isljwmRaCyftWzJIRaXkmR/
-   NgMacR/nqKpNLBBUCcvICA7ab3XvUEDFo1F+iDbBAF7J58muFxg8ByLDF
-   mvK3DuuW+T/JILzhT3474XEF4mt4yg58Y5Jsc00PXfQFcaxWXNZX+qGAT
-   DR4C0JFTPhoH2oFNJHGhABXS0P52WzUjU/rX2AwW++N4CmCs9UV5FfFhq
-   4ujrSBpvFU6rAtTyNHcZKfsEApt6y06oDH65w6O4pnKZU+tqthyBYQvNH
-   Q==;
-X-CSE-ConnectionGUID: Ng6fEprcRoyxMDuAfKiGPQ==
-X-CSE-MsgGUID: LZ0VOC8PR5ei0iKxRJuJvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464101"
+  bh=RaiXRwflylecXwS0Ex3jG8NyE9tXoChABlFksNxc4Mg=;
+  b=kH7U/GcFoltFxJqdlrZGLgFidx+NiEiRUDl1TLH2FyiimnWI8UiT0Zou
+   LaVXp5nYZFRf0BdUXuPDn/0yDnnTuTLJjqJOMZ3Bjqaw8IPCf6U9Q9bqV
+   H11PB4z8yqX95ceCMgLrsMBLFauwx8cjMEXKuK89QT359adKVlxVD/Yzj
+   vKksbuIZymvFp9P21KwJanGSZJ6FHeKQZJ2Vh3lb5aqUe9lMjRMJes5/p
+   ypBSIY8UMYp5FfnVplYR84yBiG3/HJHkiGhshpkRhCu3zXDmTnSBc+oqz
+   fPgPteCgwDQC3m6xdKzIpGxWSol9pizoZmIbcIugMGOdekVkmBPwuSKAO
+   g==;
+X-CSE-ConnectionGUID: 6nDBm/1CQuCoadwia/hNbg==
+X-CSE-MsgGUID: QsuerBeqQJOr2nqETOuyBA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464104"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6464101"
+   d="scan'208";a="6464104"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
   by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 18:44:15 -0800
-X-CSE-ConnectionGUID: oRWlxHBiTFKhqq6StK5+9g==
-X-CSE-MsgGUID: UsxxkKVJSUGhhY6s1d86zQ==
+X-CSE-ConnectionGUID: w52N8aW3SfOD1uRjatjjAA==
+X-CSE-MsgGUID: uvBV0s8eRoaJwgGcaGeUPw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19260906"
+   d="scan'208";a="19260908"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
   by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 18:44:13 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xe1TW-00000000ME7-3791;
+	id 1xe1TW-00000000ME5-31Jb;
 	Thu, 17 Dec 2026 02:44:10 +0000
-Date: Thu, 17 Dec 2026 10:43:14 +0800
+Date: Thu, 17 Dec 2026 10:43:10 +0800
 From: kernel test robot <lkp@intel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
  Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org
-Subject: [liveupdate:next] BUILD SUCCESS
- 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-Message-ID: <20261217104314.Dd08kQf2-lkp@intel.com>
+Subject: [liveupdate:liveupdate-7.5] BUILD SUCCESS
+ d9ff51319ccb94098dc7a48ba04c1e4213e3922c
+Message-ID: <20261217104310.zISQJYDB-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_184455_632196_9A22996F 
-X-CRM114-Status: UNSURE (   3.61  )
+X-CRM114-CacheID: sfid-20261216_184457_234199_2AE41DA1 
+X-CRM114-Status: UNSURE (   3.56  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -5.7 (-----)
 X-BeenThere: kexec@lists.infradead.org
@@ -91,13 +91,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git next
-branch HEAD: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d  Merge branch 'luo-internal-api' into next
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git liveupdate-7.5
+branch HEAD: d9ff51319ccb94098dc7a48ba04c1e4213e3922c  selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped
 
-elapsed time: 3161m
+elapsed time: 3162m
 
-configs tested: 311
-configs skipped: 6
+configs tested: 300
+configs skipped: 5
 
 The following configs have been built successfully.
 More configs may be tested in the coming days.
@@ -105,9 +105,7 @@ More configs may be tested in the coming days.
 tested configs:
 alpha                       defconfig    gcc-16.2.0
 alpha        randconfig-2000-20261214    gcc-13.5.0
-alpha        randconfig-2000-20261214    gcc-8.5.0
 alpha        randconfig-2001-20261214    gcc-13.5.0
-alpha        randconfig-2001-20261214    gcc-8.5.0
 alpha        randconfig-2200-20261214    gcc-12.5.0 smatch
 alpha       randconfig-r2108-20261214    clang-17   cocci
 alpha       randconfig-r2110-20261214    gcc-11.5.0 cocci
@@ -209,7 +207,6 @@ loongarch   randconfig-r2107-20261214    gcc-14.4.0 cocci
 m68k                  amiga_defconfig    gcc-16.2.0
 m68k                        defconfig    clang-22
 m68k         randconfig-2000-20261214    gcc-13.5.0
-m68k         randconfig-2000-20261214    gcc-8.5.0
 m68k         randconfig-2001-20261214    gcc-13.5.0
 m68k         randconfig-2200-20261214    gcc-13.5.0 smatch
 m68k        randconfig-r2100-20261214    gcc-12.5.0 cocci
@@ -217,7 +214,6 @@ m68k        randconfig-r2300-20261214    gcc-14     sparse
 m68k                   virt_defconfig    gcc-16.2.0
 microblaze                  defconfig    clang-22
 microblaze   randconfig-2000-20261214    gcc-13.5.0
-microblaze   randconfig-2000-20261214    gcc-8.5.0
 microblaze   randconfig-2200-20261214    gcc-12.5.0 smatch
 microblaze  randconfig-r2104-20261214    gcc-14.4.0 cocci
 microblaze  randconfig-r2306-20261214    gcc-14     sparse
@@ -264,24 +260,18 @@ parisc       randconfig-2002-20261214    gcc-8.5.0
 parisc       randconfig-2003-20261214    gcc-8.5.0
 parisc       randconfig-2200-20261214    gcc-10.5.0 smatch
 parisc64                    defconfig    clang-22
-powerpc      randconfig-2000-20261214    gcc-11.5.0
 powerpc      randconfig-2000-20261214    gcc-8.5.0
-powerpc      randconfig-2001-20261214    clang-24
 powerpc      randconfig-2001-20261214    gcc-8.5.0
-powerpc      randconfig-2002-20261214    clang-24
 powerpc      randconfig-2002-20261214    gcc-8.5.0
 powerpc      randconfig-2003-20261214    gcc-8.5.0
 powerpc      randconfig-2004-20261214    gcc-8.5.0
 powerpc      randconfig-2200-20261214    gcc-9.5.0  smatch
 powerpc     randconfig-r2101-20261214    gcc-16.2.0 cocci
-powerpc64    randconfig-2000-20261214    clang-24
 powerpc64    randconfig-2000-20261214    gcc-8.5.0
-powerpc64    randconfig-2001-20261214    clang-18
 powerpc64    randconfig-2001-20261214    gcc-8.5.0
 powerpc64    randconfig-2002-20261214    gcc-8.5.0
 powerpc64    randconfig-2003-20261214    gcc-8.5.0
 powerpc64    randconfig-2004-20261214    gcc-8.5.0
-powerpc64    randconfig-2200-20261214    gcc-11.5.0 smatch
 powerpc64    randconfig-2200-20261215    clang-17   smatch
 powerpc64   randconfig-r2305-20261214    gcc-14     sparse
 powerpc64   randconfig-r2311-20261214    gcc-14     sparse
@@ -384,7 +374,6 @@ x86_64       randconfig-2100-20261214    clang-23   cocci
 x86_64       randconfig-2101-20261214    clang-23   cocci
 x86_64       randconfig-2102-20261214    clang-23   cocci
 x86_64       randconfig-2103-20261214    clang-23   cocci
-x86_64       randconfig-2103-20261214    gcc-14     cocci
 x86_64       randconfig-2104-20261214    clang-23   cocci
 x86_64       randconfig-2105-20261214    clang-23   cocci
 x86_64       randconfig-2200-20261214    gcc-14     smatch
