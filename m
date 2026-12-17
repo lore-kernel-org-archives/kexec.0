@@ -2,89 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A04606A33E
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 14:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0992A606A31D
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 14:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1+ITkD5s;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RIvwn9w6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVajJ3/1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=; b=1+ITkD5stiObOOEY3u4njhfVXY
-	Gqvlz5GI3Xk7zm1iu3b5LpLz1kSxtwB6ossmnKpcCy98dtPdoLUwIUBUo8T6c1wTn3S4gbmHkUatE
-	nbUj1GFzbX7xGmApeX8rTlFJ9IQhYfh9kPqGIT2cPEQtIwRZGAbf3sqK/TfReMbFdWKHWOrupmMrO
-	2bI4jfKuag+1Gi6aoYLag+JlnhFXu/TBAGs3W7StG53r5ZDmPMH43OcPcYUUofMH0MLq/k309fIrA
-	L1L4rRVfUNPXPuUxUC3I/wtVu3fWzZbNwk6vZzi1LDXFPaobiTMtmzBDQyzpFp7lAk4FGWXmcAWzr
-	Ub1rZkDw==;
+	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=; b=RIvwn9w6XErRtU6DmfKpLQTM3M
+	JtkXQa/FdpUSvpgLfozRE8zq6bOeGT8aUxN0bFctVGP2cZb5InS4gEVAT5/3NcaHw9Swk+nxygqFX
+	FwYkTxfhec4EbdcSYTLCmewbeRjXDJ033avP1N1FimXfNxUji6zPPIzi5qDSMViCf6wkUp8WQoHPx
+	GMZaPkCQyZxDNaswoh+h0/I3JF9/W4zYw5dQdeybx4ZPnMhCxms+JaBEm3UqiQPTlg9Zf0ccVseVC
+	o8sElFavX6gcVidX8nI1scp9GdKjLTM1KVBeSPc8HM7hyzH8WkIu/tJomU5882fiMRcvYNTpgJd4c
+	GmiAo2fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCYn-0000000H5CZ-0ULa;
-	Thu, 17 Dec 2026 14:34:21 +0000
+	id 1xeCdc-0000000H67G-2tPK;
+	Thu, 17 Dec 2026 14:39:20 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCYm-0000000H5CF-1YSm
-	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 14:34:20 +0000
+	id 1xeCdY-0000000H65R-2hjx;
+	Thu, 17 Dec 2026 14:39:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CAAC3612A5;
-	Thu, 17 Dec 2026 14:34:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41961F00936;
-	Thu, 17 Dec 2026 14:34:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B8A1E621B2;
+	Thu, 17 Dec 2026 14:39:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5EF81F00936;
+	Thu, 17 Dec 2026 14:39:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518059;
-	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
+	s=k20260515; t=1797518355;
+	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VxhsWIrtjg5j7W1wbwv6n9LXmZVJ0Mbsz54bF5F622FViVY07xGpx3jybDmdgPW8z
-	 vjRwfvxofcLLpizlKk/rUf8g4viplYh+6ygpEwvvbYa5XkSEslL2PqLKmyn9ZEvqWf
-	 02n4WqhKstPrAvxfLYllaga3qNJlprGqwbLy4Urw1Hcn1GNzNLiY6pCNGnNp8KyoP6
-	 D5GcH8rh1mqMgVXDV9RlNru2Fy7IMlFw1UFfN3eTJzlklw9mNcqoOJ66gFJlCW0xSp
-	 +t8L52evSVCBZ+XfuMtM967+jpeBIxSYfCmF39EQ/kJXtR60fXgcjsFakKGs8iWCtT
-	 uBsVBYsNNvOXw==
-Date: Thu, 17 Dec 2026 16:34:05 +0200
+	b=UVajJ3/1lhTiKhk9uCH4+j6X2dF92DvNEtk9nEBn2wOkwGOu+rm9kf+9KmWwyOfW/
+	 G2AbyXkGyTHWVFTaQFLzqVWO0m5PUioDqP3Pg8nuwRUY04uq0pgDHtjr+W+XUYHnkQ
+	 qteM1dLvLmeaP8elaRDiUUr4c6Bjcd0fgV7Hn8BY2otpinaSQtoh2y/gbSpnGduTM4
+	 JGNf60Zws5phw3poepK+ySedxQmbdQGCoJJP3Psnq1hUjEzajMKELMfLDJ31pENsvh
+	 z0/iJztvWiG0/FaMpVvNkJr59Do9x7L+7dTjserjROGpfii1mMpLOIUc6bOUIF9Iw7
+	 4JTTO1qUrvAew==
+Date: Thu, 17 Dec 2026 16:39:06 +0200
 From: Mike Rapoport <rppt@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+To: Mukesh Pilaniya <mpilaniy@redhat.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <tatashin@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Dave Airlie <airlied@redhat.com>,
-	Ackerley Tng <ackerleytng@google.com>,
-	dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev,
-	linux-mm@kvack.org, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
-	Luca Boccassi <luca.boccassi@gmail.com>
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-Message-ID: <ayPy3eSzEWcAfZCw@kernel.org>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
- <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
- <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] arm64: kexec_file: add EFI zboot image loader
+Message-ID: <ayP0Ch9YPwchStvI@kernel.org>
+References: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
+ <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+In-Reply-To: <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,71 +77,63 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/17/26 09:36, Hongfu Li wrote:
-> > 
-> > 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
-> >> On 12/15/26 11:29, Hongfu Li wrote:
-> >>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
-> >>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
-> >>> devices, such as an mdev, has no such domain, so the first access can come
-> >>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
-> >>> worker.
-> >>>
-> >>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
-> >>> reservation and folio charges resolve their target cgroups from
-> >>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
-> >>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
-> >>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
-> >>> process confined to a hugetlb or memory cgroup can then bypass
-> >>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
-> >>>
-> >>> The series makes the folio charges use the mm that owns the mapping:
-> >> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
-> > 
-> > It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
-> > case, and patch 2 handles the shmem memfd case.
-> 
-> Ah, I missed that piece, thanks.
-> 
-> > 
-> >> Charging to the owner is just like what we do during ordinary GUP, right?
-> > 
-> > Yes, charging to the owner is what ordinary GUP/faults do: when a
-> > fault or GUP faults in a page for an mm, the charge is resolved from that
-> > mm (vma->vm_mm / mm->owner), not from the task that triggers it.
-> > 
-> > The memfd folios are populated without going through a VMA fault, so the
-> > series uses the mapping owner's mm recorded in iopt_pages->source_mm:
-> > patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
-> > memcg to the memcg of its owner for the shmem charge.
-> 
-> Ok, so the general idea of not charging the caller makes sense to me.
-> 
-> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
-> bit odd to me. Why not pass in a memcg?
-> 
-> But I also wonder: shouldn't we have a different mechanism to set/remember who
-> the memcg of a memfd is?
+Hi Mukesh,
 
-It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
-charge remains behind which is an issue for systemd's fdstore AFAIU.
-Adding Luca as well.
- 
-> I have the faint recollection that this was raised before by Ackerley regarding
-> guest_memfd. Let me CC him if he remembers what I have in mind.
+On Thu, Dec 17, 2026 at 06:25:22PM +0530, Mukesh Pilaniya wrote:
+> On arm64 with CONFIG_EFI_ZBOOT the installed vmlinuz is an EFI zboot
+> image: a signed PE/COFF wrapper around a gzip-compressed bare Image.
+> kexec_file_load() only has a loader for the bare Image, so it rejects a
+> zboot file at probe with -ENOEXEC; under Secure Boot, where it is the
+> only interface that verifies the signature, this leaves kdump without a
+> crash kernel.
 > 
-> -- 
-> Cheers,
+> Add a kexec_file loader for zboot, enabled by the new CONFIG_KEXEC_ZBOOT
+> option: verify the PE signature over the whole file, decompress the gzip
+> payload in the kernel, and load the resulting Image through the existing
+> Image loader.
 > 
-> David
+> Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> ---
+>  arch/arm64/Kconfig              |   1 +
+>  arch/arm64/kernel/Makefile      |   1 +
+>  arch/arm64/kernel/kexec_zboot.c | 271 ++++++++++++++++++++++++++++++++++++++++
+>  kernel/Kconfig.kexec            |  10 ++
+>  4 files changed, 283 insertions(+)
+>
+> diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
+> index b7e29e4d4ad0..46cc056acd8f 100644
+> --- a/kernel/Kconfig.kexec
+> +++ b/kernel/Kconfig.kexec
+> @@ -120,6 +120,16 @@ config KEXEC_BZIMAGE_VERIFY_SIG
+>  	help
+>  	  Enable bzImage signature verification support.
+>  
+> +config ARCH_SUPPORTS_KEXEC_ZBOOT
+> +	bool
+> +
+> +config KEXEC_ZBOOT
+> +	bool
+> +	default y if ARCH_SUPPORTS_KEXEC_ZBOOT
+> +	depends on KEXEC_FILE
+> +	select CRC32
+> +	select ZLIB_INFLATE
+
+A comment or a help section would be nice here even though it's not visible
+to the users. Other than that
+
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+> +
+>  config ARCH_SUPPORTS_KEXEC_JUMP
+>  	bool
 
 -- 
 Sincerely yours,
