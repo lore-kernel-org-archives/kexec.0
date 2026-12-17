@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F74606A32F
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E55D606A699
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0liqigxZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNyY1n+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Hdnf/Dz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRhOgPU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=; b=0liqigxZOy+hDk
-	luYNg1MeeAh1D1B2i1jMhVc40mVKCd+k0R9T4tggQAudkCkpGcjiWpKre1sQKF35iRxyrAXlWCBxO
-	3hDoRccUPmIkE5s0XeOa09A2wMOEVOGgQmGDRkoTmckOQ6cqexZ7ttfLtxcvnNgJBB3oR5dRbGkQk
-	asu8s3s+p+swyBoB3Q/CZvqhbOZXU2LNUe7s8rakcZBlrs+pNadHGoC0/QD2028ppJJft3TTFA6NL
-	dxY9UDU0Ql5j0imYBIubaz+JQs57+9pFqRMahpRuPlzmTM+w2JzbWmUoYlNrNeodQFm9Ov5lNGEMe
-	dZWKy4xMN6T+F+BEtl8A==;
+	List-Owner; bh=F9YWdLsHyue6xS4Ujjt+lcLNMi+A1L712Vf6qe4h+C8=; b=1Hdnf/DzHnGDTr
+	O/b1y7bDSV5/16PyML/nqqWlxBM3276M6fvscLJ7K9MiiYTCtskdp3NxsRd0ax5icRXuK+3d2S+n8
+	+5YhPeBwcei+OgAHD0pPK+IBB86K3KWsXeZ87ToxrwCIPvLciOx8zN0Mp7EzH1LscGTCSfhASl6m4
+	/tiWadf56Ysy1irgk4UxRygy71gCArLD/blUPIy/4eQ4rpu5ImShq6sxT3cxZe945ytra+aqsxM/q
+	H3fUDA1BY0H92rmwrsg0ypkNdMW4ZjmZKXVxJ+va6idohnmO1/depTf5Ks99P8GEegsaKZqyL4ufy
+	GkklSLXXS2SiQCzWAFxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHlN-00000000KUn-0rDV;
-	Thu, 17 Dec 2026 20:07:41 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeHlQ-00000000KWx-1IDh;
+	Thu, 17 Dec 2026 20:07:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeHlL-00000000KUE-2zPb
+	id 1xeHlN-00000000KV5-2E9B
 	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 20:07:39 +0000
+	Thu, 17 Dec 2026 20:07:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B5846247D;
+	by sea.source.kernel.org (Postfix) with ESMTP id 4737B446B6;
+	Thu, 17 Dec 2026 20:07:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524D01F000DA;
 	Thu, 17 Dec 2026 20:07:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6083B1F000D9;
-	Thu, 17 Dec 2026 20:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538058;
-	bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=;
+	s=k20260515; t=1797538061;
+	bh=F9YWdLsHyue6xS4Ujjt+lcLNMi+A1L712Vf6qe4h+C8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lxNyY1n+TY86aFp+88yQg85ik9leu+mK7gzdmEqXisR9xrvVppO/76fbpTnOPblyn
-	 4QdLGo9nnMQ/6+bRMsLgU0oknJgDy20HKvBWXd8B/gBa/eHERjonLx1QvtiqLP0JSy
-	 D8XV6pQQdLY5U6A+niyFJJTL8IuU0LEoOW3I/GVBwWO+mFuXjgafxiUdAtSfybamj/
-	 gCNgb92vwMn0kOnsZ8Nbt7xHNkQkJbHiako1cx/RLge7dURZnYmauQV3Ofj8hMjoks
-	 t0cJyyydFpzGEeV9PdZJ7LE+bL4FnaQnyUm5Ily2PwohyLhqimLL54gJTZFBiChLJS
-	 7A9EgDMxHHRvw==
-Message-ID: <sashiko-outbox-276125@kernel.org>
+	b=oyRhOgPU+q/oQ1ioS0rcHhA+xhC1ye9zF/fgJtKSFp7SObgYbf46zv3rrK4xr1aCz
+	 HlF9MzdN8T70fA9fmO67I461BFDGcT7HpFrzgTSuxTmunWF/9itJLyIzj5seUYNvrz
+	 MmdA+einrE6fZtk+U6ayylMDN/l3uQExb/h1wTtCFSstaImiD1H/+5K/HzXbCGWO84
+	 zZNzRh4ZpVJYI9UmHpfA/++O1GhDp831I16jBqgIZUHUhYmazhSD0ruSvXOX9dySEa
+	 yjvr1P8Z1bMmO+BhkFHfa88aQwJpuu17Tqv+QaPKvW11YHih3G/bJOn3T6XX6IPeg0
+	 F5TAiJNf700Ig==
+Message-ID: <sashiko-outbox-276127@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
- except hugetlb
+Subject: Re: [PATCH for 7.6 15/26] fs/dax: set PG_folio on a fsdax folio at
+ its initialization
 To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
  R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
@@ -63,15 +63,17 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
  Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
  Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "Dan
+ Williams" <djbw@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
+ Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-15-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-15-ee31b3b253a3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:35 +0000
+Date: Thu, 17 Dec 2026 20:07:38 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,96 +94,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm: non-atomic __SetPageFolio() race in
-  memfd_luo_retrieve_folios()
-- [Medium] mm: duplicate tail-page pass and un-hoistable loop in
-  page_rmappable_folio()
+- [High] fs/dax: non-atomic __SetPageFolio() race in dax_folio_init() on
+  shared extents
+- [Medium] fs/dax: redundant O(2^order) PG_folio loop in
+  dax_folio_init() under IRQ lock
 --
 
-commit 67f268e3c05aa827b62f509390a5bc69ca92d30c
+commit 33c3963b31864ec30da1c75d951a73d4947c7b17
 Author: Zi Yan <ziy@nvidia.com>
 
-mm: add PG_folio for rmappable folios except hugetlb
+fs/dax: set PG_folio on a fsdax folio at its initialization
 
-This commit defines PG_folio along with PageFolio(), __SetPageFolio(), and
-folio_test_rmappable(), sets PG_folio on every page of a folio in
-page_rmappable_folio(), and propagates PG_folio when splitting large folios.
+This commit sets PG_folio on every struct page of an fsdax folio in
+dax_folio_init(), skipping pages that already have PG_folio set.
+
+> diff --git a/fs/dax.c b/fs/dax.c
+> index 9d161d7ef3ef7..03cbd995773ff 100644
+> --- a/fs/dax.c
+> +++ b/fs/dax.c
 
 [ ... ]
 
-> diff --git a/mm/internal.h b/mm/internal.h
-> index 23c6b6d19b6af..eba5cff203763 100644
-> --- a/mm/internal.h
-> +++ b/mm/internal.h
-> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(str=
-uct page *page)
->  {
->  	struct folio *folio =3D (struct folio *)page;
-> =20
-> -	if (folio && folio_test_large(folio))
-> -		folio_set_large_rmappable(folio);
-> +	if (folio) {
-> +		int i;
+> @@ -471,6 +472,19 @@ static void dax_folio_init(void *entry)
+>  		prep_compound_page(&folio->page, order);
+>  		WARN_ON_ONCE(folio_ref_count(folio));
+>  	}
 > +
-> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
-> +			__SetPageFolio(folio_page(folio, i));
-> +
-> +		if (folio_test_large(folio))
-> +			folio_set_large_rmappable(folio);
+> +	for (i =3D 0; i < (1 << order); i++) {
+> +		struct page *page =3D folio_page(folio, i);
+
+[Severity: Medium]
+Can this loop be avoided by setting PG_folio once during zone-device memmap
+initialization instead of on every fault?
+
+dax_folio_init() runs inside dax_insert_entry() under xas_lock_irq(),
+right after prep_compound_page() has already swept all tail pages.  This
+adds a second pass over 512 to 8192 struct pages on every PMD
+re-association, even though PG_folio is never cleared.
+
+All MEMORY_DEVICE_FS_DAX providers initialize their struct pages from a
+template in memmap_init_zone_device_pages() outside any spinlock.  Setting
+PG_folio there would remove this per-fault sweep under xas_lock_irq() and
+keep idle fsdax pages consistent before and after their first fault.
+
+> +		/*
+> +		 * PG_folio is set at the first association.
+> +		 * A page with PG_folio can be mapped through a disassociated
+> +		 * entry, so skip the non-atomic set to avoid losing concurrent
+> +		 * changes to the page flags.
+> +		 */
+> +		if (!PageFolio(page))
+> +			__SetPageFolio(page);
 > +	}
->  	return folio;
->  }
 
-[Severity: Medium]
-Can __SetPageFolio() race on page->flags.f when page_rmappable_folio() is
-called from memfd_luo_retrieve_folios()?
+[Severity: High]
+Can non-atomic __SetPageFolio() here race on page->flags.f when two
+reflinked files concurrently fault a shared fsdax extent?
 
-Unlike callers using page_rmappable_folio_unfreeze(),
-memfd_luo_retrieve_folios() calls page_rmappable_folio() directly on a
-folio from kho_restore_folio().  kho_init_folio() already runs
-set_page_count(page, 1) without PG_reserved, so the folio is live:
+On XFS with DAX and reflink, xfs_dax_read_fault() holds only the per-inode
+XFS_MMAPLOCK_SHARED, and dax_insert_entry() locks only the faulting
+mapping's xarray.  Two concurrent read faults on different inodes sharing
+a block hold disjoint locks and can both enter dax_folio_init():
 
-CPU0                                CPU1
-memfd_luo_retrieve_folios()
-  kho_restore_folio()
-    kho_init_folio()
-      set_page_count(page, 1)
-  page_rmappable_folio()
-    __SetPageFolio(p)               memory_failure()
-      __set_bit(PG_folio, ...)        TestSetPageHWPoison(p)
-                                        <-- PG_hwpoison update lost
+CPU0 (inode A)                    CPU1 (inode B)
+xfs_dax_read_fault()              xfs_dax_read_fault()
+  xfs_ilock(ip_A, ...)              xfs_ilock(ip_B, ...)
+  ...                               ...
+  dax_insert_entry()                dax_insert_entry()
+    xas_lock_irq(xas_A)               xas_lock_irq(xas_B)
+    dax_associate_entry(...)          dax_associate_entry(...)
+      /* mapping =3D=3D NULL */             /* mapping =3D=3D NULL */
+      dax_folio_init()                  dax_folio_init()
+        prep_compound_page()              if (!PageFolio(head))
+          __SetPageHead(head)               __SetPageFolio(head) <-- race
 
-Because __SetPageFolio() uses non-atomic __set_bit(), it can clobber a
-concurrent atomic flag update on any head or tail page.
-
-A concurrent PFN walker such as do_migrate_range() can also succeed on
-folio_try_get() before the loop finishes and see PG_folio missing or only
-partially set, with no release barrier ordering the stores before
-_refcount becomes non-zero.
-
-Restoring KHO folios frozen and unfreezing them via
-page_rmappable_folio_unfreeze() would close both races.
-
-[Severity: Medium]
-Does this loop add avoidable hot-path overhead to every rmappable folio
-allocation by reloading folio_nr_pages(folio) on each iteration and
-making a second pass over tail pages?
-
-folio_nr_pages() checks PG_head via a volatile test_bit(), while
-__SetPageFolio() runs __set_bit() (asm volatile with a memory clobber on
-x86).  The compiler cannot hoist the loop bound, so even order-0
-allocations reload folio->flags.f and branch repeatedly.
-
-For large folios, hot allocators such as __folio_alloc_noprof() already
-sweep all tail pages in __prep_compound_page() right before
-page_rmappable_folio_unfreeze().  A second loop re-dirties every struct
-page cacheline (32 KiB for an order-9 THP).
-
-Setting PG_folio on page 0 first and branching once on folio_test_large()
-with a cached count avoids the repeated loads on order-0, and folding
-PG_folio into compound tail preparation would avoid the duplicate pass.
+Both __SetPageHead() and __SetPageFolio() perform non-atomic RMW updates on
+page->flags.f, so either PG_head or PG_folio can be lost.  A delayed
+__SetPageFolio() can also clobber concurrent atomic flag updates such as
+PG_dirty or PG_hwpoison once the other CPU maps the folio.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D13
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D15
 
