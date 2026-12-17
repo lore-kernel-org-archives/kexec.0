@@ -2,110 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73545606A6BE
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 09:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2329606A698
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 09:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PDuGQlNE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of89FW3H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PaojJJtu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T6eO1BoyD+iZeHC9ymqPKYrDjjjJKXwaseEz20KOQHA=; b=PDuGQlNEmwNxoA
-	j8ZfAfX1MP3aLDvexjvfKXQC399ZKYCnrMOKsUddYWZ4fToJ9RO2YUm9k1XRj74oka/ote6uysnPh
-	aFQbwygRDSg8snDh3YnUwZnOvZMBFhdTVZMvksst5UaV/KkoXA95WKmgH42M5D/gVksuEyC0cQJbH
-	VtBjvYOOifhssm2Ax59HLY5txtSDTje6fzokjY0ugMm4xnILyJqXLeIOtKg67KEVd5qkipPmeOEFJ
-	4mFgfseHWvWIv9+m8hgI+4kCaSoh6R/TheSozfWjttlSXXdMaay21aCofJ1pKTQFIO0VuQ7gIt+tG
-	l6pmXLdcYAUsg72Mj2/Q==;
+	List-Owner; bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=; b=PaojJJtuQt91KG
+	Vx+OQELjAF6cbvrZgTGe5YM7BjxtvJTMYRlNa64CNTdXZOfqWk5U6H2B7eWYCAnWojralDPWvf0mg
+	aUp8yMGQ3yU9k8E4J/uQG0OS4ygVwFINl00ah78RBuSvEp9Lc2ffoX7MnNI1yAVgx1AtuWVrJR1Fd
+	h0eTlSegZawn2LYpiVu8FeBFUnny0Cs89Z7qjZaWIPnOCsnjuxO5SDQdNf/f1XdNUFoKvAKE9UBJY
+	ESIq2DPxlQ+NlPZz2yJ1/hOZ9Mg0xNFZkMs2Qg8wN4VjLD2XMTToTGqZH69Y75gSNfP8yV3p2c/B7
+	rSZPdUK83NS2TwkQ1FwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7nh-0000000GEOO-0Wzb;
-	Thu, 17 Dec 2026 09:29:25 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xe7ru-0000000GFC7-2Wte;
+	Thu, 17 Dec 2026 09:33:46 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7nd-0000000GEN7-3MLM
+	id 1xe7rs-0000000GFC0-3JJ9
 	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 09:29:24 +0000
+	Thu, 17 Dec 2026 09:33:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 55BF041652;
-	Thu, 17 Dec 2026 09:29:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55AEE1F00936;
-	Thu, 17 Dec 2026 09:28:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DCCFD612B9;
+	Thu, 17 Dec 2026 09:33:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A092C1F00936;
+	Thu, 17 Dec 2026 09:33:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499760;
-	bh=T6eO1BoyD+iZeHC9ymqPKYrDjjjJKXwaseEz20KOQHA=;
+	s=k20260515; t=1797500023;
+	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=of89FW3HwISPc1QwfnRBgKubfiUg+0jys4LGZZWEltR3KJqlb1Fv40JdwsD/7u+wh
-	 5rrq4jFpzU4ZpkB99NzCveyHbUqng1ivTiFLMDg6gMfU4zBRwVG/aXwKJHr2cmauzq
-	 xD0D43iPU1epY50zxO6+SrHaHtVbr5VxCHWN3qP93Q5vp4BAGvpD7M9ooRqjgdVWXh
-	 mGi1zNgc2qPiH4kV0nC2KdAxoU6+ZKn+obfWHRJvkKXr+gs1SW2Uw+mpymkBNv8o/o
-	 Mqtdt6FNlfX+hWqkFMSWgXLe1cra2F+/AhWGHhXdNULe7J8UqZ2GeW+M6EPFxArENV
-	 p9K1R3y3MBjRA==
-Message-ID: <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
-Date: Thu, 17 Dec 2026 10:28:50 +0100
+	b=ngsv71pJxjjcy/8nzfObDu9kdpfXCxiCnBcWLFnAZz29FTrmR1WnrDQ9/s0A5jn6h
+	 HBD9/33zAtqzgFP2fmnT4+ohUFP8FCvv9I3PCgWXaoyCakyFr7D9/iDceL1IzXkoO9
+	 26r46qLBJH+YR/7lf3UGWNQ1Fhl3G7rF1zkakzldX9vx8NL05LYb8J5jqWMmeF6Lkb
+	 1J18yXc3JyEMlJQTsMMTUMjuriYcMkGT1SeTxuRwYudl4TGE4q54IFRfXCJdYUIT6E
+	 WNp2Ru87nBJObg+0RORbUZAMz3ZkB52QzrJ8Ugo2zSP8ORQmhfr0bYn+F93JT5p2N+
+	 2KKlnn6+/P2mg==
+Message-ID: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+Date: Thu, 17 Dec 2026 10:33:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-To: Muchun Song <muchun.song@linux.dev>, Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang
- <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
  =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
- <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
+ <airlied@redhat.com>, Ackerley Tng <ackerleytng@google.com>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev, linux-mm@kvack.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Hongfu Li <lihongfu@kylinos.cn>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+ <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -152,9 +120,9 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
+In-Reply-To: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -168,25 +136,59 @@ Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 12/17/26 09:36, Hongfu Li wrote:
 > 
-> Again, this is really frustrating.
+> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
+>> On 12/15/26 11:29, Hongfu Li wrote:
+>>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+>>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+>>> devices, such as an mdev, has no such domain, so the first access can come
+>>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+>>> worker.
+>>>
+>>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+>>> reservation and folio charges resolve their target cgroups from
+>>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+>>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+>>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+>>> process confined to a hugetlb or memory cgroup can then bypass
+>>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+>>>
+>>> The series makes the folio charges use the mm that owns the mapping:
+>> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
 > 
->>
->> Why do you want hugetlb to get PG_folio?
-> 
-> Just curious. Because as you said PG_folio is meant to rmappable memory, but
-> hugetlb is also rmappable.
+> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+> case, and patch 2 handles the shmem memfd case.
 
-Yeah, if it's a folio, it should later have PG_folio.
+Ah, I missed that piece, thanks.
 
-IIRC back when I discussed the rmappable thing with Willy, we agreed that it
-should also be set for hugetlb. But I think the added implementation effort made
-him not set it for now. But it's something that should be handled I think.
+> 
+>> Charging to the owner is just like what we do during ordinary GUP, right?
+> 
+> Yes, charging to the owner is what ordinary GUP/faults do: when a
+> fault or GUP faults in a page for an mm, the charge is resolved from that
+> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+> 
+> The memfd folios are populated without going through a VMA fault, so the
+> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+> memcg to the memcg of its owner for the shmem charge.
+
+Ok, so the general idea of not charging the caller makes sense to me.
+
+... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
+bit odd to me. Why not pass in a memcg?
+
+But I also wonder: shouldn't we have a different mechanism to set/remember who
+the memcg of a memfd is?
+
+I have the faint recollection that this was raised before by Ackerley regarding
+guest_memfd. Let me CC him if he remembers what I have in mind.
 
 -- 
 Cheers,
