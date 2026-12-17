@@ -2,56 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC9F606A31D
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 08:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A3F606A333
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 08:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RxXAFiGW;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EHiKhcPQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VdBXwemN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFik3PjL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7ebKMRjEcF1wJr+61ogFohQl5SqX2SDwphll5RJAwws=; b=RxXAFiGWJZBkB9
-	Ktu7Ua2bh7PBE6U5uP8yNbkamCsltqjKGfNVCijmNHO/KeUGSjnf14oJmK16a5YzvWRJKVQMHyaSO
-	QKLM/8M7/ojptaQWCkT3709YqqHzyblY+WzJX+RBUxI+BUoVZbppZxu3tKKGt1sSWJSGRoswBJ9sh
-	95GTtIL94qlgZBirhi132S3kmTSHl0XX4ipR/FCHotZOah5lTF+zOO5WbC4JNYrJ/1fZXRIb9GkOi
-	WYYEOnbBnryXYCfoZ7k7G304FAeF4uLGupb1d6amvXWQhxld7f5LSxm4w9JZ1CVNR0eWo9CK5OUcS
-	ohEeP7Nmbj0jWZLtLFiw==;
+	List-Owner; bh=EejMzVjLo4nQQ1Ic6WkclS5iYEu0hytZLjWyfbNLrMM=; b=VdBXwemNf2TcIk
+	pDO2DRoK+xc23FTvmb+GBU4b5VgxA8aVLHKqsyE3jTW5aAK7PQDxJaI4iRYTqRi/p1tJ7tBS454za
+	aD4sQlk29hewOLQZZyXgFy+Iap9IzHPqmEO2oV73ImnuLo6WYiAR9o4TeYyDgSVlLkKtf2aRwhhs8
+	kzamgTlX3Hf0b97+L1T5tGLbxuvlX1wfNhqUjXqzWzOVVtSIqpXuu0s2+uzfUJPyzzAD4uoA6o1cH
+	0/6g8EGi0EGcnWJLTSgIQ6puCR0wr2zjYhdPX8ddWsKChmWoGdMM6Mia+V1gDOck7ukwYaXJLc8Mj
+	Qb4iQMCk3Em4dH1MMeGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe6RO-0000000G1FV-27WY;
-	Thu, 17 Dec 2026 08:02:18 +0000
-Received: from out-140.mta0.migadu.com ([2001:41d0:1004:224b::8c] helo=mta0.migadu.com)
+	id 1xe6Ub-0000000G1b7-1ORb;
+	Thu, 17 Dec 2026 08:05:37 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe6RL-0000000G1Ez-27hG
+	id 1xe6UZ-0000000G1ay-3vil
 	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 08:02:16 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=24QhpWvum6DPOHsxi4P0+VkkeSCAmIJOtX6an49BR0U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797494533; v=1; x=1798099333;
- b=EHiKhcPQF1sjzp77ZDDEVpD/ls5L77JI/qfEsSNMtksBYOYBl+h5XMYhK+PXQJtSR58XxXDj
- Gm2KlPxrgj0S+X9m1UwPqmBqgNXHavUcp85eEknwCiTjS03ypjrEQKdL/JM18w/IjqOcQ840L1V
- pW6eZlVZo1TBkrF2i3HsFDtE=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id b5b61dad513a4685;
-	Thu, 17 Dec 2026 08:02:12 +0000
-X-Mizu-Trace-ID: b5b61dad513a4685
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ced5c32e-2d5f-4bf9-b97c-0e063fea38ad@linux.dev>
-Date: Thu, 17 Dec 2026 16:02:04 +0800
+	Thu, 17 Dec 2026 08:05:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 83933432F6;
+	Thu, 17 Dec 2026 08:05:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531AA1F00936;
+	Thu, 17 Dec 2026 08:05:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797494735;
+	bh=EejMzVjLo4nQQ1Ic6WkclS5iYEu0hytZLjWyfbNLrMM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NFik3PjL9v2v7VTxZhFyiFvjNLDJXJDDGgbMcz/98EvfW7Q27cuts3Jml2kF/fGdu
+	 AvuJ0zGsE/E3zLAEYIqSzIHlE+tn3FBsNTGf9tIdfSFMrdTp6hUHXBpmDcMN2APyuE
+	 XCg/3ENKDT6Ym47RXkNPeLOqTYXT4gyCsDra5wbW71LRqoAB6sq8Ljo3iLCVaG5Bwk
+	 vjanqvwwnGq+KOvLlWiaTxh6Gn8kYWTyJn0MUx46kAAvyOuoM0U/NKyAR/vavWDWr8
+	 gY3aWFGnGGSfU7q4Hl8yoyPoOQ5QWq4b6BKRKuPsti/Gy8wF9//1Igx4gx7qXHaGBh
+	 fzTnwtV27SB7A==
+Message-ID: <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+Date: Thu, 17 Dec 2026 09:05:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
- kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
- media-ci@linuxtv.org
-Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
- no owner
-To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>,
  Sumit Semwal <sumit.semwal@linaro.org>,
  =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
@@ -59,26 +58,68 @@ To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
  Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
  Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
  Pasha Tatashin <pasha.tatashin@soleen.com>,
  Pratyush Yadav <pratyush@kernel.org>,
  "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev, linux-mm@kvack.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Hongfu Li <lihongfu@kylinos.cn>
 References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
- <sashiko-outbox-272770@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <sashiko-outbox-272770@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_000215_690347_19BF2831 
-X-CRM114-Status: GOOD (  16.19  )
-X-Spam-Score: -2.1 (--)
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,84 +130,37 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 12/15/26 11:29, Hongfu Li wrote:
+> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+> devices, such as an mdev, has no such domain, so the first access can come
+> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+> worker.
+> 
+> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+> reservation and folio charges resolve their target cgroups from
+> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+> process confined to a hugetlb or memory cgroup can then bypass
+> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+> 
+> The series makes the folio charges use the mm that owns the mapping:
 
-在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
->    limits
-> --
->
-> commit 0e8b7876cefb8cc561d577cf657073e58370e6df
-> Author: Hongfu Li <lihongfu@kylinos.cn>
->
-> mm/hugetlb_cgroup: fall back to root when the mm has no owner
->
-> This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
-> of NULL when mm->owner is NULL, and removes the resulting NULL check in
-> __hugetlb_cgroup_charge_cgroup().
->
->> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
->> index 67446ad417571..51a62f4c4f09b 100644
->> --- a/mm/hugetlb_cgroup.c
->> +++ b/mm/hugetlb_cgroup.c
->> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
->>   	if (mm)
->>   		task = rcu_dereference(mm->owner);
->>   #endif
->> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
->> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
->>   }
->>   
->>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->>   again:
->>   	rcu_read_lock();
->>   	h_cg = hugetlb_cgroup_from_mm(mm);
->> -	if (!h_cg) {
->> -		rcu_read_unlock();
->> -		ret = -ENOMEM;
->> -		goto done;
->> -	}
->>   	if (!css_tryget(&h_cg->css)) {
->>   		rcu_read_unlock();
->>   		goto again;
-> [Severity: High]
-> Does falling back to root_h_cgroup allow an unprivileged process to bypass
-> hugetlb cgroup limits?
->
-> Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
-> deliberately failed the charge when mm->owner is NULL because root_h_cgroup
-> cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
->
-> A confined process can create a hugetlb memfd, fork a child that maps it
-> with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
-> process_vm_writev() while the child exits.  mm_update_next_owner() then
-> clears mm->owner to NULL while the mm and VMA remain alive.
->
-> Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
-> alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
-> page cache, letting the parent use those hugepages with zero charge to its
-> cgroup and exhaust the global hugetlb pool.
->
-> For the iommufd case described in the commit message, userspace can already
-> transfer pages->source_mm across exec or fd handoff via
-> IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
+Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
 
-Patch 3/3 does not match the behavior introduced by commit 5e8c440eea2e
-("mm/hugetlb_cgroup: charge faults to mm->owner"), which deliberately
-fails the charge when mm->owner is NULL. I will drop patch 3/3 in v2.
+Charging to the owner is just like what we do during ordinary GUP, right?
 
 -- 
-Best regards,
-Hongfu
+Cheers,
 
+David
 
