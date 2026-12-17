@@ -2,53 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACB7606A31D
-	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 14:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39632606A331
+	for <kexec@archiver.kernel.org>; Thu, 17 Dec 2026 14:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XcG4XkmW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcRraVQD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NhocnJyK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOJbD+E+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OhYtA35qiHri/s0WwG/0evKWN8nxxTMSESt0eDMrYdg=; b=XcG4XkmW3GE2ml
-	sDAMVfoa7swKf7vkuC9tZVXaTae7LRK3mJUvQgDgLbDTOvzAdE/Lrl48sLKdIL+E5FtaHvBUm+pQd
-	2qoOewWiqs/cATQpn91fdsQGOLpfBXiLF43IN7mpJcwZ0YLyJg6C5dRmcYNcTol7vk1Hi25JeSv55
-	afzXAVbWBaBt16ybfXy8BVfTXLH0PxHU2MVyVD9PJocNIdxW2gIfERW468f2aJRuYcyJYwePVya6g
-	qwIospnic+huPftHJgAWWJts46bt/rO2zHIpxaJg+iXrc7jxmH+t27OQ2+MGIYdKYbBD5LDf4Oh0k
-	LBsC9rct7L9RhObGUgpA==;
+	List-Owner; bh=+Ic7LyxyVm/p7ytDZpdEwBv+VUaqAJezQBPhL2f9Ba0=; b=NhocnJyK67PpYk
+	hlH26/TYTLeeg/3zKtHZythT5Y9fP6RJ8kzfGhvjbEoxjByVug1KnMJth1k4rsEoW1iiAa2ZvqaV1
+	IG39L7Ev+CV7vkQLvpp6ooLvX7g+2C2/tHGDq54tZjpmBThmI04vIPqREHO1+GValu9hnrCy+VpXF
+	vDttq0pyy5xTfNnaYfO5yiRJin3NGbSTXJQvEv9ijKdrG4g49bfGdMQH2LihZJIOeXmmj3I6i9vdW
+	RP6c4kouIwTb4wQ8Twh5vexfJvmr84LLKUATK/riipK6U/US72B8Tgh7fNUvWTKqdcEZtrlZbTyx6
+	KAG9DdvflyOkN4ivn6Lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCEr-0000000H09k-1i9v;
-	Thu, 17 Dec 2026 14:13:45 +0000
+	id 1xeCGy-0000000H0V9-3xfM;
+	Thu, 17 Dec 2026 14:15:56 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCEq-0000000H09W-1V8Q
+	id 1xeCGx-0000000H0Us-2mP6
 	for kexec@lists.infradead.org;
-	Thu, 17 Dec 2026 14:13:44 +0000
+	Thu, 17 Dec 2026 14:15:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6872B61D6A;
-	Thu, 17 Dec 2026 14:13:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2BD41F00936;
-	Thu, 17 Dec 2026 14:13:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1FFF9625B0;
+	Thu, 17 Dec 2026 14:15:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825041F00936;
+	Thu, 17 Dec 2026 14:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516823;
-	bh=OhYtA35qiHri/s0WwG/0evKWN8nxxTMSESt0eDMrYdg=;
+	s=k20260515; t=1797516954;
+	bh=+Ic7LyxyVm/p7ytDZpdEwBv+VUaqAJezQBPhL2f9Ba0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YcRraVQDuIvPAQzhjmWROg6sbzDdVl4eJ7/XtNV26ZBTTa/YcP51rR2CT1RdtTtf9
-	 uDM9h5afSV2cSHo5bHsamuJDihTW8oA+ipRzld5GH8xagrZ8fc8OSHiyWvq9YyahpZ
-	 kKN1oyMjnhgfyFW4dh/XkSD8BWFuSMAh2lERLJQ1dmBdyAUokZ7ge87dafw70CnQtj
-	 yKlmltUmXAGYxOVIMKDcb5H63YmXdA69JRglFzqnkPYe6Dv3EjbOBvAfOI/aB2JeIe
-	 55BG0t4bhbUE8HF3AmvqCXFTXgvAvNzZl6mTTD+3YYhu+ieIF8uEB4NzyhIG7a9qLi
-	 pVhIXGIMhbYDg==
-Message-ID: <6cda8107-7a65-4cbf-83a4-7fb837e9e1b7@kernel.org>
-Date: Thu, 17 Dec 2026 15:13:36 +0100
+	b=oOJbD+E+EgPltjOAc8CbMgIPnW8+ZMFc/70od99GnPpoXBY1OBS5sJXGu23JLHdHR
+	 EXNUScsAUVqKdqbgxPpYIScVoGlusqPvy6OT2VrlcpDEi+ADfVG3DIGYxUsfBihbe3
+	 B347sk4lWpSQ4rvi8oF8WzVURGbnK78iVtzPniTzBo9K3zENR/BwkT4627ryM+8Fsh
+	 pN+x/xHEh8Y9GIzgXF7EGcx69yA0zcUQ9g/22sK6QDEsFxsJkHev1AUgufiJVCanm5
+	 aQ2mZ0n8rgFQAOlkCP9NDBFb8mB6PzLAa5jtMSQKQEZ/ubkQ265pjpAR/O/toccFAj
+	 vLWvSRY6kWVXA==
+Message-ID: <5e1231d2-6a28-4d34-a607-b09a51c476b4@kernel.org>
+Date: Thu, 17 Dec 2026 15:15:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/cma: fix wrong reserved CMA size in log message
+Subject: Re: [PATCH 0/2] mm/cma, crash: fix wrong reserved CMA size in log
+ messages
 To: Sang-Heon Jeon <ekffu200098@gmail.com>,
  Andrew Morton <akpm@linux-foundation.org>, Baoquan He
  <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
@@ -59,7 +60,6 @@ Cc: Frank van der Linden <fvdl@google.com>, Jiri Bohac <jbohac@suse.cz>,
  linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  Michal Hocko <mhocko@suse.com>, Vlastimil Babka <vbabka@kernel.org>
 References: <20261214174009.95841-1-ekffu200098@gmail.com>
- <20261214174009.95841-2-ekffu200098@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -106,7 +106,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261214174009.95841-2-ekffu200098@gmail.com>
+In-Reply-To: <20261214174009.95841-1-ekffu200098@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: kexec@lists.infradead.org
@@ -119,46 +119,27 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/14/26 18:39, Sang-Heon Jeon wrote:
-> cma_declare_contiguous_nid() prints the requested size, but the
-> reserved area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
+> Hello,
 > 
-> For example, cma=128M on arm64 with 64K pages prints "Reserved 128 MiB"
-> but reserves 512 MiB.
+> cma_declare_contiguous_nid() and reserve_crashkernel_cma() print the
+> requested size, but the reserved area is rounded up to
+> CMA_MIN_ALIGNMENT_BYTES. This series makes them print the size of the
+> reserved area instead.
 > 
-> So print the size of the reserved area instead of the requested size.
-> 
-> Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
-> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-> ---
->  mm/cma.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/cma.c b/mm/cma.c
-> index de35cfc02340..a380df91417b 100644
-> --- a/mm/cma.c
-> +++ b/mm/cma.c
-> @@ -678,8 +678,8 @@ int __init cma_declare_contiguous_nid(phys_addr_t base,
->  		pr_err("Failed to reserve %ld MiB\n",
->  				(unsigned long)size / SZ_1M);
->  	else
-> -		pr_info("Reserved %ld MiB at %pa\n",
-> -				(unsigned long)size / SZ_1M, &base);
-> +		pr_info("Reserved %lu MiB at %pa\n",
-> +			cma_get_size(*res_cma) / SZ_1M, &base);
->  
->  	return ret;
->  }
+> Patch 1 fixes the message in cma_declare_contiguous_nid().
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+IIUC, only patch #1 remains to be picked up, right?
+
+I'd do that after the merge window.
 
 -- 
 Cheers,
