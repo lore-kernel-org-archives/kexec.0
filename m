@@ -2,131 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302BA606A32F
-	for <kexec@archiver.kernel.org>; Sat, 19 Dec 2026 06:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BC606A32F
+	for <kexec@archiver.kernel.org>; Sat, 19 Dec 2026 10:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a4KS3Liu;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Yy39BaFR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RhCJSiXa;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=exz+ra9F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=JZbYPTMJ+R7E3zXRTcTE/zXWNTScsq2KVz52eh9hGM4=; b=a4KS3LiufcsNhYh0gtEsz/i9nP
-	sSegrpuYB9XH6ba+zI6emfhuGB20/gM4KF/BMm5jELbThTukp5McJ1coNH8DcS5wNp2I5wU+51bkZ
-	s0pmIiNo5DdQ248RfsmEPKYkBYesNSDt6Gb55kzfkSFXZOqldPTstWL6tFR/cYQbYepi36J532Tsq
-	JNAn5b3gKT5cY3JQcjTKx4vS2R4ZlRH/65iY7xJgjfF+aZcEx+N11eka2eZv32CTDcCHBPyx3tc4t
-	sqbPfAFQvLlEWqhDzCDrnoqHUGI2rCC39C0ZGSf3YlS8B9I/BE221SwvhQyREqqffD9KocPEabXLD
-	RjhVuzzg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=m1F3wZr2pNq4AIcUBZkd1kXgTNu2Nuv1RKI7SEjGjmk=; b=RhCJSiXaQvJhAx
+	TLQN3McK/V+iKpRgz9uSJgmi+7czdh9W2D7ZCXN+xlgQ5vIJbLJwETpMg6O4XEegcA7GV8x5Dz2ZG
+	AtZZ1cR2pFLJQ0diQpoI0RRe1d1Xu2Hj+8CxpHGQgxe6416ApVHbfnKoaUqeTgklrB1uMK+EX7RrT
+	xxQjHMBZ4V0xWZjOUrAEoivcHQE+C5VZgBHZxW4IDGGiT3J2PmdrzhC2JZtUWY3ZrzsNneX+FDcAl
+	UV0WL0Lkq2gSLrONJRTo5gGB2v4kJo+GBS2zVFvYRewkphL2R2C+ZY4dyeAYXiiEr4Co8bsk4Axq4
+	U0Cb4TF9ZJUw2Mwy2wZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeoFa-00000004FN3-0T49;
-	Sat, 19 Dec 2026 06:49:02 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xerf2-00000004aX5-225J;
+	Sat, 19 Dec 2026 10:27:32 +0000
+Received: from [113.46.200.218] (helo=canpmsgout03.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeoFW-00000004FM1-40ns
+	id 1xerex-00000004aVI-0VTv
 	for kexec@lists.infradead.org;
-	Sat, 19 Dec 2026 06:49:00 +0000
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ5iA6p2123211;
-	Sat, 19 Dec 2026 06:48:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:to; s=pp1; bh=JZbYPTMJ+R7E3zXRTcTE/
-	zXWNTScsq2KVz52eh9hGM4=; b=Yy39BaFR2SkErhPqNy0YmxlrPxdDVQ8cMrBWq
-	Uwoq6zAHsYyoKX1KdXlyV0QdlJL8nh/jXHplCGqJTQWYOsqCdRvHp+SZJmEhHcnR
-	0GS3N9B3h2r/WEYjRwTelu1cQYEWakJ3DjyqklF2u3ObY8E+sv4Bte7C394j3mE9
-	bunGDI3/m0TSVRL/DMNe830TCbzhbR7yH4zRWDcYpRHirtrtAvHPeMmRsdayo2dP
-	RwxxY4BIVfCGtKOUd1TTAZ3KNQ0SGM9PlW+tOYxDNs9FicHa5wykOnr1wopTl4G8
-	NWaAMm/bkaajX17GwhJ3fSY24zV0iBFa60qlEWlOm2eBG+svA==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkkdr5j0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 19 Dec 2026 06:48:32 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ4xAPF3395337;
-	Sat, 19 Dec 2026 06:48:31 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jnkcmg744-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 19 Dec 2026 06:48:31 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BJ6mUDh53477716
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 19 Dec 2026 06:48:30 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 03EEF58056;
-	Sat, 19 Dec 2026 06:48:30 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D385658052;
-	Sat, 19 Dec 2026 06:48:20 +0000 (GMT)
-Received: from linux.vnet.ibm.com (unknown [9.111.39.95])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with SMTP;
-	Sat, 19 Dec 2026 06:48:20 +0000 (GMT)
-Date: Sat, 19 Dec 2026 12:18:18 +0530
-From: Srikar Dronamraju <srikar@linux.vnet.ibm.com>
-To: samir <samir@linux.ibm.com>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Dave Young <ruirui.yang@linux.dev>,
-        Hari Bathini <hbathini@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Shivang Upadhyay <shivangu@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-Subject: Re: [PATCH v4 0/5] powerpc/kexec: Preserve /cpus node ordering on
- kexec and CPU hotplug
-Message-ID: <ayYosrmFaJkzi2x5@linux.vnet.ibm.com>
-References: <20261218044203.685330-7-srikar@linux.ibm.com>
- <2d9d28a1-96d6-4d00-8fbd-31d995848b5e@linux.ibm.com>
+	Sat, 19 Dec 2026 10:27:29 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=m1F3wZr2pNq4AIcUBZkd1kXgTNu2Nuv1RKI7SEjGjmk=;
+	b=exz+ra9FcfzacaA4ojGI1fwXfL0Pc4hl3OxIJ/KTqQ402cryvzgjVW+BEvMmNks9hx86foew6
+	FLKFR6f+AwlBvODfzbeJLF9Mrfr93rQ5Aod0lago/MHTe7iZ+REUZBGp/CH7eiNunuj6/15Jx1b
+	TDkj9kOfWMgZoMS1FxYEEzI=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4js0yj6zQQzpSwC;
+	Sat, 19 Dec 2026 18:25:17 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2AA6A40561;
+	Sat, 19 Dec 2026 18:27:03 +0800 (CST)
+Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
+ (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 19 Dec
+ 2026 18:27:02 +0800
+Message-ID: <8dce46b5-82a8-4d16-a75c-8be8452ecbac@huawei.com>
+Date: Sat, 19 Dec 2026 18:27:01 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <2d9d28a1-96d6-4d00-8fbd-31d995848b5e@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAyNSBTYWx0ZWRfX5Jv/pfW/n7aZ
- zPpCmZsdhSrWOzVamb0embH9mbZhwalbo6BfKf0r1HVQASMpuTS9+you0PBbX3CeL7R6XWZR10I
- oYVjCbG5bLa2p/rqcWt8z+6k3XJg4sk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAyNSBTYWx0ZWRfXw4zuzZN91zxa
- ixhurrV/PUfbnnlphzCREiTB3MwuQVyAYpz3wS77zhcVWkXuIZ0F+MZDdR9Gww3gtdpxwS3vpbm
- u0hC29CqDjTjJqAorn3aSbx+2FJvg+c1TSdlIigmUEqc2x0R24Q/Snn3z0pPcyD7JOYhgQxwhQY
- azlbZoHOPvKFNucFSDBYgULmbOOa0GO1Z83CbTsiZus5KqAeYi8GaudQcNlOcDRxf0NKCA/moRF
- B72TYDtrYxdRRGX9IGUnkg5QeZs8lkf5eBPBB9s5nHHfAakM7SR1+E/cVaS9CVu/T6BnqjzA6Ye
- sJPsR+2xljy8T0Za8XNvWEUj2HvaGJjE9DEz1gzn83PZXv9xdwYgMRG+rQeSNJ0minwlD9zOEqs
- inRn1XE8FqW+x7WwPBfRUpABKgk3tDM1Asb9+SsOllvlUeCOU2/nDmJSLWEdrMio7lYgvyTvR4f
- 5CRNtwDHcTCqQKWrjSA==
-X-Proofpoint-GUID: xLj-IbiGTPiIp7sH4zEt7F24i5SeNLiD
-X-Authority-Analysis: v=2.4 cv=M5fYuCws c=1 sm=1 tr=0 ts=6b2628c0 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=NEAV23lmAAAA:8
- a=VnNF1IyMAAAA:8 a=wfwYa0RZ3DMHl_iFqh4A:9 a=wPNLvfGTeEIA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-ORIG-GUID: PzcpMsxEV2u2DOG43XOxKxfJ-72i3PXf
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-19_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 clxscore=1011 malwarescore=0 impostorscore=0
- spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190025
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] mm/memfd: reject seal additions while the mapping
+ is frozen
+To: <sashiko-reviews@lists.linux.dev>, Hugh Dickins <hughd@google.com>, David
+ Hildenbrand <david@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
+CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
+	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
+	<linux-mm@kvack.org>, <kexec@lists.infradead.org>, <hewenliang4@huawei.com>
+References: <20261217113820.220143-1-longwei27@huawei.com>
+ <20261217113820.220143-2-longwei27@huawei.com>
+ <sashiko-outbox-277477@kernel.org>
+From: Long Wei <longwei27@huawei.com>
+In-Reply-To: <sashiko-outbox-277477@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_224859_120479_1C350232 
-X-CRM114-Status: GOOD (  12.78  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261219_022727_607829_57010CCD 
+X-CRM114-Status: GOOD (  14.53  )
+X-Spam-Score: -3.6 (---)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,48 +80,108 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: Srikar Dronamraju <srikar@linux.vnet.ibm.com>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-* samir <samir@linux.ibm.com> [2026-12-18 18:15:10]:
+Thanks for the review. Agreed on both points:
 
-> Hi Srikar,
-> 
-> I verified the patch with the configuration and tests below. No issues are
-> observed.
-> 
-> *Repository:* https://github.com/linuxppc/linux.git (powerpc-next)
-> 
-> 
-> Test configuration
-> 
->  * Architecture: ppc64le
->  * Cores: 10
->  * Processor mode: Dedicated
->  * Kernel: 7.4.0-rc4+
-> 
-> Tests performed
-> 
->  * DLPAR operations combined with SMT on/off.
->  * kexec boot of the installed kernel, both before and after DLPAR
->    operations.
->  * Manually triggered kdump, both before and after DLPAR operations.
-> 
-> No call traces or other warnings in dmesg during testing. All tests passed.
-> 
-> Regards,
-> Samir
+- F_SEAL_SEAL is permanent, so its -EPERM must take precedence over the
+  temporary -EBUSY from the frozen state.
+- Re-adding an existing seal is a no-op and should not be rejected while
+  frozen.
 
-Thanks Samir for testing the patchset. Please confirm if I should add your
-tested-by tag to the patchset?
+I'll send v4 shortly with:
 
--- 
-Thanks and Regards
-Srikar Dronamraju
+- Frozen check moved below the F_SEAL_SEAL check.
+- -EBUSY only when new seal bits are actually added:
+  (seals & ~(*file_seals)) is non-zero.
+- Selftest extended to cover the no-op and F_SEAL_SEAL precedence.
+
+Updated check:
+
+```c
+if (*file_seals & F_SEAL_SEAL) {
+	error =3D -EPERM;
+	goto unlock;
+}
+
+if ((seals & ~(*file_seals)) && memfd_file_is_frozen(file)) {
+	error =3D -EBUSY;
+	goto unlock;
+}
+
+Thanks,
+Long Wei
+
+=E5=9C=A8 2026/12/18 19:41, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/memfd: frozen check in memfd_add_seals() overrides
+>   F_SEAL_SEAL EPERM
+> --
+>=20
+> commit 7e80d939233b6914985187b973f6373b90c78921
+> Author: Long Wei <longwei27@huawei.com>
+>=20
+> mm/memfd: reject seal additions while the mapping is frozen
+>=20
+> This commit adds shmem_is_mapping_frozen() and makes memfd_add_seals()
+> return -EBUSY when the shmem mapping is frozen, preventing seal additio=
+ns
+> between preserve() and unpreserve() or between retrieve() and finish().=
+
+>=20
+>> diff --git a/mm/memfd.c b/mm/memfd.c
+>> index f9a01bacb2fd1..69e2cfd4ed697 100644
+>> --- a/mm/memfd.c
+>> +++ b/mm/memfd.c
+>=20
+> [ ... ]
+>=20
+>> @@ -292,6 +300,11 @@ int memfd_add_seals(struct file *file, unsigned i=
+nt seals)
+>> =20
+>>  	inode_lock(inode);
+>> =20
+>> +	if (memfd_file_is_frozen(file)) {
+>> +		error =3D -EBUSY;
+>> +		goto unlock;
+>> +	}
+>> +
+>>  	file_seals =3D memfd_file_seals_ptr(file);
+>>  	if (!file_seals) {
+>>  		error =3D -EINVAL;
+>=20
+> [Severity: Medium]
+> Should memfd_file_is_frozen(file) be checked after (*file_seals &
+> F_SEAL_SEAL) so permanent -EPERM errors are not overridden by -EBUSY?
+>=20
+> __shmem_get_inode() initializes info->seals to F_SEAL_SEAL, so a defaul=
+t
+> memfd created without MFD_ALLOW_SEALING permanently rejects new seals.
+> Returning -EBUSY while it is frozen signals a temporary error even thou=
+gh
+> retrying after unfreeze will still fail with -EPERM.
+>=20
+> Checking before reading *file_seals also rejects idempotent calls that =
+add
+> no new seal bits, such as re-adding an already-present seal, with -EBUS=
+Y
+> instead of succeeding.
+>=20
+> Existing frozen checks such as shmem_setattr() evaluate permanent seal
+> restrictions before SHMEM_F_MAPPING_FROZEN and skip the check on no-ops=
+=2E
+> Moving the frozen check after (*file_seals & F_SEAL_SEAL) and gating it=
+ on
+> new seal bits being added would preserve -EPERM precedence and no-op ca=
+lls.
+>=20
+
 
