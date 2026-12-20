@@ -2,60 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409E1606A31A
-	for <kexec@archiver.kernel.org>; Sun, 20 Dec 2026 12:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8DA606A31A
+	for <kexec@archiver.kernel.org>; Sun, 20 Dec 2026 12:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MS+dOWkV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENs6ouY7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oIA+jYU/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3ioLj9y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EsRHb0fRocxBZiQBiB5RG6auefukLHlm9j4InTniV0A=; b=MS+dOWkV5YGG3G
-	stjUTAXXYAwx/EZsK4XsDJxwLN3WMm5SYDrnRFzaWzeO/tQuFAagAkth1kG0ZOoscbHu9uF6fEg/n
-	sT1j35nkGO3ForsoNI449xrlXtBoFywGFUG+mehE8OY18LkjSeeLzeC3pENA6gwbz0RApLzoOGckb
-	2owtwRUYHznSBFMK6bPw1IkhLyNOkS5SHRYb6LhMjh4TWCPlnRKvQCT/31Q73d8brMBPBlqcV/qlA
-	iYGUKVnYdVbwnOWO58JS+B5znvnj1U9ky95wriUmBevJEfnQQmIy6oYViTQhWFGCgvgBN9vwouChx
-	HjxC3j+duLLmH6OXg3hg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UxlRLAkJOw8OhOWn01vME+mgPtqZ8tqSs5sGK9tljhQ=; b=oIA+jYU/PAUI+oZNVaJb3/+nn6
+	QRi/Alz/7pCYrOupwvByVcWogbO4vtEdZUC7+ezOdpqdoT6DkcDujacVBx865Y1BOPOywYZ+LAUAl
+	WEajIy9OSRILU6Iohc0W9wetaE3y6F+kA0kMV571uc8Bi18K0zBvCj6xi7GN6dui5mC3sp7rYrWr2
+	vHzsse3GepPkZfLMnriAOR+tF5T3zWPEtwvjEAdiLHirws94koa4zLwZvBKAApvpw0NBNXveqG/R0
+	NdB/jQAVOeXmTIO8Gt6YcftENQwOerS7yBQY5eCbWZEema50mLPQYKT3QCypPmMWSgxcRp26kxxr3
+	DMACjh6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfGOC-00000006CEW-2DyY;
-	Sun, 20 Dec 2026 12:51:48 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfGTI-00000006CYU-1dYv;
+	Sun, 20 Dec 2026 12:57:04 +0000
+Received: from mail-vk1-xa33.google.com ([2607:f8b0:4864:20::a33])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfGOA-00000006CEI-3RfV
+	id 1xfGTG-00000006CXR-2nYr
 	for kexec@lists.infradead.org;
-	Sun, 20 Dec 2026 12:51:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CF67E605EE;
-	Sun, 20 Dec 2026 12:51:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7831F000D9;
-	Sun, 20 Dec 2026 12:51:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797771105;
-	bh=EsRHb0fRocxBZiQBiB5RG6auefukLHlm9j4InTniV0A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ENs6ouY7fL70dbnREDx64+PFW7/bsnmf0Er5qx+FzB1L8sTwSM177jYVmD5XY3N/h
-	 2cL673e4sLSz/paQiqNHhPBDHHoFh/MH6dJcVS859PgffvjN37sBuZXV6dY8cdJ6nq
-	 wqSuOO6LU/49rptXb4vGae/7p26CA8+YoA5zTeUgnjWyjx9VlO7h4koXjjNZNL/V/2
-	 cMnSTQi1s804WTWEuDi/PDxpjM6yviMzZB9LLEiRjfkln+Wh/cQFvaaL9AemD6sspI
-	 K5sqZJwMR8TVaO9G2a1QkIEZj3q/zQqRN6KfX9TiWV90IMoUggg2V3fBS3Pq8sZudv
-	 rVD3UGdL8u8aQ==
-Message-ID: <sashiko-outbox-280355@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] crash_dump: clear keys_header on error to prevent
- UAF and leak
-To: "David Maximiliano Hermitte" <davemadmaxxx@gmail.com>, bhe@redhat.com, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org
-Cc: ruirui.yang@linux.dev, coxu@redhat.com, akpm@linux-foundation.org, kexec@lists.infradead.org
-In-Reply-To: <20261220123643.5039-1-davemadmaxxx@gmail.com>
-References: <20261220123643.5039-1-davemadmaxxx@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Sun, 20 Dec 2026 12:57:03 +0000
+Received: by mail-vk1-xa33.google.com with SMTP id 71dfb90a1353d-5f039516555so1142143e0c.2
+        for <kexec@lists.infradead.org>; Sun, 20 Dec 2026 04:57:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797771421; x=1798376221; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UxlRLAkJOw8OhOWn01vME+mgPtqZ8tqSs5sGK9tljhQ=;
+        b=m3ioLj9yumOApxdwdas3HysdoM57Ky3xmdwaklDhH0sd2TQANVxEH+8StEVNDvUie1
+         gkmg/+7QYi9vVHvuF8uNOev/qR0pJY5firqrN9hwHwvafRsd+pFV8f3IrAUZVnHIL1WK
+         11z7y4sGGTLFpU3TY5cGp0P/lTwYIyplYahWPYbQyp3lZZdF4jJq08TPEbZQykRY9PEU
+         SLE4eKcWsBcFZHaL0DNEamu1gQkjp4Cg1tN9GUVXNCVw7SybgCKXiHNVFpYlJ0Gse0RA
+         OEuEicFckN2vOkAkagIm/1/yDMjMNMY5u3tF+qP1x9uWbOIxLspF4+WoETQnYs4N9paS
+         tPlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797771421; x=1798376221;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UxlRLAkJOw8OhOWn01vME+mgPtqZ8tqSs5sGK9tljhQ=;
+        b=uu7G9lt2PI0Uiqrqf3/6+Y2h2ah87ORs72Kxk8P5R0NaFX6XN5+uK7xZ9GyHf9JFkc
+         XeZtEaQvSTbEc2hoxkie6MlvwrR8LSSPj+gv8HDlDgDH46JC2+7NF9IqisLl702HR1Gz
+         V3KkWeIEHKrcjFinMQ/sfqbSycyMev4qCz5V780GZvKlcygUau3B/BJXwsts44tUd2HN
+         /eUGuwrUkAEIh5q4GT4ooxKoXt/7Y+oc2bMDR4HZ2DhKrCE9E1nsu+lwO77+gKRQEc7H
+         siLgTphMo+M1WOQSNVZ6h0earFBJ+gFMbfjOr8qNFkcoLBb5suhq75OrGOI0saIvSdIL
+         oB/A==
+X-Forwarded-Encrypted: i=1; AL+hErHBXBPn8XcajRMBC02UScnYay48s2dXDOPhRmZaLht/ojKNuqyyq65MBil54pCl19Y5uCp57A==@lists.infradead.org
+X-Gm-Message-State: AB4q+uE4S+aBp+mBAIIhtWBt6oGQevQf0STTI6Czgj7pr4iYmszw++D0
+	8+0ImWiXx0AIrGsQh/mrDwM4GYwRCQ500Oui59srTTb1QCp5efS+8L1Q
+X-Gm-Gg: AZFdTZcwiI3naWIwHancRxzBU5iIfr1LeXUykZAAgM+x0OqqHRwdJ3fFnsTu4BiqUz7
+	iXKxj52SFNGKzi+5xOJbo/ZDE1skNjvqXtUqg/iJdzdSHCtWhqtEJ35IiZVYfKUiul07LOn57vE
+	9cs6D6ITuzLYHxBlZwWKKQKuQDNexDVw5B4uzhNMPt9IGp8rF2OvgN9ZvY0oirM6U0cDgPaMrJh
+	QQYFc26kO3SVYWaanLZZ6a7C5UkRXmelsuIvcUUZwqTIv1NhZrYmRv4PbHuH+fBTl4hjAClMgFi
+	M6PzFkEUZixocU6jgbd16roZJqq/x5k3PACagG4XKsDxfaFY7AjnU/57Fv4aIi7DyRomwgf+I/V
+	I03n8SXYsZjScoArPyv0356WNC79db4hgv5IW3E/MEn9Qly4yH0X+JeTERWRqw7x6PuDpoNUHGx
+	A+385ZN84WrWZuz6r+TjrDd+SV1lLiFvJ001QMNhjSr+9EQsOltDqgeR47PRVZwbuXSA/Syr65h
+	fxgiI5d920PX+WhTCNNf+IsCqsoVLBfwJb3gwAA6esSIWy4vCdawWygoOyq9jyQIMPI2Nq7PUl5
+	NMXaHxjvVJAnDNf8SUJRjXe0NxL+GtQLOPH7RolbpAtMJ0iZcxoW85TdBFPfFK0F0uPsMDRYoxu
+	yYU+dhWzSol2Ggw3zu/4SXqq1ZY/rDcffn6VWLgLrpvCsBQTUevd7zLcgEfQ7LdR9INfhrvveDZ
+	pM5FU1rl2XBextyTF1ZTnJ0Q==
+X-Received: by 2002:a05:6122:4d1c:b0:5eb:2a6e:d3a7 with SMTP id 71dfb90a1353d-5f1d9ee6605mr922981e0c.12.1797771421071;
+        Sun, 20 Dec 2026 04:57:01 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d903cea6sm1085512e0c.14.2026.12.20.04.57.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 04:57:00 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: rppt@kernel.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org
+Cc: ruirui.yang@linux.dev,
+	coiby.xu@gmail.com,
+	akpm@linux-foundation.org,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2 1/2] crash_dump: clear keys_header and reuse flag on error
+Date: Sun, 20 Dec 2026 12:56:32 +0000
+Message-ID: <20261220125633.6117-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 12:51:44 +0000
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261220_045702_745186_D1C8671E 
+X-CRM114-Status: GOOD (  12.00  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,122 +104,93 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] crash_dump: nulling keys_header without clearing reuse causes
-  NULL deref
-- [Low] crash_dump: plaintext dm-crypt keys freed without
-  kfree_sensitive()
-- [Low] crash_dump: commit message misstates keys_header NULL fix on
-  reuse path
---
+In crash_load_dm_crypt_keys(), if kexec_add_buffer() fails, kbuf.buffer
+(which points to the global keys_header) is freed, but keys_header is
+not reset to NULL. This leaves a dangling pointer that can trigger a
+double-free on a subsequent build_keys_header() call.
 
-commit 550436ba10f283d9a7f8d03b8590c04969acdc81
-Author: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+If is_dm_key_reused was enabled when kexec_add_buffer() fails, resetting
+keys_header to NULL without also clearing is_dm_key_reused would cause
+the next kexec_file_load() to skip build_keys_header() and pass a NULL
+kbuf.buffer to kexec_add_buffer().
 
-crash_dump: clear keys_header on error to prevent UAF and leak
+Additionally, in build_keys_header(), returning early when a key lacks a
+description or when read_key_from_user_keyring() fails leaks the newly
+allocated, partially populated keys_header.
 
-This commit resets keys_header to NULL after freeing it when
-kexec_add_buffer() fails in crash_load_dm_crypt_keys(), and frees and clears
-keys_header on the error paths in build_keys_header().
+Use kfree_sensitive() to wipe plaintext dm-crypt key material before
+freeing keys_header, clear keys_header to NULL on both error paths, and
+reset is_dm_key_reused to false when kexec_add_buffer() fails.
 
-> This leaves a dangling pointer that
-> can trigger a double-free on a subsequent build_keys_header() call or a
-> use-after-free if reuse is enabled and get_keys_from_kdump_reserved_memor=
-y()
-> copies into keys_header.
+Fixes: 479e58549b0f ("crash_dump: store dm crypt keys in kdump reserved memory")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+Changes in v2:
+- Reset is_dm_key_reused to false when clearing keys_header on
+  kexec_add_buffer() failure to avoid passing a NULL buffer on the next
+  kexec_file_load() (Sashiko AI review).
+- Use kfree_sensitive() instead of kvfree() to clear plaintext dm-crypt
+  key material on the error paths (Sashiko AI review).
+- Clarify commit message regarding kexec_crash_image and the reuse path
+  (Sashiko AI review).
 
-[Severity: Low]
-Is the commit message accurate about preventing a use-after-free in
-get_keys_from_kdump_reserved_memory()?
+Found by static analysis; compile-tested only.
 
-kexec_file_load() clears kexec_crash_image to NULL before calling
-crash_load_dm_crypt_keys(), so after a failed kexec_add_buffer(), writing to
-the configfs reuse attribute returns -EINVAL in config_keys_reuse_store() a=
-nd
-cannot reach get_keys_from_kdump_reserved_memory().
+ kernel/crash_dump_dm_crypt.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Even if get_keys_from_kdump_reserved_memory() were reached concurrently whi=
-le
-keys_header is NULL, it unconditionally calls memcpy() into keys_header
-without checking for NULL, turning a use-after-free into a NULL pointer
-dereference.
-
-> diff --git a/kernel/crash_dump_dm_crypt.c b/kernel/crash_dump_dm_crypt.c
-> index c685497cd470e..f8d3b504d43bb 100644
-> --- a/kernel/crash_dump_dm_crypt.c
-> +++ b/kernel/crash_dump_dm_crypt.c
-
-[ ... ]
-
-> @@ -397,13 +398,18 @@ static int build_keys_header(void)
->  		if (r !=3D 0) {
->  			kexec_dprintk("Failed to read key %s\n",
->  				      keys_header->keys[i].key_desc);
-> -			return r;
-> +			goto err_free;
->  		}
->  		i++;
->  		kexec_dprintk("Found key: %s\n", item->ci_name);
->  	}
-> =20
->  	return 0;
-> +
-> +err_free:
-> +	kvfree(keys_header);
-> +	keys_header =3D NULL;
-> +	return r;
->  }
-
-[Severity: Low]
-Should err_free use kfree_sensitive() instead of kvfree()?
-
-keys_header is allocated with kzalloc() and populated with plaintext dm-cry=
-pt
-logon keys by read_key_from_user_keyring().  Freeing it with kvfree() here
-(and on the kexec_add_buffer() error path in crash_load_dm_crypt_keys())
-leaves plaintext key material uncleared in freed slab memory.
-
-[ ... ]
-
-> @@ -442,6 +448,7 @@ int crash_load_dm_crypt_keys(struct kimage *image)
->  	if (r) {
->  		pr_err("Failed to call kexec_add_buffer, ret=3D%d\n", r);
->  		kvfree((void *)kbuf.buffer);
-> +		keys_header =3D NULL;
->  		return r;
->  	}
->  	image->dm_crypt_keys_addr =3D kbuf.mem;
-
-[Severity: High]
-Can clearing keys_header without resetting is_dm_key_reused cause a NULL
-pointer dereference on the next kexec_file_load()?
-
-When reuse is enabled and kexec_add_buffer() fails, keys_header becomes NULL
-while is_dm_key_reused stays true.  Because kexec_file_load() already clear=
-ed
-kexec_crash_image, userspace cannot reset reuse via configfs since
-config_keys_reuse_store() returns -EINVAL when kexec_crash_image is NULL.
-
-On the next kexec_file_load(KEXEC_FILE_ON_CRASH), crash_load_dm_crypt_keys()
-skips build_keys_header() and passes kbuf.buffer =3D NULL with a non-zero
-kbuf.bufsz to kexec_add_buffer().  kexec_calculate_store_digests() or
-kimage_load_crash_segment() then dereferences the NULL kbuf pointer.
-
-Resetting is_dm_key_reused to false when clearing keys_header (or checking
-!keys_header before skipping build_keys_header()) would avoid this
-regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220123643.5039=
--1-davemadmaxxx@gmail.com?part=3D1
+diff --git a/kernel/crash_dump_dm_crypt.c b/kernel/crash_dump_dm_crypt.c
+--- a/kernel/crash_dump_dm_crypt.c
++++ b/kernel/crash_dump_dm_crypt.c
+@@ -388,7 +388,8 @@ static int build_keys_header(void)
+ 
+ 		if (!key->description) {
+ 			pr_warn("No key description for key %s\n", item->ci_name);
+-			return -EINVAL;
++			r = -EINVAL;
++			goto err_free;
+ 		}
+ 
+ 		strscpy(keys_header->keys[i].key_desc, key->description,
+@@ -397,13 +398,18 @@ static int build_keys_header(void)
+ 		if (r != 0) {
+ 			kexec_dprintk("Failed to read key %s\n",
+ 				      keys_header->keys[i].key_desc);
+-			return r;
++			goto err_free;
+ 		}
+ 		i++;
+ 		kexec_dprintk("Found key: %s\n", item->ci_name);
+ 	}
+ 
+ 	return 0;
++
++err_free:
++	kfree_sensitive(keys_header);
++	keys_header = NULL;
++	return r;
+ }
+ 
+ int crash_load_dm_crypt_keys(struct kimage *image)
+@@ -442,6 +448,8 @@ int crash_load_dm_crypt_keys(struct kimage *image)
+ 	if (r) {
+ 		pr_err("Failed to call kexec_add_buffer, ret=%d\n", r);
+-		kvfree((void *)kbuf.buffer);
++		kfree_sensitive(keys_header);
++		keys_header = NULL;
++		is_dm_key_reused = false;
+ 		return r;
+ 	}
+ 	image->dm_crypt_keys_addr = kbuf.mem;
+-- 
+2.43.0
 
