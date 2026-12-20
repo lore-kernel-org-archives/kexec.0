@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BCA606A31A
-	for <kexec@archiver.kernel.org>; Sun, 20 Dec 2026 12:37:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D405606A32F
+	for <kexec@archiver.kernel.org>; Sun, 20 Dec 2026 12:37:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZURd+9fZ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=srIhHQV+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IdSVsdpq;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahF+OdIl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yYScgUJOidqmHPUvGiRy+njnBaQSCit7kOdo/iBgRPA=; b=ZURd+9fZkOFgduqWoyP2lAkdbM
-	BSbyDQHokfkajdc3eyYifX4AShGIdhjF2dSEPKWeaLAsDtpEA//qY3v1Z7w72GHgPvlgYQ1TeeIHT
-	dYu/M4ozBlGWvIAK4MiUPnEYCe7ZWNSr2SwKrwE+/L1/cbBm1VM9WEcnDC/OoG4bLyVz1HAwWPl0K
-	vp2XSf5wq0Qkc/cfA4WI/u1PrZt/Rrs7z+OrQYdMTvA0fe7YV+ak03uzOVOkn46//8oW1KrIq+myz
-	bNjKRuPMneqybgtMSUeHNpxKSbYmLVIZnMBGETh4Ox6dV31Mh+mqsyz6CqKXfkpCX3MPRRdfObOR6
-	De2WNNDg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Eih78dxZyKpMPxcNzC0q7vRXsvY6Tr+wVz3eFYjzDIU=; b=IdSVsdpqhZSQJf
+	iuTvvQsk1FDu/uGewNiHrJr9d4vyYScpJ53ZGrHlpPhDMDsvbaghupot5EMmIsfAHfh7K8OBzGzxO
+	ppTcA/8iM6KhawFuG9jNiTUaCvime1xxcls3cyuCsvdrfDh+MDKsQW78aZh5X6k/SfVSHu61iSe3l
+	U267D4Vvl6KNsKpk26PyU4xChxMdk+vhXMJph9takVoRi1e2YgRSX2tbyyXJHxofc7ROVp7LxlGhr
+	FKqkCBhquhODLtBtw7TNwZqwNdxX6UczOWTqdMUW2f402G2eI8LSySYs0/B16rOxY2Dc+/VYMrO5R
+	CQJVhNI+l/R+M3pOUfHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfG9w-00000006Bhp-1yN9;
-	Sun, 20 Dec 2026 12:37:04 +0000
-Received: from mail-ua1-x92c.google.com ([2607:f8b0:4864:20::92c])
+	id 1xfG9z-00000006Bir-3UF8;
+	Sun, 20 Dec 2026 12:37:07 +0000
+Received: from mail-vs1-xe29.google.com ([2607:f8b0:4864:20::e29])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfG9t-00000006BhV-2tBq
+	id 1xfG9x-00000006Bhy-3YRc
 	for kexec@lists.infradead.org;
-	Sun, 20 Dec 2026 12:37:03 +0000
-Received: by mail-ua1-x92c.google.com with SMTP id a1e0cc1a2514c-9a35b8802d8so678795241.1
-        for <kexec@lists.infradead.org>; Sun, 20 Dec 2026 04:37:00 -0800 (PST)
+	Sun, 20 Dec 2026 12:37:07 +0000
+Received: by mail-vs1-xe29.google.com with SMTP id ada2fe7eead31-7db2037c561so1747222137.0
+        for <kexec@lists.infradead.org>; Sun, 20 Dec 2026 04:37:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797770220; x=1798375020; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yYScgUJOidqmHPUvGiRy+njnBaQSCit7kOdo/iBgRPA=;
-        b=srIhHQV+XsgckoyMhV8VVwYBbjI0UtIAFGVehNB9hkmBLurtjB8ifVh83M2wg8zoAI
-         HRSLFzhS9O/j4N9tMuEMZ7FHN7uPACwPvUFisXlbaUvcqVSn4d+1z0rpIbAs0SQw3OU2
-         NLxN8bVxY8HihL/i0tKRIO7dfdfebbiSmO0DHzcR6AjVmBSt2WOKFaNFYksfeStomHFD
-         gCRhgyGyiInD9fYOZlNg2hkqlt4xacnlpwHBkmZ2a3qUSA7OMfGTtj0KaYUDqgA25fpy
-         bCs0KJ1gFk8jQMFoH82HrO24xHDd7tVThmRn/CbJ/8VLnEydBt9XbnoEB0hnvv9aFPUX
-         cnEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797770220; x=1798375020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797770224; x=1798375024; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yYScgUJOidqmHPUvGiRy+njnBaQSCit7kOdo/iBgRPA=;
-        b=aiiB/VIHBzaFdf1tgFXDqjeh2mW1hJYx1BO1TSjKkhlRLIQOMMghITaJ8xunZjw3iT
-         nXMHwBWrQY0WIMrAytpn/IlVOxE7Sb0VPA14xbBakm6+rOnvOuvJquPtcd4SZisj45y6
-         TUB3lcGbJRTtS2zja/IZUjmmVWF4HSRWaoAB5KmdlyCe9d2ba13ZdJ2UUdQHOKl7s8Ot
-         izaea1iTpBmkS09rUXE42rrKzbE9ENZqcHOrY/D/iKAi+KxEPHt29QSVONqJILvQm2fU
-         xyusZpjifs6myHKx7QWd86HyIg0GHt2/wdfrd/PkdGff/o0IGv0m0oCZNQxtx9p29zrH
-         xlsw==
-X-Forwarded-Encrypted: i=1; AL+hErELbCrubUUjvKPQcdnuVDANK7iZz2I/zvJ0jzsrL+nRXLQR4Pt9ZJ4M1EQykkabeTRN4g/EzA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHJJ4DVLGqMdF1mQfUmyGf9r21edj3l9TjuLLe3I3qcAbg60mNX
-	pFAgPRoD5XWthA01MhaPtmf3yCa1a95Jqg0KGjgOKUdzFSb52QHrlrom
-X-Gm-Gg: AZFdTZcYRvbBOx0dsWM/TZ2e+K4Tb4+tDcA1CgUmG2RQn86Qsv6PV/JtivOPDaIldgb
-	/cIFEF65T3PljDcbZwoqDNUCx8ZbMgQJ7G0tGZRmf7LC6p/C/MEjM7I5rovi1+L8i9ptOzGEycK
-	aAqZ0jfQzaDWoIzMfronJaPIVw2FKFWCzewdU2jCNInE2OAK5KNIf/03CfqQMSjOoSN9bIJyC9M
-	wG/WBfP/gazYkXuY6I0Qv3UDC7j463LQLxqjDYbgU+baDXiV22IaqAvrMGjNrq7OqSleooGYzMU
-	VcSNrhuskjrMGEzTXOSvj8YzCg4tychIAQCJI0l3JNtVagUrxvxD1RPLR8fG87FSy8IT/eIRM6H
-	EVjUde6CzZYDq8avrnRydc01h05bvITP92qzr3yBocZZhfMljUchOVVlCHcxdiZuUFHXGt8FEyx
-	eIrB6iQ6YvBGMHCY5us19hvOehqkbKZSECwh2eQUin7pSMEcRY9SIILzgzh4eOwWpfa8rsULVpl
-	G6FckseVkvpKEwoyBral9oN55zBCnpHeIbtI1OV5d72sTH323PeshRuyKvqZHnzFwg8itHvJ7+5
-	hRDeTqrfK8+Ypk7CWn3jwjYb3Np/T5ktrLJWyaEDwZGMul/lMM+3cNPllhe3cAmnC3R1eZaxbjv
-	ZWkdEym4W4WV5Q9w0O40fjIurFKLvSQUMAyOJ06QhjoAImhRjwFMEjE0X6XvHqwyvXqqly6+snh
-	Cln8KPQkP7q2yBdWkkGUukKg==
-X-Received: by 2002:a05:6102:580d:b0:7db:56a:eb07 with SMTP id ada2fe7eead31-7dd9094e56fmr1131899137.36.1797770219934;
-        Sun, 20 Dec 2026 04:36:59 -0800 (PST)
+        bh=Eih78dxZyKpMPxcNzC0q7vRXsvY6Tr+wVz3eFYjzDIU=;
+        b=ahF+OdIl/hpBKmnH5c96Q0PM1xw2bi1M5wcNBOZGbAM79yEiAmwtHF3ob3JIvp9syK
+         8Og3yFUW2dZZwEFVXxUnulxAZWF8vDbUAH7Us9VMMtd/i7vRURyZx98qlzyPaNaa01qr
+         ydc1axhcUC8aiK8XpJ0xFUaUYKNHmIXBzSEX8FJQ9PGXSBbsQoXGLObiUCNu39KMpveN
+         Cgy1MX5R0KAmoG+n/sYQJmHIfW09b6Nk3HpWb2aS4+o5YHJZTx5eQOl9syB1Wl77hYTu
+         OcqdlzZYOyx4XUiLq2wovU3fCo5wNFu/7q3IHD6rAo6XQz4wGH/tW3qAkK1tgTYYfm3l
+         sMWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797770224; x=1798375024;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eih78dxZyKpMPxcNzC0q7vRXsvY6Tr+wVz3eFYjzDIU=;
+        b=QZMj9rknO4Q8FlHc1BdUOjeIFLCLcBWbJLLHxbDwWFv6REX7eABFCpDC+PlOrZsfJW
+         kduBHslAxeICsyAQde5s8sZSgeyPgnsEXbWftkq1C897etH4Jf2yFENzxEjxqB6wCPCL
+         EbCKB31KL4CDkKH76+RwoZcBwlEW4RE3A38NEsgyZpjSKe5D6HZgZnTjYfnNYRitwi7s
+         Dy2k6PZMsOZCXgO69wSJL5ISfGASzt95p5l822M3Ah5fLy6ezsdVV8/Baf4c7tiUifI8
+         KSNj4VpH83QpYHL0HZ4WZgSVosdyQYtrCUdtfIkA0OB0Z1QHo7l6gsqWVGWrlLpvlaaR
+         a6PA==
+X-Forwarded-Encrypted: i=1; AL+hErGdSOKtXILTniBaMHZgUz1ienzNbfqQz/L/IXDNo1feIO9i3OTReF3Jp2FxrbQJ6KlceIVc5Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGOK+EbwpV6S5h55LM7exhh11my4n0iVI2wgy4Hhatu/V6+aCgA
+	0nTHgQJcGy6SAho91VZ8Qq0VeJANCG6H8PHmCv5/5sI3cBYV/NIOlCwT
+X-Gm-Gg: AZFdTZdkLq6HSekLO7i5jihy45zKH9f0E/Qa5ONr/xUPJ1uAM+Pd6ImGMV2McwYgd2k
+	gmlJ0P8nbSjmDqFNkRXCbXKZwQADix3q0OXnpZ37PkcnTCv569rlmFFY7j+vOeg4t0CXe9vtkJ3
+	6KeSPuXhKbKACaZJ0hFkLsB4uOTVlP8WNT2aJC1jFVugAfBo2BKm+g4NhVv+8xuc0AuOJGGTK0u
+	q6EgUHKAhNgD8koXFABuQ6XTpnwWEnC4GgSp9JDM01dBIjYBB/5SfCrd9JItTPHD/rtyRuRcY8/
+	wkogHYoKD12gkp5xV+wuWddapuZpjZVFJi8LfKOYaiEn7ze5YrHbwndp5Y6Q1cPupQ1if2yq3VQ
+	i3IA8MeSKktUyCbuV0Oq/1iPzQ3J/Czh56U/ZLtdh7ow4Je1N5T7kwgDMjIzEaTNtqTX2hCh1H0
+	Wr/MMLaiIZMQ7G+2n/npiQn5DQua545nqvEHDzDiMV4hfjYH6OSK5uG+SJsYVmV2ZxHvEZ96Sel
+	ysinFYQbDuWBc6dRfFkqpsgE3syydv0b+2ROWM49jnyx9DDhWOWJ3bZ6sWJnbn+YdwOA2Jqp7kg
+	lQ/YGR7xBH26rbxeXI2X92YQpKnnYWMPI8DN+NOa603x9J0vuf0GDJxiJQDRt1egNPYIfOMtnGn
+	C9GWqqfK4R4hG4Sn9XNgLx+ZG6kKdvNOlj3AverAk15VMOoCdtbOpq8lqG7P5dYi350AGTc3sa/
+	s9wfYKxXhB5aSyeZ4JVzWe9A==
+X-Received: by 2002:a05:6102:510d:b0:7d0:6e40:f3e2 with SMTP id ada2fe7eead31-7dd9091cb78mr1161959137.28.1797770224409;
+        Sun, 20 Dec 2026 04:37:04 -0800 (PST)
 Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm1391167137.1.2026.12.20.04.36.59
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm1391167137.1.2026.12.20.04.37.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:36:59 -0800 (PST)
+        Sun, 20 Dec 2026 04:37:04 -0800 (PST)
 From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 To: bhe@redhat.com,
 	rppt@kernel.org,
@@ -85,16 +85,19 @@ Cc: ruirui.yang@linux.dev,
 	kexec@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH 1/2] crash_dump: clear keys_header on error to prevent UAF and leak
-Date: Sun, 20 Dec 2026 12:36:42 +0000
-Message-ID: <20261220123643.5039-1-davemadmaxxx@gmail.com>
+Subject: [PATCH 2/2] crash_dump: do not unregister configfs subsystem on registration failure
+Date: Sun, 20 Dec 2026 12:36:43 +0000
+Message-ID: <20261220123643.5039-2-davemadmaxxx@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220123643.5039-1-davemadmaxxx@gmail.com>
+References: <20261220123643.5039-1-davemadmaxxx@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_043701_758436_11ECA0F2 
-X-CRM114-Status: GOOD (  11.13  )
+X-CRM114-CacheID: sfid-20261220_043705_925156_3C6BE709 
+X-CRM114-Status: UNSURE (   9.12  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,68 +117,40 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In crash_load_dm_crypt_keys(), if kexec_add_buffer() fails, kbuf.buffer
-(which points to the global keys_header) is freed via kvfree(), but
-keys_header is not reset to NULL. This leaves a dangling pointer that
-can trigger a double-free on a subsequent build_keys_header() call or a
-use-after-free if reuse is enabled and get_keys_from_kdump_reserved_memory()
-copies into keys_header.
+In configfs_dmcrypt_keys_init(), if configfs_register_subsystem() fails,
+the error path jumps to out_unregister and calls
+configfs_unregister_subsystem() on a subsystem that was never registered.
 
-Additionally, in build_keys_header(), returning early when a key lacks a
-description or when read_key_from_user_keyring() fails leaves the newly
-allocated, partially populated keys_header unfreed.
+Return the error directly when configfs_register_subsystem() fails and
+drop the unused out_unregister label.
 
-Reset keys_header to NULL after freeing it in crash_load_dm_crypt_keys(),
-and free and clear keys_header on the error paths in build_keys_header().
-
-Fixes: 479e58549b0f ("crash_dump: store dm crypt keys in kdump reserved memory")
+Fixes: 180cf31af7c3 ("crash_dump: make dm crypt keys persist for the kdump kernel")
 Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
- kernel/crash_dump_dm_crypt.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ kernel/crash_dump_dm_crypt.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/kernel/crash_dump_dm_crypt.c b/kernel/crash_dump_dm_crypt.c
-index c685497..f8d3b50 100644
+index f8d3b50..138d4f8 100644
 --- a/kernel/crash_dump_dm_crypt.c
 +++ b/kernel/crash_dump_dm_crypt.c
-@@ -388,7 +388,8 @@ static int build_keys_header(void)
- 
- 		if (!key->description) {
- 			pr_warn("No key description for key %s\n", item->ci_name);
--			return -EINVAL;
-+			r = -EINVAL;
-+			goto err_free;
- 		}
- 
- 		strscpy(keys_header->keys[i].key_desc, key->description,
-@@ -397,13 +398,18 @@ static int build_keys_header(void)
- 		if (r != 0) {
- 			kexec_dprintk("Failed to read key %s\n",
- 				      keys_header->keys[i].key_desc);
--			return r;
-+			goto err_free;
- 		}
- 		i++;
- 		kexec_dprintk("Found key: %s\n", item->ci_name);
+@@ -475,15 +475,10 @@ static int __init configfs_dmcrypt_keys_init(void)
+ 	if (ret) {
+ 		pr_err("Error %d while registering subsystem %s\n", ret,
+ 		       config_keys_subsys.su_group.cg_item.ci_namebuf);
+-		goto out_unregister;
++		return ret;
  	}
  
  	return 0;
-+
-+err_free:
-+	kvfree(keys_header);
-+	keys_header = NULL;
-+	return r;
+-
+-out_unregister:
+-	configfs_unregister_subsystem(&config_keys_subsys);
+-
+-	return ret;
  }
  
- int crash_load_dm_crypt_keys(struct kimage *image)
-@@ -442,6 +448,7 @@ int crash_load_dm_crypt_keys(struct kimage *image)
- 	if (r) {
- 		pr_err("Failed to call kexec_add_buffer, ret=%d\n", r);
- 		kvfree((void *)kbuf.buffer);
-+		keys_header = NULL;
- 		return r;
- 	}
- 	image->dm_crypt_keys_addr = kbuf.mem;
+ module_init(configfs_dmcrypt_keys_init);
 -- 
 2.39.5
 
