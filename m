@@ -2,80 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D90A606A338
-	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 03:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA47606A333
+	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 04:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NyS4QaMc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNdVutkh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZCMSTeNG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er3cJG/2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QO5PHtJsQUrl8ns4hzzzmUhOMTFoNFnSG9rcIaK6U2Y=; b=NyS4QaMcswC465
-	6TZexXeVnRLR4DGCI03++VPTJR3QumX/eGnP9VM0egRpBtFifv1ntQnNjgF/4/mnJmnV5hXu5WWpV
-	jvRIAe8Ok+ByOPjeMjriiliW8z2IpcCBZMinV1vVG6fmQX4jsemKHcDBsPV4n9bZojCztf2Stmyr7
-	xWyRXOkn9mPzkxxIzeSgIChw5rfeYJY5ac5V1g3VV5twdDhEP4OyImpxbEPbLLMh76TbSFtfyoyO0
-	sDoV6T0VFmPX0EyWAvtk9JChWikM6qUr2hgpCkcqVuCloK9FNwe0POa0b6yUjttvSQNmSx1Q7WIxN
-	Y1H3r8IZLCk5nXtjf3zg==;
+	List-Owner; bh=M1nKmQxgSyYzjxK56D5xoYY0AaAB8g5L980ObFLVgTw=; b=ZCMSTeNGH0Rx0n
+	qlnMfJm72LDMO+7h4iCTX7iULO5Y1G+Sh8KBdbBFsLWCXAL3UqQ25/Km6BOERGkQusdYvOXYZ23iW
+	AnPnIp4NXbveJ4IXFbc3mohj3yp1gVArc7oi1njoYEK/UoazjSh8x39SzN44FUsemTgnFFyKgbE/Y
+	ATcB6IzavefsllhGHQp6Q1TF9JaaAMhVAcwcwCLqnOs49PiR/5EG0otSIpy98QZrOz47WMb3hzNe1
+	Np+ebkdtVFxbjrukyEqLhoTQPA9DkTuREzVLwGLCTtwTiRD0MsOmvOB/o4QAaoa0aVxA7iVWOCEts
+	F9lZZlPilrskriym3Piw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqmJ-00000009b8y-2X18;
-	Tue, 22 Dec 2026 03:43:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfrOc-00000009eYD-09hy;
+	Tue, 22 Dec 2026 04:22:42 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqmI-00000009b8q-0xio
+	id 1xfrOa-00000009eXo-494s
 	for kexec@lists.infradead.org;
-	Tue, 22 Dec 2026 03:43:06 +0000
+	Tue, 22 Dec 2026 04:22:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C0D58600D1;
-	Tue, 22 Dec 2026 03:43:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA891F000D9;
-	Tue, 22 Dec 2026 03:43:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B8447447C8;
+	Tue, 22 Dec 2026 04:22:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802041F000DA;
+	Tue, 22 Dec 2026 04:22:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797910984;
-	bh=QO5PHtJsQUrl8ns4hzzzmUhOMTFoNFnSG9rcIaK6U2Y=;
+	s=k20260515; t=1797913360;
+	bh=M1nKmQxgSyYzjxK56D5xoYY0AaAB8g5L980ObFLVgTw=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QNdVutkh4u0zuSFbsVSuk+qh+Uqerw/wMut9AO+rzf153YOHeNQhpoPsvFgC0WAL9
-	 EwrtOmkNLgOqkrZrUe9PMUsRLENTWRDzYJO+LMPJIWkssIsBIZE+bppHCWUHUwYPS9
-	 lDoeZJ5f2tEC9I7x4z2GeFqZ0rRdghjKRD3VAiYqM1GO625Jrl3FzDeA1Ia/pHw7qF
-	 2n9ssPC9zwP0/Vr5nO9wI7/FU7fLXMZpLz5eEG6+zT+9MleqMPiAGe/9EI14fNQLVm
-	 2I/11eqAecayvD+6pG8GJNQMgDjsRiZ7OX1A10NQmaVzoGfLsI1yFdG9sdm48B9Lpf
-	 zYdYj3o38dvag==
+	b=Er3cJG/25zmjV7tHWuoEGpUXrAFpOZKbSe1R2E0jy7Ju53BiVrXSHFv5nzSDrTbtV
+	 mMoNNka+EH00nSk8IPAu5a06alS+G9KU8ezUg+Mle5ia07dxq2beRnws+yrTfwR+Rx
+	 q58dLHzEUPlDBgC2++sbrin4FZISePY1pW6FPwCLV1jkjJ709QAOEKDcKw1kVk0V61
+	 jcwPbvSmiW1gs6XPGH61DPKCIqJb/RyVkpTFHrM3K6PpW5EypmYPRZVgKFTYUQ92a8
+	 j6hOk6vFVa735QMLwN4N/o8hPRDHWcypOHduwFLONEIu5N/R2cXbSC5H7FMgLA3p28
+	 Av7SFd5qLBwiA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 0/2] liveupdate: Check the ioctl number before reading
- the user size
+Subject: Re: [PATCH v6 02/27] vfio: Export various helpers from VFIO
 From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
- pasha.tatashin@soleen.com, Shuah Khan <shuah@kernel.org>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-api@vger.kernel.org, kernel-team@meta.com
-In-Reply-To: <cover.1796710977.git.chris@chrisdown.name>
-References: <cover.1796710977.git.chris@chrisdown.name>
-Date: Mon, 21 Dec 2026 22:42:59 -0500
-Message-Id: <179791097924.2593083.12834928084939828261.b4-review@b4>
+To: Vipin Sharma <vipinsh@google.com>
+Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
+ ajayachandra@nvidia.com, alex@shazbot.org, amastro@fb.com, 
+ ankita@nvidia.com, apopple@nvidia.com, bhelgaas@google.com, 
+ chrisl@kernel.org, christian.koenig@amd.com, corbet@lwn.net, 
+ dmatlack@google.com, graf@amazon.com, jacob.pan@linux.microsoft.com, 
+ jgg@nvidia.com, jgg@ziepe.ca, jrhilke@google.com, julianr@linux.ibm.com, 
+ kees@kernel.org, kevin.tian@intel.com, leon@kernel.org, leonro@nvidia.com, 
+ lukas@wunner.de, mattev@meta.com, michal.winiarski@intel.com, 
+ parav@nvidia.com, pasha.tatashin@soleen.com, praan@google.com, 
+ pratyush@kernel.org, rananta@google.com, rdunlap@infradead.org, 
+ rientjes@google.com, rodrigo.vivi@intel.com, rppt@kernel.org, 
+ saeedm@nvidia.com, schnelle@linux.ibm.com, skhan@linuxfoundation.org, 
+ skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
+ yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
+ Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261102153656.1431701-3-vipinsh@google.com>
+References: <20261102153656.1431701-1-vipinsh@google.com>
+ <20261102153656.1431701-3-vipinsh@google.com>
+Date: Mon, 21 Dec 2026 23:22:25 -0500
+Message-Id: <179791334513.2593083.6833484114579500474.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=537; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=qd9x1LaNVLM7u2hbRdgUul9SC7L/ZBqpezBnavPgGVw=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfHGxqbnyNiJUgUPQRA6j4wVhJFXCee1iX7So
- 8VMnoNrFB+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynxxgAKCRC7dyhM23N6
- 3mcqD/9EEwLLfpLv8OtRvvAk7Fu+ROiTzFU9MMVNVDqMmHH1FGyU4qENdOYS5Ivcs1FhaFZL3ta
- CaHfbJYrFcfyVATt6UzqIo0aTvpgqL08fETiOstfu5gmP20s74PWmliUH2QgAOiyxwSDhpa2ePB
- P/NXcPwpOabvgr18yWshUa6+0Z6SD1goABIxdBpYQjb2UtWxd+qI5d2O/0pVyW98nAGbDriVAkx
- rBPWR9yVNAjkLk/NRYnPtuodw86Mqnkg8eylt/wy41vinctXjpTAfvppkpPke2W73cJTcO2XqwY
- dA482nBwtHAKWZFEwBqe6U4zBBgc0AL5OCNBzXA93CWmfjQIOGb1q8CRf36ewRphpEczE/DSbhW
- xr/R/FVFkEgUSVH48iKv77V+S3niPvwVnNZlCjTGf5vXv8pS23AKvnw4ZRqfrwVzP8Izbobw/Op
- QJuIZRnzyyZBQHxoGkovqH4s3Dj5THDSTL1PfSmh6l5OFyhHcBUmXayqdhvNAy3H9PRrGzsyyyz
- gjXCu4uQGP2/AK9wk/bEaC5Yxn7cDbvceGT5IGqP9cDdlVx+37W4rhhBm7qm089hTzZvx3YhPZI
- cEAe39Bq7NYdiUgjNjugpfad7nLIDh6r7V5UzwQaNsOB05fo1CADPhkRBajhh+Q/1jSNAyX6+Yt
- QSQqbeNg3bASpRQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=577; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=Y+jXxlTDWvBONe3hOUCAHauI2pkIaLP20+Gi180gXaU=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsH7nSffwUcpRU4X+vQTyu0NAxMr9Rd+69CA
+ W+m2uacwUOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7BwAKCRC7dyhM23N6
+ 3qyMD/41y6IAPah208zMdUJ6Kq97MXLGKsHId3kp2FAOi/V/59Bi0gtwgJT442CcH41IeZpOwK5
+ 1CVXetfI4XXG5ycl8SxVtzu4Gcm5yMgmMCRROJ6bueRe0+n3wJpnt/0T3Bjg94G3zVoc7hu7GlM
+ fL4XYzJ7GSlSmSw32/FgpbW+F7OnTG5HwS3IlXNWrSB+PnN6ukzWTDMzKSFOYJhiJulX7hqkzk/
+ h4yYMm6snT0HFlmUDQ9vbWFhc2GU9xunFa7LQXk1K53Mp3aWoCb1dfu4dCLu67qx49NKotq36e+
+ nqdNlt4h0wsKr9Dz2i7gPBKepiC0xKSGCODC+YlLnzptVFhGRbMDNGwJMFNJeqCCNrgCtJ2sNuO
+ fmw4Qf5aP3JB0Tlubo8Wiv4FuqamaLPg4BUIK0FmFPNERnBZ0W9XdAgaNZbNu82KogH3K1eRsGQ
+ mTHMmUWWza2vcegAPzO+Wh2SWRjUGQZW6cJZhgJinBAXJRcGPbcL1PeRoN47zJk59MI6gLXKhv7
+ mHW3ZSEgqmwuF5++2gGjMt5PVqek4g31jJ4t1Y5JXBWhmXGJbaIJszdBh6Fl2gS/jcLpUk8K/yw
+ QyAssP4jup5geaSTsrdxTYT55rfBjWQRI2COGp1wT57FBrMTBSQh8ogny1BjFsGcEYxG952KQf0
+ I/LYvxDw/5LlKJg==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: kexec@lists.infradead.org
@@ -96,14 +107,14 @@ X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 22:23:26 -0800, Chris Down <chris@chrisdown.name> wrote:
-> liveupdate: Check the ioctl number before reading the user size
+On Mon, 02 Nov 2026 07:36:31 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> The upcoming VFIO live update feature needs to access various helper
+> functions for its logic which are not exported by default.
 > 
-> luo_ioctl() and luo_session_ioctl() read the size field from the
-> argument before they check that the command is one of theirs. So
-> another driver's command whose number falls inside their ioctl table
-> fails with EFAULT instead of ENOTTY when its argument is NULL, eg.
-> TCGETS on /dev/liveupdate.
+> Export vfio_device_from_file() for other modules to use it, and make
+> vfio_pci_ops non-static so it can be accessed within the vfio-pci
+> module. Remove static from their declarations and add them in
+> include/linux/vfio.h and drivers/vfio/pci/vfio_pci_priv.h header files.
 > 
 > [...]
 
