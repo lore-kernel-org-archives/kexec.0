@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320C3606A681
-	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 03:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B48606A33D
+	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 03:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cNxg8Nmj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktGiv2jX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IQIf/i6w;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjU8S/3N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gxP6U6KraS+z8PkWkyOXT9r6uo0RZImMnDa+dkEH2Gs=; b=cNxg8NmjkNrPAx
-	+SarT4ywnMgj08hYZL06a9/pB5G72aLs0cbn/cUrBIMUzuTdKpaOJez58XpvNmLp9QdsKJHyP2c+b
-	tH20kCiC02KxXo6uh/10adjfzCKL4ZDLWCF8Rtj5TWb6iJy2RhJvT0NgcMplPc+FsvHzKchocs+zP
-	y+bqbqN8jC36lBl0e6sS6t8wcSXvBjzZ4sFTrdcvetaxHVydvzNQlkWS8hVUNVbl/174lnGeSPxk3
-	NRXDMRYphKHZz44bJy1VEZ79Xw42z1lLdk5DnmqTdUiiAlp+QnbIOEIVenCmoyQCy6UL0MMq+Hwqu
-	7kQmgMywp4X8dvNbnMqQ==;
+	List-Owner; bh=zEd0niuggeUYp2QM++4yYVvGv2xNiRcFWcILClCEIS8=; b=IQIf/i6w8GjTN0
+	nrPGE7HakT4rZqoGo3BrUcyiJq+yq2swFUal5v/+Jl7cUJRQs7CMdchhvF5agI6MOpslqtQLVAwd8
+	cgI51XHUlR889A78tsnFn68nDGxU2992CmDq6r2CjIainIgNPS7OOwO9JWlz4Jd7U1uUFoshJscfp
+	UDdcItwO7hU2ncBodIJAPYo7BLFlm41Qe8wJaiRsJrSbwyFBkdSmHX2LrF8jvHAy9kFwIQZJ1rBw8
+	+p4dUq5aUgu8Xr+99NnTXoz51Kb3tj3aDCgUbX244fLIay8FpxPYNoaPMfzqxpix6DKZleOLxODqA
+	jrC6dGj8w7wKYEVcFvOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqg5-00000009aq1-2WLT;
-	Tue, 22 Dec 2026 03:36:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfqg8-00000009aqt-2nQ4;
+	Tue, 22 Dec 2026 03:36:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfqg3-00000009apl-1w7z
+	id 1xfqg4-00000009aps-3Qr5
 	for kexec@lists.infradead.org;
-	Tue, 22 Dec 2026 03:36:39 +0000
+	Tue, 22 Dec 2026 03:36:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9F3CE40D8A;
+	by sea.source.kernel.org (Postfix) with ESMTP id 3331540817;
+	Tue, 22 Dec 2026 03:36:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A071F000DC;
 	Tue, 22 Dec 2026 03:36:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5BF1F000D9;
-	Tue, 22 Dec 2026 03:36:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797910598;
-	bh=gxP6U6KraS+z8PkWkyOXT9r6uo0RZImMnDa+dkEH2Gs=;
+	s=k20260515; t=1797910600;
+	bh=zEd0niuggeUYp2QM++4yYVvGv2xNiRcFWcILClCEIS8=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ktGiv2jXp9suP3Uk5OKSy1u4mRcOeaEE09eS3EDTOvago//vR+AcGHPh6o9k2cVcC
-	 cI+W++Ux6bD4AFvBsPIE+ThmLutLfRnKphnYKcwgS5VkawK8IYbi8scvYcJGF+yBYR
-	 qlFLyQtKBu3LdO9ZgTK3KwWVaHQEYvl92/kNDaVyISTzymPsXp8A2Fj5LC1daR36Lc
-	 xanlCJjWlw2kiRBNDhYwcZ6v616PxEyuCkbpCJwQjM8DnA/zkrpx2/0akekch683A6
-	 AoByCxh5Ys7AtMvaQSOtt2fMWsiuaP0HYtYPyJVHZIQba0W7UdFr3yhI1URjK1oVrL
-	 VIN0ridZoQsIA==
+	b=OjU8S/3NdofUo+QFvNoyUV/AKprtLp5l3u7+RZRmqyhA4igtRFs0X97kx9MvOC+Vr
+	 41RWVx/zZlNrNCeSbDQCE/wrHKgaNnRuQgm4VT5Z1KxmHp37ciAVzC6feWFp+YnUUL
+	 jEqWULFvfudfOjp7RkiVpsMrrnrbVQMUSQURV99SE8i73G9s+sS/8WBwn52B3tHMRo
+	 6YALVj3lAKC/D1T3HnJEkCp8V7gc9hkCJFfUmUhD/xL5cNpEDvvpe62IM/2s+EJHTp
+	 0efk7MauRWS6NXlVqOnt5FkmpgM3TnTvDakl/dmmYrhjOcrRTOAZKxO/0T3DNP9ysh
+	 BXD+FWDDQEulw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
+Subject: Re: [PATCH v3 2/3] crash: Don't report a misaligned crashkernel
+ offset as memory in use
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
@@ -63,26 +63,26 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
  kernel-team@meta.com, sashiko-bot@kernel.org, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+In-Reply-To: <4c84a50d9a7baf833e19bce790fdcb759d5f5bc3.1796764253.git.chris@chrisdown.name>
 References: <cover.1796764253.git.chris@chrisdown.name>
- <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+ <4c84a50d9a7baf833e19bce790fdcb759d5f5bc3.1796764253.git.chris@chrisdown.name>
 Date: Mon, 21 Dec 2026 22:36:33 -0500
-Message-Id: <179791059379.2593083.4269672524436675885.b4-review@b4>
+Message-Id: <179791059380.2593083.15318235090991922020.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=503; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=LSMyy0z70ylhLF8Pzp5S4cfWMD/lAJX9rS2s6EAqCHc=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfBDFYwqLp7MazM2FkFoamHIKLNYSTQ+YArmz
- u8avalUqs6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaynwQwAKCRC7dyhM23N6
- 3kq1D/9wrlHsxdd3NKflq+eXX2nVMqkfs/+GgFe82tnD1l+QfTyFqNnroO5DloOPM733YgW48On
- VKRwG2Sf3xV5yef8C5xS+Mla9Z5Ha8DnjVrHCsE/YIEM9JDagAz2VUB9ttq9r4U1Hm11UvRavde
- JdHIpOdowdqUwGtAoQbcVwqRpXBMALcxMf5aZM82nysKEQ1i8dVJgLq0SVAo7KmwSy7wkOI0gEv
- yGEajrqHpgo9YkmWVX8rU/jEAzmIDeU2OFsED+MvZCTU/LXKVh5pK8dtJsqCWxPlhMNa8zNfwHL
- Kz9T6ndmZ8PZGtUq2gFPF/LZsOd7piJP2GJLAUq/+MML6ikzT7E54Hv1hwO+KL2uYSq+WcOoFf2
- c3CGYfEzo8UyAlAQKFL3zowB3lmmOLM47oteM9rEEgO6AXWjIWoOsd8Nch2SkUVWYWv4Scm9b9l
- QZim07fe799A0TY3/bK1RVuuI34Xs0w+WIL6kp7KndVaway4FnY7iN1+Mu6ebiDG5dixlMgxX9+
- Y27jE0khonXCULVoZhG2+qqkMhL1kE0w0OwKW3ZGRiKUxGIfQsJWuKl1qDR6/3sXCmybCE4Y4zv
- /64vZFsQYVaWTZ+NAwF0cSDDGC1lyQkQwfV8Zjo1huw8mt1GX0JWHKSbVpJBl9PYWxWDMD91Nh8
- u+gWdxyo9/+1UBQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=489; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=jifFnhIAHN002cHX7np2o8MGyF7aEJpOA6AzHGupCqc=;
+ b=kA0DAAoBu3coTNtzet4ByyZiAGsp8EShZZGlPH2NldzmxJAeum6H0h9Cdg3bzpNicA9FoGokS
+ 4kCMwQAAQoAHRYhBEExqpPstG8a8H82Yrt3KEzbc3reBQJrKfBEAAoJELt3KEzbc3re4kkP/jtT
+ 9sc8SWheEhNWKlrM+NF55Z+cBTBGchgPHUnEYnzUBaDmq1VnY/HOm+ZU6OLVLBKnyNYW+9VC0IN
+ hnU9aNpUAK2zYB7xvbxGhcDoCa0lCsHVitNkaSJRmDwmaC3Xo+zJRCIqn38h1icHp2ybbaLbSTZ
+ ox0qydTE4ewiwhvgp+kAhmqjyhn/Blta0nXt9In666PLWtHI5dRW5Pd+QJE9HMrFxkvK+Tw+ize
+ cUEWkQ9QwNf63LbJiDVBGObg3lFwNDU/aE9lP3EfrBM8h1qnC+iu2EogymAEgBforcJ0ys20Dye
+ wKtypVJW/tVJmOPOtGfdev1DJ11Flph6BxuoJyPDpiGiAPFblGRGygI+0O/3TAC00zgHZ906WLQ
+ fwVuzFKFqi3AnNTBY+4xJ6Ab4+8sVg8W3tNqENJesIMmhFrEr4hERWqIK3TGockzIwVtO29/w/h
+ hdy1j7amKZuMjEa0W5BcqfnDhm8p7ol4JYJ8aNYwAoUVOh5nI108Gxf2dnUPzTEHFVcmuqb12GA
+ +tYGqwOjiX7ju3XrE+5M4yQO2dSAchvGtbWrFwQ5jGYFmwnx/KND3O1CcafTYgt40OUQ0fukaxY
+ tHwEpPm2ZPwhvujcNPhn8SSDYWMCxlPBKugmCPJHDnPCnH4HY++o6ZKdP6eNG+omJSF4hyjVoTO
+ hkGog
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: kexec@lists.infradead.org
@@ -103,14 +103,14 @@ X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 16:38:11 -0500, Chris Down <chris@chrisdown.name> wrote:
-> Since x86 moved to the generic crashkernel reservation code in v6.7,
-> crashkernel=size@offset fails for any offset that isn't a multiple of
-> 16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
-> easily have over 1G of free memory:
+On Tue, 08 Dec 2026 16:38:13 -0500, Chris Down <chris@chrisdown.name> wrote:
+> When the offset in crashkernel=size@offset isn't aligned the way the
+> architecture requires, reserve_crashkernel_generic() can't reserve
+> anything. Rather unhelpfully, it then prints the following:
 > 
->     crashkernel=256M@1000M
 >     crashkernel reservation failed - memory is in use.
+> 
+> But the memory isn't in use, the offset just isn't aligned.
 > 
 > [...]
 
