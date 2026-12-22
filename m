@@ -2,104 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8ACD606A31A
-	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 07:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9D6606A31A
+	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 08:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iFjHrcbg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wfp4qt5r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ESOs/WH0;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H/jB4czQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=; b=iFjHrcbgTGwgz9
-	t4ML8FoVAAb0zjcKaML3mW0scwSrPo2ogC98/UZYo2fEG5hj5R0MSQYHqL75bcknxNAquuVAnpV2/
-	sF+76WnwougSHi3dtZzPr1cbRPcpa8sL7Y2L++6QyEuTvcwcMOhYi6ExWETuRYpP7n5rmP/3Xllh2
-	4IXoro4S5SbKZDHwKJkdr7LBEGwjkFF3yyh+Q28oAM2Oiajtn395kMxmtCHTlSql2MLLV2Cf5e36c
-	9qgqY3eIY1d2ml5mtAbyqZJxEmNn2UstqqhT0VwGcMiIRqa1RBaluqxIDzk1gWaKzBGZcVDfJ6vj+
-	tZXqwNknOcU6ck3evxEw==;
+	List-Owner; bh=ig5sEc0g0EhVgdV1d8TcN+igdhHHy8yslyBrhzSztbU=; b=ESOs/WH0OZLrHC
+	yJOxY3TzR5ueVJBi3qoI5PgOcuIuCryj0gdv4OOl1+GlkL/4C5v1GYdV/rUDd6kRQA/SJKNQ6hawk
+	OiaYmJyYBbr2OJHn+chKBj5dfHOst3R87nQIPZ/rUjrxuoL6X6SUmlF9a1CDDxu9A/C+30L4CW+iZ
+	d5Q5pPLHugHe1yobU8UsjYFf2T5F7Hk/EO7hwBMqX2H8b2yWny3BTwuwqpTY91U3hZpN0ukg58rvP
+	T0xbXuHxxbiP2p5teNNUHDiV/LCrAE03g+sJAeiv2sgkxc5D96LuAMwB+S+SxgXW0qVBaBEqVceu1
+	m2ZMpt7vaiajlK3xCV+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfu1l-00000009s7F-3PzE;
-	Tue, 22 Dec 2026 07:11:17 +0000
-Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
+	id 1xfvea-0000000AA2N-2wnD;
+	Tue, 22 Dec 2026 08:55:28 +0000
+Received: from out-49.mta0.migadu.com ([2001:41d0:1004:224b::31] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfu1i-00000009s6Y-1ILQ
+	id 1xfveX-0000000A9zU-0ott
 	for kexec@lists.infradead.org;
-	Tue, 22 Dec 2026 07:11:15 +0000
-Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-15ea896ddc8so655257c88.0
-        for <kexec@lists.infradead.org>; Mon, 21 Dec 2026 23:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797923473; x=1798528273; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=Wfp4qt5rxa7Lwt7mvIlw/kJlXITmF9aObB2x2O/Yf635zW2DRBsEvo4BWxfl+4+SB2
-         3ltaqAxB7sh/eiEIvOHy2Aukug67WM5Bc14xjZPbVoMjm713ocJqkUSiObvNfYGUtCfW
-         +Btu8D2Ms9zL+1R64ol37fbAsIUJ6I/ErOmbVYBU3M0ScBZLU4bw8IaPNMrCkHiDtIm0
-         y4uaVSxa7VrgeYhH5D2hRnaGXNqL9Bx+7Mh7I4p0Nb4imeEmwhEEhZDla/3HP8tJQtMa
-         zeQHA6B3aSB4lK2dbA4EOsamrLf33I6esKAcJsLv3hUJ+2EDl7B8BJoi5rWaAyd8xdEQ
-         UD3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923473; x=1798528273;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=E8D8Iur4JEU2Y2z6zNhkILm4E7NcGfJirZ95Gg8GZofKknBmGw3n+8OtngJxfFxZkJ
-         kmiP6ep8RB5VCQvwKgIUPmR/mtNgyudcsogUzNUB7gArPGJZjnoDWmdVQeQ0Yy8wOwvq
-         FsqGoDidpiXERP6fp6ThlLz+dlOKm19ria8ecPRCeTHuPiuEb24gkf25qExN342tuqFA
-         H+zT2tkmDEKoLIlaP0bdz23jZx8OQ65BCD2JI4bGOsWB11jKopl8wZA1vB7LpaKenV6Q
-         YwgeV4PQ5jxmL82oAN3bEWQ6pTD8NJ9Jxm1yYyeeEJi1pJSfZODdw47YTiPEs9ugHNW3
-         k8Cw==
-X-Forwarded-Encrypted: i=1; AL+hErFncLfnFYaXoO09znWRQYVN8ulhHSN2o5xisAQQ4qBm+pgPzCRlxKRySJTZAEeJZKRJIfKc7g==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEJo4Wz6A+pvQ5hGDNjOMXKJKDoZZwrSspvUfHkh3ebhLBb9QZW
-	bCa4Vcm6zTpEAvrOCXoJ82mV9grq2ui3bN4/EgRR/I4W8uf/4m6jxSS8
-X-Gm-Gg: AZFdTZdy4/7aD3re5dYkzUR6pQJ8aL5ljG2JFrBEohGbl9P6lpNl2svEINPEN7NssU1
-	YoYmKuodUfO7RVfaGgmv+LNuT6cVSEwf5JJaEJFqzs6jEBUpLZWH0S6MXAIh4qotkBaR/DilI1C
-	EzKCyRExKVno8Okn1wW2qXPheZJENoJUkVDcnt2hoL/Yn3zrZdCi1i1NfMqxXn6FRpnbeTZL0Z0
-	lbLK3tm0Wp+0W1gYemVvJBXb5dH+YiyZhwtqSqhRFIK2/K/Qu2C+BZs5Pj8gDXkw/49B2eeylmh
-	/gB1GgxV065w2eiFGSiekplvazD/U8lCawHGi2U0scFBhiF144vgnU6B0mCM5/F1WZ/Hndt1GRb
-	TYpDo5ElmUUGCYrkTzMPJCm9wIquD/UFZBcFetrKdAt4Q+M+yAGQHWNkCNsYYYKsrCfEhU0+Sux
-	4lINM7NBxP976F6m/DDF60W7uqglZ3XnGGFUjArQ608z64IvSClkTlC7afFyhdWhFwVSBKgl66K
-	e3PNBRdkQEbVue6FdS7v1OkRHPWAjjv7Xgxi0mOk97mw4LcciEMCArxeLE3cpBe2VPw5UeXlHo5
-	tRt6fkl1tWmOCQTtLZnXqIbE46+Z2VuNH86o1CaHK/0sh2yq7gnbmon0jMOQVuQITpEnHfk5LIt
-	r7i58Cv+/3zIrZIxQOwOuRiShEbEg+pVY3Yej2Df4sUq3xtBWmesZe7U2Xi3gEttRpmUSGjjP
-X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr1628175eec.15.1797923472985;
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-Received: from Developer ([102.70.111.57])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm36000863c88.11.2026.12.21.23.11.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
-Date: Tue, 22 Dec 2026 09:10:54 +0200
-Message-ID: <20261222071055.597-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <ayesLWYsZz_OB3H1@kernel.org>
-References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com> <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com> <ayesLWYsZz_OB3H1@kernel.org>
+	Tue, 22 Dec 2026 08:55:28 +0000
+X-Envelope-To: kexec@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=+k2TeY09NGpuauTd3dDOj6SwHsj9qa6KFw6Qq5B8O6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797929719; v=1; x=1798534519;
+ b=H/jB4czQ+aLRCfblPR7uG/niQJtSDwhr2RgiUSCZpjRVVaM6IuVbqBGcQ2pPbmHRxPlrPsZ7
+ ChrA4Lb6ngJQpsEmoJNiaSLFTtZ+GXBJUrGjgRkBdr5KEAsRkiNlVpcvnYW+v2VPkTsyXr09lgZ
+ 9hs0a22MPYbSQ4T91jDEjzLY=
+X-Envelope-To: kexec@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id f40ea4b5b7cb7ed2;
+	Tue, 22 Dec 2026 08:55:14 +0000
+X-Mizu-Trace-ID: f40ea4b5b7cb7ed2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <49c32a27-5bc5-4ec3-af9e-3aaf9eb71f0b@linux.dev>
+Date: Tue, 22 Dec 2026 16:55:02 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
+ <airlied@redhat.com>, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
+ Luca Boccassi <luca.boccassi@gmail.com>, jackyli@google.com
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: Ackerley Tng <ackerleytng@google.com>, Mike Rapoport <rppt@kernel.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+ <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+ <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
+ <ayPy3eSzEWcAfZCw@kernel.org>
+ <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_231114_353124_1153B28C 
-X-CRM114-Status: UNSURE (   9.65  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261222_005526_689999_42545485 
+X-CRM114-Status: GOOD (  38.34  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,39 +95,143 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mike,
 
-On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
-> Please don't top-post on the Linux kernel mailing lists.
+在 12/18/26 00:12, Ackerley Tng 写道:
+> Mike Rapoport <rppt@kernel.org> writes:
+>
+>> On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
+>>> On 12/17/26 09:36, Hongfu Li wrote:
+>>>> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
+>>>>> On 12/15/26 11:29, Hongfu Li wrote:
+>>>>>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+>>>>>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+>>>>>> devices, such as an mdev, has no such domain, so the first access can come
+>>>>>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+>>>>>> worker.
+>>>>>>
+>>>>>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+>>>>>> reservation and folio charges resolve their target cgroups from
+>>>>>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+>>>>>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+>>>>>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+>>>>>> process confined to a hugetlb or memory cgroup can then bypass
+>>>>>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+>>>>>>
+>>>>>> The series makes the folio charges use the mm that owns the mapping:
+>>>>> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+>>>> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+>>>> case, and patch 2 handles the shmem memfd case.
+>>> Ah, I missed that piece, thanks.
+>>>
+>>>>> Charging to the owner is just like what we do during ordinary GUP, right?
+>>>> Yes, charging to the owner is what ordinary GUP/faults do: when a
+>>>> fault or GUP faults in a page for an mm, the charge is resolved from that
+>>>> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+>>>>
+>>>> The memfd folios are populated without going through a VMA fault, so the
+>>>> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+>>>> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+>>>> memcg to the memcg of its owner for the shmem charge.
+>>> Ok, so the general idea of not charging the caller makes sense to me.
+>>>
+>>> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
+>>> bit odd to me. Why not pass in a memcg?
+>>>
+>>> But I also wonder: shouldn't we have a different mechanism to set/remember who
+>>> the memcg of a memfd is?
+>> It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
+>> charge remains behind which is an issue for systemd's fdstore AFAIU.
+>> Adding Luca as well.
+>>
+> +1 Google does have this issue too, in the context of guest_memfd (or
+> guest memory in general).
+>
+>>> I have the faint recollection that this was raised before by Ackerley regarding
+>>> guest_memfd. Let me CC him if he remembers what I have in mind.
+>>>
+> Yes, thanks for reaching out! Jacky and I raised a subset of this
+> issue.
+>
+> == How we had this issue with guest_memfd
+>
+> * guest_memfd is used for guest (VM) memory
+> * We want allocations to be charged to the guest's memcg instead of the
+>    VMM's memcg
+> * We initially did the allocations in thread configured with the guest
+>    memcg, only to find that it still gets charged to the thread group
+>    leader's memcg (in our case the VMM's memcg)
+> * Why: all threads share the same mm, filemap_get_folio() charges
+>    current->mm's memcg, which is the VMM's memcg
+>
+> == Why I think this issue exists
+>
+> I agree with David, I think memfd_pin_folios()'s oddness begins with
+> mem_cgroup_charge(), which accepts mm instead of the memcg directly.
+>
+> This nudges callers to make allocations in the entire thread group to go
+> to the thread leader's memcg. filemap_get_folio() also got nudged to do
+> charge to the thread leader's memcg. guest_memfd uses
+> filemap_get_folio() so gmem also charges the thread leader's memcg.
+>
+> set_active_memcg() could be a workaround but that seems awkward.
+> (Looking at get_mem_cgroup_from_mm(), maybe the part that considers the
+> active memcg should be refactored out of get_mem_cgroup_from_mm().)
+>
+> For shmem, is charging the thread leader and ignoring the configured
+> memcg a bug or feature? Now that shmem has already been charging the
+> thread leader, is changing that okay or is it a userspace breaking
+> change?
+>
+> == Sending fds is a problem for us too
+>
+> We have exactly the issue wrt sent fds that Mike raised. Continuing the
+> scenario from above, we always want the guest to be charged for the
+> allocations even if the other process (a little like virtio-vsock),
+> touches the memory first.
+>
+> I think for IOMMU_IOAS_MAP_FILE it is a bit more obvious that the file
+> being mapped by IOMMU_IOAS_MAP_FILE doesn't really belong to the
+> mapper. When the fd is sent, it isn't that clear to the kernel who the
+> owner is.
+>
+> == Fixing this...
+>
+> I would prefer all fds (memfd, tmpfs, HugeTLB, guest_memfd, etc), to
+> have the same way to handle this charging.
+>
+> Jacky (IIRC) had the idea of storing the memcg at fd creation time.
+>
+> When this was discussed at the guest_memfd biweekly, David raised the
+> issue that if we were to track the memcg, there will be extra complexity
+> since coming from memcg offlining.
 
-Sorry about that.
+Hi Ackerley,
 
-> https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
+Thanks for the detailed explanation.
 
-Thanks.
+Are you, or Jacky, already working on a fix for this issue? Or perhaps
+you already have a better approach in mind. If so, I'd be happy to drop
+my patch series and let you take this forward, so we don't duplicate
+effort.
 
-> The renaming series should have bumped compatibility string, that's the
-> only fix required.
+>>> --
+>>> Cheers,
+>>>
+>>> David
+>> --
+>> Sincerely yours,
+>> Mike.
 
-Agreed that the string should change. One thing on arm64: the
-compatible check is in kho_populate(), and early_init_dt_check_kho()
-returns before calling it when linux,kho-bootmem is missing. So with
-"kho-v5", an update from v7.3 on arm64 would still drop the handover
-with no message. On x86 the receiver would print "incompatible with
-'kho-v5'".
+-- 
+Best regards,
+Hongfu
 
-Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
-and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
-present without linux,kho-bootmem?
-
-Thanks,
-Seke
 
