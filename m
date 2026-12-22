@@ -2,64 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C924606A333
-	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 19:57:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798D9606A69D
+	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 21:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hTsEbMSc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMIpo9BZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3TQIC/Lt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRbJm1im
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:To:From:Reply-To:Cc:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Date:Message-Id:
+	References:In-Reply-To:From:Subject:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f+tyCwCelFOHqUY70XjoFgN4UGLVZCJtTU/8yrJV3kI=; b=hTsEbMScDqxSe4wryvChkWT6St
-	yDkELmzTlVxdo0WrmB90pc4+LZ8TUonKoAJWtl17Mkc9LJbUnknPHqicTAPQ/8VUHPbb2BL8Q0fnI
-	mjm7nwK3FFyOGCQAkWelr6TIzagwcUGC97gHvTXLGp0nryPmfUGnH3xb36ecIHsLm+9CR4uGNTHiT
-	94naaM5czi9LM0syOiAf3wL7kno9fgg0lWkshZS0oC3jHyF+8L8nIIO6SIIIkpMwZP/Fi/Mb27qs8
-	HBLScmJLFWFrDJrMBAiqhGu/3cy67tm1oYN6jrdAgW5xzxsQ5zk6snX8KcVrdFnj7+VoWOuva8eo1
-	n/Y5g5Xw==;
+	bh=WRNPDpuz1QAP14mWI9bKC+etRABltEmSXJoLWFgjADI=; b=3TQIC/LtPWcmfhX8OjhVsHCpeM
+	P72N4Ts1/Zu8iXaCW75TvzPvmCkpUYvCryo8Tx1IN6vMvgcR6d67LwyF6QiG39RLnFlfek2+NAZUi
+	/EEJmMqGt5ADvZ3i14ECD2K7vxctAcXRP8VTPhHQw1PQMv3t4hnwtJm4h1+QIINspXMyLGN65sNo2
+	ALNddwSnGh3rbnCg7dSZXZi8NC2N1QuDNKupNgSHmLi8wL86OGcOYCrGO1kQ1hOWCj6v2+3TXI0sD
+	x1m6CIkp/0Uev9P2xX3aZluavL1SdcqNG6Pdiz66tttwdh+tq4esM62qRN5nGR+Vk5UTbhFE8ZnpA
+	nhQox2kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5zb-0000000BPeI-2NbC;
-	Tue, 22 Dec 2026 19:57:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xg6xu-0000000Ba4P-1N6K;
+	Tue, 22 Dec 2026 21:00:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5zZ-0000000BPe9-1jtw
+	id 1xg6xt-0000000Ba43-1RBo
 	for kexec@lists.infradead.org;
-	Tue, 22 Dec 2026 19:57:49 +0000
+	Tue, 22 Dec 2026 21:00:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6F09060098;
-	Tue, 22 Dec 2026 19:57:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5791F000D9;
-	Tue, 22 Dec 2026 19:57:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1DD7C4354E;
+	Tue, 22 Dec 2026 21:00:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13891F000DC;
+	Tue, 22 Dec 2026 21:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969468;
-	bh=f+tyCwCelFOHqUY70XjoFgN4UGLVZCJtTU/8yrJV3kI=;
-	h=From:To:Subject:Date;
-	b=ZMIpo9BZ3l+lkk9PR4daDlryKK6JzGjlSJrm2FVnZK+egUBeaWHbpsBm2ckEvUR3n
-	 fhmA2ZDNEknZPP6wVyUGqmmDf+a7cSH6YVQIo2RgJVt79VtgH8FhrV0CegKH3a/+9c
-	 b1bEYTB1FrqoiQnGjL02yKamUswzGZ00/nvwafCsIO+ljUymXi9NUUSP5JVbhoT449
-	 bGT60eURWgsNj0ULNykSz6eFD9W6gr7/nxOYwhn/PXer9VmyeeV2wJN9QjxruvVxD9
-	 rQdOlaHMYC+IslrusLhE0XrWWQ0KmIZi23565u102J7IzsQMkLo85MagayspPvhfCA
-	 ZEQkr4/wNYKFA==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: rppt@kernel.org,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org,
-	pratyush@kernel.org,
-	baoquan.he@linux.dev,
-	tatashin@kernel.org
-Subject: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
-Date: Tue, 22 Dec 2026 14:57:45 -0500
-Message-ID: <20261222195745.1699770-1-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797973209;
+	bh=WRNPDpuz1QAP14mWI9bKC+etRABltEmSXJoLWFgjADI=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=IRbJm1imjm03qwikAEiEShWYsCFxeRS2+zZV2HCnJgBVRlFPxIz8XWr230ZXEEpgj
+	 c6dB+ParQI4Z/lxTmETs9P6FQLu0Omii2h7QBxDxhSqTEy7Q5Zo1kEfOeCqAV3wW9+
+	 4Iei63nieJGzp/0fJZVOsb25an7Zy+kfLf+/Lbq6amPgxjE9jnuZaUWOBFjsEO7n3p
+	 I4NyMeH8FpDnvZhIK/+ZO+jKH/8JM3Re7SZ7UaxX3g/cQ8/LPlcyE3TMPiM3vBnMnL
+	 1ze68zy+mz04Pw/EM9r67UxWbnG9DQI03fZJq0EBvOyER6iuhuKrDBVulWzN3LFF+n
+	 rSXvSEz5F1bDQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E1A96380823D;
+	Tue, 22 Dec 2026 21:00:08 +0000 (UTC)
+Subject: Re: [GIT PULL] kexec: updates for 7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261220-kexec-v7.5-rc1-d80ef28c529a@rppt>
+References: <20261220-kexec-v7.5-rc1-d80ef28c529a@rppt>
+X-PR-Tracked-List-Id: <linux-mm.kvack.org>
+X-PR-Tracked-Message-Id: <20261220-kexec-v7.5-rc1-d80ef28c529a@rppt>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/kexec-v7.5-rc1
+X-PR-Tracked-Commit-Id: f37797b0fc77d9813bf935495bd5d9c025f54b9f
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 6bec19c7f0da5a9f432e8730ce9f41c64e9b4feb
+Message-Id: <179797320755.1264424.16692675329544117831.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 21:00:07 +0000
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,49 +72,24 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Kexec and kdump changes have been going through the dedicated liveupdate
-tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
-for several cycles now.
+The pull request you sent on Sun, 20 Dec 2026 11:59:30 +0200:
 
-Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
-conclude the handover. Thanks to Andrew for maintaining kexec and kdump
-and helping with the transition.
+> https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/kexec-v7.5-rc1
 
-Acked-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
----
- MAINTAINERS | 2 --
- 1 file changed, 2 deletions(-)
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/6bec19c7f0da5a9f432e8730ce9f41c64e9b4feb
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bbd8d7748bd7..bec10df2bb02 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
- F:	scripts/Makefile.kcsan
- 
- KDUMP
--M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Baoquan He <baoquan.he@linux.dev>
- M:	Mike Rapoport <rppt@kernel.org>
- M:	Pasha Tatashin <tatashin@kernel.org>
-@@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
- F:	tools/testing/selftests/filesystems/kernfs_test.c
- 
- KEXEC
--M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Baoquan He <baoquan.he@linux.dev>
- M:	Mike Rapoport <rppt@kernel.org>
- M:	Pasha Tatashin <tatashin@kernel.org>
+Thank you!
+
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
 
