@@ -2,52 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7482C606A6AC
-	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 04:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86895606A69A
+	for <kexec@archiver.kernel.org>; Tue, 22 Dec 2026 04:22:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cfiFkFf+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNQMFy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4tPwoCI+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjrj1rNt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Mn4ANb6XE7Jc6OSTfsj19Y2UD52Uja546chpHCEjGmE=; b=cfiFkFf+9BHO7Q
-	ACNhVGZkNufRp/AnqHUDhiYUg9BnPhUoaGuIG2/JaBahIOkdDzPL4p4UGgn12wWm6Q+aYVraac8hH
-	VRZwKdAHlpW/x1jK3JWwwYBm4883ithQ6xsNWlboWZsza7mGaJosUadxmD3/QvkAUKOpnM9Ohr1WX
-	KVLpUuy/NZ/Gjw7GIEe3R47Q6BhT7QNANxWeO8+DIxjMqnaD6JbkLNFSLISXIN3FVJtjLaawC261S
-	DWekK5FVsR8mG0z686Ikat6dDNYn1aunDNMRLnRM5Z6qbE9yq6J+x0Y2CIoOm1vErPTYXFf7vNoZd
-	m6GTHbIrdZgandLZW6ZA==;
+	List-Owner; bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=; b=4tPwoCI+Z1tf+f
+	KdUNjME6N+IWqka3g/5x5BbtXXYOcCK6vzqKXK6HHHyFz+CVgyQUro3Qh7eywL4w1qxddg67cYTQa
+	Qiz5ljZXqbHhn8ADLsIYTt6paFaI02wH4QsCOzm0DNyaHrKe1PAucVHh7i/JcZg4ZsC37XknYsR15
+	Za2ufiCibO/OhiwfCcKIahTDtf9Fb7svBPl+SYnvB9IxYG+yd/0KOit2d121YHh0n/Tj/NHFm80Fg
+	WsU/o/Fi9FCEWg63gQ0NgpnAfIIjh5QZm5aQDvE3poRmeyddcYPhSVI7j1m1X7A3CIHrsbrH/6/XG
+	jW5s21tFi4DMjp4p0Uqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfrOf-00000009ebb-0dJ9;
-	Tue, 22 Dec 2026 04:22:45 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfrOj-00000009eeN-16Q4;
+	Tue, 22 Dec 2026 04:22:49 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfrOe-00000009eZd-1Hkp
+	id 1xfrOi-00000009edF-0bWw
 	for kexec@lists.infradead.org;
-	Tue, 22 Dec 2026 04:22:44 +0000
+	Tue, 22 Dec 2026 04:22:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 12D3544D98;
+	by tor.source.kernel.org (Postfix) with ESMTP id 93B1261177;
+	Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D95E1F000DA;
 	Tue, 22 Dec 2026 04:22:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9DB1F000E8;
-	Tue, 22 Dec 2026 04:22:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913364;
-	bh=Mn4ANb6XE7Jc6OSTfsj19Y2UD52Uja546chpHCEjGmE=;
+	s=k20260515; t=1797913367;
+	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=YzbNQMFyZFavquO1JQxazFV2ow+K4huTsCDgz11Cyn82jMRk3rpscWIzohUdCwAXu
-	 x+69+b86qoiMEEbA5EOHrEvo2s1+itAa2eEmqBGQdRsfIM4UXbsJh11J7FWhOa0pve
-	 y8FvrNb3uhnvrdaPcjyTZyC+z7vdh3zScrBBQy6HYuWq0y5llrniFy55PajHFg5afd
-	 dYoW6xVLy1JqdFMvVd62Ur8QJaw2jirwBhqAWPcPxzZUju97paeU9tsDITl6f1qduR
-	 BgeHtvldY01atw3osGFUEE6yySiRLIh+dNz8PfSwaofUIcTgFHex4txLBOL/FsdZO2
-	 c6vWqcikcQYbQ==
+	b=Yjrj1rNt6eU4Ou8PuIJYakbmIsMnba0PfolZg+9W4hk4oZ15go2lOycaiWLGI8cdG
+	 Xm2CKY7beCYF3zYphLEVk4yzTDyE6FOE+Ko616nGKtR9Vxj6MSSxnpEWEosg0qnym3
+	 mhTOmspoboMzUlAy/Tt930nsTyyuIehutdKse7qeuLS/Ob5XF3S6L7Qu3/UdqvIKn3
+	 0lzweJeAfYoeylAdNRrNprGlX1Ss2y8Z9tiEMe0Hp8WX43EwfDPyE8x76EJDZqP/PZ
+	 E0BkOYR0+isMnmny8TiOrqKink7w/0cEToQWsAMPm85Fr+lOn0fIAy13ZRHv/erCrJ
+	 V99+u7osvmtCw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 03/27] liveupdate: Export symbols needed by modules
+Subject: Re: [PATCH v6 04/27] vfio/pci: Register a file handler with Live
+ Update Orchestrator
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Vipin Sharma <vipinsh@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -67,26 +68,26 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
  yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261102153656.1431701-4-vipinsh@google.com>
+In-Reply-To: <20261102153656.1431701-5-vipinsh@google.com>
 References: <20261102153656.1431701-1-vipinsh@google.com>
- <20261102153656.1431701-4-vipinsh@google.com>
+ <20261102153656.1431701-5-vipinsh@google.com>
 Date: Mon, 21 Dec 2026 23:22:25 -0500
-Message-Id: <179791334514.2593083.7814062695648240884.b4-review@b4>
+Message-Id: <179791334515.2593083.15374896852186317914.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=332; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=w3dJ5WlwJdTMb7tvYRw+7jRRGbsv8uWmi7bkp2rVgg8=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsIeA3ylwQa5Hkcg91YRXjo0eLVVz5QSCU1e
- nI9yIk884WJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CAAKCRC7dyhM23N6
- 3gWmEACIkPITJTGs+6m6rbBl7U/K5oVJ78hfLiIXb1YkZZEjgmv1cUDLBPW0c54V3dNuZVE/ogN
- EfjXnBA0EIEiYMecPMSleNsX8hv0gK5ACMiJswrM0EckkFei6p+VLWJO8HbPe7r1hdkPjI2KATY
- 19Qtc+/RTQvlIKKzvrNTJS01KCNCQZiUOry69zk2ry54bJnQUPn2M8gM64fyQy+2T6yNhMgmPmB
- cscC/AOYIA938Htm2Ir8mHDbwm8E8c33bvhrbqSWaEVQo8KQzgwPDVMraTkl1PfCIA8Z8PNEWUk
- hVvXXsgebCzfzJslHyqVMRIvlRKEDrQeRKRZorpd4IofOf4VU55ETH1Ugxr8XZvUStIXxNXXtLc
- K3LXAvUT31NzAscNlTI2Wos//iNno3MwOEbhOLOrvKUJ0Ed32ues95kYgvBPkoMRmYmQR+KYO18
- cuHo1QopeBLKAOYtZ97DR/jsyhw7otZwO3tjeCYMV0gSU8zFRERn+5nAdpW63pzsKlEW8+Xgedv
- TDKk/Of6h+3qc44d9jcH0ucSghgNBogqIXfNkZVFryEFXfYZaLtevtkMrndZy5n7Od/hr+WLW1Y
- 2NyzEMIIoUJyzLK4xLguzHCLYC+GpV0NGbN1tGuFJQIBkMfQyD8k00PY7BvL3eabqpyJ/L8PZ5y
- LqG7dh7yh7TeVrA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=568; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=2ATXtzZjv7Foc9D3a56W2DNA/xEpdtraDntsNanptlg=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsI6pqH7FQ2PchTUewBhx0ykMlrb8EvQJSdL
+ EPquV3FpqqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CAAKCRC7dyhM23N6
+ 3vs8D/9b2C4mQIlm7f+svzjmNZuBdw0O0to2AlegvHgZp59MzrmLqCPbTNAXNec6KNyrO7PuFGm
+ KAN9zpQ15h1c90nX6DhBahU6WDxoOzrjVBMSZOq+ar+3XnhoYZ8kgQ2fT1XYHyWdzb8EVX6nkLj
+ 64pNZP0OWT/7XVZdQTnX28tlhiZGVNWyN1MNrfK0HHj1KqTJaZJ/D1+cNuEouP+tcZQYU1hZqsL
+ DsOK5Bbk/FSJPLSqizv6QH7CVfm/Wyjs0EqBr9myMpLiRs+dHkGuwVSiZOV0UVQOxpV8Jcm6r7O
+ dNmESmYRAROVKaL9/BL8UFHMFvdsZ8mStg/tko1gkpfdohfgqZbHB5MN4QWHHiFBJu+JihFhBwJ
+ 8ClpRf6ZjMVyaKYuK/r6qeqowseIwpW22TGHgJul1QnpzqipmrTOlwsbQJBS4C0e+xdzbB0XWsS
+ i/wyWTGCQpfbq8z4c4KCaRHcEP4MV+bO4zlQ4HaREzSZtH0SLFIGlpIIw4dgGBvJu8ICgKW2lBf
+ 9W739fowvbNh8kGx3u7shK6WWaMgh4PT1NLqA3a0kLo2TjPKEz2NDb9dkT8z78xhYHGxNZqJS3n
+ kLnTtrK6RLHTYM8EcAh3clkZjMDqto9cW72ho16Tub0Qms0I8H3BSgwK1zpZwD+iUkHriVhCobX
+ ZDslYLbU3e5iSBQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: kexec@lists.infradead.org
@@ -107,10 +108,16 @@ X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 02 Nov 2026 07:36:32 -0800, Vipin Sharma <vipinsh@google.com> wrote:
-> Export liveupdate_register_file_handler() and
-> liveupdate_unregister_file_handler(). All of these will be used by
-> vfio-pci in a subsequent commit, which can be built as a module.
+On Mon, 02 Nov 2026 07:36:33 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> Register a live update file handler for vfio-pci device files. Add stub
+> implementations of all required callbacks so that registration does not
+> fail. Register it with both live update framework and PCI subsystem.
+> 
+> This file handler will be extended in subsequent commits to enable a
+> device bound to vfio-pci to run without interruption while the host is
+> going through a kexec Live Update.
+> 
+> [...]
 
 Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
