@@ -2,69 +2,173 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04ADF606A333
-	for <kexec@archiver.kernel.org>; Wed, 23 Dec 2026 03:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB40606A31A
+	for <kexec@archiver.kernel.org>; Wed, 23 Dec 2026 10:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0FzLnN9K;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pgf6hUr3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gx2t6aF6;
+	dkim=pass (2048-bit key, unprotected) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=piGbZUIM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6Pl7bgtAbTnzOz6+TcPfpFDRTf3hdD5uWhzbhKY4XbM=; b=0FzLnN9KPdXaB6
-	ZJY1Cg7ZLEq3/l1Xc/nNWfLqkfMv9BvjkgyWlQUxSlW5z5hn/YHxqKwy5gtY3/6EvRsWKmCTdaYTR
-	zBY40MoJ9L5rit8FM91KXeo5Kn9ja4f48O6gKpcILmKMNz0WiCzEdZhqpM4f72LOETrUq5VZbEjLc
-	AHIoQ09en0fQXEyzQqC11+Agce91za0snUKfK36yN0uvg/20BjyxwAg9z3ueAb+kgdOtFEASR0N7r
-	XxhWr0SxImsXfffGPn3kd7qtRjpEVUL1R6WpDt0oulJH+/xOW0AYVJ8UMTHzKaw89W6TiksrczAsj
-	yzLGU1qyhtxHCUTG8iFg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yqaZwiv1966HsXQL40qkX3fbolBO9bsPxD1Oto8QltU=; b=gx2t6aF6WVvl9jVz3KGCH05W0f
+	1LqfHinQ0gRS69ZuNbIs+dEkoVZVi+bVW1qEX0SveSx90813TCzqF+Fyk+dTfQwjJAtGk/RMLKnvY
+	Nl8iiO4i5gJuhGXl1UhWOy/bmzeJ08IpdTh9+m+/Sa0uKwslt6c9OwX/ttO12YutxNw+DlNjWKj1N
+	2qj2ed5jNe9MUIAG4N52aVSkCQCL1r8ubtq3jYJCjnYwlSH+nc7C8QGkfs4fB9ZNj0LdW/n83ZF5d
+	LFtLJ6WnUJSDPnCLmhnI+9bvLnA+Bsop4MNjrFl3XxkXGAHRprVgrIlQ5AX2A1CHFwVPSPVf+9Z0h
+	kjygbYLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDT6-0000000CJlX-1HKs;
-	Wed, 23 Dec 2026 03:56:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgK44-0000000D1eg-3eso;
+	Wed, 23 Dec 2026 10:59:24 +0000
+Received: from mx0b-0064b401.pphosted.com ([205.220.178.238])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDT4-0000000CJlM-1FHK
+	id 1xgK41-0000000D1eK-3xbZ
 	for kexec@lists.infradead.org;
-	Wed, 23 Dec 2026 03:56:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 302A360221;
-	Wed, 23 Dec 2026 03:56:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84A81F000D9;
-	Wed, 23 Dec 2026 03:56:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998201;
-	bh=6Pl7bgtAbTnzOz6+TcPfpFDRTf3hdD5uWhzbhKY4XbM=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=Pgf6hUr3SnMEx6/ekmFO3Wfoi9T9F8e8cJ/xTSGs6XrB3yqWEs9AHVsMa+7zDGtUX
-	 jUgTwRbso/VBPmKl/hoBO29IV2XSTUfWcJPrYbhHM0lgSxivL0L4QIXg0rUmf71i6X
-	 oYmIVXD1V1H87PzWEwkQ2uVkI+IdbOm7inQpSZbyW01j4VSbkTvAq7AnSyNfL4szuQ
-	 bwTazvQ7RJ9gAdRI0syjMT8Q60wuPJbE+g/TPWA93TGuXXTi42mVnEXBizldXGGqU1
-	 IKP36V6nmtOzWf5/UvDhwLn69ZRZE3+fu+/2al0riee5pRvIdVrcEOHdq/tiZOySQB
-	 XH0kNpkRQoh5Q==
+	Wed, 23 Dec 2026 10:59:23 +0000
+Received: from pps.filterd (m0250811.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN8T5lG3172362;
+	Wed, 23 Dec 2026 10:58:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=yqaZwiv19
+	66HsXQL40qkX3fbolBO9bsPxD1Oto8QltU=; b=piGbZUIMjXN5e5CLQlIgzyYP7
+	eEXpAhsQZZZZw5522QVZxkCaLg0p02AiDQE5hSamAX7ew2piwxmteh38gQb2Wl/p
+	u8hMdmLAjwtSRjEU8BEEYMNAfL+XH/SC6/XzPmMkrQIbCHsCMLDolnKUngIZd7Ci
+	iN23AU19Oq3oJWVrE1aNfgzZlmQppi0ReZWjJ+qIoqBBg0Zo/rXkM2xKf1pL4n9A
+	vwjX0ZGoBrqapec1FSoak6bkW1vkM70NqSwIJ0WxsMoJxxUULIgjdcNfFsB4EMA5
+	nn/voQd+pRq0JZ5ml6rJHea3IvkzLbP+326aTvs3MwuBn7c/aBAv3JPKDWJTw==
+Received: from dm5pr21cu001.outbound.protection.outlook.com (mail-centralusazon11021111.outbound.protection.outlook.com [52.101.62.111])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jnf4ympfw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 10:58:50 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qrH2iuh3oNps2u6E7hpTsLjWDTpK9Z2ehlFHR/ieXkSQkxeQtOa7R+A1JjkoW9VuRBw1MhxqfBxtNryhLC5Mtl6icHUB6p3HilKLBUi9GLYuVgOEKH6jpQJ03uCnbkWqGdEWEldg8lB5wzvfvK71bKKeU+FEk+PWyaoAQxIdLG0PLj0k1Kt0huowEkKHwjs8jPE5pLiJtw4WtfdX3+CvghbEFUUQFUDQHeBzxzeveloX1KxAcYTxOPz/2AVT+JhRRveVwvxAF2eNYa2STINneUqOo0KnYw00MWsTN0wCNIz4OAthsjpbU2kuQyk5Z0dvesVWU1iPQQXYxegkAmXxJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yqaZwiv1966HsXQL40qkX3fbolBO9bsPxD1Oto8QltU=;
+ b=L9AnYKoVMIYy5NdqffZ4PXxXnyoEDq/N/l23Je3r7mqpx2J635OjZCEhEQWzEeceht/I5om/m9+rTpCIZeb2hDyryhRhydaqJTNszQnjYcrskFE2kzM5jUXvurFy1hVUJAV7xE4qfbuCqKSYNPhfNzA2CrHQu9YMB9CTgCZlz9ummTIYkDjke2hY+IrUa3rua6ytGvAqxyJ3N5oUaxjkSFFKUgYgh5AyeYax9H1dJaHcy0cJmrcpo4dv0eUgGp+y2XMLt2+Zl7LUoFvK4bs1b5278Ad5W7cjsXTpE9BYy0LJb5Kbh+PGzQKUOw5fNIhSJUwQcW2C1XVOk5kyRjicAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from IA3PR11MB9085.namprd11.prod.outlook.com (2603:10b6:208:574::6)
+ by DS0PR11MB6327.namprd11.prod.outlook.com (2603:10b6:8:d1::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Wed, 23 Dec
+ 2026 10:58:42 +0000
+Received: from IA3PR11MB9085.namprd11.prod.outlook.com
+ ([fe80::1be4:e0b:936f:78df]) by IA3PR11MB9085.namprd11.prod.outlook.com
+ ([fe80::1be4:e0b:936f:78df%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 10:58:42 +0000
+From: "Bogdan Codres (Wind River)" <bogdan.codres@windriver.com>
+To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev
+Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
+        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org,
+        linux-kernel@vger.kernel.org,
+        Bogdan Codres <bogdan.codres@windriver.com>
+Subject: [PATCH] iommu/irq_remapping: Do not enable virtual wire A on a non-BSP CPU
+Date: Wed, 23 Dec 2026 12:58:08 +0200
+Message-ID: <20261223105808.826663-1-bogdan.codres@windriver.com>
+X-Mailer: git-send-email 2.51.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR5P281CA0013.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f2::6) To IA3PR11MB9085.namprd11.prod.outlook.com
+ (2603:10b6:208:574::6)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 22:56:40 -0500
-Message-Id: <DNRT62A2PECO.21CKBWACFOTRN@kernel.org>
-Cc: <linux-kselftest@vger.kernel.org>, <shuah@kernel.org>,
- <skhan@linuxfoundation.org>, <linux-doc@vger.kernel.org>,
- <vipinsh@google.com>, <linux-kernel@vger.kernel.org>, <corbet@lwn.net>,
- <linux-api@vger.kernel.org>, <dmatlack@google.com>,
- <kexec@lists.infradead.org>, <pratyush@kernel.org>,
- <rdunlap@infradead.org>, <graf@amazon.com>
-Subject: Re: [PATCH v6 5/7] liveupdate: Add LIVEUPDATE_SESSION_FREEZE ioctl
- to freeze sessions early
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Mike Rapoport" <rppt@kernel.org>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261118212845.2855249-1-pasha.tatashin@soleen.com>
- <20261118212845.2855249-6-pasha.tatashin@soleen.com>
- <179508622989.425130.16923155682094971634.b4-review@b4>
-In-Reply-To: <179508622989.425130.16923155682094971634.b4-review@b4>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA3PR11MB9085:EE_|DS0PR11MB6327:EE_
+X-MS-Office365-Filtering-Correlation-Id: 59992e3e-4bb0-4bf8-b71c-08df60e3b4d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|52116014|7416014|376014|1800799024|366016|23010399003|18002099003|38350700014|10067099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|261021135927099003|261022105027099003|261026140227099003|261022075727099003|261102123227099003|261028144727099003|6133799003|5023799004|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: Aym/hNBT2kssg+iD8kcNIfB0wTdaHRHsgBrjvxZyIVRW4/9MTL12E05NnAHZQxBkbYKK6UwaIvrYugdj64A0gAW8eI6w7wXhjGtzrsgIJZHZs8qAb4THgpOyAW/GEyI69kZb4xOZs1CpMiWA9SzOXJwbq4bCB7yqOeCkDJ0RFGelBu1Hks2TY1roZ2a8jbkDo5xZeIdhptv7wiffkIuWIJl+wEWdGGLKKcqeNlrHgld4nAjrh/zufXJc+HWFsyR5HLP8zpef9UrRwtjOp66fgvr2Adcudqjgwab6hDzF3Sjp/FLUsvxa5xLjk6KRHfsE376Fovi/JM0bO7gSLsBwuHHV5kZ7D3Ap/pwLjXQ3BfxvYm7eXAsIcXTuy0uXVzeRPuPZ1H69ddIQmTiBYON6Fw8vpVvTPS/a0WKZgJSEDdPYLt3uFn83UTkcyYMFqZCRB80+IivGyhnT9/La6MpI9RE6o6XsbrEXndQJNAS8An6YXIhWJHB8lTNv30ykIRBvxiB+yJu8pUWH+FLk6AyKG/KZGNraD7q8b+N1Mp8lIp219GgyW7GMhznUs7ZLemhp+ZjGQrEvaoB+YxIkqbs9lhoPlUjCMZAZobJBsLZMFs51WJ7CFzUNZIasK74DlpdIAsIUUNDecWsYJnUp2luRDRoforURm5/WVAae9hzqOP3HMs13KvXZOm/UKiB9S4jMRvpj9eVhvxU9Cg8wj1fjZXE733CJhbLn/dZ5mNWG7Lc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3PR11MB9085.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(38350700014)(10067099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(261021135927099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003)(261028144727099003)(6133799003)(5023799004)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+Tc/UFbZyEgqrFZ7Bus7HwpRNLoyvOO5wq5tfbZYmheDI5aLEfaMwSY3yE08?=
+ =?us-ascii?Q?cPu1BaaGntr65qUJGQ9zvbde9e4ySY69xVoTjSnlyGPPzu6jMXH3iWXu0P/e?=
+ =?us-ascii?Q?UNwSOPTopDmqLJstQY54rx+0aElKgj5S0Ij4d0OYhW+Q+vcXd/+vAZ2tX2MS?=
+ =?us-ascii?Q?tM4o7TdEyXedVVfuLyXcXJYccAvq9z2hiAampjQup92C2vF2X1W6fMSWwyW7?=
+ =?us-ascii?Q?w/00Q8C1PiDVwzhdq8AeYGHl569Qhtz7j15Tv9d8uSefyYOUSpiPXpOdZwW4?=
+ =?us-ascii?Q?H4trsYo9f7PTo/2uRhuVU2zEiNfNIPptV6XRjSAazOXTW8v49tfK6uwHSPuW?=
+ =?us-ascii?Q?bffzXUiQgics/Wkq87VjKRMX/hZZwGvL2bHgmwUyyyDk+/qHPEJ4e8hB3Dxd?=
+ =?us-ascii?Q?u6i8Aux70E4fXMwtzc5vvKWoppMZJ37KQ02siOCmqc/hVUmoYr2NM57VcNIV?=
+ =?us-ascii?Q?i8fSWjLzeOjAlKHj2Unnybw2rPdwZ7+idhHtXpNAUwEzA6VrrQjJ/LnFndnI?=
+ =?us-ascii?Q?brwkIoEtlGx1pxlguPnq5K65mFN3ZUdxQCxjDlhB8N8xYQOPtMgwKhZ+OLIn?=
+ =?us-ascii?Q?8geSsxAwa/JGEhVG+GnhyI9A7x3Cq57D69ZmTMjS0VswwjYssyvcFSJDBc3g?=
+ =?us-ascii?Q?xC0UaHpiKPXoAV+V8xCp4Svtc4s6f45biGw+dJzW16gw0Uhlc4OR50z/4MJU?=
+ =?us-ascii?Q?FW7wAkSGiIDv+e6jtkh1gH3/Oaht5xwxPgd5IK/DbgXeCLMWmxlYMUEY/bwy?=
+ =?us-ascii?Q?ufjKBevhcBiaUSyYCCLkuI1MxR/cJ/3wAmEX8fP8VTo3cJgtFP7Drfmq+a8M?=
+ =?us-ascii?Q?kK560QijYteoPoqTyGr4jt2GjxO7957fJVdlDJAhMjWoBjTHX7bqXMeJC3DU?=
+ =?us-ascii?Q?yjecMja5F/x51mmEJqWZ3LXtgIoQRqboqtBZPeNZ2VOzJh9StKIE5J8cTtjH?=
+ =?us-ascii?Q?FGyPL/CkmtRGyJ3lldUltqHqr70J/sTReEVnqSfGVrQF/WNFEB83neARaSts?=
+ =?us-ascii?Q?40oLKTC9ZUDa4u4fS1JDgUfAWlsq6oyh7b9lN7Mc+mMo3Frj/xmE2n6gfObb?=
+ =?us-ascii?Q?U91gKVP/90cwRqowI4yb3blecRcmKnWwTsr9kSb5dOSGTi0dmtDTmYZPQAlc?=
+ =?us-ascii?Q?YNwV/dGgonyS2KLB0nM1zIkFSmwizmNhHdfzfXfk0eHLCZ9gh/pmf0rL1miW?=
+ =?us-ascii?Q?5xw8D9lMofTEcXHu9qOJ7ezbQCuzJRqSetKhoiOm7/iSSK/l7VOTopRaGxob?=
+ =?us-ascii?Q?k0h1ks4RFx7/d1vBX5D796CMUn0wuXSUOA+FI+w50xcbORNrn8v7JayZZ28L?=
+ =?us-ascii?Q?5e2hVpG4vUyOQfcI73BbtmNcHp215FVwCMPF3v02E+84dMNJziO712vRu0HK?=
+ =?us-ascii?Q?YBeNprOVc8RxTDzwPSCeK0lBLiSTdVfrP+8D4XDZltCctusVu+x7y7Zlsa9d?=
+ =?us-ascii?Q?CNSM6qzd0RqYmeP22KSCW5605c/98uyK/B8ZmOFoRo8lY3luu++FmykbiPTq?=
+ =?us-ascii?Q?JOqkTpUj5xBziYum46A2ElKIve6KwUv2eNmY0V0rFeimzAB0/kcdvFD8WAVq?=
+ =?us-ascii?Q?IKAngJIorLIiLq6FQKXC+1hW21Y0matYkmuI/Dan0KgaOV3iyaHcVkwjCOlc?=
+ =?us-ascii?Q?uriFmAPPZt+RjFy7gPyJi+QhqM7MKZ8ULr/9llG/znLgPw5wun5xutg6+ENm?=
+ =?us-ascii?Q?bkOk1HrgDgNbbek5KjPUcUEublEdgEc3sJjsq78xDoW42IQ0ontLqvrAzeRx?=
+ =?us-ascii?Q?UKpcw/EgpEJeGVjEcx8scfSXo4lkqKI=3D?=
+X-Exchange-RoutingPolicyChecked: msmBHWO51OVIhx0bbYkAtGBr3QeMX+Rdg7iUsnnmFIQgCHyeAUsgQAcxCsESir+bgDKOfiKSqZK4P7ZCTykm6Ne8AsSdlOoR/Q7lobF1O9rJq5yYbwKUroTe3l6wSm4sPIKfIeNlt/UXTWRVHSA0bliZc5KOPx5dWAp7qtX1m8MGLt0zS8Qceqd2MGtnXxMymaG9BE9mThbQN1+nxLTCunk7eNgQfHXg3kN6L4JESSIy5An4y7/RRF4NyVbmSXBoTSLW7zZ25w1B3wWf0NFpjPRsbkeh10os8kUb8vovWnuHspUhI5+TWpQN2/03Ud0Mmf3tmQRBtIgigu6A3pUJNw==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 59992e3e-4bb0-4bf8-b71c-08df60e3b4d5
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9085.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 10:58:42.0539
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3yN3OIYJBS1zVQWc0VdUFsauj1P+p0Zxakm4F8RskI4u75eny2g2skDzHil6Kp+rAiPQoPFdgTtVCzak+1CCQnhJrUzBZa5lW5WwApkqBhw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB6327
+X-Proofpoint-ORIG-GUID: j6zfPkfzHQSEHNP27cP7UwV3Jro4jp-q
+X-Authority-Analysis: v=2.4 cv=a8KlZkSF c=1 sm=1 tr=0 ts=6b2ba96a cx=c_pps
+ a=pLVGl/zQNnluPJXkQhez9g==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=klDOsUkWDRETUCZYPvoE:22 a=t7CeM3EgAAAA:8
+ a=NahMRrZenAmoI8LnKyUA:9 a=O8hF6Hzn-FEA:10 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-GUID: j6zfPkfzHQSEHNP27cP7UwV3Jro4jp-q
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0MSBTYWx0ZWRfXxrJqeicNhaHM
+ Ixoy4OcBcloOJRlInpEsc/rJc8NFPhH4RWAOC9HYswdtsTojwZOxGQYAyTc5cQtB8ze4kjvdVoq
+ ozQwvYC+YscYMptdWw4WsEZnd1DrW+G7nAUsGzSY1m2tc6CoMQsK8OJGBRkrSnvPQ788cFb1pEl
+ 3pjJAWG9D/wiKCqR0tKDhPIAEwiCyh6NlvXwX+uA50U/+SPoLNtBJ7Zj3cggJlywTCJkXgNWp87
+ mCSLVGvsuO6DkMeZ1AmxRHRkn56s7AUqwavHV8pNE367GtRLWA7lUJ1AwYHWZnsvBCnXrTV3VUH
+ KqNfOs6eMB48naPfskEYjJJsXHuuEuxB0m3kH72dlyk++HGlGmKg2VPS2T6tnvh3J93jw6pmrVT
+ jcuPWUnw2RyesXMaQkGaYdFxKe/YLSTshSdPAfDNO89cL5pxJ/BZbFOYg29rxh6Vta3RQ1bu9YP
+ 23rfI+VhAIenMeMT+Mw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0MSBTYWx0ZWRfX6F93faTIXnPc
+ PnFPEols63QZYjsznrdTLpNSHNGrGhKQUxzbVV4vhIwj78NuseWdFD8FhCnfzBEjuxyfjUnaqxX
+ nf+pgAGfF/ZaIBaqLV99w46OTJ6ww4E4Wg3dBxz0pOuAzNSfQD3U
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 spamscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 malwarescore=0 clxscore=1011 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230041
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_025922_167022_7DB0E680 
+X-CRM114-Status: GOOD (  19.55  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,517 +179,243 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Nov 19, 2026 at 6:03 AM EST, Mike Rapoport wrote:
-> Hi,
->
->> Add the LIVEUPDATE_SESSION_FREEZE ioctl on outgoing session FDs. Once
->> frozen, no additional files can be preserved in the session and
->> repeated freeze calls return -EBUSY.
->>=20
->> Currently, LUO freezes sessions only during reboot(LINUX_REBOOT_CMD_KEXE=
-C),
->> serially under global write locks. On hosts running multiple workloads
->> such as VMs, freezing sessions early under their per-session mutexes
->> lets workloads freeze in parallel as they pause ahead of kexec,
->> reducing blackout time.
->>=20
->> By default, session lifetime remains tied to the session FD: closing
->> the FD before reboot unfreezes and unpreserves the session, while
->> keeping it open skips late auto-freeze at kexec.
->>=20
->> Add optional flag LIVEUPDATE_SESSION_FREEZE_COMMIT to serialize the
->> frozen session and its FLBs immediately and transfer ownership to LUO
->> until reboot. Committed sessions survive closing the session FD,
->> allowing processes to hand off preserved state and exit prior to kexec.
->>=20
->> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
->> ---
->>  Documentation/userspace-api/liveupdate.rst | 20 ++++++
->>  include/linux/liveupdate.h                 |  2 +-
->>  include/uapi/linux/liveupdate.h            | 38 ++++++++++++
->>  kernel/liveupdate/luo_file.c               | 37 +++++------
->>  kernel/liveupdate/luo_internal.h           |  3 +
->>  kernel/liveupdate/luo_session.c            | 71 ++++++++++++++++++++--
->>  6 files changed, 146 insertions(+), 25 deletions(-)
->>
->> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/=
-userspace-api/liveupdate.rst
->> index cdd74627ab75b..c298b5d0dfe75 100644
->> --- a/Documentation/userspace-api/liveupdate.rst
->> +++ b/Documentation/userspace-api/liveupdate.rst
->> @@ -22,6 +22,26 @@ change, so compatibility is not guaranteed when kexec=
- rebooting between
->>  different kernel versions. This is expected to change and stabilize in =
-a future
->>  version.
->> =20
->> +Session Freeze
->> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> +
->> +By default, LUO freezes active sessions during reboot, and an outgoing =
-session
->> +stays alive only while its session fd remains open. Closing the fd befo=
-re
->> +reboot aborts preservation and releases the session's resources.
->> +
->> +Userspace can freeze an outgoing session earlier with LIVEUPDATE_SESSIO=
-N_FREEZE
->> +once it is done preserving and modifying the session's files:
->> +
->> +- Freeze: freezes the session's preserved files, allowing sessions to f=
-reeze
->> +  concurrently ahead of reboot. The session remains tied to its fd, so =
-closing
->> +  the fd before reboot rolls back and releases the session.
->> +
->> +- Freeze and commit: userspace can optionally set
->> +  LIVEUPDATE_SESSION_FREEZE_COMMIT in flags to commit the frozen sessio=
-n. This
->> +  serializes the session and its FLBs into the outgoing KHO state immed=
-iately
->> +  and hands ownership to LUO. Once committed, the session survives clos=
-ing its
->> +  fd until reboot, allowing processes to exit before kexec.
->> +
->>  Userspace Integration
->>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->> =20
->> diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
->> index 6051abc0612ce..ead033c59c22d 100644
->> --- a/include/linux/liveupdate.h
->> +++ b/include/linux/liveupdate.h
->> @@ -59,7 +59,7 @@ struct liveupdate_file_op_args {
->>   *                compatible with the given file.
->>   * @preserve:     Required. Performs state-saving for the file.
->>   * @unpreserve:   Required. Cleans up any resources allocated by @prese=
-rve.
->> - * @freeze:       Optional. Final actions just before kernel transition=
-.
->> + * @freeze:       Optional. Final actions on session freeze or reboot.
->>   * @unfreeze:     Optional. Undo freeze operations.
->>   * @retrieve:     Required. Restores the file in the new kernel.
->>   * @can_finish:   Optional. Check if this FD can finish, i.e. all resto=
-ration
->> diff --git a/include/uapi/linux/liveupdate.h b/include/uapi/linux/liveup=
-date.h
->> index 4043d40387125..ac456f4014c5d 100644
->> --- a/include/uapi/linux/liveupdate.h
->> +++ b/include/uapi/linux/liveupdate.h
->> @@ -60,6 +60,7 @@ enum {
->>  	LIVEUPDATE_CMD_SESSION_RETRIEVE_FD =3D 0x41,
->>  	LIVEUPDATE_CMD_SESSION_FINISH =3D 0x42,
->>  	LIVEUPDATE_CMD_SESSION_GET_NAME =3D 0x43,
->> +	LIVEUPDATE_CMD_SESSION_FREEZE =3D 0x44,
->>  };
->> =20
->>  /**
->> @@ -236,4 +237,41 @@ struct liveupdate_session_get_name {
->>  #define LIVEUPDATE_SESSION_GET_NAME					\
->>  	_IO(LIVEUPDATE_IOCTL_TYPE, LIVEUPDATE_CMD_SESSION_GET_NAME)
->> =20
->> +/**
->> + * enum liveupdate_session_freeze_flags - Flags for LIVEUPDATE_SESSION_=
-FREEZE
->> + * @LIVEUPDATE_SESSION_FREEZE_COMMIT: Commit the frozen session so it i=
-s
->> + *                                    serialized immediately and surviv=
-es
->> + *                                    closing the session FD until rebo=
-ot.
->> + */
->> +enum liveupdate_session_freeze_flags {
->> +	LIVEUPDATE_SESSION_FREEZE_COMMIT =3D 1 << 0,
->> +};
->> +
->> +/**
->> + * struct liveupdate_session_freeze - ioctl(LIVEUPDATE_SESSION_FREEZE)
->> + * @size:  Input; sizeof(struct liveupdate_session_freeze)
->> + * @flags: Input; Bitmask of enum liveupdate_session_freeze_flags.
->> + *
->> + * Freezes an outgoing session before kexec reboot. Once frozen, no fur=
-ther
->> + * files can be preserved in the session and repeated freeze calls retu=
-rn
->> + * -EBUSY. Calling this on an incoming session returns -EINVAL.
->> + *
->> + * With @flags set to 0, session lifetime stays tied to the session FD:
->> + * closing the FD before reboot unfreezes and unpreserves the session.
->> + *
->> + * With %LIVEUPDATE_SESSION_FREEZE_COMMIT set, the frozen session is
->> + * serialized immediately and ownership transfers to LUO until reboot.
->> + * Closing the FD or another session failing to freeze during reboot wi=
-ll
->> + * not unfreeze or unpreserve a committed session.
->
-> Once a session is committed and its fd is closed, there's no way back. Th=
-e
-> memory stays preserved, the name returns -EEXIST, and if the update is
-> aborted the session will be handed over on whatever next kexec happens.
->
-> How is userspace expected to recover from an aborted live update after it
-> committed some sessions? Should there be a way to reclaim or discard a
-> committed session, e.g. by reopening it by name or by a separate command?
+From: Bogdan Codres <bogdan.codres@windriver.com>
 
-COMMIT is specifically one-way trip, and meant as the point of no
-return. If an update is still aborted after committing, recovery
-requires a reboot. I'll document this explicitly in
-include/uapi/linux/liveupdate.h and
-Documentation/userspace-api/liveupdate.rst in v7.
+When interrupt remapping is enabled, the crash, reboot and kexec paths
+reach irq_remapping_restore_boot_irq_mode() through
+restore_boot_irq_mode(). It calls disconnect_bsp_APIC(0), which
+software-enables the local APIC of the calling CPU and unmasks LINT0 as
+ExtINT (virtual wire A), so that the 8259A is wired to the CPU.
 
->
->> + *
->> + * Return: 0 on success, negative error code on failure.
->> + */
->> +struct liveupdate_session_freeze {
->> +	__u32		size;
->> +	__u32		flags;
->> +};
->> +
->> +#define LIVEUPDATE_SESSION_FREEZE					\
->> +	_IO(LIVEUPDATE_IOCTL_TYPE, LIVEUPDATE_CMD_SESSION_FREEZE)
->> +
->>  #endif /* _UAPI_LIVEUPDATE_H */
->> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
->> index cdd3c466e5ac3..2cbac44d37cce 100644
->> --- a/kernel/liveupdate/luo_file.c
->> +++ b/kernel/liveupdate/luo_file.c
->> @@ -31,9 +31,8 @@
->>   *   - unpreserve(): Cleans up any resources allocated by .preserve(), =
-called
->>   *     if the preservation process is aborted before the reboot (i.e. s=
-ession is
->>   *     closed).
->> - *   - freeze(): A final pre-reboot opportunity to prepare the state fo=
-r kexec.
->> - *     We are already in reboot syscall, and therefore userspace cannot=
- mutate
->> - *     the file anymore.
->> + *   - freeze(): Prepares the final state for kexec, invoked either on =
-an
->
-> GitHub Copilot <copilot@localhost>:
->
-> The removed sentence was the only place documenting what .freeze() may
-> assume. With early freeze userspace still has the files and can keep usin=
-g
-> them after freeze returns. For example, memfd_luo_freeze() snapshots f_po=
-s,
-> and the memfd documentation says the current file position is preserved,
-> which is no longer true if the file is used after the freeze.
->
-> memfd is fine otherwise because size and folios are pinned at preserve ti=
-me,
-> but please spell out in the liveupdate_file_ops kernel-doc that a file ma=
-y
-> be accessed after .freeze() and that handlers must not rely on it being
-> quiescent.
+That is only meaningful on the BSP. The hook runs on whichever CPU
+crashed, and nothing makes sure it is the BSP. After a crash on a
+non-BSP CPU, the kdump kernel is entered on that CPU with its local
+APIC enabled and LINT0 open to the 8259A, before the capture kernel has
+initialised the 8259A or its own local APIC.
 
-Good catch. Even today kernel_kexec() calls liveupdate_reboot() without
-freezing userspace, so f_pos can already change during or after
-.freeze() if userspace is not quiesced before kexec. In v7 I'll update
-struct liveupdate_file_ops and luo_file.c to state that files may be
-accessed concurrently with or after .freeze() and that handlers must not
-rely on them being quiescent, and clarify in mm/memfd_luo.c that the
-file position is captured at freeze time.
+On a Dell PowerEdge R760 (Sapphire Rapids, x2APIC, VT-d interrupt
+remapping, kdump command line "reset_devices nr_cpus=1 irqpoll") this
+makes the capture kernel panic when the crash happens on logical CPU 64,
+the SMT sibling of the BSP (APIC ID 1, the capture kernel reports "Boot
+CPU APIC ID not the first enumerated APIC ID: 1 != 0"):
 
->> + *     explicit session freeze or during the reboot() syscall.
->>   *   - unfreeze(): Undoes the actions of .freeze(), called if the live =
-update
->>   *     is aborted after the freeze phase.
->>   *   - retrieve(): Reconstructs the file in the new kernel from the pre=
-served
->> @@ -48,7 +47,7 @@
->>   *    handler, calls its .preserve() operation, and creates an internal=
- &struct
->>   *    luo_file to track the live state.
->>   *
->> - * 2. Freeze (Pre-Reboot): Just before the kexec, luo_file_freeze() is =
-called.
->> + * 2. Freeze (Pre-Reboot): When a session freezes, luo_file_freeze() is=
- called.
->>   *    It iterates through all preserved files, calls their respective .=
-freeze()
->>   *    operation, and serializes their final metadata (compatible string=
-, token,
->>   *    and data handle) into a contiguous memory block for KHO.
->> @@ -77,12 +76,15 @@
->>   *    descriptor), the session's release handler calls
->>   *    luo_file_unpreserve_files(). This invokes the .unpreserve() callb=
-ack on
->>   *    all preserved files, ensuring all allocated resources are cleaned=
- up and
->> - *    returning the system to a clean state.
->> + *    returning the system to a clean state. If the session was frozen =
-early
->> + *    without committing, its files are unfrozen first. Committed sessi=
-ons stay
->> + *    preserved until reboot even after the session FD is closed.
->>   *
->>   * 2. Freeze Failure: During the reboot() syscall, if any handler's .fr=
-eeze()
->>   *    op fails, the .unfreeze() op is invoked on all previously *succes=
-sful*
->>   *    freezes to roll back their state. The reboot() syscall then retur=
-ns an
->> - *    error to userspace, canceling the live update.
->> + *    error to userspace, canceling the live update. On an explicit ses=
-sion
->> + *    freeze, only that session's frozen files are rolled back via .unf=
-reeze().
->>   *
->>   * 3. Finish Failure: In the new kernel, if a handler's .finish() op fa=
-ils,
->>   *    the luo_file_finish() operation is aborted. LUO retains ownership=
- of
->> @@ -457,9 +459,9 @@ static void __luo_file_unfreeze(struct luo_file_set =
-*file_set,
->>   * luo_file_freeze - Freezes all preserved files and serializes their m=
-etadata.
->>   * @file_set: The file_set whose files are to be frozen.
->>   *
->> - * This function is called from the reboot() syscall path, just before =
-the
->> - * kernel transitions to the new image via kexec. Its purpose is to per=
-form the
->> - * final preparation and serialization of all preserved files in the fi=
-le_set.
->> + * This function is called on explicit session freeze or from the reboo=
-t()
->> + * syscall path to perform final preparation and serialization of all
->> + * preserved files in the file_set.
->>   *
->>   * It iterates through each preserved file in FIFO order (the order of
->>   * preservation) and performs two main actions:
->> @@ -476,13 +478,12 @@ static void __luo_file_unfreeze(struct luo_file_se=
-t *file_set,
->>   *
->>   * Error Handling (Rollback):
->>   * This function is atomic. If any handler's .freeze() operation fails,=
- the
->> - * entire live update is aborted. The __luo_file_unfreeze() helper is
->> - * immediately called to invoke the .unfreeze() op on all files that we=
-re
->> - * successfully frozen before the point of failure, rolling them back t=
-o a
->> - * running state. The function then returns an error, causing the reboo=
-t()
->> - * syscall to fail.
->> + * __luo_file_unfreeze() helper is immediately called to invoke the .un=
-freeze()
->> + * op on all files that were successfully frozen before the point of fa=
-ilure,
->> + * rolling them back to an unfrozen state, and an error is returned to =
-the
->> + * caller, canceling the live update if called from the reboot() path.
->>   *
->> - * Context: Called only from the liveupdate_reboot() path.
->> + * Context: Called on explicit session freeze or from liveupdate_reboot=
-().
->>   * Return: 0 on success, or a negative errno on failure.
->>   */
->>  int luo_file_freeze(struct luo_file_set *file_set)
->> @@ -532,15 +533,15 @@ int luo_file_freeze(struct luo_file_set *file_set)
->>   * @file_set: The file_set whose files are to be unfrozen.
->>   *
->>   * This function rolls back the state of all files in a file_set after =
-the
->> - * freeze phase has begun but must be aborted. It is the counterpart to
->> - * luo_file_freeze().
->> + * freeze phase has begun. It is the counterpart to luo_file_freeze().
->>   *
->>   * It invokes the __luo_file_unfreeze() helper with a NULL argument, wh=
-ich
->>   * signals the helper to iterate through all files in the file_set, cal=
-l their
->>   * respective .unfreeze() handler callbacks, and clear the serialized b=
-locks.
->>   *
->>   * Context: This is called when the live update is aborted during
->> - *          the reboot() syscall, after luo_file_freeze() has been call=
-ed.
->> + *          the reboot() syscall, after luo_file_freeze() has been call=
-ed,
->> + *          or when a frozen uncommitted session is released before kex=
-ec.
->>   */
->>  void luo_file_unfreeze(struct luo_file_set *file_set)
->>  {
->> diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_in=
-ternal.h
->> index 3d948279f018c..bd3f0d1926218 100644
->> --- a/kernel/liveupdate/luo_internal.h
->> +++ b/kernel/liveupdate/luo_internal.h
->> @@ -66,6 +66,8 @@ struct luo_file_set {
->>   *              retrieved by a consumer in the new kernel.
->>   * @serialized: A boolean flag indicating whether this outgoing session=
- has
->>   *              been serialized into KHO.
->> + * @user_frozen: A boolean flag indicating whether this session has bee=
-n
->> + *               frozen explicitly from userspace.
->>   * @file_set:   A set of files that belong to this session.
->>   * @mutex:      protects fields in the luo_session.
->>   */
->> @@ -74,6 +76,7 @@ struct luo_session {
->>  	struct list_head list;
->>  	bool retrieved;
->>  	bool serialized;
->> +	bool user_frozen;
->>  	struct luo_file_set file_set;
->>  	struct mutex mutex;
->>  };
->> diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_ses=
-sion.c
->> index 013386534b698..bf58718fa61ba 100644
->> --- a/kernel/liveupdate/luo_session.c
->> +++ b/kernel/liveupdate/luo_session.c
->> @@ -34,10 +34,11 @@
->>   * 1.  Creation: A userspace agent calls `luo_session_create()` to crea=
-te a
->>   *     new, empty session and receives a file descriptor for it.
->>   *
->> - * 2.  Serialization: When the `reboot(LINUX_REBOOT_CMD_KEXEC)` syscall=
- is
->> - *     made, `luo_session_serialize()` is called. It iterates through a=
-ll
->> - *     active sessions and writes their metadata into a memory area pre=
-served
->> - *     by KHO.
->> + * 2.  Serialization: Sessions may be frozen ahead of reboot via
->> + *     `LIVEUPDATE_SESSION_FREEZE`, and optionally committed to seriali=
-ze
->> + *     their metadata into KHO immediately so they survive closing the =
-FD.
->> + *     When `reboot(LINUX_REBOOT_CMD_KEXEC)` is called,
->> + *     `luo_session_serialize()` freezes and serializes any remaining s=
-essions.
->>   *
->>   * 3.  Deserialization (in new kernel): After kexec, `luo_session_deser=
-ialize()`
->>   *     runs, reading the serialized data and creating a list of `struct
->> @@ -254,12 +255,21 @@ static int luo_session_finish_one(struct luo_sessi=
-on *session)
->>  static void luo_session_unfreeze_one(struct luo_session *session)
->>  {
->>  	guard(mutex)(&session->mutex);
->> -	luo_file_unfreeze(&session->file_set);
->> +	/*
->> +	 * Only unfreeze sessions that were auto-frozen by
->> +	 * luo_session_freeze_one(); sessions frozen explicitly by
->> +	 * userspace stay frozen until the session FD is closed.
->> +	 */
->> +	if (!session->user_frozen)
->> +		luo_file_unfreeze(&session->file_set);
->>  }
->> =20
->>  static int luo_session_freeze_one(struct luo_session *session)
->>  {
->>  	guard(mutex)(&session->mutex);
->> +	if (session->user_frozen)
->> +		return 0;
->> +
->>  	return luo_file_freeze(&session->file_set);
->>  }
->> =20
->> @@ -280,8 +290,13 @@ static int luo_session_release(struct inode *inodep=
-, struct file *filep)
->>  		}
->>  		sh =3D &luo_session_global.incoming;
->>  	} else {
->> -		scoped_guard(mutex, &session->mutex)
->> +		scoped_guard(mutex, &session->mutex) {
->> +			if (session->serialized)
->> +				return 0;
->> +			if (session->user_frozen)
->> +				luo_file_unfreeze(&session->file_set);
->>  			luo_file_unpreserve_files(&session->file_set);
->> +		}
->>  		sh =3D &luo_session_global.outgoing;
->>  	}
->> =20
->> @@ -298,6 +313,9 @@ static int luo_session_preserve_fd(struct luo_sessio=
-n *session,
->>  	int err;
->> =20
->>  	guard(mutex)(&session->mutex);
->> +	if (session->user_frozen)
->> +		return -EBUSY;
->> +
->>  	err =3D luo_preserve_file(&session->file_set, argp->token, argp->fd);
->>  	if (err)
->>  		return err;
->> @@ -371,11 +389,50 @@ static int luo_session_get_name(struct luo_session=
- *session,
->>  	return luo_ucmd_respond(ucmd, sizeof(*argp));
->>  }
->> =20
->> +static int luo_session_freeze(struct luo_session *session,
->> +			      struct luo_ucmd *ucmd)
->> +{
->> +	struct liveupdate_session_freeze *argp =3D ucmd->cmd;
->> +	int err;
->> +
->> +	if (argp->flags & ~LIVEUPDATE_SESSION_FREEZE_COMMIT)
->> +		return -EOPNOTSUPP;
->> +
->> +	scoped_guard(mutex, &session->mutex) {
->> +		if (session->user_frozen)
->> +			return -EBUSY;
->
-> This means that a session frozen without COMMIT can never be committed. A
-> VMM that freezes early to shorten the blackout time has to decide right
-> then whether the session is handed off.
->
-> Can we allow COMMIT on a session that is user_frozen but not yet
-> serialized? That would let userspace freeze early and commit later, which
-> looks like a more natural flow.
+  spurious 8259A interrupt: IRQ15
+  spurious 8259A interrupt: IRQ14
+  APIC: Stale ISR: ...
+  ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+  Kernel panic - not syncing: timer doesn't work through
+  Interrupt-remapped IO-APIC
 
-In v7 I'll allow LIVEUPDATE_SESSION_FREEZE_COMMIT on a session that is
-user_frozen and not yet serialized, and return -EBUSY only for repeated
-flags =3D=3D 0 calls or already-committed sessions. I'll cover the two-step
-flow in the selftests as well.
+The 8259A had pending requests (IRR=0413) when the crash happened. Once
+virtual wire A delivers one of them as IRQ14, vector 0x3e stays in the
+local APIC ISR. It is in the same priority class as the timer vector
+0x30 used by check_timer(), which then never sees a tick. The capture
+kernel enables interrupts before setup_local_APIC() can clear the ISR.
+No vmcore is saved.
 
->> +
->> +		err =3D luo_file_freeze(&session->file_set);
->> +		if (err)
->> +			return err;
->> +
->> +		err =3D luo_ucmd_respond(ucmd, sizeof(*argp));
->> +		if (err) {
->> +			luo_file_unfreeze(&session->file_set);
->> +			return err;
->> +		}
->> +
->> +		session->user_frozen =3D true;
->> +	}
->> +
->> +	if (argp->flags & LIVEUPDATE_SESSION_FREEZE_COMMIT) {
->> +		struct luo_session_header *sh =3D &luo_session_global.outgoing;
->> +
->> +		guard(rwsem_write)(&sh->rwsem);
->> +		guard(mutex)(&session->mutex);
->> +
->> +		luo_session_serialize_one(session);
->
-> The response is already copied to userspace above and
-> luo_session_serialize_one() returns void, so if it fails the ioctl still
-> reports success.=20
->
-> AFAIU the failure there is a WARN that shouldn't happen because the
-> capacity is reserved in sh->count, so this is minor, but having
-> luo_session_serialize_one() return an error and responding after the
-> commit would be cleaner.
+Do not call disconnect_bsp_APIC() on a CPU that is not the BSP. The BSP
+is identified with the BSP flag in MSR_IA32_APICBASE, the same flag
+check_for_real_bsp() uses, so this also holds when the crashing kernel
+is itself a kexec'ed kernel that was booted on a CPU other than CPU 0.
+If the MSR cannot be read, keep the previous behaviour. Virtual wire B
+in native_restore_boot_irq_mode() already uses the local APIC ID of the
+calling CPU and is not touched.
 
-Agreed. I will address this in v7.
+Testing: on a Dell PowerEdge R760 with the 6.18.59 PREEMPT_RT kernel,
+crashing (sysrq-c) on logical CPU 64 made the capture kernel panic in 8
+out of 8 attempts in one IRQ layout. With this patch applied to 6.18.59,
+the same crash saved a vmcore 3 out of 3 times in that layout, and once
+in the other layout, which also saved a vmcore without the patch.
+Crashes on CPUs 0, 1, 16, 65 and 127, a kexec and a reboot behaved as
+before. Skipping the restore on non-BSP CPUs with an ftrace redirect gave
+the same result before this patch was written (4 out of 4). The patch
+was compile tested, but not booted, on current master (v7.5-rc1+).
 
---=20
-Pasha
+Assisted-By: Kiro (claude-opus-5.5)
+
+Signed-off-by: Bogdan Codres <bogdan.codres@windriver.com>
+---
+
+Hi,
+
+A kdump capture kernel panics very early on a Dell PowerEdge R760 when
+the first kernel crashed on logical CPU 64, the SMT sibling of the BSP.
+The patch above fixes it for me. I would like a review of the approach
+and an answer to the questions at the end.
+
+Setup
+-----
+- Dell PowerEdge R760, Intel Xeon Gold 6428N (Sapphire Rapids), BIOS
+  2.9.4, 128 logical CPUs, x2APIC enabled by the BIOS, VT-d interrupt
+  remapping enabled (intel_iommu=on).
+- Kernel 6.18.59, PREEMPT_RT config, with vendor patches. None of them
+  touches arch/x86/kernel/apic/, i8259.c or the Intel IR code.
+- Capture kernel command line: reset_devices nr_cpus=1 irqpoll ...,
+  loaded with kexec -p.
+- Logical CPU 0 has APIC ID 0 and CPU 64 has APIC ID 1.
+
+Reproducer
+----------
+  taskset -c 0  sh -c 'echo c > /proc/sysrq-trigger'  # vmcore saved
+  taskset -c 64 sh -c 'echo c > /proc/sysrq-trigger'  # capture panic
+
+Crashes on CPU 64 made the capture kernel panic in 8 of 8 runs while 47
+IRQs were affined to CPU 64. Which IRQs land on CPU 64 differs from boot
+to boot (47 or 50). With 50 IRQs the crash on CPU 64 saved a vmcore in
+3 of 3 runs. The failure is also timing dependent: adding console
+output in the crash path made some runs pass. Crashes on CPUs 0, 1, 16,
+65 and 127 saved a vmcore, but I ran each non-BSP CPU other than 64
+only once without the patch, so I cannot claim they are not affected.
+
+Capture kernel log of a failing run
+-----------------------------------
+[    0.018188] CPU topo: Boot CPU APIC ID not the first enumerated APIC ID: 1 != 0
+[    0.064688] spurious 8259A interrupt: IRQ15.
+[    0.075538] spurious 8259A interrupt: IRQ14.
+[    0.075549] APIC: Stale ISR: 00000000,...,40000000,00000000
+[    0.078284] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.109059] Kernel panic - not syncing: timer doesn't work through
+               Interrupt-remapped IO-APIC
+  panic_if_irq_remap -> setup_IO_APIC -> apic_intr_mode_init ->
+  x86_late_time_init -> start_kernel
+
+Every failing boot printed "spurious 8259A interrupt" lines and no
+passing boot did.
+
+Analysis
+--------
+Vector 0x3e is still in service in the capture kernel. Legacy IRQ n
+uses vector 0x30 + n, so this is ISA IRQ14. The IO-APIC timer is on
+vector 0x30, in the same priority class (3), so the local APIC never
+delivers it. timer_irq_works() fails and check_timer() panics because
+interrupt remapping is on.
+
+I read the state in the first kernel with a module that redirects
+restore_boot_irq_mode() with ftrace. It is the same on CPU 0 and CPU 64:
+
+  before the restore: SPIV=0xff (APIC software disabled by
+                      crash_smp_send_stop()), LINT0 masked, 8259A
+                      IMR=0xffff IRR=0x0413, no vector in service
+  after the restore:  SPIV=0x10f (APIC enabled), LINT0=0x700 (ExtINT,
+                      unmasked), LINT1=0x400
+
+With interrupt remapping, the restore step is
+irq_remapping_restore_boot_irq_mode(), which calls
+disconnect_bsp_APIC(0). That enables the local APIC of the calling CPU
+and opens LINT0 to the 8259A (virtual wire A). This is only right on the
+BSP, and the hook runs on whichever CPU crashed.
+
+The capture kernel then starts on a CPU whose local APIC is enabled and
+whose LINT0 accepts 8259A interrupts. It enables interrupts in
+start_kernel() before late_time_init() reaches setup_local_APIC(), and
+before the 8259A and the IO-APIC are initialised. A latched legacy
+request is delivered as IRQ14 and is acknowledged at the 8259A, not at
+the local APIC, so the ISR bit stays set. apic_clear_isr() reports it
+as still set ("APIC: Stale ISR").
+
+Fix and testing
+---------------
+The patch calls disconnect_bsp_APIC(0) only when the BSP flag
+(MSR_IA32_APICBASE bit 8) is set on the calling CPU, which is the test
+check_for_real_bsp() uses. The test is not "CPU 0", so it also holds
+when the crashing kernel is itself a capture kernel booted on another
+CPU. If the MSR cannot be read, the old behaviour is kept.
+
+- With an ftrace redirect that skipped the restore on a non-BSP CPU:
+  4 of 4 crashes on CPU 64 saved a vmcore, against 8 of 8 panics.
+- With the patch itself on 6.18.59: in 3 of 3 crashes on CPU 64 with 47
+  IRQs on that CPU the capture kernel booted (the vmcore was confirmed
+  in 2, only the saved dmesg in the third), and 1 of 1 saved a vmcore
+  with 50 IRQs. Crashes on
+  CPUs 0, 1, 16, 65 and 127, a kexec (systemctl kexec) and a reboot
+  behaved as before, with no spurious 8259A, stale ISR or timer panic.
+- On current master (v7.5-rc1+) the patch applies, passes
+  checkpatch --strict and builds with W=1 for CONFIG_IRQ_REMAP with
+  Intel and AMD IOMMU enabled. I did not boot it on master.
+
+Questions
+---------
+- Is skipping the restore on a non-BSP CPU acceptable, or do you prefer
+  the check in native_machine_crash_shutdown()? I left
+  native_restore_boot_irq_mode() alone: virtual wire B already uses the
+  APIC ID of the calling CPU, but it still calls disconnect_bsp_APIC(),
+  which enables the local APIC of a non-BSP CPU.
+- I do not know why CPU 64 fails and the other non-BSP CPUs did not, nor
+  why the IRQ layout matters. The pending 8259A requests suggest it
+  depends on what is latched at the time of the crash. If you would
+  rather have the capture kernel also be robust against interrupts
+  taken before setup_local_APIC(), I can look at that separately.
+- Should this have a Fixes: tag? The virtual wire A code comes from
+  7c6d9f9785d1, and 339b2ae0cd5d added the restore call to the crash
+  path.
+
+I can test further patches on this hardware.
+
+Thanks,
+Bogdan Codres
+
+ drivers/iommu/irq_remapping.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/irq_remapping.c b/drivers/iommu/irq_remapping.c
+index 41bf65e4ea88..b600ee94faf9 100644
+--- a/drivers/iommu/irq_remapping.c
++++ b/drivers/iommu/irq_remapping.c
+@@ -10,6 +10,7 @@
+ 
+ #include <asm/hw_irq.h>
+ #include <asm/irq_remapping.h>
++#include <asm/msr.h>
+ #include <asm/processor.h>
+ #include <asm/x86_init.h>
+ #include <asm/apic.h>
+@@ -29,6 +30,27 @@ bool enable_posted_msi __ro_after_init;
+ static int disable_irq_remap;
+ static struct irq_remap_ops *remap_ops;
+ 
++/*
++ * Virtual wire A software-enables the local APIC of the calling CPU again and
++ * unmasks LINT0 as ExtINT, which only makes sense on the BSP. The restore
++ * hook is called on whichever CPU crashed, right before the jump into the
++ * kdump kernel. Entering that kernel on any other CPU with the local APIC
++ * enabled and LINT0 open lets legacy and device interrupts hit it before it
++ * has initialised the 8259A and its local APIC. A non-BSP CPU is better left
++ * the way lapic_shutdown() left it; the kdump kernel sets up its own local
++ * APIC.
++ */
++static bool irq_remapping_cpu_is_bsp(void)
++{
++	u64 apicbase;
++
++	/* If the BSP flag cannot be read, keep the old behaviour */
++	if (rdmsrq_safe(MSR_IA32_APICBASE, &apicbase))
++		return true;
++
++	return apicbase & MSR_IA32_APICBASE_BSP;
++}
++
+ static void irq_remapping_restore_boot_irq_mode(void)
+ {
+ 	/*
+@@ -38,7 +60,8 @@ static void irq_remapping_restore_boot_irq_mode(void)
+ 	 * As this gets called during crash dump, keep this simple for
+ 	 * now.
+ 	 */
+-	if (boot_cpu_has(X86_FEATURE_APIC) || apic_from_smp_config())
++	if ((boot_cpu_has(X86_FEATURE_APIC) || apic_from_smp_config()) &&
++	    irq_remapping_cpu_is_bsp())
+ 		disconnect_bsp_APIC(0);
+ }
+ 
+-- 
+2.51.0
+
 
