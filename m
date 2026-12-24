@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C1A606A31A
-	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B425606A31A
+	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jttfmVyj;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=tMTgkoqV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2khmEpqW;
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=fcW2DHv+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f3Beu3XOev0Ov1WyxDcC3Am0tmxKk+9kBzIAJ+4OvKg=; b=jttfmVyjrkPocCSp9/aDbNFwir
-	WLjxH7OUkoWpk1I9rclddznuRTENps0CrA2Qrsr8VhFRs0iyzvRv/4TigLtqk6CDFn9NlLbfKEdvy
-	ect403QsWQxv/BWRhH/FuuLagz/A6zygfVO4XKop/Twp6QhcS/YG0j3kwQlULJPKjoTzy5T00qHNm
-	2U1Kgojx9XkzNAyuBFj8yY0RCxtlZSYjUkUow5IBRGf+KF+IFGLn1YcAbhRqT6C6HI57d4+tIEe5Q
-	SdM7NkRD5MGieuRS+uqwQUAe8DhNsKpt0VIQ0WwzTAmXDQmkgnAgNw/XNOHc0RpsWaX0edUiBc73R
-	yf3GblsA==;
+	bh=WsGQeRfduDPNhVgwJs2FFsdJDgaymWl3Lb37oMlyuBU=; b=2khmEpqWPy8We+f/BTqOXaLxH4
+	NIAOFgSiqfezJjive6OY4RhRcImI2kMYi160nCAHPHt3mgiW40R/02MN+en/j29UN+b3iaD6ipV8c
+	KiUv+gDKyg2P8Q/WZWaRfXV9KFKu3bGtn2vSAJE6k5d75mVez+ERtreHxnFQHiPgV2KnNHakM6snJ
+	gpQHa1lkfOwnb/HrRPXrHVX/mH3lnCfjt3jhYklux8JzrphZblwQy78Iv/xTx1HH3Ld6+NjtN8xy5
+	t9127MRCBevDOt5TvimqCL5VHZXQ/n8ok3xYNtrEV+3Mrmq8GQwtK4vb8/gJMeaCl/XLpROJXqV7c
+	SVbp35ZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiDe-0000000F7xz-2Ws7;
-	Thu, 24 Dec 2026 12:46:54 +0000
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com ([35.162.73.231])
+	id 1xgiE0-0000000F85h-3d55;
+	Thu, 24 Dec 2026 12:47:16 +0000
+Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com ([50.112.246.219])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiDa-0000000F7x2-2ImK;
-	Thu, 24 Dec 2026 12:46:53 +0000
+	id 1xgiDy-0000000F84V-0ZNw;
+	Thu, 24 Dec 2026 12:47:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798116410; x=1829652410;
+  t=1798116434; x=1829652434;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=f3Beu3XOev0Ov1WyxDcC3Am0tmxKk+9kBzIAJ+4OvKg=;
-  b=tMTgkoqVOO7YBs2U6zpJKXFYbb9T3Yw/uAtv3jsNSQDL3z8O48bUixvw
-   1GiilQr4nC6wKJzpXRCkX3fsOZpJr8/SpnfzJ8KbmS4G6iSubrTJuz7tx
-   lpbO3MYXZ1qvPwwqtWLBLfxao/zocju616+HOY0mfUnuZOsjI/Ym7GWfX
-   yD2KKXruvnTT4xbrTj+bLU52vWr/gcUEK19GjEUQDnIeVTZFbQxbzOMPx
-   RRRcdhs5PVVDmwayW/iPj+pnkFhVOnUlyWTNFOPIh17IIQtFrcbPOdyHJ
-   I+6rB2hA7KnOtbYjorW9WiuNyGI0PMLnB/PnfJ8NBrUNJzy94FgiVlUkE
-   Q==;
-X-CSE-ConnectionGUID: D/ExeLtlRkWKMjvaeYT2fw==
-X-CSE-MsgGUID: jWK6zLdkQwSKrYkUvevgCQ==
+  bh=WsGQeRfduDPNhVgwJs2FFsdJDgaymWl3Lb37oMlyuBU=;
+  b=fcW2DHv+FPK0WAmkDEDHgSFTOEym3221tdeUDu3hGg1ndecxe4+Nj1HY
+   KGNSat8HIj1lPA+Lz5XXW2hIzPy6s2k+CHJa0+ehAbaZp2JVZLZgnh89d
+   lr1shYogIC+L7BeyARWQU7WxwDut0uuPvcPzZ+MREicPJeqRK/+7CUmqS
+   hyIB4y7ZdtgiTrM0NV2HEjfmoe5uI854FmvmlovF2qm/VbgeFT396RhkI
+   BMvT02r39mGSgqYndZtIbGDCkPKnSGMBuk/sei8vIzxa2DVXic6+rZ28/
+   JSZfyC0SSTxvAIx2AJZKLZfdddrZvV4dHPmSzElGw5pMgVIyspwm2V69M
+   A==;
+X-CSE-ConnectionGUID: ufLudbAdQtOPA6jO8qtHoA==
+X-CSE-MsgGUID: iHGswF7iRVGELo8usq8bmA==
 X-IronPort-AV: E=Sophos;i="6.29,124,1794873600"; 
-   d="scan'208";a="37715196"
+   d="scan'208";a="37685300"
 Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:46:50 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:22129]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
- id d4154c70-4f9e-4773-9611-f0b5eabbe253; Thu, 24 Dec 2026 12:46:49 +0000 (UTC)
-X-Farcaster-Flow-ID: d4154c70-4f9e-4773-9611-f0b5eabbe253
+  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:47:13 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:17385]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.17.185:2525] with esmtp (Farcaster)
+ id e8965af6-5973-4ec7-8665-1c2969e4b623; Thu, 24 Dec 2026 12:47:13 +0000 (UTC)
+X-Farcaster-Flow-ID: e8965af6-5973-4ec7-8665-1c2969e4b623
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 24 Dec 2026 12:46:49 +0000
+ Thu, 24 Dec 2026 12:47:13 +0000
 Received: from dev-dsk-ddinoiu-1a-72ab907a.eu-west-1.amazon.com
  (172.19.107.143) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Thu, 24 Dec 2026
- 12:46:47 +0000
+ 12:47:10 +0000
 From: Damian Dinoiu <ddinoiu@amazon.de>
 To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>, Andrew Morton
@@ -69,9 +69,9 @@ CC: David Woodhouse <dwmw@amazon.co.uk>, Evangelos Petrongonas
 	<epetron@amazon.de>, <nh-open-source@amazon.com>,
 	<liveupdate@lists.linux.dev>, <kexec@lists.infradead.org>,
 	<linux-arm-kernel@lists.infradead.org>
-Subject: [RFC PATCH 12/13] liveupdate: cpu_preserve: Take back parked CPUs cooperatively at boot
-Date: Thu, 24 Dec 2026 12:41:31 +0000
-Message-ID: <20261224124132.27270-13-ddinoiu@amazon.de>
+Subject: [RFC PATCH 13/13] selftests/liveupdate: Add a vmtest of cooperative kexec
+Date: Thu, 24 Dec 2026 12:41:32 +0000
+Message-ID: <20261224124132.27270-14-ddinoiu@amazon.de>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261224124132.27270-1-ddinoiu@amazon.de>
 References: <20261224124132.27270-1-ddinoiu@amazon.de>
@@ -79,11 +79,11 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_044650_669738_34C263F6 
-X-CRM114-Status: GOOD (  29.88  )
+X-CRM114-CacheID: sfid-20261224_044714_257950_27E7513D 
+X-CRM114-Status: GOOD (  23.39  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,255 +103,495 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After a live update kexec, the next kernel keeps a parked CPU hidden
-until userspace finishes its CPU file, and only then brings it back
-through PSCI CPU_OFF and CPU_ON. Until then the CPU is unusable, even
-when it only waits in its park loop.
+Add luo_cpu_coop. Stage 1 preserves and unpreserves one CPU, then
+preserves every secondary CPU. Stage 2 checks that the new kernel
+brought them online at boot, before their files are retrieved, which
+only the cooperative release does. It then finishes their session,
+preserves and unpreserves one of them again, and takes each offline and
+online through firmware.
 
-Release the CPUs that wait for it at boot instead. When hiding the
-CPUs, check which ones are eligible for a cooperative release: present
-CPUs that read PARKED and have CAP_COOP set. These CPUs stay present
-and are marked for the cooperative release, which takes them out of the
-preserved CPU masks. Every other preserved CPU is hidden.
-
-When a released CPU does not come online within the five seconds that
-__cpu_up() waits, it goes through the recall. If it did not take the
-release yet, it is marked as preserved again and hidden, so that its
-CPU file takes it back through firmware. A CPU that took the release
-and still did not come online is left as it is.
+vmtest.sh checks that the serial log has "cooperative kexec releases N
+parked CPUs", with N one less than -smp, and no "cooperative release
+taken back". It skips the test when cooperative kexec is not supported,
+as under TCG. -E starts the kernels at EL2.
 
 Signed-off-by: Damian Dinoiu <ddinoiu@amazon.de>
 ---
- kernel/liveupdate/Kconfig        |   9 ++-
- kernel/liveupdate/cpu_preserve.c | 134 +++++++++++++++++++++++--------
- 2 files changed, 106 insertions(+), 37 deletions(-)
+ tools/testing/selftests/liveupdate/Makefile   |   1 +
+ .../selftests/liveupdate/luo_cpu_coop.c       | 301 ++++++++++++++++++
+ .../selftests/liveupdate/run-vmtests.sh       |   1 +
+ tools/testing/selftests/liveupdate/vmtest.sh  |  61 +++-
+ 4 files changed, 359 insertions(+), 5 deletions(-)
+ create mode 100644 tools/testing/selftests/liveupdate/luo_cpu_coop.c
 
-diff --git a/kernel/liveupdate/Kconfig b/kernel/liveupdate/Kconfig
-index b35743619b541..00327adb50b3a 100644
---- a/kernel/liveupdate/Kconfig
-+++ b/kernel/liveupdate/Kconfig
-@@ -121,8 +121,13 @@ config LIVEUPDATE_CPU
- 	  Its execution context, state, and necessary page tables are handed
- 	  over across the kexec transition using the KHO
- 	  framework. The incoming kernel detects preserved cores during early
--	  boot and avoids bringing them up during smp_init(), keeping them
--	  isolated and running their assigned workloads.
-+	  boot. When a core waits in its park loop, has run no workload there,
-+	  and the outgoing kernel prepared it for cooperative kexec, smp_init()
-+	  takes it back without calling firmware. The incoming kernel avoids
-+	  bringing up every other preserved core during smp_init(), keeping it
-+	  isolated and running its assigned workload until userspace finishes
-+	  its CPU file. When a core has another logical number in the incoming
-+	  kernel, that kernel takes none of them back.
+diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+index 0fa80f26a191a..95f881698d232 100644
+--- a/tools/testing/selftests/liveupdate/Makefile
++++ b/tools/testing/selftests/liveupdate/Makefile
+@@ -4,6 +4,7 @@ TEST_GEN_PROGS += liveupdate
  
- 	  This capability is a core building block for live-updating virtual
- 	  machine hosts (e.g. Caretaker/OrphanVM) without pausing or
-diff --git a/kernel/liveupdate/cpu_preserve.c b/kernel/liveupdate/cpu_preserve.c
-index b26fc4e1de949..d91b46a090168 100644
---- a/kernel/liveupdate/cpu_preserve.c
-+++ b/kernel/liveupdate/cpu_preserve.c
-@@ -39,24 +39,29 @@
-  *     |                     PRESERVED_PARKED                        |
-  *     |          (Removed from scheduler, loops in park)            |
-  *     +-------------------------------------------------------------+
-- *                                    |
-- *                                    | [Live Update: kexec]
-- *                                    v
-- *     +-------------------------------------------------------------+
-- *     |                     INCOMING PRESERVED                      |
-- *     |         (Parked on-core, skipped in secondary boot)         |
-- *     |       (State restored upon session retrieve; stays running) |
-- *     +-------------------------------------------------------------+
-- *                                    |
-- *                                    | unpreserve / finish (via LUO session)
-- *                                    v
-- *     +-------------------------------------------------------------+
-- *     |                          OFFLINE                            |
-- *     |            (Park loop exited, architecturally idle)         |
-- *     +-------------------------------------------------------------+
-- *                                    |
-- *                                    | automatic add_cpu()
-- *                                    v
-+ *                  |                                   |
-+ *                  | [Live Update: kexec]              | unpreserve (via LUO fd)
-+ *                  v                                   |
-+ *     +---------------------------+                    |
-+ *     |    INCOMING PRESERVED     |                    |
-+ *     |  (Parked on-core or in a  |                    |
-+ *     |  workload, found at boot) |                    |
-+ *     +---------------------------+                    |
-+ *        |                   |                         |
-+ *        | park loop,        | other: skipped in       |
-+ *        | cooperative:      | secondary boot, state   |
-+ *        | released by       | restored on retrieve,   |
-+ *        | smp_init()        | stays running until     |
-+ *        |                   | unpreserve / finish     |
-+ *        |                   | (via LUO session)       |
-+ *        |                   v                         v
-+ *        |    +------------------------------------------------+
-+ *        |    |                    OFFLINE                     |
-+ *        |    |   (Park loop exited, architecturally idle)     |
-+ *        |    +------------------------------------------------+
-+ *        |                             |
-+ *        |                             | automatic add_cpu()
-+ *        v                             v
-  *     +-------------------------------------------------------------+
-  *     |                          ONLINE                             |
-  *     |                (Rejoined host scheduling)                   |
-@@ -80,14 +85,20 @@
-  *
-  * 4. **Incoming boot:** During early boot, the incoming kernel restores the
-  *    preserved CPU mask from the KHO FLB before secondary SMP bringup and
-- *    skips bringing preserved cores online, maintaining isolation.
-+ *    releases the preserved cores that wait in their park loop for
-+ *    cooperative kexec during that bringup, without firmware.  It skips
-+ *    bringing the other preserved cores online, maintaining isolation.  If
-+ *    a core has a different logical number, it takes none of them back.
-  *
-  * 5. **Retrieval and unpreservation:** When userspace retrieves the session in
-  *    the incoming kernel, it receives the open ``preserve`` file descriptor.
-- *    Retrieving the session reconnects the descriptors and restores on-core session
-- *    state while keeping the core running. Finalizing the session (``finish``)
-- *    or closing the fd unpreserves the CPU, signaling the core to exit the
-- *    parking loop and automatically restoring it online via add_cpu().
-+ *    For a CPU that the incoming kernel kept preserved, retrieving the file
-+ *    asks a workload on it to return to the park loop while keeping the core
-+ *    running, and finishing the session (``finish``) unpreserves the CPU,
-+ *    signaling the core to exit the parking loop and automatically restoring
-+ *    it online via add_cpu().  A CPU taken back at boot is online already.
-+ *    In the kernel that preserved the CPU, closing the LUO session before
-+ *    the kexec unpreserves the CPU the same way.
-  *
-  * Architecture Requirements
-  * =========================
-@@ -157,6 +168,13 @@
-  * cpu_preserved_should_exit() says so.  A CPU that waits in its park loop and
-  * has seen no workload command since it got there also accepts the cooperative
-  * kexec command on a system where that can work, see cpu_preserved_park_loop().
-+ *
-+ * A CPU that runs a workload when the kernel is replaced keeps running it in
-+ * the next kernel, which keeps the CPU preserved until userspace finishes the
-+ * CPU's file.  Retrieving the file asks the workload to return to the park
-+ * loop, and finishing it turns the CPU off and starts it again through
-+ * firmware.  When the next kernel refuses the handover, it can do neither,
-+ * and leaves the CPU as it is.  No workload in this tree crosses a kexec.
-  */
- 
- #define pr_fmt(fmt) "cpu_preserve: " fmt
-@@ -1533,6 +1551,18 @@ bool cpu_preserved_coop_recall(unsigned int cpu)
- 	return true;
- }
- 
+ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
+ TEST_GEN_PROGS_EXTENDED += luo_cpu_preserve
++TEST_GEN_PROGS_EXTENDED += luo_cpu_coop
+ TEST_GEN_PROGS_EXTENDED += luo_multi_session
+ TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
+ TEST_GEN_PROGS_EXTENDED += luo_stress_files
+diff --git a/tools/testing/selftests/liveupdate/luo_cpu_coop.c b/tools/testing/selftests/liveupdate/luo_cpu_coop.c
+new file mode 100644
+index 0000000000000..3a11eab1d52fe
+--- /dev/null
++++ b/tools/testing/selftests/liveupdate/luo_cpu_coop.c
+@@ -0,0 +1,301 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
 +/*
-+ * Boot may release cooperatively a present CPU that waits in its park
-+ * loop, reading %CPU_PRESERVED_PARKED with %CPU_PRESERVED_CAP_COOP, when
-+ * @coop is set.
++ * A selftest of a live update in which the next kernel takes the preserved
++ * CPUs back with cooperative kexec. It needs an arm64 host with KVM: under
++ * TCG, the PSCI of QEMU reports SMCCC 1.0, the kernel refuses cooperative
++ * kexec, and vmtest.sh skips the test.
++ *
++ * Stage 1 first preserves one CPU in a session of its own and closes that
++ * session, which brings the CPU back online in the same kernel through
++ * firmware, with PSCI CPU_OFF and CPU_ON. It then preserves every secondary
++ * CPU, and fails when one of them is offline, so that stage 2 finds the same
++ * CPUs in sysfs.
++ *
++ * Stage 2 checks that the new kernel brought them online at boot and
++ * preserves none of them, before it retrieves their files. A parked CPU is
++ * online then only if the new kernel released it from its park loop. It
++ * then checks that their session finishes, that tasks run on them, that one
++ * of them can be preserved and unpreserved again, and that they can be taken
++ * offline and brought online again like any other CPU.
 + */
-+static bool cpu_preserved_coop_can_release(bool coop, bool present, u32 word,
-+					   u32 caps)
++
++#define _GNU_SOURCE
++#include <fcntl.h>
++#include <sched.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++#include <libliveupdate.h>
++
++#define TEST_SESSION_NAME "cpu-coop-session"
++#define PROBE_SESSION_NAME "cpu-coop-probe"
++#define STATE_SESSION_NAME "cpu_coop_state"
++#define STATE_MEMFD_TOKEN 999
++#define CPU_TOKEN_BASE 0x100
++
++/* As luo_cpu_preserve: CPU 0 is never preserved, and CPU 255 is the last. */
++#define MAX_CPUS 256
++
++#ifndef CPU_SET
++/* nolibc, which vmtest.sh builds against, has no cpu_set_t. */
++#define NOLIBC_CPU_BITS (8 * sizeof(unsigned long))
++
++struct nolibc_cpu_set {
++	unsigned long bits[1024 / NOLIBC_CPU_BITS];
++};
++
++#define cpu_set_t struct nolibc_cpu_set
++
++static void nolibc_cpu_set(int cpu, cpu_set_t *set)
 +{
-+	return coop && present && word == CPU_PRESERVED_PARKED &&
-+	       (caps & CPU_PRESERVED_CAP_COOP);
++	set->bits[cpu / NOLIBC_CPU_BITS] |= 1UL << (cpu % NOLIBC_CPU_BITS);
 +}
 +
- /*
-  * FLB Ops for Preserved CPUs
-  */
-@@ -1587,7 +1617,10 @@ static void cpu_preserved_flb_unpreserve(struct liveupdate_flb_op_args *argp)
- static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
- {
- 	struct cpu_preserved_global_ser *ser;
--	struct cpu_preserved_pcpu_ser *pcpus;
-+	struct cpu_preserved_pcpu_ser *pcpus, *mb;
-+	bool coop;
-+	u32 word, caps;
-+	unsigned int nr_coop = 0;
- 	u64 nr_bits;
- 	int cpu;
- 
-@@ -1595,6 +1628,7 @@ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
- 		return -EINVAL;
- 
- 	ser = phys_to_virt(argp->data);
-+	coop = ser->flags & CPU_PRESERVED_GLOBAL_COOP;
- 	arch_cpu_preserved_early_init();
- 
- 	/*
-@@ -1640,11 +1674,31 @@ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
- 		WRITE_ONCE(cpu_preserved_pcpus_va, pcpus);
- 		cpu_preserved_clean(&cpu_preserved_pcpus_va);
- 	}
++#define CPU_ZERO(set) memset(set, 0, sizeof(cpu_set_t))
++#define CPU_SET(cpu, set) nolibc_cpu_set(cpu, set)
++#endif
++
++static int read_cpu_attr(int cpu, const char *attr)
++{
++	char path[64], buf[16] = {};
++	int fd, len;
++
++	snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/%s",
++		 cpu, attr);
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return -1;
++	len = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++
++	return len > 0 ? atoi(buf) : -1;
++}
++
++static int write_cpu_online(int cpu, int online)
++{
++	char path[64];
++	int fd, len;
++
++	snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/online",
++		 cpu);
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -1;
++	len = write(fd, online ? "1" : "0", 1);
++	close(fd);
++
++	return len == 1 ? 0 : -1;
++}
++
++/*
++ * The first CPU after @cpu that can be preserved, so with a preserve
++ * attribute, or -1.
++ */
++static int next_test_cpu(int cpu)
++{
++	for (cpu++; cpu < MAX_CPUS; cpu++) {
++		if (read_cpu_attr(cpu, "preserve") >= 0)
++			return cpu;
++	}
++
++	return -1;
++}
++
++static int preserve_cpu(int session_fd, int cpu)
++{
++	char path[64];
++	int cpu_fd, ret;
++
++	snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/preserve",
++		 cpu);
++	cpu_fd = open(path, O_RDONLY);
++	if (cpu_fd < 0)
++		return -1;
++
++	ret = luo_session_preserve_fd(session_fd, cpu_fd, CPU_TOKEN_BASE + cpu);
++	close(cpu_fd);
++
++	return ret;
++}
++
++/* Move this task to @cpu and check that it runs there. */
++static int run_on_cpu(int cpu)
++{
++	unsigned int cur;
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(cpu, &set);
++	if (syscall(__NR_sched_setaffinity, 0, sizeof(set), &set))
++		return -1;
++	if (syscall(__NR_getcpu, &cur, NULL, NULL))
++		return -1;
++
++	return cur == (unsigned int)cpu ? 0 : -1;
++}
++
++static void run_anywhere(void)
++{
++	cpu_set_t set;
++
++	memset(&set, 0xff, sizeof(set));
++	if (syscall(__NR_sched_setaffinity, 0, sizeof(set), &set))
++		fail_exit("Cannot reset the CPU affinity");
++}
++
++/*
++ * Preserve @cpu in a session of its own and close the session, which
++ * unpreserves it and starts it again through firmware. The CPU must be
++ * online and not preserved afterwards.
++ */
++static void unpreserve_round_trip(int luo_fd, int cpu, int stage)
++{
++	int session_fd;
++
++	session_fd = luo_create_session(luo_fd, PROBE_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_create_session for '%s'", PROBE_SESSION_NAME);
++	if (preserve_cpu(session_fd, cpu) < 0)
++		fail_exit("preserve_cpu for cpu %d", cpu);
++	if (read_cpu_attr(cpu, "online") != 0)
++		fail_exit("CPU %d is still online after preservation", cpu);
++	close(session_fd);
++
++	if (read_cpu_attr(cpu, "online") != 1)
++		fail_exit("CPU %d is not online after its session was closed", cpu);
++	if (read_cpu_attr(cpu, "preserve") != 0)
++		fail_exit("CPU %d still reads as preserved after its session was closed",
++			  cpu);
++	if (run_on_cpu(cpu) < 0)
++		fail_exit("Cannot run on CPU %d after its session was closed", cpu);
++	run_anywhere();
++
++	ksft_print_msg("[STAGE %d] CPU %d preserved and unpreserved\n", stage,
++		       cpu);
++}
++
++/* Stage 1: Executed before kexec */
++static void run_stage_1(int luo_fd)
++{
++	int cpu, session_fd, first = -1, nr = 0;
++
++	for (cpu = next_test_cpu(0); cpu > 0; cpu = next_test_cpu(cpu)) {
++		if (read_cpu_attr(cpu, "preserve") != 0 ||
++		    read_cpu_attr(cpu, "online") != 1)
++			fail_exit("CPU %d is not online, or already preserved",
++				  cpu);
++		if (first < 0)
++			first = cpu;
++	}
++	if (first < 0)
++		fail_exit("No online CPU with a preserve attribute found");
++
++	unpreserve_round_trip(luo_fd, first, 1);
++
++	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
++
++	session_fd = luo_create_session(luo_fd, TEST_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_create_session for '%s'", TEST_SESSION_NAME);
++
++	for (cpu = next_test_cpu(0); cpu > 0; cpu = next_test_cpu(cpu)) {
++		if (preserve_cpu(session_fd, cpu) < 0)
++			fail_exit("preserve_cpu for cpu %d", cpu);
++		if (read_cpu_attr(cpu, "online") != 0)
++			fail_exit("CPU %d is still online after preservation", cpu);
++		if (read_cpu_attr(cpu, "preserve") != 1)
++			fail_exit("CPU %d does not read as preserved", cpu);
++		nr++;
++	}
++
++	ksft_print_msg("[STAGE 1] %d CPUs preserved and offline\n", nr);
++
++	close(luo_fd);
++	daemonize_and_wait();
++}
++
++/* Stage 2: Executed after kexec */
++static void run_stage_2(int luo_fd, int state_session_fd)
++{
++	int stage, cpu, session_fd, fd, first = -1, nr = 0;
++
++	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
++	if (stage != 2)
++		fail_exit("State memfd reads stage %d", stage);
++
++	/* Before any retrieval, the new kernel took the CPUs back at boot. */
++	for (cpu = next_test_cpu(0); cpu > 0; cpu = next_test_cpu(cpu)) {
++		if (read_cpu_attr(cpu, "online") != 1)
++			fail_exit("CPU %d is not online after kexec", cpu);
++		if (read_cpu_attr(cpu, "preserve") != 0)
++			fail_exit("CPU %d still reads as preserved", cpu);
++		if (run_on_cpu(cpu) < 0)
++			fail_exit("Cannot run on CPU %d", cpu);
++		if (first < 0)
++			first = cpu;
++		nr++;
++	}
++	if (!nr)
++		fail_exit("No CPU with a preserve attribute found");
++	run_anywhere();
++
++	ksft_print_msg("[STAGE 2] %d CPUs online and running tasks\n", nr);
++
++	session_fd = luo_retrieve_session(luo_fd, TEST_SESSION_NAME);
++	if (session_fd < 0)
++		fail_exit("luo_retrieve_session for '%s'", TEST_SESSION_NAME);
++
++	for (cpu = next_test_cpu(0); cpu > 0; cpu = next_test_cpu(cpu)) {
++		fd = luo_session_retrieve_fd(session_fd, CPU_TOKEN_BASE + cpu);
++		if (fd < 0)
++			fail_exit("luo_session_retrieve_fd for cpu %d", cpu);
++		close(fd);
++	}
++
++	if (luo_session_finish(session_fd) < 0)
++		fail_exit("luo_session_finish for test session");
++	close(session_fd);
++
++	for (cpu = next_test_cpu(0); cpu > 0; cpu = next_test_cpu(cpu)) {
++		if (read_cpu_attr(cpu, "online") != 1 ||
++		    read_cpu_attr(cpu, "preserve") != 0)
++			fail_exit("CPU %d is not back after its session finished",
++				  cpu);
++		if (run_on_cpu(cpu) < 0)
++			fail_exit("Cannot run on CPU %d", cpu);
++	}
++	run_anywhere();
 +
 +	/*
-+	 * Leave a CPU that waits for cooperative kexec preserved and present,
-+	 * for smp_init() to release it, see cpu_preserved_coop_release().
-+	 * Hide every other one.
++	 * A second hop through the park loop, by a CPU that entered this
++	 * kernel through the cooperative page.
 +	 */
-+	for_each_cpu(cpu, &cpu_preserved_incoming.mask) {
-+		mb = &pcpus[cpu];
-+		/* The CPU stores its caps before it reports PARKED. */
-+		word = smp_load_acquire(&mb->workload);
-+		caps = READ_ONCE(mb->caps);
-+		if (!cpu_preserved_coop_can_release(coop, cpu_present(cpu),
-+						    word, caps)) {
-+			set_cpu_present(cpu, false);
-+			continue;
-+		}
-+		per_cpu(cpu_preserved_coop_ser, cpu) = mb;
-+		cpumask_set_cpu(cpu, &cpu_preserved_coop_ready);
-+		nr_coop++;
++	unpreserve_round_trip(luo_fd, first, 2);
++
++	/* Firmware turns these CPUs off and on like any other CPU. */
++	for (cpu = next_test_cpu(0); cpu > 0; cpu = next_test_cpu(cpu)) {
++		if (write_cpu_online(cpu, 0) < 0 || read_cpu_attr(cpu, "online") != 0)
++			fail_exit("Cannot take CPU %d offline", cpu);
++		if (write_cpu_online(cpu, 1) < 0 || read_cpu_attr(cpu, "online") != 1)
++			fail_exit("Cannot bring CPU %d back online", cpu);
 +	}
- 	cpu_preserved_clean(&cpu_preserved_mask);
--	for_each_cpu(cpu, &cpu_preserved_mask)
--		set_cpu_present(cpu, false);
- 	mutex_unlock(&cpu_preserved_lock);
++
++	ksft_print_msg("[STAGE 2] %d CPUs went offline and online again\n", nr);
++
++	if (luo_session_finish(state_session_fd) < 0)
++		fail_exit("luo_session_finish for state session");
++	close(state_session_fd);
++
++	ksft_print_msg("\n--- CPU COOPERATIVE KEXEC TEST PASSED ---\n");
++}
++
++int main(int argc, char *argv[])
++{
++	return luo_test(argc, argv, STATE_SESSION_NAME,
++			run_stage_1, run_stage_2);
++}
+diff --git a/tools/testing/selftests/liveupdate/run-vmtests.sh b/tools/testing/selftests/liveupdate/run-vmtests.sh
+index b30e24f853b24..ec2d16eaf2e83 100755
+--- a/tools/testing/selftests/liveupdate/run-vmtests.sh
++++ b/tools/testing/selftests/liveupdate/run-vmtests.sh
+@@ -21,6 +21,7 @@ TEST_NAMES=(
+ 	"luo_stress_files"
+ 	"luo_stress_sessions"
+ 	"luo_cpu_preserve"
++	"luo_cpu_coop"
+ )
  
-+	if (nr_coop)
-+		pr_info("cooperative kexec releases %u parked CPUs\n", nr_coop);
- 	cpu_preserved_in_taken = true;
- 	argp->obj = ser;
- 	return 0;
-@@ -1878,9 +1932,12 @@ static int cpu_preserve_retrieve(struct liveupdate_file_op_args *args)
- 		return PTR_ERR(file);
+ function usage() {
+diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
+index 5ce4a78280343..262ae2fe71393 100755
+--- a/tools/testing/selftests/liveupdate/vmtest.sh
++++ b/tools/testing/selftests/liveupdate/vmtest.sh
+@@ -11,6 +11,8 @@ kernel_dir=$(realpath "$test_dir/../../../..")
+ workspace_dir=""
+ headers_dir=""
+ initrd=""
++nr_cpus=4
++qemu_timeout=30s
+ KEEP_WORKSPACE=0
  
- 	args->file = file;
--	cpu_preserve_restore_incoming_cpu(args->session, fser);
--	cpu_preserved_detach_workload(fser->cpu);
+ source "$test_dir/../kselftest/ktap_helpers.sh"
+@@ -37,13 +39,15 @@ function get_arch_conf() {
  
-+	/* One taken back cooperatively at boot is online already. */
-+	if (cpu_preserved_is_incoming(fser->cpu)) {
-+		cpu_preserve_restore_incoming_cpu(args->session, fser);
-+		cpu_preserved_detach_workload(fser->cpu);
-+	}
- 	return 0;
+ function usage() {
+ 	cat <<EOF
+-$0 [-d build_dir] [-j jobs] [-t target_arch] [-T test_name] [-w workspace_dir] [-k] [-h]
++$0 [-d build_dir] [-j jobs] [-t target_arch] [-T test_name] [-w workspace_dir]
++	[-E] [-k] [-h]
+ Options:
+ 	-d)	path to the kernel build directory (default: .luo_test_build.<arch>)
+ 	-j)	number of jobs for compilation
+ 	-t)	run test for target_arch (aarch64, x86_64, riscv64)
+ 	-T)	test name to run (default: luo_kexec_simple)
+ 	-w)	custom workspace directory (default: creates temp dir)
++	-E)	start the kernels at EL2 (aarch64 only, QEMU virtualization=on)
+ 	-k)	keep workspace directory
+ 	-h)	display this help
+ EOF
+@@ -176,24 +180,64 @@ EOF
+ 	"$build_dir/scripts/gen_init_cpio" "$workspace_dir/cpio_list" > "$initrd"
  }
  
-@@ -1898,13 +1955,20 @@ static void cpu_preserve_finish(struct liveupdate_file_op_args *args)
- 		return;
- 	}
++# Some results are visible only in the kernel log, which the serial console
++# holds for both kernels. skip_on_kernel_log() skips when the kernel that
++# preserved the CPUs cannot use cooperative kexec: EL2 without VHE, or no PSCI
++# CPU_OFF and AFFINITY_INFO through SMCCC 1.1. It runs before the check for
++# "TEST PASSED": without cooperative kexec the new kernel keeps the preserved
++# CPUs offline, so stage 2 fails. check_kernel_log() runs after it, and checks
++# that the new kernel released every secondary CPU and took no release back.
++function skip_on_kernel_log() {
++	local test_name=$1
++	local serial=$2
++
++	case "$test_name" in
++	luo_cpu_coop)
++		if grep -q "cooperative kexec is not supported here" "$serial"; then
++			skip "cooperative kexec is not supported in this VM"
++		fi
++		;;
++	esac
++}
++
++function check_kernel_log() {
++	local test_name=$1
++	local serial=$2
++	local nr_secondary=$((nr_cpus - 1))
++
++	case "$test_name" in
++	luo_cpu_coop)
++		if ! grep -q "cooperative kexec releases $nr_secondary parked CPUs" "$serial"; then
++			fail "The new kernel did not release $nr_secondary CPUs"
++		fi
++		if grep -q "cooperative release taken back" "$serial"; then
++			fail "The new kernel took a release back"
++		fi
++		;;
++	esac
++}
++
+ function run_qemu() {
+ 	local qemu_cmd=$1
+ 	local cmdline=$2
+ 	local kernel_path=$3
++	local test_name=$4
+ 	local serial="$workspace_dir/qemu.serial"
  
--	if (args->retrieve_status <= 0)
--		cpu_preserve_restore_incoming_cpu(args->session, fser);
--
--	if (cpu_unpreserve(fser->cpu))
--		pr_err("CPU%u did not stop, keeping the previous kernel's CPU memory\n",
--		       fser->cpu);
--
-+	/*
-+	 * A CPU kept preserved at boot is taken back here.  Every other CPU of
-+	 * the handover was released at boot, and left the stack the previous
-+	 * kernel gave it: free that stack.
-+	 */
-+	if (cpu_preserved_is_incoming(fser->cpu)) {
-+		if (args->retrieve_status <= 0)
-+			cpu_preserve_restore_incoming_cpu(args->session, fser);
-+		if (cpu_unpreserve(fser->cpu))
-+			pr_err("CPU%u did not stop, keeping the previous kernel's CPU memory\n",
-+			       fser->cpu);
-+	} else if (fser->stack_pa) {
-+		kho_restore_free(phys_to_virt(fser->stack_pa));
-+	}
- 	kho_restore_free(fser);
+ 	cmdline="$cmdline liveupdate=on panic=-1"
+ 
+ 	echo "# Serial Log: $serial"
+-	timeout 30s \
+-	$qemu_cmd -m 1G -smp 4 -no-reboot -nographic -nodefaults \
++	timeout "$qemu_timeout" \
++	$qemu_cmd -m 1G -smp "$nr_cpus" -no-reboot -nographic -nodefaults \
+ 		  -accel kvm -accel hvf -accel tcg \
+ 		  -serial file:"$serial" \
+ 		  -append "$cmdline" \
+ 		  -kernel "$kernel_path" \
+ 		  -initrd "$initrd"
+ 
++	skip_on_kernel_log "$test_name" "$serial"
+ 	grep "TEST PASSED" "$serial" &> /dev/null || fail "Liveupdate failed"
++	check_kernel_log "$test_name" "$serial"
+ }
+ 
+ function target_to_arch() {
+@@ -212,17 +256,19 @@ function main() {
+ 	local target="$(uname -m)"
+ 	local test_name="luo_kexec_simple"
+ 	local workspace_arg=""
++	local el2=0
+ 
+ 	set -o errtrace
+ 	trap fail ERR
+ 
+-	while getopts 'hd:j:t:T:w:k' opt; do
++	while getopts 'hd:j:t:T:w:Ek' opt; do
+ 		case $opt in
+ 		d) build_dir="$OPTARG" ;;
+ 		j) jobs="$OPTARG" ;;
+ 		t) target="$OPTARG" ;;
+ 		T) test_name="$OPTARG" ;;
+ 		w) workspace_arg="$OPTARG" ;;
++		E) el2=1 ;;
+ 		k) KEEP_WORKSPACE=1 ;;
+ 		h) usage; exit 0 ;;
+ 		*) echo "Unknown argument $opt"; usage; exit 1 ;;
+@@ -255,6 +301,11 @@ function main() {
+ 	mkdir -p "$build_dir"
+ 	build_dir=$(realpath "$build_dir")
+ 	get_arch_conf "$arch"
++	if [ "$el2" -eq 1 ]; then
++		[[ "$arch" == "arm64" ]] || skip "-E needs aarch64"
++		QEMU_CMD="${QEMU_CMD/-M virt/-M virt,virtualization=on,its=off}"
++		qemu_timeout=180s
++	fi
+ 
+ 	local make_cmd="make -s ARCH=$arch CROSS_COMPILE=$CROSS_COMPILE -j$jobs"
+ 	local make_cmd_build="$make_cmd -C $kernel_dir O=$build_dir"
+@@ -264,7 +315,7 @@ function main() {
+ 	local final_kernel="$build_dir/arch/$arch/boot/$KERNEL_IMAGE"
+ 	mkinitrd "$build_dir" "$final_kernel" "$test_name"
+ 
+-	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel"
++	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel" "$test_name"
+ 	ktap_test_pass "$test_name succeeded"
  }
  
 -- 
