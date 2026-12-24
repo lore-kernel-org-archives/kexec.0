@@ -2,65 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06877606A31A
-	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 21:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D8F606A692
+	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 22:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ATlwNxoP;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ClGWyM39
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0BmbjGbS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e38VXRr/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:In-Reply-To:Subject:CC:To:From:Date:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:References:List-Unsubscribe-Post:
-	List-Owner; bh=0a38kuBrHrAvMZLmCu9xy7gOq1kjyIQdww/FMDZwxPs=; b=ATlwNxoPOj8DdB
-	xLcBBuLJvCxwEzBY0eB4CBclKgf5POjp8G0SuI4Kj9aQH33UXI1Ccc/GDWrO7SJIjzc6isaVz4k7O
-	HokjxynHTogTLuVwPyK8Ao4RQowyq8ru+J6p+laucvOlErj6px3cJfCc2iiQVR3VbceAWsE1M/VKn
-	xsVT/htJcj9fV8EBZvLIs2Cp/2opOAcqX3GBHfhw5Uj/xaxJwAG6sT7TNHJAwgEWb9gaM4wjbP6D4
-	/ZjWauqqijj7oWGvH4btWjWOU5nmDEffCWyhHymDZyjr5YAmYrmlbqsbNIf1tgUu28PybmAkDMYp1
-	RM3MyD7UliasEcBAtZew==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=; b=0BmbjGbSu6Pfh/pW1QkCM3Ze+8
+	nRMre5DgM6MwEfujSPJ95KlZGFpmlfjGndi/UvNwjgvkRfTixLIt/Lwk509C0Cx5bOWWAUWZdZ7kJ
+	6ptAaP89S9iWW1h1naNVe55TeJD6z1vh//Gu200Po3au4GLpoWEyu0ZHG2748sjenBp3LiHwYu2pm
+	Hvu65+KGCgXbe3TDMzeUFE/n098MfGRQiZciU0HQkEptr0Db9EwDwaaAQzIIY61XaTV4JCQZnmBcr
+	bL676lhvtdLO41UFTNt6GYmAqbubYXklGso5iO+nMGsknbb2DCJgzn3szDgYy6hsU6f6n1V+NfDJM
+	r5ocmCxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgqa6-0000000FjX4-4066;
-	Thu, 24 Dec 2026 21:42:38 +0000
-Received: from out-32.mta0.migadu.com ([2001:41d0:1004:224b::20])
+	id 1xgrJg-0000000FkRC-1DgO;
+	Thu, 24 Dec 2026 22:29:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgqa0-0000000FjWf-4C6K
+	id 1xgrJe-0000000FkQu-0Cr8
 	for kexec@lists.infradead.org;
-	Thu, 24 Dec 2026 21:42:34 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=kzhVVmZNNWVXRhPCtnkLauLyeoQY0EoZDOZsDhc5TQk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798148548; v=1; x=1798753348;
- b=ClGWyM39z4HUvc0HnMYnz9xzwhA++fcF/ToPNNcM2wx8AklzBTcRIqJg/O7tGJrE+djUJXh8
- 1D0upZ7sQf3K/E4fVFSuh0csSjIKxON7hoc+lfVov//fl7GQor+nzRBjDOf7HIw5AEZb6mY+gU8
- T/rTuXoUDRErow5AdlnSsFhQ=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id c72bd90badfd6c27;
-	Thu, 24 Dec 2026 21:42:28 +0000
-X-Mizu-Trace-ID: c72bd90badfd6c27
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 24 Dec 2026 21:42:24 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: sinha.aryan03@gmail.com
-CC: akpm@linux-foundation.org, arnd@arndb.de, baoquan.he@linux.dev,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, pratyush@kernel.org,
- rppt@kernel.org, tatashin@kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_kexec=3A_Return_-EFAULT_when_c?=
- =?US-ASCII?Q?ompat_kexec=5Fload=28=29_fails_to_copy_segments?=
-In-Reply-To: <20261224151636.33871-1-sinha.aryan03@gmail.com>
-Message-ID: <5D64D2DA-6AF7-4F4B-B306-F96BDAD90057@linux.dev>
+	Thu, 24 Dec 2026 22:29:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 70F1A439A2;
+	Thu, 24 Dec 2026 22:29:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9C11F000DA;
+	Thu, 24 Dec 2026 22:29:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798151381;
+	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=;
+	h=From:To:Cc:Subject:Date;
+	b=e38VXRr/xJG7XZv8pvntOe/LbHVoDXtJiYR2qkwCEBZ9TyfbR0SdWqSCA/qn/f7IL
+	 s7opvpcWOUPgxzUgQaF71O4B6J0N5wlYkRBekMqSRgW90MzjVJXjPTHlqEl6ICksjV
+	 fqEqQ8ip+hRdrVIs8jmKYma1AZugExYLHE6mXsx7N8XhBAqtck3kx58Z0vyfNvSazW
+	 8mwWpKO5K+r3tB8hiJhBaWNknzeUvZ0S4nt2tcvMO8EHFoQPHaTUtJ113AwV3JUOtY
+	 28xCyhZkXy9ZkgdepjhVvcHI1FACTzSrvHTmJI4Pm+o+aznjg+XanZRiPpEgh49byc
+	 XMABxeOiuA8iQ==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	baoquan.he@linux.dev,
+	pratyush@kernel.org,
+	robh@kernel.org,
+	rppt@kernel.org,
+	saravanak@kernel.org,
+	tatashin@kernel.org
+Cc: devicetree@vger.kernel.org,
+	graf@amazon.com,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: [PATCH v1 0/3] kho: fix FDT property access and stale handover data
+Date: Thu, 24 Dec 2026 17:29:35 -0500
+Message-ID: <20261224222938.811248-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_134233_570562_806A5073 
-X-CRM114-Status: UNSURE (   8.93  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,57 +75,44 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 24 December 2026 15:15:42 GMT, Aryan Sinha <sinha.aryan03@gmail.com>
-wrote:
->copy_from_user() function returns the number of bytes it cannot copy.
-> The compat syscall passes that value back to the userspace, so a bad
-> segments
->pointer gives a positive return value and it looks like success.
->
->To fix this, we return -EFAULT like the code did before it was reworked,
->and like the
->native syscall does.
->
->Fixes: 5d700a0fd71d ("kexec: avoid compat_alloc_user_space")
+A couple more fixes from working on kho-ro series...
 
-Looks sane,
+FDT properties need only be four-byte aligned. With
+CONFIG_UBSAN_ALIGNMENT=y, a regular kexec exposed misaligned 64-bit
+loads in kho_retrieve_subtree(). With reserve_mem=, the same problem
+showed up in memblock. The first two patches use get_unaligned() for
+these reads.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+The last patch fixes a separate issue with successive kexecs. A
+kernel built without kho support can reuse the memory described by
+inherited /chosen properties, then pass those properties to the next
+kernel. Remove the stale properties when copying the device tree,
+even when the current kernel cannot provide a new handover.
+
+The x86-64 QEMU tests covered kexec with and without reserve_mem=.
+Host tests using libfdt also checked that the outgoing device tree
+drops stale properties with kho both enabled and disabled.
+
+No need to backport these to stable, so no Fixes.
+
+Pasha Tatashin (3):
+  kho: read 64-bit subtree properties with get_unaligned()
+  mm/memblock: use get_unaligned() for kho memory reservations
+  of: kexec: remove stale kho properties even without kho support
+
+ drivers/of/kexec.c           |  4 +---
+ kernel/liveupdate/kho_core.c |  6 +++---
+ mm/memblock.c                | 16 ++++++++++------
+ 3 files changed, 14 insertions(+), 12 deletions(-)
 
 
->Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
->---
-> kernel/kexec.c | 5 +++--
-> 1 file changed, 3 insertions(+), 2 deletions(-)
->
->diff --git a/kernel/kexec.c b/kernel/kexec.c
->index 90756dc63..614af1ec9 100644
->--- a/kernel/kexec.c
->+++ b/kernel/kexec.c
->@@ -289,9 +289,10 @@ COMPAT_SYSCALL_DEFINE4(kexec_load, compat_ulong_t, entry,
-> 		return -ENOMEM;
-> 
-> 	for (i = 0; i < nr_segments; i++) {
->-		result = copy_from_user(&in, &segments[i], sizeof(in));
->-		if (result)
->+		if (copy_from_user(&in, &segments[i], sizeof(in))) {
->+			result = -EFAULT;
-> 			goto fail;
->+		}
-> 
-> 		ksegments[i].buf   = compat_ptr(in.buf);
-> 		ksegments[i].bufsz = in.bufsz;
->
->base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
->
-
---- Thanks!
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
 
