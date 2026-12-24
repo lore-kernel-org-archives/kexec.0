@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8280606A31A
-	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:46:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C1A606A31A
+	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f+60wETb;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=sdvcx0bq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jttfmVyj;
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=tMTgkoqV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BJWeGmKm3IwW5zLv6Cba0PwfCnOwRHjRFsvs5zSzWJQ=; b=f+60wETbKGirvBhpeBDDeG0Nye
-	ZSOa9kXPUfRZ7WxbXI56MB+wnxQUmwqAfIna2zECTgq/Qj+QKZFsRmsErtG2Ma7PRIrwXOqoEOUTk
-	gAczs5i+dgeUBuH3pAqQ8BM2tAzkvfTRdX4QEWCVJVbuA5gNeApJOz8P/9QH6uK3Kq1Uy+JBTBkLk
-	Xu1NAxr1qmU25kXPWKdEhWWYJ4wkV8BllovL55wwm+bqDpaemw2elCoI1IX3AUgkw55tKYSAjh5rH
-	6eEErOT8lX/7j93Vy6aSKRDebxiCHitAggZjKxcCwwc7lV42M2irQg9KRMMipBTvX3YNqd2B5rP3H
-	NFS1gFow==;
+	bh=f3Beu3XOev0Ov1WyxDcC3Am0tmxKk+9kBzIAJ+4OvKg=; b=jttfmVyjrkPocCSp9/aDbNFwir
+	WLjxH7OUkoWpk1I9rclddznuRTENps0CrA2Qrsr8VhFRs0iyzvRv/4TigLtqk6CDFn9NlLbfKEdvy
+	ect403QsWQxv/BWRhH/FuuLagz/A6zygfVO4XKop/Twp6QhcS/YG0j3kwQlULJPKjoTzy5T00qHNm
+	2U1Kgojx9XkzNAyuBFj8yY0RCxtlZSYjUkUow5IBRGf+KF+IFGLn1YcAbhRqT6C6HI57d4+tIEe5Q
+	SdM7NkRD5MGieuRS+uqwQUAe8DhNsKpt0VIQ0WwzTAmXDQmkgnAgNw/XNOHc0RpsWaX0edUiBc73R
+	yf3GblsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiDJ-0000000F7rC-1ZVd;
-	Thu, 24 Dec 2026 12:46:33 +0000
-Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com ([35.155.198.111])
+	id 1xgiDe-0000000F7xz-2Ws7;
+	Thu, 24 Dec 2026 12:46:54 +0000
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com ([35.162.73.231])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiDG-0000000F7qH-0JNC;
-	Thu, 24 Dec 2026 12:46:31 +0000
+	id 1xgiDa-0000000F7x2-2ImK;
+	Thu, 24 Dec 2026 12:46:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798116390; x=1829652390;
+  t=1798116410; x=1829652410;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=BJWeGmKm3IwW5zLv6Cba0PwfCnOwRHjRFsvs5zSzWJQ=;
-  b=sdvcx0bqBz1TUTODo0q/mjUa0VOZGaDnjDc1CgsnyirmWGIGqIyRfyLJ
-   7QYZDlB0EdQrPIScx+HerORJPYM0dAspCSHRYTIq012hkkKiM0NCxXjUs
-   8PX8htuu/D/OO6NAqJ5BqqRCKTJrdVTpiNj8pvpoLmtRrA2l3tRhbhI7T
-   XRfL5LKxAtw81i/WFsnrTiF84ENxTIqBz7RxVzx//oYfypV+qOSF8LQV0
-   BW8f+OhmX8wGKbdgheW0MMxhfneqRbPdCIQJ4FTz8mKxhsBhS2GT2mWPx
-   uhiyH7oZvuAukA94AgUhf6w4FDLbWEMHiOhF1jk96FRItZSLuoB6IuaY+
+  bh=f3Beu3XOev0Ov1WyxDcC3Am0tmxKk+9kBzIAJ+4OvKg=;
+  b=tMTgkoqVOO7YBs2U6zpJKXFYbb9T3Yw/uAtv3jsNSQDL3z8O48bUixvw
+   1GiilQr4nC6wKJzpXRCkX3fsOZpJr8/SpnfzJ8KbmS4G6iSubrTJuz7tx
+   lpbO3MYXZ1qvPwwqtWLBLfxao/zocju616+HOY0mfUnuZOsjI/Ym7GWfX
+   yD2KKXruvnTT4xbrTj+bLU52vWr/gcUEK19GjEUQDnIeVTZFbQxbzOMPx
+   RRRcdhs5PVVDmwayW/iPj+pnkFhVOnUlyWTNFOPIh17IIQtFrcbPOdyHJ
+   I+6rB2hA7KnOtbYjorW9WiuNyGI0PMLnB/PnfJ8NBrUNJzy94FgiVlUkE
    Q==;
-X-CSE-ConnectionGUID: o9FdegYjSm+RVhczaamfgw==
-X-CSE-MsgGUID: Q8i2Hzp8RH+uGusA3gDX+A==
+X-CSE-ConnectionGUID: D/ExeLtlRkWKMjvaeYT2fw==
+X-CSE-MsgGUID: jWK6zLdkQwSKrYkUvevgCQ==
 X-IronPort-AV: E=Sophos;i="6.29,124,1794873600"; 
-   d="scan'208";a="37798547"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:46:26 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:31274]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
- id 25875344-d56b-4790-be7b-6e7f7ea8a59f; Thu, 24 Dec 2026 12:46:26 +0000 (UTC)
-X-Farcaster-Flow-ID: 25875344-d56b-4790-be7b-6e7f7ea8a59f
+   d="scan'208";a="37715196"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:46:50 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:22129]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
+ id d4154c70-4f9e-4773-9611-f0b5eabbe253; Thu, 24 Dec 2026 12:46:49 +0000 (UTC)
+X-Farcaster-Flow-ID: d4154c70-4f9e-4773-9611-f0b5eabbe253
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 24 Dec 2026 12:46:25 +0000
+ Thu, 24 Dec 2026 12:46:49 +0000
 Received: from dev-dsk-ddinoiu-1a-72ab907a.eu-west-1.amazon.com
  (172.19.107.143) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Thu, 24 Dec 2026
- 12:46:23 +0000
+ 12:46:47 +0000
 From: Damian Dinoiu <ddinoiu@amazon.de>
 To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>, Andrew Morton
@@ -69,9 +69,9 @@ CC: David Woodhouse <dwmw@amazon.co.uk>, Evangelos Petrongonas
 	<epetron@amazon.de>, <nh-open-source@amazon.com>,
 	<liveupdate@lists.linux.dev>, <kexec@lists.infradead.org>,
 	<linux-arm-kernel@lists.infradead.org>
-Subject: [RFC PATCH 11/13] liveupdate: cpu_preserve: Check parked CPUs by hardware id at boot
-Date: Thu, 24 Dec 2026 12:41:30 +0000
-Message-ID: <20261224124132.27270-12-ddinoiu@amazon.de>
+Subject: [RFC PATCH 12/13] liveupdate: cpu_preserve: Take back parked CPUs cooperatively at boot
+Date: Thu, 24 Dec 2026 12:41:31 +0000
+Message-ID: <20261224124132.27270-13-ddinoiu@amazon.de>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261224124132.27270-1-ddinoiu@amazon.de>
 References: <20261224124132.27270-1-ddinoiu@amazon.de>
@@ -79,11 +79,11 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_044630_162748_362C330A 
-X-CRM114-Status: GOOD (  21.76  )
+X-CRM114-CacheID: sfid-20261224_044650_669738_34C263F6 
+X-CRM114-Status: GOOD (  29.88  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,140 +103,256 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After a kexec, the incoming kernel keeps each parked CPU hidden from
-its bringup until userspace finishes the CPU's file [1]. It hides the
-CPU under the logical CPU number the previous kernel gave it, which can
-change. If the boot CPU is different from the previous one, the wrong
-CPUs are hidden.
+After a live update kexec, the next kernel keeps a parked CPU hidden
+until userspace finishes its CPU file, and only then brings it back
+through PSCI CPU_OFF and CPU_ON. Until then the CPU is unusable, even
+when it only waits in its park loop.
 
-Before hiding the CPUs, check that each one has the same logical
-number here, by the hardware id in its mailbox. When one does not,
-refuse the handover: hide no CPU and keep the previous kernel's CPU
-memory reserved, and let the CPU files of the handover name no CPU.
-The parked CPUs stay parked, since CPU_ON fails for them. Refuse the
-handover the same way when a parked CPU is above nr_cpu_ids, with a
-NULL object instead of an error: LUO latches a failed retrieve and
-warns when the last CPU file is finished.
+Release the CPUs that wait for it at boot instead. When hiding the
+CPUs, check which ones are eligible for a cooperative release: present
+CPUs that read PARKED and have CAP_COOP set. These CPUs stay present
+and are marked for the cooperative release, which takes them out of the
+preserved CPU masks. Every other preserved CPU is hidden.
 
-The outgoing kernel lists in the handover bitmap only the CPUs it
-preserves itself, so that a CPU still hidden from the update before,
-which has no filled mailbox, does not fail the check.
+When a released CPU does not come online within the five seconds that
+__cpu_up() waits, it goes through the recall. If it did not take the
+release yet, it is marked as preserved again and hidden, so that its
+CPU file takes it back through firmware. A CPU that took the release
+and still did not come online is left as it is.
 
-Link: https://lore.kernel.org/all/20260920193650.3373435-16-pasha.tatashin@soleen.com/ [1]
 Signed-off-by: Damian Dinoiu <ddinoiu@amazon.de>
 ---
-Ideally, the next kernel would translate the old logical CPU numbers to
-new ones by the hardware id. That translation was removed from this RFC,
-as it needs to be integrated with cpu_preserve first.
+ kernel/liveupdate/Kconfig        |   9 ++-
+ kernel/liveupdate/cpu_preserve.c | 134 +++++++++++++++++++++++--------
+ 2 files changed, 106 insertions(+), 37 deletions(-)
 
- kernel/liveupdate/cpu_preserve.c | 51 ++++++++++++++++++++++++++++++--
- 1 file changed, 48 insertions(+), 3 deletions(-)
-
+diff --git a/kernel/liveupdate/Kconfig b/kernel/liveupdate/Kconfig
+index b35743619b541..00327adb50b3a 100644
+--- a/kernel/liveupdate/Kconfig
++++ b/kernel/liveupdate/Kconfig
+@@ -121,8 +121,13 @@ config LIVEUPDATE_CPU
+ 	  Its execution context, state, and necessary page tables are handed
+ 	  over across the kexec transition using the KHO
+ 	  framework. The incoming kernel detects preserved cores during early
+-	  boot and avoids bringing them up during smp_init(), keeping them
+-	  isolated and running their assigned workloads.
++	  boot. When a core waits in its park loop, has run no workload there,
++	  and the outgoing kernel prepared it for cooperative kexec, smp_init()
++	  takes it back without calling firmware. The incoming kernel avoids
++	  bringing up every other preserved core during smp_init(), keeping it
++	  isolated and running its assigned workload until userspace finishes
++	  its CPU file. When a core has another logical number in the incoming
++	  kernel, that kernel takes none of them back.
+ 
+ 	  This capability is a core building block for live-updating virtual
+ 	  machine hosts (e.g. Caretaker/OrphanVM) without pausing or
 diff --git a/kernel/liveupdate/cpu_preserve.c b/kernel/liveupdate/cpu_preserve.c
-index cc6349fdd4417..b26fc4e1de949 100644
+index b26fc4e1de949..d91b46a090168 100644
 --- a/kernel/liveupdate/cpu_preserve.c
 +++ b/kernel/liveupdate/cpu_preserve.c
-@@ -256,8 +256,9 @@ static void cpu_preserved_sync_global_ser(void)
- 	if (!ser)
- 		return;
+@@ -39,24 +39,29 @@
+  *     |                     PRESERVED_PARKED                        |
+  *     |          (Removed from scheduler, loops in park)            |
+  *     +-------------------------------------------------------------+
+- *                                    |
+- *                                    | [Live Update: kexec]
+- *                                    v
+- *     +-------------------------------------------------------------+
+- *     |                     INCOMING PRESERVED                      |
+- *     |         (Parked on-core, skipped in secondary boot)         |
+- *     |       (State restored upon session retrieve; stays running) |
+- *     +-------------------------------------------------------------+
+- *                                    |
+- *                                    | unpreserve / finish (via LUO session)
+- *                                    v
+- *     +-------------------------------------------------------------+
+- *     |                          OFFLINE                            |
+- *     |            (Park loop exited, architecturally idle)         |
+- *     +-------------------------------------------------------------+
+- *                                    |
+- *                                    | automatic add_cpu()
+- *                                    v
++ *                  |                                   |
++ *                  | [Live Update: kexec]              | unpreserve (via LUO fd)
++ *                  v                                   |
++ *     +---------------------------+                    |
++ *     |    INCOMING PRESERVED     |                    |
++ *     |  (Parked on-core or in a  |                    |
++ *     |  workload, found at boot) |                    |
++ *     +---------------------------+                    |
++ *        |                   |                         |
++ *        | park loop,        | other: skipped in       |
++ *        | cooperative:      | secondary boot, state   |
++ *        | released by       | restored on retrieve,   |
++ *        | smp_init()        | stays running until     |
++ *        |                   | unpreserve / finish     |
++ *        |                   | (via LUO session)       |
++ *        |                   v                         v
++ *        |    +------------------------------------------------+
++ *        |    |                    OFFLINE                     |
++ *        |    |   (Park loop exited, architecturally idle)     |
++ *        |    +------------------------------------------------+
++ *        |                             |
++ *        |                             | automatic add_cpu()
++ *        v                             v
+  *     +-------------------------------------------------------------+
+  *     |                          ONLINE                             |
+  *     |                (Rejoined host scheduling)                   |
+@@ -80,14 +85,20 @@
+  *
+  * 4. **Incoming boot:** During early boot, the incoming kernel restores the
+  *    preserved CPU mask from the KHO FLB before secondary SMP bringup and
+- *    skips bringing preserved cores online, maintaining isolation.
++ *    releases the preserved cores that wait in their park loop for
++ *    cooperative kexec during that bringup, without firmware.  It skips
++ *    bringing the other preserved cores online, maintaining isolation.  If
++ *    a core has a different logical number, it takes none of them back.
+  *
+  * 5. **Retrieval and unpreservation:** When userspace retrieves the session in
+  *    the incoming kernel, it receives the open ``preserve`` file descriptor.
+- *    Retrieving the session reconnects the descriptors and restores on-core session
+- *    state while keeping the core running. Finalizing the session (``finish``)
+- *    or closing the fd unpreserves the CPU, signaling the core to exit the
+- *    parking loop and automatically restoring it online via add_cpu().
++ *    For a CPU that the incoming kernel kept preserved, retrieving the file
++ *    asks a workload on it to return to the park loop while keeping the core
++ *    running, and finishing the session (``finish``) unpreserves the CPU,
++ *    signaling the core to exit the parking loop and automatically restoring
++ *    it online via add_cpu().  A CPU taken back at boot is online already.
++ *    In the kernel that preserved the CPU, closing the LUO session before
++ *    the kexec unpreserves the CPU the same way.
+  *
+  * Architecture Requirements
+  * =========================
+@@ -157,6 +168,13 @@
+  * cpu_preserved_should_exit() says so.  A CPU that waits in its park loop and
+  * has seen no workload command since it got there also accepts the cooperative
+  * kexec command on a system where that can work, see cpu_preserved_park_loop().
++ *
++ * A CPU that runs a workload when the kernel is replaced keeps running it in
++ * the next kernel, which keeps the CPU preserved until userspace finishes the
++ * CPU's file.  Retrieving the file asks the workload to return to the park
++ * loop, and finishing it turns the CPU off and starts it again through
++ * firmware.  When the next kernel refuses the handover, it can do neither,
++ * and leaves the CPU as it is.  No workload in this tree crosses a kexec.
+  */
  
-+	/* Only this kernel's own preserved CPUs have mailboxes here. */
- 	bitmap_to_arr64(ser->cpu_preserved_bitmap,
--			cpumask_bits(&cpu_preserved_mask), nr_cpu_ids);
-+			cpumask_bits(&cpu_preserved_outgoing.mask), nr_cpu_ids);
- 	if (cpu_preserved_text_pages) {
- 		ser->text_runtime_pa = page_to_phys(cpu_preserved_text_pages);
- 		ser->text_runtime_size =
-@@ -1033,6 +1034,12 @@ EXPORT_SYMBOL_GPL(cpu_preserved_set_workload_context);
- #define CPU_WAIT_DEAD_STEP_US		100
- #define CPU_WAIT_DEAD_KICK_STEPS	50
- 
-+/*
-+ * Whether this kernel took the parked CPUs of the previous kernel, see
-+ * cpu_preserved_flb_retrieve().  Their CPU files name them only then.
-+ */
-+static bool cpu_preserved_in_taken;
-+
- /**
-  * cpu_wait_dead - Wait for a preserved CPU to exit the park loop and power down
-  * @cpu: Logical CPU identifier.
-@@ -1602,14 +1609,31 @@ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
- 			  nr_bits, nr_cpu_ids) < nr_bits) {
- 		pr_err("preserved CPU above nr_cpu_ids=%u in handover data\n",
- 		       nr_cpu_ids);
--		return -ERANGE;
-+		goto refuse;
-+	}
-+
-+	/*
-+	 * Hiding a CPU by the wrong logical number would leave a parked CPU to
-+	 * smp_init() and hide another one instead.  The next kernel gives
-+	 * logical CPU 0 to the CPU that ran the kexec, so require every parked
-+	 * CPU to have the same logical number here.
-+	 */
-+	pcpus = KHOSER_LOAD_PTR(ser->pcpus_runtime);
-+	for_each_set_bit(cpu, (const unsigned long *)ser->cpu_preserved_bitmap,
-+			 min_t(u64, nr_bits, nr_cpu_ids)) {
-+		if (pcpus && cpu < ser->nr_pcpus)
-+			cpu_preserved_inval(&pcpus[cpu]);
-+		if (!pcpus || cpu >= ser->nr_pcpus || cpu == smp_processor_id() ||
-+		    pcpus[cpu].hwid != arch_cpu_preserved_hwid(cpu)) {
-+			pr_err("parked CPU%d is not CPU%d here\n", cpu, cpu);
-+			goto refuse;
-+		}
- 	}
- 
- 	mutex_lock(&cpu_preserved_lock);
- 	bitmap_from_arr64(cpumask_bits(&cpu_preserved_mask),
- 			  ser->cpu_preserved_bitmap, min_t(u64, nr_bits, nr_cpu_ids));
- 	cpumask_copy(&cpu_preserved_incoming.mask, &cpu_preserved_mask);
--	pcpus = KHOSER_LOAD_PTR(ser->pcpus_runtime);
- 
- 	if (pcpus) {
- 		cpu_preserved_incoming.pcpus_ser = pcpus;
-@@ -1621,8 +1645,20 @@ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
- 		set_cpu_present(cpu, false);
- 	mutex_unlock(&cpu_preserved_lock);
- 
-+	cpu_preserved_in_taken = true;
- 	argp->obj = ser;
- 	return 0;
-+
-+refuse:
-+	/*
-+	 * Leave every parked CPU as it is, and the memory it runs from
-+	 * reserved: with a NULL object the FLB finish frees nothing.  LUO
-+	 * would latch a failed retrieve and warn when the last CPU file is
-+	 * finished.
-+	 */
-+	pr_err("not taking the parked CPUs back, keeping their memory reserved\n");
-+	argp->obj = NULL;
-+	return 0;
+ #define pr_fmt(fmt) "cpu_preserve: " fmt
+@@ -1533,6 +1551,18 @@ bool cpu_preserved_coop_recall(unsigned int cpu)
+ 	return true;
  }
  
++/*
++ * Boot may release cooperatively a present CPU that waits in its park
++ * loop, reading %CPU_PRESERVED_PARKED with %CPU_PRESERVED_CAP_COOP, when
++ * @coop is set.
++ */
++static bool cpu_preserved_coop_can_release(bool coop, bool present, u32 word,
++					   u32 caps)
++{
++	return coop && present && word == CPU_PRESERVED_PARKED &&
++	       (caps & CPU_PRESERVED_CAP_COOP);
++}
++
  /*
-@@ -1831,6 +1867,9 @@ static int cpu_preserve_retrieve(struct liveupdate_file_op_args *args)
+  * FLB Ops for Preserved CPUs
+  */
+@@ -1587,7 +1617,10 @@ static void cpu_preserved_flb_unpreserve(struct liveupdate_flb_op_args *argp)
+ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
+ {
+ 	struct cpu_preserved_global_ser *ser;
+-	struct cpu_preserved_pcpu_ser *pcpus;
++	struct cpu_preserved_pcpu_ser *pcpus, *mb;
++	bool coop;
++	u32 word, caps;
++	unsigned int nr_coop = 0;
+ 	u64 nr_bits;
+ 	int cpu;
+ 
+@@ -1595,6 +1628,7 @@ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
  		return -EINVAL;
  
- 	fser = phys_to_virt(args->serialized_data);
-+	/* The CPUs of a refused handover are not this kernel's to name. */
-+	if (!cpu_preserved_in_taken)
-+		return -ENODEV;
+ 	ser = phys_to_virt(argp->data);
++	coop = ser->flags & CPU_PRESERVED_GLOBAL_COOP;
+ 	arch_cpu_preserved_early_init();
  
- 	snprintf(path, sizeof(path),
- 		 "/sys/devices/system/cpu/cpu%u/preserve", fser->cpu);
-@@ -1853,6 +1892,12 @@ static void cpu_preserve_finish(struct liveupdate_file_op_args *args)
- 		return;
- 
- 	fser = phys_to_virt(args->serialized_data);
-+	if (!cpu_preserved_in_taken) {
-+		/* A refused handover keeps the stack, as it keeps all of it. */
-+		kho_restore_free(fser);
-+		return;
-+	}
+ 	/*
+@@ -1640,11 +1674,31 @@ static int cpu_preserved_flb_retrieve(struct liveupdate_flb_op_args *argp)
+ 		WRITE_ONCE(cpu_preserved_pcpus_va, pcpus);
+ 		cpu_preserved_clean(&cpu_preserved_pcpus_va);
+ 	}
 +
- 	if (args->retrieve_status <= 0)
- 		cpu_preserve_restore_incoming_cpu(args->session, fser);
++	/*
++	 * Leave a CPU that waits for cooperative kexec preserved and present,
++	 * for smp_init() to release it, see cpu_preserved_coop_release().
++	 * Hide every other one.
++	 */
++	for_each_cpu(cpu, &cpu_preserved_incoming.mask) {
++		mb = &pcpus[cpu];
++		/* The CPU stores its caps before it reports PARKED. */
++		word = smp_load_acquire(&mb->workload);
++		caps = READ_ONCE(mb->caps);
++		if (!cpu_preserved_coop_can_release(coop, cpu_present(cpu),
++						    word, caps)) {
++			set_cpu_present(cpu, false);
++			continue;
++		}
++		per_cpu(cpu_preserved_coop_ser, cpu) = mb;
++		cpumask_set_cpu(cpu, &cpu_preserved_coop_ready);
++		nr_coop++;
++	}
+ 	cpu_preserved_clean(&cpu_preserved_mask);
+-	for_each_cpu(cpu, &cpu_preserved_mask)
+-		set_cpu_present(cpu, false);
+ 	mutex_unlock(&cpu_preserved_lock);
+ 
++	if (nr_coop)
++		pr_info("cooperative kexec releases %u parked CPUs\n", nr_coop);
+ 	cpu_preserved_in_taken = true;
+ 	argp->obj = ser;
+ 	return 0;
+@@ -1878,9 +1932,12 @@ static int cpu_preserve_retrieve(struct liveupdate_file_op_args *args)
+ 		return PTR_ERR(file);
+ 
+ 	args->file = file;
+-	cpu_preserve_restore_incoming_cpu(args->session, fser);
+-	cpu_preserved_detach_workload(fser->cpu);
+ 
++	/* One taken back cooperatively at boot is online already. */
++	if (cpu_preserved_is_incoming(fser->cpu)) {
++		cpu_preserve_restore_incoming_cpu(args->session, fser);
++		cpu_preserved_detach_workload(fser->cpu);
++	}
+ 	return 0;
+ }
+ 
+@@ -1898,13 +1955,20 @@ static void cpu_preserve_finish(struct liveupdate_file_op_args *args)
+ 		return;
+ 	}
+ 
+-	if (args->retrieve_status <= 0)
+-		cpu_preserve_restore_incoming_cpu(args->session, fser);
+-
+-	if (cpu_unpreserve(fser->cpu))
+-		pr_err("CPU%u did not stop, keeping the previous kernel's CPU memory\n",
+-		       fser->cpu);
+-
++	/*
++	 * A CPU kept preserved at boot is taken back here.  Every other CPU of
++	 * the handover was released at boot, and left the stack the previous
++	 * kernel gave it: free that stack.
++	 */
++	if (cpu_preserved_is_incoming(fser->cpu)) {
++		if (args->retrieve_status <= 0)
++			cpu_preserve_restore_incoming_cpu(args->session, fser);
++		if (cpu_unpreserve(fser->cpu))
++			pr_err("CPU%u did not stop, keeping the previous kernel's CPU memory\n",
++			       fser->cpu);
++	} else if (fser->stack_pa) {
++		kho_restore_free(phys_to_virt(fser->stack_pa));
++	}
+ 	kho_restore_free(fser);
+ }
  
 -- 
 2.47.3
