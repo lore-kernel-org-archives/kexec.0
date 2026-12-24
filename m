@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D804606A31A
-	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E41D606A31A
+	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZBAZ9P/n;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=VeV9A7lZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wx4A0cAs;
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=ANJOuSGl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6qOpiLrIFomIQprpLSPaoL06Kzeqw7jve+xMCH+HP+8=; b=ZBAZ9P/nXeVxxMMUb7d7Jx+ioE
-	ELVaCjnRmtD2VIHqDMeaLFDAy2j/lUNXYUT5UHB1j2p68ucVPNSbXm5QwnHhhJbn3aJDgtkJsRkWV
-	AR0Tt7x4UcBFX0tn5YHR+ouzf6T7j35XbJiKqGlRz1sfxk8RbjnpQwOeqR0LcuH7YgyvUE4/cmmCW
-	qzaAzHFCwzTZ2L6BaUJRM3Q6/lvRmWeqbCswdew7BtRbTcpet5WG/nTfA91bTR5fmwW5aiF/OIE/A
-	43WLMziTJZocmjf/qo8bvfUxLe2UEX0jEegF8sjFkj5Ul/3b/ezL/p+KfJy6HJhyUm+PB8KPlz8DH
-	AN/pD6dg==;
+	bh=NKNqVR09S+M725OTtYhdEll41x8VSYG8OA6+YoEUY0E=; b=Wx4A0cAsnXZ/YVvf7K8PW3F7FH
+	vHxt5L7aymuZOCzKarAyltUjKMJ3p4Tz7YWVeyH2gEO3kTjT0/50SS/FV1A+6mVjJgIWUwIaQqtvG
+	4HLV3ZGZlz25ub5qYdpRDAfdOQQumkT0lzlzN2Ix90tdTKZe5K3P62hSETUP4dRwPnOPNwGSMj9eS
+	PZ794NaJPlB8hII7hhsrsbeFzBtKi41EklnJaGDdFQ54bqZRY/XAcASFF9sNs7lDBU+mmw8rDoFod
+	47q/mm+TIAVc0ElYfNOlbzjeueft9DooYk7VtKPPHqVD9uZpBhrh8sCoU4ovdzru4Osn7uj2WWrqc
+	pIK6vogA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiAu-0000000F6u5-3pqh;
-	Thu, 24 Dec 2026 12:44:04 +0000
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com ([52.13.214.179])
+	id 1xgiBJ-0000000F764-3IMB;
+	Thu, 24 Dec 2026 12:44:29 +0000
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com ([35.83.148.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiAq-0000000F6qr-3jGo;
-	Thu, 24 Dec 2026 12:44:03 +0000
+	id 1xgiBD-0000000F74F-4BHc;
+	Thu, 24 Dec 2026 12:44:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798116240; x=1829652240;
+  t=1798116264; x=1829652264;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=6qOpiLrIFomIQprpLSPaoL06Kzeqw7jve+xMCH+HP+8=;
-  b=VeV9A7lZnubfvcK82k2bFaD0A3NaqY0c3EZlnryVZ9DlRBighuUnFkQK
-   N3s+409HDVO7Mgb3PuVfVMopSIAa4jkS8AVd4rE3IUdE1kN6SxJGkFlu5
-   NkVtIm8RP05H1nvZo7Q9LPFCh7Ms6peiD518Hiyhmcmr0GTmISGYjOnO3
-   5db/SU+3DAS7i3aGVYva0B/dxz29BfDG360ZlannTji13ZYKMkz+pSyt7
-   eKEZZobJy7drz6ruTvwXOwAG9Cap9pSY1JQ7NQMCeMBgHfbDNPeVGoD7u
-   eacRvFC+V33Dg+U7NXM7XHlF2+VLYn+m5CHkgb4w/5r97rj/EtH0rH4KR
+  bh=NKNqVR09S+M725OTtYhdEll41x8VSYG8OA6+YoEUY0E=;
+  b=ANJOuSGldbXZJsVluogzxQOZUL6x2T1Ctb7y2MRSeylAG0siMs3RZzZk
+   GF+vnLfPoUPu5HwZCFt+1zpKFpr4XOjtwp6eTNwNyalvAlhsS9BjoPC8n
+   TsxVqU9JWOgIYfXNDGoZxW/Gtaz780vNu5vGq/rUpl8DPqpeMVL5wg+TR
+   yBWvKTYt54me2NP+F+pLTMrjfhQzwrDCM64GuO9J3D9zg9bo2rec25hmm
+   QStlTdZFHS5ghD59lQtu4AEBnPxx0GpIh2cdkUo6iJ5TcVn2AXBlX33s0
+   FtEcomqG9kw7KxfpKCS8qaf4iRZp3+fQNl8clJmr5Og7nSh85gNZgpRs1
    g==;
-X-CSE-ConnectionGUID: RuisDywtTGOljEuzSRJSEg==
-X-CSE-MsgGUID: N1arHimqTvuhrJFgRTyrsA==
+X-CSE-ConnectionGUID: 4SNUineyTdyvpxnAgBXBJQ==
+X-CSE-MsgGUID: ScOds71PToyk2szVGgDo0w==
 X-IronPort-AV: E=Sophos;i="6.29,124,1794873600"; 
-   d="scan'208";a="37838609"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:43:57 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:23090]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
- id ca42dda4-f823-4728-891e-3c6fc1343cea; Thu, 24 Dec 2026 12:43:57 +0000 (UTC)
-X-Farcaster-Flow-ID: ca42dda4-f823-4728-891e-3c6fc1343cea
+   d="scan'208";a="37670000"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:44:20 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:6682]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
+ id 2b1a7af5-f222-4f2f-a894-8cf12ec0eb63; Thu, 24 Dec 2026 12:44:20 +0000 (UTC)
+X-Farcaster-Flow-ID: 2b1a7af5-f222-4f2f-a894-8cf12ec0eb63
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 24 Dec 2026 12:43:57 +0000
+ Thu, 24 Dec 2026 12:44:20 +0000
 Received: from dev-dsk-ddinoiu-1a-72ab907a.eu-west-1.amazon.com
  (172.19.107.143) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Thu, 24 Dec 2026
- 12:43:54 +0000
+ 12:44:18 +0000
 From: Damian Dinoiu <ddinoiu@amazon.de>
 To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>, Andrew Morton
@@ -69,9 +69,9 @@ CC: David Woodhouse <dwmw@amazon.co.uk>, Evangelos Petrongonas
 	<epetron@amazon.de>, <nh-open-source@amazon.com>,
 	<liveupdate@lists.linux.dev>, <kexec@lists.infradead.org>,
 	<linux-arm-kernel@lists.infradead.org>
-Subject: [RFC PATCH 05/13] arm64: liveupdate: Turn off TTBR0 walks on a parked CPU
-Date: Thu, 24 Dec 2026 12:41:24 +0000
-Message-ID: <20261224124132.27270-6-ddinoiu@amazon.de>
+Subject: [RFC PATCH 06/13] arm64: Move turn_off_mmu into assembler.h
+Date: Thu, 24 Dec 2026 12:41:25 +0000
+Message-ID: <20261224124132.27270-7-ddinoiu@amazon.de>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261224124132.27270-1-ddinoiu@amazon.de>
 References: <20261224124132.27270-1-ddinoiu@amazon.de>
@@ -79,11 +79,11 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_044400_973380_E9F2D16B 
-X-CRM114-Status: GOOD (  11.12  )
+X-CRM114-CacheID: sfid-20261224_044424_082122_9AB1FFBA 
+X-CRM114-Status: GOOD (  11.53  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,39 +103,89 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-arch_cpu_preserved_park_init() of RFC 25/46 [1] writes zero to TTBR0 and
-leaves TTBR0 walks enabled. While the CPU is parked, a speculative walk
-can then read whatever sits at physical address 0 as a page table and
-fill the TLB from it.
+The kexec relocation code turns the MMU off with the turn_off_mmu macro
+of relocate_kernel.S, and cpu_soft_restart() open-codes the same four
+instructions. Move the macro into asm/assembler.h, drop its unused
+second argument, and use it in cpu_soft_restart() too, so that the code
+that turns the MMU off to enter a kernel has one sequence.
 
-Nothing uses TTBR0 while the CPU is parked: the park loop switches only
-TTBR1. Set TCR.EPD0 before clearing TTBR0, so that no walk starts from
-it, and so that the TLB flush that follows leaves no TTBR0 entry behind.
-
-Link: https://lore.kernel.org/all/20260920193650.3373435-26-pasha.tatashin@soleen.com/ [1]
 Signed-off-by: Damian Dinoiu <ddinoiu@amazon.de>
 ---
- arch/arm64/kernel/cpu_preserve.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/arm64/include/asm/assembler.h  | 12 ++++++++++++
+ arch/arm64/kernel/cpu-reset.S       |  5 +----
+ arch/arm64/kernel/relocate_kernel.S |  9 +--------
+ 3 files changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/arch/arm64/kernel/cpu_preserve.c b/arch/arm64/kernel/cpu_preserve.c
-index f1b7e41b003ee..41d7ef989592a 100644
---- a/arch/arm64/kernel/cpu_preserve.c
-+++ b/arch/arm64/kernel/cpu_preserve.c
-@@ -270,6 +270,13 @@ void __cpu_preserved_text arch_cpu_preserved_park_init(int cpu)
- 		pgd_pa = READ_ONCE(arm64_caretaker_pgd_pa);
- 	}
+diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
+index 020670814bda6..b0f451492b528 100644
+--- a/arch/arm64/include/asm/assembler.h
++++ b/arch/arm64/include/asm/assembler.h
+@@ -643,6 +643,18 @@ alternative_else_nop_endif
+ #endif
+ 	.endm
  
 +	/*
-+	 * Nothing uses TTBR0 while the CPU is parked.  Turn its walks off
-+	 * before clearing it, so that no speculative walk reads physical
-+	 * address 0 as a table and the TLB flush below leaves no TTBR0 entry.
++	 * Turn the MMU off at the current exception level, clobbering @tmp.
++	 * With HCR_EL2.E2H set, sctlr_el1 accesses SCTLR_EL2 and turns off
++	 * the EL2&0 translation regime.
 +	 */
-+	sysreg_clear_set(tcr_el1, 0, TCR_EPD0_MASK);
-+	isb();
- 	write_sysreg(0, ttbr0_el1);
- 	if (pgd_pa)
- 		write_sysreg(pgd_pa, ttbr1_el1);
++	.macro	turn_off_mmu, tmp
++	mov_q	\tmp, INIT_SCTLR_EL1_MMU_OFF
++	pre_disable_mmu_workaround
++	msr	sctlr_el1, \tmp
++	isb
++	.endm
++
+ 	/*
+ 	 * frame_push - Push @regcount callee saved registers to the stack,
+ 	 *              starting at x19, as well as x29/x30, and set x29 to
+diff --git a/arch/arm64/kernel/cpu-reset.S b/arch/arm64/kernel/cpu-reset.S
+index c87445dde6745..45958e74d75cd 100644
+--- a/arch/arm64/kernel/cpu-reset.S
++++ b/arch/arm64/kernel/cpu-reset.S
+@@ -30,14 +30,11 @@
+  * flat identity mapping.
+  */
+ SYM_TYPED_FUNC_START(cpu_soft_restart)
+-	mov_q	x12, INIT_SCTLR_EL1_MMU_OFF
+-	pre_disable_mmu_workaround
+ 	/*
+ 	 * either disable EL1&0 translation regime or disable EL2&0 translation
+ 	 * regime if HCR_EL2.E2H == 1
+ 	 */
+-	msr	sctlr_el1, x12
+-	isb
++	turn_off_mmu x12
+ 
+ 	cbz	x0, 1f				// el2_switch?
+ 	mov	x0, #HVC_SOFT_RESTART
+diff --git a/arch/arm64/kernel/relocate_kernel.S b/arch/arm64/kernel/relocate_kernel.S
+index 064db5856bba3..055efb4669ccd 100644
+--- a/arch/arm64/kernel/relocate_kernel.S
++++ b/arch/arm64/kernel/relocate_kernel.S
+@@ -18,13 +18,6 @@
+ #include <asm/sysreg.h>
+ #include <asm/virt.h>
+ 
+-.macro turn_off_mmu tmp1, tmp2
+-	mov_q   \tmp1, INIT_SCTLR_EL1_MMU_OFF
+-	pre_disable_mmu_workaround
+-	msr	sctlr_el1, \tmp1
+-	isb
+-.endm
+-
+ .section    ".kexec_relocate.text", "ax"
+ /*
+  * arm64_relocate_new_kernel - Put a 2nd stage image in place and boot it.
+@@ -85,7 +78,7 @@ SYM_TYPED_FUNC_START(arm64_relocate_new_kernel)
+ 	ic	iallu
+ 	dsb	nsh
+ 	isb
+-	turn_off_mmu x12, x13
++	turn_off_mmu x12
+ 
+ 	/* Start new image. */
+ 	cbz	x27, .Lel1
 -- 
 2.47.3
 
