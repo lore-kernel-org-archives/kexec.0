@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A0D606A322
-	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 15:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06877606A31A
+	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 21:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VI86Y666;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCmhhZO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ATlwNxoP;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ClGWyM39
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
-	Subject:Cc:To:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DysjXxasNFukZdAJDzGcpqCsbeR83kpo5mUUoku5/gw=; b=VI86Y66672srNO
-	VN2UZQOzJvKyzIcEAQLdG5q4dX5gvlZPn0iPiFYRlMrj/Ld9hhkXGSX0ocQkQYfjOvfc6vN/UDhEc
-	VxwzQoCPCtiOLfC1CtXQNsmmWtYQ34qXMIZC43ItcWi25zgA0NX5F2kRvW246beeUV+QFkhs17RG6
-	BtVNVtjmspKqou/0VZCJmuzP9d7nuB4tv4r7eFafDRdlBya+PtjL9allFU2RqpXvrK6wllGpbLjaW
-	ApKctedWaHM2fN+0/TWUWN6STRW126WniBy/wVRQGQpU087agJZXghK57uTgWw0AGTMr+Bsgbj33S
-	RKmbZ8WllUQWjb0KnlxA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:In-Reply-To:Subject:CC:To:From:Date:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:References:List-Unsubscribe-Post:
+	List-Owner; bh=0a38kuBrHrAvMZLmCu9xy7gOq1kjyIQdww/FMDZwxPs=; b=ATlwNxoPOj8DdB
+	xLcBBuLJvCxwEzBY0eB4CBclKgf5POjp8G0SuI4Kj9aQH33UXI1Ccc/GDWrO7SJIjzc6isaVz4k7O
+	HokjxynHTogTLuVwPyK8Ao4RQowyq8ru+J6p+laucvOlErj6px3cJfCc2iiQVR3VbceAWsE1M/VKn
+	xsVT/htJcj9fV8EBZvLIs2Cp/2opOAcqX3GBHfhw5Uj/xaxJwAG6sT7TNHJAwgEWb9gaM4wjbP6D4
+	/ZjWauqqijj7oWGvH4btWjWOU5nmDEffCWyhHymDZyjr5YAmYrmlbqsbNIf1tgUu28PybmAkDMYp1
+	RM3MyD7UliasEcBAtZew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgkxg-0000000FNwl-1PYA;
-	Thu, 24 Dec 2026 15:42:36 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xgqa6-0000000FjX4-4066;
+	Thu, 24 Dec 2026 21:42:38 +0000
+Received: from out-32.mta0.migadu.com ([2001:41d0:1004:224b::20])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgkxe-0000000FNwE-26gU
+	id 1xgqa0-0000000FjWf-4C6K
 	for kexec@lists.infradead.org;
-	Thu, 24 Dec 2026 15:42:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E67D643EA1;
-	Thu, 24 Dec 2026 15:42:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B14C1F000D9;
-	Thu, 24 Dec 2026 15:42:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126953;
-	bh=DysjXxasNFukZdAJDzGcpqCsbeR83kpo5mUUoku5/gw=;
-	h=Date:To:Cc:Subject:From:References:In-Reply-To;
-	b=kzCmhhZO220lABWDFs3JTcvqJ49MLUYoIS0iTI/mQb9zsFEt5+XKy24SRxruoA3eK
-	 1svV1/18waKub9SUSMCyK3VlVUtxUReTLN4O5STWPQOwpEg58P206Ah0YdDPDOtBn5
-	 0vMaxjZ7pDz/b85pzflKHyGSrUTltxIDOxt1xiFCAUx1dKhyta/2NRjtzaYa6UI1Fk
-	 zllI32T/sBmYj0bv0niLrjbpyKFCXZMUZbt/heHPA16xDTbvXhIaRfgO5zvG1h/zWv
-	 qOkFox1/MdrBUrDxQeiHK4qdQlQiGDjqbuiZcKx7TRufHDN5V0CMQyz7jH8DZdwosD
-	 P5UKAlAn7aAuQ==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 24 Dec 2026 10:42:32 -0500
-Message-Id: <DNT2T2AVXTCO.1IQWTLBPUYG2C@kernel.org>
-To: "Aryan Sinha" <sinha.aryan03@gmail.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
- Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>,
- "Pratyush Yadav" <pratyush@kernel.org>
-Cc: "Arnd Bergmann" <arnd@arndb.de>, <kexec@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] kexec: Return -EFAULT when compat kexec_load() fails to
- copy segments
-From: "Pasha Tatashin" <tatashin@kernel.org>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261224151636.33871-1-sinha.aryan03@gmail.com>
+	Thu, 24 Dec 2026 21:42:34 +0000
+X-Envelope-To: kexec@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=kzhVVmZNNWVXRhPCtnkLauLyeoQY0EoZDOZsDhc5TQk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798148548; v=1; x=1798753348;
+ b=ClGWyM39z4HUvc0HnMYnz9xzwhA++fcF/ToPNNcM2wx8AklzBTcRIqJg/O7tGJrE+djUJXh8
+ 1D0upZ7sQf3K/E4fVFSuh0csSjIKxON7hoc+lfVov//fl7GQor+nzRBjDOf7HIw5AEZb6mY+gU8
+ T/rTuXoUDRErow5AdlnSsFhQ=
+X-Envelope-To: kexec@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id c72bd90badfd6c27;
+	Thu, 24 Dec 2026 21:42:28 +0000
+X-Mizu-Trace-ID: c72bd90badfd6c27
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 24 Dec 2026 21:42:24 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: sinha.aryan03@gmail.com
+CC: akpm@linux-foundation.org, arnd@arndb.de, baoquan.he@linux.dev,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, pratyush@kernel.org,
+ rppt@kernel.org, tatashin@kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_kexec=3A_Return_-EFAULT_when_c?=
+ =?US-ASCII?Q?ompat_kexec=5Fload=28=29_fails_to_copy_segments?=
 In-Reply-To: <20261224151636.33871-1-sinha.aryan03@gmail.com>
+Message-ID: <5D64D2DA-6AF7-4F4B-B306-F96BDAD90057@linux.dev>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_134233_570562_806A5073 
+X-CRM114-Status: UNSURE (   8.93  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,46 +79,49 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 24, 2026 at 10:15 AM EST, Aryan Sinha wrote:
-> copy_from_user() function returns the number of bytes it cannot copy.
->  The compat syscall passes that value back to the userspace, so a bad seg=
-ments
-> pointer gives a positive return value and it looks like success.
+On 24 December 2026 15:15:42 GMT, Aryan Sinha <sinha.aryan03@gmail.com>
+wrote:
+>copy_from_user() function returns the number of bytes it cannot copy.
+> The compat syscall passes that value back to the userspace, so a bad
+> segments
+>pointer gives a positive return value and it looks like success.
 >
-> To fix this, we return -EFAULT like the code did before it was reworked, =
-and like the
-> native syscall does.
+>To fix this, we return -EFAULT like the code did before it was reworked,
+>and like the
+>native syscall does.
 >
-> Fixes: 5d700a0fd71d ("kexec: avoid compat_alloc_user_space")
-> Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+>Fixes: 5d700a0fd71d ("kexec: avoid compat_alloc_user_space")
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>=20
+Looks sane,
 
-> ---
->  kernel/kexec.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/kernel/kexec.c b/kernel/kexec.c
-> index 90756dc63..614af1ec9 100644
-> --- a/kernel/kexec.c
-> +++ b/kernel/kexec.c
-> @@ -289,9 +289,10 @@ COMPAT_SYSCALL_DEFINE4(kexec_load, compat_ulong_t, e=
-ntry,
->  		return -ENOMEM;
-> =20
->  	for (i =3D 0; i < nr_segments; i++) {
-> -		result =3D copy_from_user(&in, &segments[i], sizeof(in));
-> -		if (result)
-> +		if (copy_from_user(&in, &segments[i], sizeof(in))) {
-> +			result =3D -EFAULT;
->  			goto fail;
-> +		}
-> =20
->  		ksegments[i].buf   =3D compat_ptr(in.buf);
->  		ksegments[i].bufsz =3D in.bufsz;
->
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
---=20
-Pasha
+
+>Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+>---
+> kernel/kexec.c | 5 +++--
+> 1 file changed, 3 insertions(+), 2 deletions(-)
+>
+>diff --git a/kernel/kexec.c b/kernel/kexec.c
+>index 90756dc63..614af1ec9 100644
+>--- a/kernel/kexec.c
+>+++ b/kernel/kexec.c
+>@@ -289,9 +289,10 @@ COMPAT_SYSCALL_DEFINE4(kexec_load, compat_ulong_t, entry,
+> 		return -ENOMEM;
+> 
+> 	for (i = 0; i < nr_segments; i++) {
+>-		result = copy_from_user(&in, &segments[i], sizeof(in));
+>-		if (result)
+>+		if (copy_from_user(&in, &segments[i], sizeof(in))) {
+>+			result = -EFAULT;
+> 			goto fail;
+>+		}
+> 
+> 		ksegments[i].buf   = compat_ptr(in.buf);
+> 		ksegments[i].bufsz = in.bufsz;
+>
+>base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+>
+
+--- Thanks!
 
