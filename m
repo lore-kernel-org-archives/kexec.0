@@ -2,48 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D8F606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE126606A681
 	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 22:29:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0BmbjGbS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e38VXRr/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NzXSdYkC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LR+dR3o/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=; b=0BmbjGbSu6Pfh/pW1QkCM3Ze+8
-	nRMre5DgM6MwEfujSPJ95KlZGFpmlfjGndi/UvNwjgvkRfTixLIt/Lwk509C0Cx5bOWWAUWZdZ7kJ
-	6ptAaP89S9iWW1h1naNVe55TeJD6z1vh//Gu200Po3au4GLpoWEyu0ZHG2748sjenBp3LiHwYu2pm
-	Hvu65+KGCgXbe3TDMzeUFE/n098MfGRQiZciU0HQkEptr0Db9EwDwaaAQzIIY61XaTV4JCQZnmBcr
-	bL676lhvtdLO41UFTNt6GYmAqbubYXklGso5iO+nMGsknbb2DCJgzn3szDgYy6hsU6f6n1V+NfDJM
-	r5ocmCxQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vXN6VCSmBHjbZIOSXlPjP33CYzU4SBXAQ1wAdRzjXCo=; b=NzXSdYkCvyD6s6
+	WwMDOa8qEAOMnlXYhdQvnfFresDDoisIuocLXHdL58AFj5OaiQyfDrTSEO1hYkPnLT/a6uEsNQi3/
+	yyD6szV2xrgfxcjl98FzXApfVGX/3tChzQiSK3NQAcMG5LlyEwwDpEMtwupo6rmIK+L/jQ4PDpf2F
+	xxoC2QnpSNJanoe9IIkU9XunUhSK72c0c0d0wNeirl1LuQRBeB7lX5VCP3L0qC6m4iHjzDWfxn5Ni
+	OrJJbwswocHVAkh176OHjNdVGt4NxxEOj+7ILKEH4jJHdxPEbMraZw7Mqjmyl+26daPCLpJ6ysGvZ
+	DYES2mL563o/fXOw7Ynw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgrJg-0000000FkRC-1DgO;
+	id 1xgrJg-0000000FkRN-1so7;
 	Thu, 24 Dec 2026 22:29:44 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgrJe-0000000FkQu-0Cr8
+	id 1xgrJf-0000000FkR6-31Ls
 	for kexec@lists.infradead.org;
-	Thu, 24 Dec 2026 22:29:42 +0000
+	Thu, 24 Dec 2026 22:29:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 70F1A439A2;
-	Thu, 24 Dec 2026 22:29:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9C11F000DA;
-	Thu, 24 Dec 2026 22:29:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 76887446A1;
+	Thu, 24 Dec 2026 22:29:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8883A1F000DB;
+	Thu, 24 Dec 2026 22:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798151381;
-	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=;
-	h=From:To:Cc:Subject:Date;
-	b=e38VXRr/xJG7XZv8pvntOe/LbHVoDXtJiYR2qkwCEBZ9TyfbR0SdWqSCA/qn/f7IL
-	 s7opvpcWOUPgxzUgQaF71O4B6J0N5wlYkRBekMqSRgW90MzjVJXjPTHlqEl6ICksjV
-	 fqEqQ8ip+hRdrVIs8jmKYma1AZugExYLHE6mXsx7N8XhBAqtck3kx58Z0vyfNvSazW
-	 8mwWpKO5K+r3tB8hiJhBaWNknzeUvZ0S4nt2tcvMO8EHFoQPHaTUtJ113AwV3JUOtY
-	 28xCyhZkXy9ZkgdepjhVvcHI1FACTzSrvHTmJI4Pm+o+aznjg+XanZRiPpEgh49byc
-	 XMABxeOiuA8iQ==
+	s=k20260515; t=1798151383;
+	bh=vXN6VCSmBHjbZIOSXlPjP33CYzU4SBXAQ1wAdRzjXCo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LR+dR3o/b04qqo2cHsROC8j0XVBGWMi8lXlxEl4ui8t0U0Dm8+sBZeX4Q5TkTdqub
+	 YK/Ofjl6jKUm+j1uWm28J+kAgU51e9yGa/0LN4SC5RmXm/lKdiI2d8uRtslBgFdIcF
+	 xOeMy/g0fGc1O7H6RtrH3rf15oOEArRGa+YNAdH7CPJ/DQR1CXN8fkYq6KYCs/qoMP
+	 SeXqUfPYQYXfpe0j6hvZeG4IQ51vHeFvAqyqNaa12Jnh2PeIQbToRg4gZ5kaacBOS8
+	 dtnX2CkPvWawiJHcN2fyRXpjiUlLWWb9OBT1s9hTRLAPboZNk8mM+7nfnPDawcWp8Z
+	 SbGLdmvuvtn7A==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	baoquan.he@linux.dev,
@@ -58,10 +57,12 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v1 0/3] kho: fix FDT property access and stale handover data
-Date: Thu, 24 Dec 2026 17:29:35 -0500
-Message-ID: <20261224222938.811248-1-tatashin@kernel.org>
+Subject: [PATCH v1 2/3] mm/memblock: use get_unaligned() for kho memory reservations
+Date: Thu, 24 Dec 2026 17:29:37 -0500
+Message-ID: <20261224222938.811248-3-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261224222938.811248-1-tatashin@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -75,44 +76,89 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A couple more fixes from working on kho-ro series...
+reserve_mem_kho_revive() reads the start and size of a reservation
+through phys_addr_t pointers. The two FDT properties are only
+four-byte aligned, even when the reserved memory is page aligned.
 
-FDT properties need only be four-byte aligned. With
-CONFIG_UBSAN_ALIGNMENT=y, a regular kexec exposed misaligned 64-bit
-loads in kho_retrieve_subtree(). With reserve_mem=, the same problem
-showed up in memblock. The first two patches use get_unaligned() for
-these reads.
+With CONFIG_UBSAN_ALIGNMENT=y, a kexec with reserve_mem=12M:4096:oops
+reports a misaligned load of start. With reserve_mem=4M:4096:log the
+shorter node name changes the layout and the load of size is
+misaligned instead.
 
-The last patch fixes a separate issue with successive kexecs. A
-kernel built without kho support can reuse the memory described by
-inherited /chosen properties, then pass those properties to the next
-kernel. Remove the stale properties when copying the device tree,
-even when the current kernel cannot provide a new handover.
+Read both values with get_unaligned() after checking the property
+lengths. Use the local copies for validation, diagnostics and
+reservation.
 
-The x86-64 QEMU tests covered kexec with and without reserve_mem=.
-Host tests using libfdt also checked that the outgoing device tree
-drops stale properties with kho both enabled and disabled.
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ mm/memblock.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-No need to backport these to stable, so no Fixes.
-
-Pasha Tatashin (3):
-  kho: read 64-bit subtree properties with get_unaligned()
-  mm/memblock: use get_unaligned() for kho memory reservations
-  of: kexec: remove stale kho properties even without kho support
-
- drivers/of/kexec.c           |  4 +---
- kernel/liveupdate/kho_core.c |  6 +++---
- mm/memblock.c                | 16 ++++++++++------
- 3 files changed, 14 insertions(+), 12 deletions(-)
-
-
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+diff --git a/mm/memblock.c b/mm/memblock.c
+index 3e356299167c..7728cd5ad2da 100644
+--- a/mm/memblock.c
++++ b/mm/memblock.c
+@@ -18,6 +18,7 @@
+ #include <linux/memblock.h>
+ #include <linux/mutex.h>
+ #include <linux/string_helpers.h>
++#include <linux/unaligned.h>
+ 
+ #include <linux/libfdt.h>
+ #include <linux/kexec_handover.h>
+@@ -2708,6 +2709,7 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+ {
+ 	int err, len_start, len_size, offset;
+ 	const phys_addr_t *p_start, *p_size;
++	phys_addr_t start, saved_size;
+ 	const void *fdt;
+ 
+ 	fdt = reserve_mem_kho_retrieve_fdt();
+@@ -2734,15 +2736,17 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+ 		return false;
+ 	}
+ 
+-	if (*p_start & (align - 1)) {
++	start = get_unaligned(p_start);
++	saved_size = get_unaligned(p_size);
++	if (start & (align - 1)) {
+ 		pr_warn("KHO reserve-mem '%s' has wrong alignment (0x%lx, 0x%lx)\n",
+-			name, (long)align, (long)*p_start);
++			name, (long)align, (long)start);
+ 		return false;
+ 	}
+ 
+-	if (*p_size != size) {
++	if (saved_size != size) {
+ 		pr_warn("KHO reserve-mem '%s' has wrong size (0x%lx != 0x%lx)\n",
+-			name, (long)*p_size, (long)size);
++			name, (long)saved_size, (long)size);
+ 		return false;
+ 	}
+ 
+@@ -2750,14 +2754,14 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+ 	 * KHO reserves the preserved memory, but that happens later. Handover
+ 	 * failures can leave it unreserved.
+ 	 */
+-	err = memblock_reserve(*p_start, size);
++	err = memblock_reserve(start, size);
+ 	if (err) {
+ 		pr_warn("KHO reserve-mem '%s' could not be reserved: %pe\n",
+ 			name, ERR_PTR(err));
+ 		return false;
+ 	}
+ 
+-	reserved_mem_add(*p_start, size, name);
++	reserved_mem_add(start, size, name);
+ 	pr_info("Revived memory reservation '%s' from KHO\n", name);
+ 
+ 	return true;
 
