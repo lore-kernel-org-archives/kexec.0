@@ -2,75 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C563606A324
-	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 11:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F60606A320
+	for <kexec@archiver.kernel.org>; Thu, 24 Dec 2026 12:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UqnJLEx/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFJYr8kC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BSwzxEHE;
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=BTGO/CHc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5KHJIYXbeBpIRIkHFZYgwNpwuoWlMXZStnbX+oH27jo=; b=UqnJLEx/6XOxvu
-	NJfuNyG4CCYk+np4KTzZE45JIjcJ8rSn8cnYw1mrKeIBtmNZCztDHn2GvStCWQ8ybFMoDSe12YVBj
-	l2l89RcqjdCzIShec8exywpj8gdW3ZwOHDs0nyLa2pDrxkiMGmZURHObEqKQAB8ND74xObQp+FAnA
-	LdR8ukZSctKnWQCr4epGWyRsSvrKqDATBWGouS/cteoxYkYMxlZ0s9152w6odLKfBAMkTRBy1X45C
-	lCoNVp3KWQB81mIpQivhMb3KtxILQi+VXZfcRd8PMUUv07qu8+1vxbNddg41TIpyGAWmOf5sq8Rjx
-	v+7zeTEuq56DHtrAMYmQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=BxHZ8AzyRmRaVPcoVdueIWgMUji1UqZLfFU48SFWYR8=; b=BSwzxEHERtw/P1412XCTiMJe8c
+	q7ujSn2Oq0MTHy+b7kt5Dvqsd63rKnmJgenFeUi4xSUrCUv/iFkjffaJFrgmXysLFJrFXOcmyfFRI
+	w1qFSd91VStlua7IOwLYYMCrPEXiM5Fl1NbeubnkHZsunLbp6UxkfUlZf+hUL1FYs0TU1CRXQbe98
+	oMzxPgJnCncOhfH4pgH2cEA9u4LoKgsmYdaJeHJdyg2YHNgk0YntE4NEStrfzq2orxNCR9F8dMfNJ
+	OcPbCQCAvwt36FKip3i63pG/C/d2exdiFjsKLByi7JMJLggdokHvk7D8M8UmJ8KKe1ubJD9XWRRVr
+	b9928jPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xghH8-0000000F0rH-44dT;
-	Thu, 24 Dec 2026 11:46:26 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgi93-0000000F5pr-1jKG;
+	Thu, 24 Dec 2026 12:42:09 +0000
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com ([52.34.181.151])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xghH7-0000000F0qk-3Ylr
-	for kexec@lists.infradead.org;
-	Thu, 24 Dec 2026 11:46:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1BE9361200;
-	Thu, 24 Dec 2026 11:46:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9DE61F000E8;
-	Thu, 24 Dec 2026 11:46:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112784;
-	bh=5KHJIYXbeBpIRIkHFZYgwNpwuoWlMXZStnbX+oH27jo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=gFJYr8kC2e0g4jvPlwx/4+o9+wtikZBhLIXu/KUf0QXLWTQf25G4gqYIfkZZV97dS
-	 mFPY1+LEv4wI42iuSH/vzrZaJzZvizIbxfPtHrE7TjuZTez+ojIgnpXJNNPM6sdioX
-	 KBWN5lAWFyFVaYl0MU+mzhhhHL9Hmnle08t/0tpNUVyIoX/xrcxEfNxlBrp2PeyQgb
-	 2Ca+f4E3acqsUzgkn+X4/VP+kg7c9A9Podb/HztasSXWZRy1nDcSTqOjUPK7v+wBqn
-	 7Sr65skNcoJIEK5Le8pIvlxBxuX9fnJP+F6KDkOAQ+Hxzp/QnWS2w/OU0+ahmhUplJ
-	 NK8yrFC955SfA==
+	id 1xgi8v-0000000F5ll-0UyH;
+	Thu, 24 Dec 2026 12:42:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798116121; x=1829652121;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=BxHZ8AzyRmRaVPcoVdueIWgMUji1UqZLfFU48SFWYR8=;
+  b=BTGO/CHc73s5Gl8CAErIIKe0+T27WU410yhTv060uMjqcQCQIBhlmzeP
+   LajK9mwRcT+9GCwz//268Ps62+0N7MvifXrUVI7alAZ5MAhk5Y8xEKjYf
+   3vSMq8VF/lPTQ+hQ5yanvLLzjH0UDClMrx10TCkQOs5rXmVSs8H2f09r/
+   K5TfiiUx4mL9jZ5X2RDIEnc/CUl1IdnsEIa0G1Y+Avxf9xm1PcvSZo2fk
+   cMJ/lqf4hBhEuhA0KWZxvxHFlRY1GuUbdTpf+KEvXu8watNKF0foxO/rq
+   qVYOUxFixiO2atHgS+X8ph3rOzkBKCtF/9GvxUMeKZ2nigYHsgkayOja0
+   g==;
+X-CSE-ConnectionGUID: a02ZPeTcQp6qr+2R4HK61A==
+X-CSE-MsgGUID: LPgb01xbThKkEF+XIkpHSw==
+X-IronPort-AV: E=Sophos;i="6.29,124,1794873600"; 
+   d="scan'208";a="37870365"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:41:57 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:26976]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id a039a380-cebd-4595-a19e-c8416bab36e9; Thu, 24 Dec 2026 12:41:56 +0000 (UTC)
+X-Farcaster-Flow-ID: a039a380-cebd-4595-a19e-c8416bab36e9
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Thu, 24 Dec 2026 12:41:56 +0000
+Received: from dev-dsk-ddinoiu-1a-72ab907a.eu-west-1.amazon.com
+ (172.19.107.143) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Thu, 24 Dec 2026
+ 12:41:54 +0000
+From: Damian Dinoiu <ddinoiu@amazon.de>
+To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+CC: David Woodhouse <dwmw@amazon.co.uk>, Evangelos Petrongonas
+	<epetron@amazon.de>, <nh-open-source@amazon.com>,
+	<liveupdate@lists.linux.dev>, <kexec@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>
+Subject: [RFC PATCH 00/13] liveupdate: cpu_preserve: Cooperative kexec for parked CPUs
+Date: Thu, 24 Dec 2026 12:41:19 +0000
+Message-ID: <20261224124132.27270-1-ddinoiu@amazon.de>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 11/18] mm/shmem_luo: Retrieve tmpfs files into a
- file created by userspace
-From: Mike Rapoport <rppt@kernel.org>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-mm@kvack.org, Alexander Graf <graf@amazon.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Christian Brauner <brauner@kernel.org>, 
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- Samiullah Khawaja <skhawaja@google.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>
-In-Reply-To: <20261123233924.3970932-12-dmatlack@google.com>
-References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-12-dmatlack@google.com>
-Date: Thu, 24 Dec 2026 13:45:59 +0200
-Message-Id: <179811275980.3033804.7552870868650191181.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_044201_236675_9673E24F 
+X-CRM114-Status: GOOD (  24.28  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,229 +95,152 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
+CPU preservation (cpu_preserve) from the Orphaned Virtual Machines RFC
+[1] parks CPUs across a live update kexec. Its users so far, the KVM
+Caretaker of RFC v1 [1] and the Linux Caretaker of RFC v2 [2], keep
+guests running on those CPUs, and need much more than cpu_preserve to do
+so. This RFC tries to show a smaller use of cpu_preserve, which runs no
+guest and changes no KVM code, so that cpu_preserve can move ahead apart
+from the caretaker designs, with a new release mechanism: cooperative
+kexec.
 
-> Add support for retrieving files that were preserved from a tmpfs mount
-> by restoring them into a file that userspace created on a tmpfs mount.
-> Add struct liveupdate_shmem_retrieve_arg, which userspace passes as the
-> retrieve argument of LIVEUPDATE_SESSION_RETRIEVE_FD with a file
-> descriptor for that file, and record which files were on a tmpfs mount
-> with a new SHMEM_LUO_FLAG_TMPFS flag in struct shmem_luo_ser. The next
-> commit allows preserving tmpfs files.
+After a live update kexec, the next kernel of [1] keeps every parked CPU
+hidden until userspace finishes the CPU's file. Only then does the CPU
+leave its park loop through PSCI CPU_OFF, and the kernel starts it again
+with CPU_ON, a round trip through firmware that costs up to 831 ms of
+downtime on the machines below.
 
-I think it's better to start changelog with the problem description and
-then explain how the proposed change solves it.
+Cooperative kexec extends the park loop state machine with a new release
+mechanism. At boot, the incoming kernel discovers the CPUs that can be
+released cooperatively, and when smp_init() brings one of them up, sends
+it the release command alongside the physical address of its secondary
+entry point. The CPU leaves its park loop, turns the MMU off in the
+cooperative page, and jumps to that address without going through
+firmware. It enters in the same state as the CPU that runs a traditional
+kexec.
 
-> The mount a tmpfs file was on doesn't exist in the new kernel, and the
-> path, owner, mode, extended attributes and other metadata of the file
-> are not preserved. Userspace knows what they should be, so let it create
-> the file, e.g. with O_TMPFILE, and only restore the contents and size of
-> the preserved file into it. Userspace can then link the file at the path
-> it wants. Like for any other retrieve, LIVEUPDATE_SESSION_RETRIEVE_FD
-> returns a new file descriptor for the file.
-> 
-> This also fixes a bug: shmem_luo_can_preserve() is meant to only accept
-> memfds, but it only checks that the file has no links, so it accepts
-> unlinked tmpfs files by mistake. They are then retrieved as memfds,
-> which moves them off their mount and out from under the size limit and
-> quotas of the mount. Retrieving such a file without an argument now
-> fails with -EINVAL if it was preserved by a kernel with this commit. The
-> new flag uses an existing field that is zero otherwise, so an older
-> kernel that this kernel live updates to ignores it, and still retrieves
-> tmpfs files as memfds.
+The numbers below are in ms, at EL2 with RCU grace periods expedited
+like the hotplug benchmark of [3], on two machines: a 192-CPU Neoverse
+V3 machine and a 144-CPU machine with two Neoverse V2 sockets and a
+different firmware. They are medians of 10 kexecs. On the Neoverse V3
+machine, A and B ran on the base kernel 507b1167dcd8, C and CP in
+another run, and each change is against the A shown.
 
-This is buried in the third paragraph. Can it be a separate fix at the
-beginning of the series, with a Fixes: tag, that makes
-shmem_luo_can_preserve() reject files that are not on the internal shmem
-mount? Then patch 12 can enable tmpfs files and there is no need to explain
-the bug here. If you prefer to keep the fix in this patch, please move it
-closer to the top.
+  +-------------------+---------+---------+---------------+---------+
+  |                   |    CPUs |    CPUs | first offline |  change |
+  |                   | offline |      up | to all online |  from A |
+  +-------------------+---------+---------+---------------+---------+
+  | Neoverse V3,   A  |   485.5 |    69.7 |        1449.4 |         |
+  | 191 CPUs       B  |   327.5 |    69.7 |        1290.6 |  -158.8 |
+  |                C  |   333.5 |    36.4 |        1281.2 |  -168.2 |
+  |                CP |   335.6 |    31.8 |        1279.5 |  -169.9 |
+  +-------------------+---------+---------+---------------+---------+
+  | Neoverse V2,   A  |   300.2 |   836.6 |        1205.0 |         |
+  | 143 CPUs       C  |   272.6 |    49.3 |         373.9 |  -831.1 |
+  +-------------------+---------+---------+---------------+---------+
 
-> 
-> The target must be an empty regular file on a tmpfs mount, opened for
-> writing. Like the preserved file, it must be on a tmpfs mount, so that
-> memfds stay memfds and tmpfs files stay tmpfs files. Files on tmpfs
-> mounts always have exactly F_SEAL_SEAL, so there are no seals to
-> restore. The file position isn't restored either, since the open file
-> belongs to userspace.
-> 
-> A preserved file with unknown flags or seals, or a tmpfs file with
-> seals other than F_SEAL_SEAL, can't be restored, so fail its retrieve
-> permanently.
-> 
-> Fill the target like a write does: with write access to the superblock
-> and the inode lock held, calling file_modified() before and
-> fsnotify_modify() after. Add the folios while i_size is still 0, and set
-> i_size last. Reads, page faults and memfd_pin_folios() don't look past
-> i_size, so they don't see the folios until the file is complete, and if
-> adding them fails, the folios can be removed again to leave the target
-> empty. Like fallocate(), raise fallocend while adding the folios, so
-> that splitting a large folio doesn't drop its pages past i_size.
+  A:  traditional kexec: machine_shutdown() takes the CPUs offline
+      through CPU_OFF, the next kernel starts them with CPU_ON
+  B:  A with a cpu_psci_cpu_kill() that polls AFFINITY_INFO without
+      sleeping [8]
+  C:  this RFC, all secondary CPUs parked [4]
+  CP: cooperative kexec with the parallel CPU bringup [6] of [5]
 
-This paragraph retells the code, and the comments in
-shmem_luo_retrieve_into() already explain the locking, i_size and
-fallocend.  Please drop it.
+In a traditional kexec, cpu_psci_cpu_kill() sleeps up to 1 ms per CPU
+when its first AFFINITY_INFO call reports the CPU still on. A busy wait
+there, as in B, was proposed and dropped in review as tuned to one
+firmware [7]. Cooperative kexec does not have that problem, as it does
+not use firmware to confirm that a CPU is dead.
 
-> 
-> Userspace must not use the target until the retrieve returns. For
-> example, MADV_COLLAPSE on a mapping of the target could change its page
-> cache while the folios are added, and make the restore fail. Document
-> that, instead of trying to reject every such use. Userspace that creates
-> the target with O_TMPFILE controls who can access it.
-> 
-> Claim the target with liveupdate_claim_file() before modifying it, so
-> that a file that LUO already manages is rejected, e.g. a file that is
-> preserved in an outgoing session and whose size is frozen.
-> 
-> Like the other failures before the folios are restored, problems with
-> the argument and the target can be retried.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  Documentation/mm/shmem_preservation.rst |  12 +-
->  include/linux/kho/abi/shmem.h           |  22 ++-
->  include/uapi/linux/liveupdate.h         |  48 +++++++
->  kernel/liveupdate/Kconfig               |   6 +-
->  mm/internal.h                           |   1 +
->  mm/shmem.c                              |   9 ++
->  mm/shmem_luo.c                          | 178 ++++++++++++++++++++++--
->  7 files changed, 247 insertions(+), 29 deletions(-)
->
-> diff --git a/Documentation/mm/shmem_preservation.rst b/Documentation/mm/shmem_preservation.rst
-> index e79bf8afaa9e2..193c044ca6375 100644
-> --- a/Documentation/mm/shmem_preservation.rst
-> +++ b/Documentation/mm/shmem_preservation.rst
-> @@ -1,14 +1,14 @@
->  .. SPDX-License-Identifier: GPL-2.0-or-later
->  
-> -==========================
-> -Memfd Preservation via LUO
-> -==========================
-> +====================================
-> +Memfd and Tmpfs Preservation via LUO
-> +====================================
->  
->  .. kernel-doc:: mm/shmem_luo.c
-> -   :doc: Memfd Preservation via LUO
-> +   :doc: Memfd and Tmpfs Preservation via LUO
->  
-> -Memfd Preservation ABI
-> -======================
-> +Memfd and Tmpfs Preservation ABI
-> +================================
->  
->  .. kernel-doc:: include/linux/kho/abi/shmem.h
->     :doc: shmem Live Update ABI
-> diff --git a/include/linux/kho/abi/shmem.h b/include/linux/kho/abi/shmem.h
-> index b61687e358a22..30fac9a9234bc 100644
-> --- a/include/linux/kho/abi/shmem.h
-> +++ b/include/linux/kho/abi/shmem.h
-> @@ -18,8 +18,8 @@
->   * DOC: shmem Live Update ABI
->   *
->   * The shmem file handler, which preserves memfds created without
-> - * ``MFD_HUGETLB``, uses the ABI defined below for preserving their state across
-> - * a kexec reboot using the LUO.
-> + * ``MFD_HUGETLB`` and tmpfs files, uses the ABI defined below for preserving
-> + * their state across a kexec reboot using the LUO.
->   *
->   * The state is serialized into a packed structure `struct shmem_luo_ser`
->   * which is handed over to the next kernel via the KHO mechanism.
-> @@ -69,12 +69,24 @@ struct shmem_luo_folio_ser {
->  			     F_SEAL_EXEC)
->  
->  /**
-> - * struct shmem_luo_ser - Main serialization structure for a memfd.
-> + * SHMEM_LUO_FLAG_TMPFS - The file was on a tmpfs mount.
-> + *
-> + * Set for files on a user-visible tmpfs mount. Such files can only be retrieved
-> + * into a file on a tmpfs mount, and never as a memfd.
-> + */
-> +#define SHMEM_LUO_FLAG_TMPFS		BIT(0)
-> +
-> +/* The set of flags this version supports. */
-> +#define SHMEM_LUO_ALL_FLAGS		SHMEM_LUO_FLAG_TMPFS
-> +
-> +/**
-> + * struct shmem_luo_ser - Serialized state of a shmem file.
->   * @pos:       The file's current position (f_pos).
->   * @size:      The total size of the file in bytes (i_size).
-> - * @seals:     The seals present on the memfd. The seals are uABI so it is safe
-> + * @seals:     The seals of the file. The seals are uABI so it is safe
->   *             to directly use them in the ABI.
-> - * @flags:     Flags for the file. Unused flag bits must be set to 0.
-> + * @flags:     Flags for the file (SHMEM_LUO_FLAG_*). Unused flag bits must be
-> + *             set to 0.
->   * @nr_folios: Number of folios in the folios array.
->   * @folios:    KHO vmalloc descriptor pointing to the array of
->   *             struct shmem_luo_folio_ser.
-> diff --git a/include/uapi/linux/liveupdate.h b/include/uapi/linux/liveupdate.h
-> index 38ba1cf23d2ca..5ebd62e0d294a 100644
-> --- a/include/uapi/linux/liveupdate.h
-> +++ b/include/uapi/linux/liveupdate.h
-> @@ -252,4 +252,52 @@ struct liveupdate_session_get_name {
->  #define LIVEUPDATE_SESSION_GET_NAME					\
->  	_IO(LIVEUPDATE_IOCTL_TYPE, LIVEUPDATE_CMD_SESSION_GET_NAME)
->  
-> +/**
-> + * struct liveupdate_shmem_retrieve_arg - Argument to retrieve a tmpfs file
-> + * @size: Input; sizeof(struct liveupdate_shmem_retrieve_arg)
-> + * @fd:   Input; The file to restore the preserved file into.
-> + *
-> + * Passed via &struct liveupdate_session_retrieve_fd.arg to retrieve a file that
-> + * was preserved from a tmpfs mount. Such files can only be retrieved with this
-> + * argument, and memfds can only be retrieved without it. Otherwise, the
-> + * retrieve fails with -EINVAL.
-> + *
-> + * The kernel restores the contents and size of the preserved file into @fd,
-> + * which must be an empty regular file on a tmpfs mount, opened for writing, and
-> + * returns a new file descriptor for the same open file as @fd in &struct
-> + * liveupdate_session_retrieve_fd.fd. Userspace creates the file, and its path,
-> + * owner, mode and file status flags are left unchanged. To keep anyone from
-> + * accessing the file before it is complete, userspace can create it with
-> + * O_TMPFILE and link it with linkat() after the retrieve. The blocks of the
-> + * file are charged to the mount of @fd, and its memory to the memory cgroup of
-> + * the caller.
-> + *
-> + * Userspace must not use the file, e.g. map it, until the retrieve returns.
-> + * Otherwise, the retrieve can fail permanently.
-> + *
-> + * LUO keeps a reference to the file until the session is finished. Since the
-> + * file is open for writing, it can't be executed until then (execve() fails
-> + * with -ETXTBSY).
-> + *
-> + * The following errors can be retried, e.g. with another file:
-> + *
-> + * - EBADF: @fd is not a file descriptor opened for writing.
-> + * - EINVAL: @fd is not an empty regular file on a tmpfs mount.
-> + * - EPERM: @fd is immutable.
-> + * - EBUSY: LUO already manages @fd, e.g. because it is preserved in an
-> + *   outgoing session.
-> + *
-> + * The following errors happen while restoring the contents, or because this
-> + * kernel can't restore the preserved file. They are permanent, and retrieving
-> + * the token again returns the same error. @fd is left empty.
-> + *
-> + * - ENOMEM: Out of memory.
-> + * - ENOSPC: The contents don't fit on the mount of @fd.
-> + * - EOPNOTSUPP, EINVAL: This kernel can't restore the preserved file.
+From the first CPU going offline to all CPUs online, cooperative kexec
+saves 168 ms on the Neoverse V3 machine: 152 ms on offlining, and 33 ms
+on onlining. The Neoverse V2 machine shows what a slower firmware costs:
+CPU_ON adds 5.5 ms per CPU there, and cooperative kexec saves 831 ms,
+787 ms of it on onlining.
 
-My review bot notes:
+This RFC presents cooperative kexec as a release mechanism, but it can
+also be packaged as a workload. The incoming kernel would then look for
+the CPUs that run the cooperative workload and release only those at
+boot. Cooperative kexec can also release the CPUs of other workloads,
+but those workloads would need to hand their CPUs over in a compatible
+state, which this RFC does not cover. The code in this RFC is not ready
+for merging, and would need to mature together with cpu_preserve itself.
 
-EINVAL is listed both as retryable (bad @fd) and permanent (this kernel
-can't restore the file), and it is also what a missing or unexpected
-argument returns, which is retryable. Userspace can't tell from errno
-alone whether to retry. Maybe use a distinct errno for one of these
-cases?
+The RFC has no x86 part, because cooperative kexec would not show a
+benefit there today: a traditional kexec on x86 stops all secondary
+CPUs at once with an IPI, while cpu_preserve parks them one by one
+through CPU hotplug. That changes with CPU hotplug for a set of CPUs
+in parallel, which RFC v2 [2] plans as T3.4. The patches can then be
+adapted to x86 on top of the x86 support of [1].
 
+The series applies to the next branch of the liveupdate tree,
+507b1167dcd8, with the patches of [1] that it needs: 05, 11, 13-18,
+21-23 and 25.
+
+[1] https://lore.kernel.org/all/20260920193650.3373435-1-pasha.tatashin@soleen.com/
+[2] https://lore.kernel.org/all/20261207040844.3940737-1-tatashin@kernel.org/
+[3] https://lore.kernel.org/all/20261019011446.834487-1-pasha.tatashin@soleen.com/
+[4] https://git.infradead.org/users/ddinoiu/linux.git/shortlog/refs/heads/cooperative-kexec
+[5] https://lore.kernel.org/all/20261009100738.31288-1-will@kernel.org/
+[6] https://git.infradead.org/users/ddinoiu/linux.git/shortlog/refs/heads/parallel-cooperative
+[7] https://lore.kernel.org/all/20191016153221.GA8978@bogus/
+[8] https://git.infradead.org/users/ddinoiu/linux.git/shortlog/refs/heads/kexec-without-sleep
+
+Damian Dinoiu (13):
+  liveupdate: cpu_preserve: Drop an unused include
+  liveupdate: cpu_preserve: Drop the On-Core condition on CPU files
+  liveupdate: cpu_preserve: Extend the mailbox for cooperative kexec
+  liveupdate: cpu_preserve: Let the park loop report PARKED itself
+  arm64: liveupdate: Turn off TTBR0 walks on a parked CPU
+  arm64: Move turn_off_mmu into assembler.h
+  arm64: liveupdate: Add the cooperative page
+  liveupdate: cpu_preserve: Let the park loop enter the next kernel
+  liveupdate: cpu_preserve: Release parked CPUs from boot_secondary()
+  liveupdate: cpu_preserve: Free the previous kernel's CPU memory
+  liveupdate: cpu_preserve: Check parked CPUs by hardware id at boot
+  liveupdate: cpu_preserve: Take back parked CPUs cooperatively at boot
+  selftests/liveupdate: Add a vmtest of cooperative kexec
+
+ Documentation/liveupdate/cpu_preservation.rst |  25 +
+ arch/arm64/include/asm/assembler.h            |  12 +
+ arch/arm64/include/asm/cpu_preserve.h         |   8 +
+ arch/arm64/kernel/cpu-reset.S                 |   5 +-
+ arch/arm64/kernel/cpu_preserve.c              |  95 +++-
+ arch/arm64/kernel/preserve_cpu.S              | 121 +++++
+ arch/arm64/kernel/relocate_kernel.S           |   9 +-
+ arch/arm64/kernel/smp.c                       |   9 +
+ include/linux/cpu_preserve.h                  |  56 ++-
+ include/linux/kho/abi/cpu.h                   | 105 ++--
+ kernel/liveupdate/Kconfig                     |   9 +-
+ kernel/liveupdate/cpu_preserve.c              | 459 +++++++++++++++---
+ tools/testing/selftests/liveupdate/Makefile   |   1 +
+ .../selftests/liveupdate/luo_cpu_coop.c       | 301 ++++++++++++
+ .../selftests/liveupdate/run-vmtests.sh       |   1 +
+ tools/testing/selftests/liveupdate/vmtest.sh  |  61 ++-
+ 16 files changed, 1153 insertions(+), 124 deletions(-)
+ create mode 100644 tools/testing/selftests/liveupdate/luo_cpu_coop.c
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+prerequisite-patch-id: f0fe25f5761ecfe998d2a6835be824c74301ec25
+prerequisite-patch-id: d1cf8d2bf19b1fd83bb4b1d359ba4745ea9bbecd
+prerequisite-patch-id: e18bcd1611dc98dca9d3e2506e2a930ea8f2caaa
+prerequisite-patch-id: 906872c1e101185ae78754626278caed5e2422cc
+prerequisite-patch-id: 4951b6543c35d77d7ac32f7f33c68128ac10b3aa
+prerequisite-patch-id: bb21ba6e960321cfd2b6ba791fbeed4a622a9d84
+prerequisite-patch-id: 08864d4b1284ebdd6a4bebabe3e320e1ce3bbfb0
+prerequisite-patch-id: 7f1cabd8862702ccee9ce5e8bcb91d57fff3b993
+prerequisite-patch-id: a80237263953ef025b7bc78845ed120e39dd246e
+prerequisite-patch-id: c3842ba1ffdaf8efd18bea4d85d04e82537a352d
+prerequisite-patch-id: b5ecec3dd004a2c521e6dda8ca7b9ebe1532d319
+prerequisite-patch-id: c273beacd20c00f5c5ba068c93e918fbca4cf1b3
 -- 
-Sincerely yours,
-Mike.
+2.47.3
 
 
