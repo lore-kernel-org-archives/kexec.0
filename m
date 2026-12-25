@@ -2,61 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E51606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849D4606A322
 	for <kexec@archiver.kernel.org>; Fri, 25 Dec 2026 02:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FR3L2odm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehpXgvtt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q2RgMAEi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZnysz9r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
 	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
 	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Dvdz4vjPLu/JaFMGVKkWZt7D/Mzn4kIMGwuouha0h1I=; b=FR3L2odmE3sV4M
-	zeEUM1bGmy+DlwKb7daJqy3LLdTwroO6mPNUnRq1NEbtR6c4oDZQqjjD5WQEgm3HT+u2Q4L53UO2j
-	IQ5BetKM9twn1CMMfv3yT7eOV8x4qDC684MyyNz93ioH1xUHTF8vS3ifmgCn8wy/SuvApnEFH0j6B
-	e3dfYAS8RFOX6IhloHLMTdXEQ8hC3LMOUqUx18RaZ/QHQXcigDrIg6QErITNP6pElyo06NLpWtxVR
-	9Vg0kIxGFKA0q3ltmXM0iSdTdTqjn3kKYsxaeRzpbbL3bdk+SCFNdNduFYSo5AIcbWF7BSKmWOUm3
-	JC0Eyj+ycnk0Cl0dSRmw==;
+	List-Owner; bh=96L0xE/5S7aSt520sKoh46PbfERSPukC6TwoZK/oanU=; b=Q2RgMAEi0jPKv1
+	tk9/TbBXTG4hv73cgfCjTXTgUPUc5V59gq2Dl3+PN5tgUUtps85owlTOD2ojRRVzbqII2JuKRuqNo
+	6aTTOxJ8d/c2XPTQAAi2PLca8ZRtQaszEo8epBGPQE+EtgcN0yaNshEO719Jx3FeDM/T+oNr/CwXK
+	hg4eVUuskFPPdjJQgdUzGKq8hvQu8k+NdKHt3jnOT1jOcmi4Xy1wtByW1us6TuYpefENjgKmkJ5ba
+	iMs9jYFm0bpeKIoNAEx7XLUQYf+TiqcHk/h1+BDjvggahhplAuGxs8SZFjzm4bZY9OcaW2D4u203l
+	Ziv6+ntq8288MuUYocBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xguh3-0000000Ftnj-0Vho;
+	id 1xguh3-0000000Ftnt-12Ps;
 	Fri, 25 Dec 2026 02:06:05 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xguh1-0000000FtnO-1cpc
+	id 1xguh2-0000000Ftnb-1wdK
 	for kexec@lists.infradead.org;
-	Fri, 25 Dec 2026 02:06:03 +0000
+	Fri, 25 Dec 2026 02:06:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 72F006112D;
-	Fri, 25 Dec 2026 02:06:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2721F000DD;
-	Fri, 25 Dec 2026 02:06:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5CAC543CA6;
+	Fri, 25 Dec 2026 02:06:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B02441F000DB;
+	Fri, 25 Dec 2026 02:06:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164361;
-	bh=Dvdz4vjPLu/JaFMGVKkWZt7D/Mzn4kIMGwuouha0h1I=;
+	s=k20260515; t=1798164363;
+	bh=96L0xE/5S7aSt520sKoh46PbfERSPukC6TwoZK/oanU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ehpXgvttk1cfuS3gFY9b/t5xEm1B4iivjuCibORdczzpJLxeW3OaIM2EoHjrEak7U
-	 mwVN00c3kxNcSzbKPosk1nqKe4lAhC5lCWHNqCryGuiv8s6e9Ca2Ri9tSvT7tSeHNY
-	 eDZQ0srkzwxOJ8zx9NiZXuY/E56MUZoPAaoYUvMEYaeCCNjJtCxC7y8YSYFFXi/RQS
-	 w/USvnech8E1BOMD2nNzyQcMb3PpkMTtEe8Da8HQvhEWdmMtsnpRvsLINFtFlEE2lC
-	 Xc+a0cRiQFWPXsUCE2yvRA74mrVUq14nVgAZx/GfqZ2VW+RQmWtZ1qcfz9IG/KP0L7
-	 64gnhaLdu/DhQ==
-Message-ID: <sashiko-outbox-287844@kernel.org>
+	b=CZnysz9rmZbEWTqAXxP3mxMxTTDybIYlOJcUXGAyxsQYPTFfQkCRD5jM3ZxovpPhG
+	 Ik25NIDdE+O8PB/2RIF13mPenWEHsR++i+zzXEfmcW6zSDYtQkCVPkU365zVIkmTsP
+	 yX+L7BaphIQ+0bJpMD5jrwUMHq4l8hv1FA/UvAzf8sXgpZFq78eIf1t7rmNSdsB/vK
+	 9qJPtZLlc4ofOwo8Kogly92i14+G0/Hv1QiEk6oq9JDNv9+gfgOkoB5vSeqrHObgU5
+	 NGhshX8Le6O8fbhQDTrP7rPd2tJLUsuAhqOsnQP9SbeWK0kzoqofVgapLZn+lG4ZGm
+	 hLTEvigP1wDcg==
+Message-ID: <sashiko-outbox-287846@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 1/3] kho: read 64-bit subtree properties with
- get_unaligned()
+Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
+ without kho support
 To: "Pasha Tatashin" <tatashin@kernel.org>, akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, saravanak@kernel.org
 Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, liveupdate@lists.linux.dev, conor+dt@kernel.org
-In-Reply-To: <20261224222938.811248-2-tatashin@kernel.org>
+In-Reply-To: <20261224222938.811248-4-tatashin@kernel.org>
 References: <20261224222938.811248-1-tatashin@kernel.org>
- <20261224222938.811248-2-tatashin@kernel.org>
+ <20261224222938.811248-4-tatashin@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 02:06:00 +0000
+Date: Fri, 25 Dec 2026 02:06:02 +0000
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,40 +77,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] kho: missing Fixes trailers for commits introducing unaligned
-  FDT loads
+- [Low] of: kexec: missing Fixes trailer for commit 274cdcb1c004 in
+  kho_add_chosen()
 --
 
-commit 37d6328e89c44f0893ebfda84c495dfc2d54e586
+commit 2596e94217a7389e8b307f90f3772c7b48d2baf0
 Author: Pasha Tatashin <tatashin@kernel.org>
 
-> kho: read 64-bit subtree properties with get_unaligned()
+> of: kexec: remove stale kho properties even without kho support
 >
-> The FDT guarantees only four-byte alignment for property values. The
-> preserved-data and blob-size properties each have a 12-byte header
-> and an eight-byte value. Their values are 20 bytes apart, so one is
-> always misaligned for a u64 load.
+> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> properties in /chosen and can reuse the memory they describe. On the
+> next kexec it copies its boot FDT, but the code that removes those
+> properties is compiled out. A third kernel with kho enabled can then
+> try to revive state at addresses that no longer belong to the handover.
 >
-> A regular kexec with CONFIG_UBSAN_ALIGNMENT=3Dy reports a misaligned
-> load in kho_retrieve_subtree(). The same access can fault on machines
-> that require naturally aligned loads.
->
-> Use get_unaligned() to read both properties and to compare the saved
-> address in kho_remove_subtree().
+> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> new properties only when the current kernel supplies a handover.
 >
 > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 
 [Severity: Low]
-This fixes unaligned 64-bit FDT property loads in kho_retrieve_subtree()
-and kho_remove_subtree().  Should it include Fixes tags for the commits
-that introduced those dereferences?
+This fixes a bug in kho_add_chosen(), which was introduced with the
+#ifdef wrapping the fdt_delprop() calls.  Should this include:
 
-  Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
-  Fixes: 8e068a286aef ("kho: update FDT dynamically for subtree addition/re=
-moval")
-  Fixes: 85e41392820f ("kho: persist blob size in KHO FDT")
+  Fixes: 274cdcb1c004 ("arm64: add KHO support")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224222938.8112=
-48-1-tatashin@kernel.org?part=3D1
+48-1-tatashin@kernel.org?part=3D3
 
