@@ -2,67 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A7606A31A
-	for <kexec@archiver.kernel.org>; Sat, 26 Dec 2026 11:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6833A606A31A
+	for <kexec@archiver.kernel.org>; Sat, 26 Dec 2026 19:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ccfEPZsw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGEPZzK/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uapc83hq;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=EvaggwOY;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Q8KV68Rb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Cc:To:Subject:
-	From:Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6MLcbHxci4zWO/+fi4M1NStFmc+Fvwd2Qs5rOJlpS8U=; b=ccfEPZswgckq43
-	R9mqtbb3QJEgBPeQ/R4qbRsWGx5YuyQOK3H4mowmxc0RY9ENYejV5oB6Fjhi+3gW3a65JKmyvublh
-	N9r4jZo3mzLsiPnASxI7Z0x+Yjga78Gr+aDwhh3IKIhhilmdeykdFrC4WZwFzEW//tYtELIdwWswG
-	d90rJrgHfV1xSdsSrTFpe19aZXdgfctLk6Gsmit7nMuf4mY3nBDLxxmpnRG2HK4QUBR3ZnKcROBa5
-	P/xSMHVTVE3mu1boctDH3a61MgVDdV87cP+SJBk/tVbelNPK4I5gwIRwOz83kMJx5tfNy3ghAqfMy
-	D9HopDzjMQiwVD2PquRg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=puXqy3X3PAKtlqiz1zn/kUXz5zJ8tqupkTHv3S1DMf8=; b=Uapc83hqegrGj1LvmnIFXc3tJj
+	AWTSutCS3DAQBOqyUU4sR5JEgCTB7X6zvTdUCcAEpkfC6d3ck/+RRceYHcUuNQLhDBK3nsqk3aKaa
+	xfiboM9fR/eaeVE9ubuPSl1FmqvLnLFnlvesM1EplN3eBkvZp9q8K6wDK8vC0QHjyUZ2YpPMJKUKn
+	Dwh3wTkDyqbpn7gIO4/DdP67ZzzRDQrnjlFz0OXaPzERE7TM6RrCaaAHSJsW3vJsPOUsIRfXEi2db
+	ZTohVbX4t1nIgJhUIkKWBY+dyIyB4z+zgFE5KrPjOg6BeKj/U43roCQORHFKx+gvYSHiWbtV3iNHZ
+	3jehh8CQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhPat-0000000HLvo-2Quy;
-	Sat, 26 Dec 2026 11:05:47 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xhXY6-000000008QF-0y1L;
+	Sat, 26 Dec 2026 19:35:26 +0000
+Received: from sendmail.purelymail.com ([34.202.193.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhPar-0000000HLvE-0Y7h
+	id 1xhXY2-000000008PX-481q
 	for kexec@lists.infradead.org;
-	Sat, 26 Dec 2026 11:05:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DE84B43FE7;
-	Sat, 26 Dec 2026 11:05:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A8C1F000DA;
-	Sat, 26 Dec 2026 11:05:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798283144;
-	bh=6MLcbHxci4zWO/+fi4M1NStFmc+Fvwd2Qs5rOJlpS8U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BGEPZzK/pp65/dnwiu5y4P3noodHSXqPv5yvlSnMrniE9pgiML8HzoaykyM+WV6gf
-	 HVs5yrZmrmW4DV92JGWRbqHs715i8ZTfcGNcKEBYxgKTxL080JCxSdHPEleQhc8mNo
-	 vlClRSP+OZb7Dv533bIfuuFdCfRhGMZO5GKgw0W1u+rlEaRjv4JGbVtG0gfRz36a8i
-	 njv5VldEsEdGiFz6aMapiYVR+e7sSCgI53FPM1HN5OJhjn9F5/DY+LHsJmBVOqRuAz
-	 OrgOGVVxz0j+lVLcfkZwUmh32nXDwfSKnWYMXab2uuY0zCQfcAjkL+ZdanUDuAF7zm
-	 QtPTbBcEDCFzg==
-Message-ID: <sashiko-outbox-288835@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/3] arm64: kexec_file: load EFI zboot images
- directly
-To: "Mukesh Pilaniya" <mpilaniy@redhat.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
- Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <tatashin@kernel.org>, "Pratyush
- Yadav" <pratyush@kernel.org>, "Nick Terrell" <terrelln@fb.com>, "David
- Sterba" <dsterba@suse.com>, "Chris Down" <chris@chrisdown.name>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>
-Cc: kexec@lists.infradead.org
-In-Reply-To: <20261226-zboot-loader-v5-0-7e98991a91d1@redhat.com>
-References: <20261226-zboot-loader-v5-0-7e98991a91d1@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	Sat, 26 Dec 2026 19:35:24 +0000
+DKIM-Signature: a=rsa-sha256; b=EvaggwOYSLiiTe6azZZQjFHlwoxqTG2bWVemoVz72EG8m/JVPR4Cq97OfJShHw94egUb/5gaywTDxrkyzps6AJSixTqUtY6p7nI8LtaxttvRHDLU2aYE2lIEH9CcU4l1kfxKrMAGxFWG2lD4ZyynrEa4c6OSZAVgy9hi8L40cOanTEr0QSYWkkJ3Ny5K07+HUtkT0l13PCyDCFrItJQ44EAwKDtT4JY5OpQ74jOg2JY0grrQhGbQy4wHL/DnDwxMe4H293d7cQ8ublFaakZbYg3J/bECvDkrqIJiWQsX0i6LX/wicLMuF7gnItKi93OoUyQwp9CWOCRgXaG4dtX9Vw==; s=purelymail1; d=atomlin.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=Q8KV68RbmCDYBSC1ovAZPI0OmBKihVOh0jpx4eA2mTnNWgmDrqSE8Z3W/OAfStpAQmwPAEmyoTQAowmZj1XID2gmZ9tboxtQETjUG/1dvvR48QWEM01UeIL86ZI+Nkz6Mx0o3ZvjmQui3BIZ1JAs94Lw6/nFkwXrplgm6WVpDhxKtk1Jx+Uogq3PZE0W8d5TIdiy/0BBQ35GDe2vsQzjJcmAql4lHTYAuRCoBd6dreD5yId5IZRGS98MzjvijuIv+O8lat2l28KOiHdlxSy2tbwjw80fJBU3GTVipdTBTcILChAFpbCJzJLATO+cqVBO7BO6n7GSGM3pPlhRdF947g==; s=purelymail1; d=purelymail.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: kexec@lists.infradead.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 907140482;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 26 Dec 2026 19:33:52 +0000 (UTC)
+Date: Sat, 26 Dec 2026 14:33:51 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Petr Mladek <pmladek@suse.com>
+Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
+	senozhatsky@chromium.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, akpm@linux-foundation.org, 
+	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
+	ruirui.yang@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, surenb@google.com, mhocko@suse.com, kees@kernel.org, 
+	anna-maria@linutronix.de, frederic@kernel.org, tglx@kernel.org, mhiramat@kernel.org, 
+	mathieu.desnoyers@efficios.com, brendan.jackman@linux.dev, hannes@cmpxchg.org, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v2 1/5] panic, sys_info: Fix duplicate and dropped
+ all-CPU backtraces in panic
+Message-ID: <tbc7bk2ic2tnwhlfd6zflinsgbz7zwldbzc62nwdggmxlk7lpj@75mov456rm2b>
+References: <20261103024453.922373-1-atomlin@atomlin.com>
+ <20261103024453.922373-2-atomlin@atomlin.com>
+ <avshouTNBIeM5qtP@pathway.suse.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 11:05:43 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <avshouTNBIeM5qtP@pathway.suse.cz>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_113523_133529_F6540789 
+X-CRM114-Status: GOOD (  28.08  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,26 +77,113 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sashiko has finished reviewing this 3-patch series:
+On Mon, Nov 16, 2026 at 04:30:42PM +0100, Petr Mladek wrote:
+> On Mon 2026-11-02 21:44:49, Aaron Tomlin wrote:
+> > When sys_info() was factored out of kernel/panic.c by
+> > commit b76e89e50fc3 ("panic: generalize panic_print's function to show
+> > sys info"), __sys_info() gained an unconditional call to
+> > trigger_all_cpu_backtrace() when SYS_INFO_ALL_BT is set, while
+> > panic_other_cpus_shutdown() retained its own call to
+> > panic_trigger_all_cpu_backtrace().
+> > 
+> > This causes two problems during a kernel panic:
+> > 
+> >     1.  vpanic() invokes panic_trigger_all_cpu_backtrace() inside
+> >         panic_other_cpus_shutdown() before stopping secondary CPUs, and
+> >         then invokes trigger_all_cpu_backtrace() a second time inside
+> >         sys_info(panic_print) after secondary CPUs have already been
+> >         shut down, stalling for up to 10 seconds waiting for offline
+> >         CPUs to respond to NMIs. Furthermore, if SYS_INFO_ALL_BT is
+> >         configured via the kernel.kernel_sys_info sysctl rather than
+> >         panic_print, panic_other_cpus_shutdown() misses it prior to CPU
+> >         shutdown.
+> > 
+> >     2.  If sys_info(SYS_INFO_ALL_BT) is invoked on the panicking CPU
+> >         prior to panic_other_cpus_shutdown(), calling
+> >         trigger_all_cpu_backtrace() directly bypasses
+> >         panic_trigger_all_cpu_backtrace() and leaves
+> >         panic_triggering_all_cpu_backtrace unset. Because panic_cpu is
+> >         already active, vprintk_emit() silently drops all NMI backtrace
+> >         messages originating from non-panic CPUs.
+> > 
+> > Export panic_trigger_all_cpu_backtrace() with a panic_on_this_cpu() and
+> > one-shot guard so all-CPU backtraces are only emitted once before
+> > secondary CPUs are stopped, consult sys_info_get_mask(panic_print) in
+> > panic_other_cpus_shutdown(), record prior Oops stack dumps in
+> > panic_try_start(), and route SYS_INFO_ALL_BT in __sys_info()
+> > through panic_trigger_all_cpu_backtrace() on the panicking CPU.
+> > 
+> > --- a/kernel/panic.c
+> > +++ b/kernel/panic.c
+> > @@ -451,13 +452,21 @@ bool panic_try_start(void)
+> >  	old_cpu = PANIC_CPU_INVALID;
+> >  	this_cpu = raw_smp_processor_id();
+> >  
+> > -	return atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu);
+> > +	if (!atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu))
+> > +		return false;
+> > +
+> > +	if (atomic_read(&panic_redirect_cpu) == PANIC_CPU_INVALID &&
+> > +	    (test_taint(TAINT_DIE) || oops_in_progress))
+> > +		panic_this_cpu_backtrace_printed = true;
+> 
+> This would be pretty hard to maintain. The complexity of the check
+> shows how many code paths affect the decision. I can't imagine how
+> to synchonize all the pieces this way.
+> 
+> We need another approach. I remember that I have already proposed
+> something some time ago.
+> 
+> The idea was to enhance sys_info() API to remember what has already
+> been printed. trigger_all_cpu_backtrace() and frieds should
+> not longer be called directly. They should be called only via
+> sys_info() API.
+> 
+> See https://lore.kernel.org/all/aj5tFiwhRqPkAkqU@pathway.suse.cz/
+> for more details.
+> 
+> I think that this would be a better way to go.
+> What do you think, please?
+> 
+Hi Petr,
 
-- Patch 2: no issues found.
-- Patch 1 ("arm64: kexec_file: add EFI zboot image loader"): 1 potential
-  issue (1 Low)
-- Patch 3 ("arm64: kexec_file: support zstd zboot images"): 1 potential
-  issue (1 Low)
+Apologies for the late response.
 
-Detailed reviews have been sent as separate replies to patches 1 and 3.
+I agree. The state-tracking approach is much cleaner and replaces
+panic_this_cpu_backtrace_printed, panic_all_cpu_backtrace_printed, the
+panic_try_start() check, and panic_sys_info_dumped in patch 5/5 [1].
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-zboot-load=
-er-v5-0-7e98991a91d1@redhat.com
+I would add the following:
+
+    - Track already-dumped CPUs in a cpumask alongside sys_info_done_mask
+      and handle SYS_INFO_ALL_BT inside lib/sys_info.c (excluding dumped
+      CPUs and toggling panic_triggering_all_cpu_backtrace on the panicking
+      CPU), removing direct all-CPU backtrace calls from panic,
+      oops_enter(), and the watchdogs
+
+    - In panic_other_cpus_shutdown(), consult the effective mask (including
+      kernel_si_mask) before calling sys_info(SYS_INFO_ALL_BT), then
+      unconditionally call sys_info_done(SYS_INFO_ALL_BT) before stopping
+      secondary CPUs
+
+    - Use atomic bitops for sys_info_done_mask, ignore sys_info_reset() once
+      panic_in_progress(), and only reset in oops_exit() for non-fatal
+      Oopses
+
+Does that match what you had in mind? Would you prefer this rework as a
+standalone prerequisite series, or at the front of v3?
+
+[1]: https://lore.kernel.org/all/20261103024453.922373-6-atomlin@atomlin.com/
+
+Kind regards,
+-- 
+Aaron Tomlin
 
