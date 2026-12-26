@@ -2,129 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FD1606A31A
-	for <kexec@archiver.kernel.org>; Sat, 26 Dec 2026 02:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09EE606A31A
+	for <kexec@archiver.kernel.org>; Sat, 26 Dec 2026 10:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qNNJC18n;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IZq0lZBF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nmTjO9NC;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F6CtEGNV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:MIME-Version:Message-Id:Date:Subject:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L74XPVxL9Xw9PpoXxSDJyOJj1XsKPex7FHjG0bl3NTw=; b=qNNJC18nl/CQORmlluGjHBNxmT
-	axnAc2G5hoJnLF+l1gvWdWs+nlrpEyqdDknqgmd9Sln04Fvj+Zf4PGCqaiXY0TYhdAZlWgFSan+iu
-	kn1hQBS1INc2WBtG0eeaN8SwKA2T5b4PNBl6KLTr4atkCqgY8SlXvpQqVrATkPllT+Hq7nmJi7XiU
-	K2VxyTnw9XWfEqxwaZzSAtQJQ139Xlchjhih4ND9JI6GZeIo+ZmoYYqM1lvoEuoV6sOFF5s7E2kdQ
-	08aWw3q9dPr1oXdAH3ULtFYdZtZgljR2xNZPqvAHC1B8EVh4A8NsWhRmhhElDKQVaJMuTCWXDQPrl
-	xkXNeBJw==;
+	bh=eoYfnfVj3jHXp0zgM5lUeWo62ybA+2TAT6HdHpansdQ=; b=nmTjO9NCRjZs/N5hgsgdm88wH8
+	UwDIL0TJXlzwE1HchfdK4wMNby6SRx6f9lvNkDZ5xLz07o47iSTD/8yH7WSf4p7bLbRncptkwDGMZ
+	H4dhk65D513aHsxsLZTAd1n1I7x7x4h272JDlfWVKBkTYkSmIX0c3TpuySSa28u/YCQLZMbsg1/aH
+	DZu7knNEreZQRFG+w46I089jd3W6zke8SkmZIhm8rqvFpLktTSNP+TdSbWYMr+kxqAoyTB3QcSzHm
+	s1Z4XbGw07U/x7PIkP5Chd6sqdMjtzNLPj5mZb6fZf15Nnc7jmYNY1FWHDs7SJCWJ2gSbx4kzk0T1
+	r8Ebc/qQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhHyW-0000000GwrZ-2B3K;
-	Sat, 26 Dec 2026 02:57:40 +0000
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	id 1xhPNi-0000000HL6m-0lmd;
+	Sat, 26 Dec 2026 10:52:10 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhHyT-0000000GwrE-43hl
+	id 1xhPNe-0000000HL61-0A3M
 	for kexec@lists.infradead.org;
-	Sat, 26 Dec 2026 02:57:39 +0000
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ2shMw2647351;
-	Sat, 26 Dec 2026 02:57:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:to; s=pp1;
-	 bh=L74XPVxL9Xw9PpoXxSDJyOJj1XsKPex7FHjG0bl3NTw=; b=IZq0lZBFCWNT
-	AOs1eY7BuvGNdPpgnkclJs5vBOB++n2DjZzzHqPmYTqKf19OHj/88UiuRe+CNv2F
-	Z6t8l3qgPYdAOGgBd1rc4hLCC6EeqDli97UX5JMU6a3W0FXVJ3DqZeWn72XfqjbB
-	5S3xAyi7fBp9d7WINT0ZzX31fpqXYQUSXkjkfPVYIbnRK/dz7LzNADRZU6VEI7tj
-	44pLdYCerDpcqVCrN4Ly8WdEbBOoFtCOh/ZkWHj4DCEK+UVTUvmO5SH2MF+wxb6N
-	/AHMukMgogGIVvv6oT/kZiU3LMhY559UOuy0z4zQ5UlXlZanBKO9IgfVgRF0NNzD
-	HGVPepLh3Q==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeeg08kh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 02:57:22 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPNnimQ1833172;
-	Sat, 26 Dec 2026 02:57:22 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jskrh2q72-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 26 Dec 2026 02:57:22 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BQ2vKGl8586138
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 26 Dec 2026 02:57:20 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11E7E5805B;
-	Sat, 26 Dec 2026 02:57:20 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B21C558059;
-	Sat, 26 Dec 2026 02:57:14 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Sat, 26 Dec 2026 02:57:14 +0000 (GMT)
-Date: Sat, 26 Dec 2026 08:27:13 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Shivang Upadhyay <shivangu@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>,
-        Hari Bathini <hbathini@linux.ibm.com>, kexec@lists.infradead.org,
-        Samir M <samir@linux.ibm.com>
-Subject: Re: [PATCH v5 4/5] powerpc/crash: Remove obsolete update_crash_fdt()
-Message-ID: <ay8tCS9MeyGyuih8@linux.ibm.com>
-References: <20261226014100.240260-7-srikar@linux.ibm.com>
- <20261226014100.240260-11-srikar@linux.ibm.com>
- <sashiko-outbox-288594@kernel.org>
+	Sat, 26 Dec 2026 10:52:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798282322;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=eoYfnfVj3jHXp0zgM5lUeWo62ybA+2TAT6HdHpansdQ=;
+	b=F6CtEGNVHQa+7rb73JyT2pnERz8dtftZLRCPsTdWmIQOkTdvbPPM8C+8a9kD9aWh8bSGb0
+	StiuhBdUQJvEOSSU0q18J/Gcezg9JMn8wJYEmCyCwwBWj3zC61pW0DFp1WTvD7qhfhQ1II
+	6qgWaTKIw5mMcB+1Ltg7EiTWaiUEEN4=
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
+ [209.85.214.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-338-Lc6JEvRcO0uXVltFLbqtIg-1; Sat, 26 Dec 2026 10:52:00 +0000
+X-MC-Unique: Lc6JEvRcO0uXVltFLbqtIg-1
+X-Mimecast-MFC-AGG-ID: Lc6JEvRcO0uXVltFLbqtIg_1798282319
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f716ab12f6so53209685ad.0
+        for <kexec@lists.infradead.org>; Sat, 26 Dec 2026 02:52:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798282319; x=1798887119;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eoYfnfVj3jHXp0zgM5lUeWo62ybA+2TAT6HdHpansdQ=;
+        b=uzIbLu9tAgyDuSBY2I310weNrpSPtkdDqpLRVMLwZ8Ry8l/H9Toq05whafbL99Ljic
+         WAI+AYxaEiHsKx0pzcov9OlqKsuyAzyVY1CGwZN7XoWUWT3XmI7Oe9IdIj4SXWmirbYd
+         tJE/DrPWHdOp+cUjv+z/gPzqCD+pQofGretkdXs1yjpGLbq8cbsSprkG9k1YD6z1pX03
+         7U4UsRskjzRU0hoQNc6HUUyKhSVImsuBcZ9R99CuUyin3yxyVUMz0pqjS9sIx0RZAlKV
+         xA5SwghP8h3ZF4Qa3hT0AFm70whg9GnLB0d78yrknKMxLTHUWi7WHzpsACgFuZgvBN5f
+         rb6g==
+X-Forwarded-Encrypted: i=1; AL+hErG0CessHHcu0CmoZWXNvdMklFlEGYtukD8y50AEWaGiAjpNRD8sOI7VsYSzmymJXUiGFIihnA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHxMtnTjzxOOMZT+t0luqXLpFQrxoxjakbWuuDJ/J/GRL0E2rSA
+	484lXAoknZ1sGNvDbVJOH56qMTZ5VZ4ECBK+EeyIsE3F8E/M4CGhxC3ZWbXpD9WkYbrKNa5EEqo
+	Mo4wVKkMzzZmSTADBq1/ocI+LMdQcHRCiX96MWnM72K2VbHDyJQzTlmWYT28THA==
+X-Gm-Gg: AZFdTZfbEtqhnZX9AIGAUgowkR1RhgCpYSLs5Slg7RabyBsnIPUFJVvzg9rkV4Xs4MK
+	0GFotsloWNsA7bT/Q8yZPx1jmNqsHRA78nEUQbC31TdzTfY3f8CJ1yBzEjE8gRlkx7iE0BGrm5X
+	X/n8DBDUKdFPUoCPCENDDIGxkNz/JaaRJLvvuDWwlyK5NwKPtFuVbVTT/ul6ZAg5kAGirGILVUj
+	aCgeZML/Nw/FKI5hv75/wr5796f7VrRRncGKkiHwIzPRtgP+hqImrv823VujzwE+I/qZapRJ0oF
+	XXrHjQh8vlDFKgPi4FwOocByt3TjstJ1WKrOcH/B9E5IzmZEwT49egc7CAqiXVzdM4rboc/2p58
+	tgJPpi4yg2ODXot8ihIAsxK3xnBWVPB7Ip7rxA3JqcZQ/aJGdV3w4AQAICODDpMCrWtavFbaWVF
+	uMhxHxzHyO
+X-Received: by 2002:a17:902:e80c:b0:2f6:ddc1:5056 with SMTP id d9443c01a7336-2f772144af7mr135513155ad.35.1798282319348;
+        Sat, 26 Dec 2026 02:51:59 -0800 (PST)
+X-Received: by 2002:a17:902:e80c:b0:2f6:ddc1:5056 with SMTP id d9443c01a7336-2f772144af7mr135512955ad.35.1798282318905;
+        Sat, 26 Dec 2026 02:51:58 -0800 (PST)
+Received: from [127.0.0.1] ([2401:4900:1cc4:f39e:e5a2:d573:bcfd:2142])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm147058825ad.2.2026.12.26.02.51.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 02:51:57 -0800 (PST)
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+Subject: [PATCH v5 0/3] arm64: kexec_file: load EFI zboot images directly
+Date: Sat, 26 Dec 2026 16:21:38 +0530
+Message-Id: <20261226-zboot-loader-v5-0-7e98991a91d1@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-288594@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2f2d13 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=_7hWAJSXIzPmeVe6jlUA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: HxVnVSuuBfOHpywWVxev0SvGVezG8tq-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAwOSBTYWx0ZWRfX0XG8QUvkKIJj
- C2QRVJAabR0qhtihwF7SNAvq1P+bJIrqnGgk/JMju5wf3xtXiDkG1GoUndOBXxOwGyPxwDaN4Z3
- 5ki+LS693AWR16QiBU5qJiH8TBPpehTRPRLW2beV1Z0KpEJyQzWHV5PouP2oC6mSVtH0Cc1lfJh
- KDMUw/z6bAj6pAyBw3iJ8w+QnZJgTDk25T79r7dRByRsta+3YSxzFId6gJHTjisgbyTLHZGmcLI
- 3hZGntPeFQrAXEGalzz+P+MoSRUXbrB9MrpkjXfNpozsk0PIYkuTahZKERULkoj6+jqHwnBKayx
- Xs3YhqMOTziGb6U4LYdxZaPGbqq6UpRrW5L4oXyy+IMy3K8soxh/sVFUbd/DiX77N3boSn7amzs
- jVWuDBJIWM/16b7b2TZqbxFXj5kj+IJvG/aBFmd65DYTgR/CZHmLXFPZbNCrMgCV/s8pFa78KUl
- H7cHV2Qn+8qsz8aF/lQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAwOSBTYWx0ZWRfX383KTFcugxey
- Feb4b7UFydB4rrfDt7ZlywWNha+CthoTGUARYZWfBX1YJ7mK1jxjQtO2iC/rUgJ0fsagilRlJG7
- 7Kp6qQgwHR05S0RAxuw86XpLhJrwBEo=
-X-Proofpoint-GUID: T5Eb6eIYciobC0OP6dSOMajv7t5pmBIw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_07,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260009
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPyw6CMBAF0F8xXVszffCoK//DuChlKjVqTYvER
+ /h3C24Q4vImc+7NvEnE4DCS7epNAnYuOn9NIVuviGn09YjU1SkTDjxnHBR9Vd639Ox1jYEiCIV
+ ZWeVggCRyC2jdY6zbH7453qsTmnboGC4aF1sfnuNex4a7P9Udo0A1V3kmC6hyy3YB60a3G+MvZ
+ Oju+EQzmGmeNDIN1lptaqYWWkx1MdMiaaFEgbyA9J9eaDnV5UzLpCUYKVhaLjPzo/u+/wDYuUW
+ ldQEAAA==
+X-Change-ID: 20261209-zboot-loader-e039e58b60c0
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+ Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ kexec@lists.infradead.org, Mukesh Pilaniya <mpilaniy@redhat.com>, 
+ linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: x-0PqKKd60CNOEwQIAYdoyXdOpuXCY4uqKvsZ48fCck_1798282319
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_185738_017716_765FDE27 
-X-CRM114-Status: GOOD (  23.15  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261226_025207_352134_653D72B6 
+X-CRM114-Status: GOOD (  16.67  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,121 +120,106 @@ List-Post: <mailto:kexec@lists.infradead.org>
 List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-* sashiko-bot@kernel.org <sashiko-bot@kernel.org> [2026-12-26 01:54:41]:
+On arm64 with CONFIG_EFI_ZBOOT, the kernel a distribution installs as
+/boot/vmlinuz is an EFI zboot image: a PE/COFF wrapper around a compressed
+bare Image, with only the outer PE signed for Secure Boot. kexec_file_load()
+has no loader for that format -- arm64 only understands the bare Image -- so a
+zboot kernel is rejected at probe with -ENOEXEC and cannot be loaded. Under
+Secure Boot, where kexec_file_load() is the only interface that verifies the
+signature, this leaves kdump with no crash kernel.
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] powerpc/crash: removing update_crash_fdt() leaves crash FDT
->   permanently stale
-> --
-> 
-> commit 4c025a5ea3ce9315fab19fd524ab07a2888b3b3c
-> Author: Srikar Dronamraju <srikar@linux.ibm.com>
-> 
-> powerpc/crash: Remove obsolete update_crash_fdt()
-> 
-> This commit removes update_crash_fdt() and get_fdt_index() from crash.c
-> and skips CPU hotplug events in arch_crash_handle_hotplug_event(),
-> relying on DLPAR CPU hotplug to update the crash FDT directly via
-> crash_update_hotplug().
-> 
-> > diff --git a/arch/powerpc/kexec/crash.c b/arch/powerpc/kexec/crash.c
-> > index 0ef10e39ae491..605cd5e095d90 100644
-> > --- a/arch/powerpc/kexec/crash.c
-> > +++ b/arch/powerpc/kexec/crash.c
-> 
-> [ ... ]
-> 
-> > @@ -640,8 +578,11 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
-> >  	switch (image->hp_action) {
-> >  	case KEXEC_CRASH_HP_REMOVE_CPU:
-> >  	case KEXEC_CRASH_HP_ADD_CPU:
-> > -		update_crash_fdt(image);
-> > -		break;
-> > +		/*
-> > +		 * /cpus device-tree nodes only change via DLPAR, which is
-> > +		 * handled directly by crash_update_hotplug().
-> > +		 */
-> > +		return;
-> 
-> [Severity: Medium]
-> Can removing update_crash_fdt() leave the crash kernel FDT /cpus subtree
-> permanently stale when a DLPAR update is missed?
-> 
-> crash_update_hotplug() retries kexec_trylock() for about 100 ms and drops
-> the FDT update if __kexec_lock stays contended, deferring reconciliation.
-> kexec_file_load() holds __kexec_lock across update_cpus_node(), digest
-> calculation, and segment loading, which can exceed 100 ms:
-> 
-> CPU0                              CPU1
-> kexec_file_load()
->   kexec_trylock()
->   kimage_file_alloc_init()
->     update_cpus_node()
->                                   dlpar_cpu_add()
->                                     pseries_add_processor()
->                                       crash_update_hotplug()
->                                         kexec_trylock() fails (~100 ms)
->                                         return  <-- update dropped
->   kexec_calculate_store_digests()
->   kimage_load_segment()
->   kexec_unlock()
->                                     dlpar_online_cpu()
->                                       arch_crash_handle_hotplug_event()
->                                         return  <-- FDT stays stale
-> 
-> Previously, dlpar_online_cpu() triggered arch_crash_handle_hotplug_event()
-> -> update_crash_fdt(), rebuilding /cpus from of_root and healing any
-> missed update (including a DLPAR event racing with userspace kexec_load()).
-> 
-> Because ppc_crash_update_fdt() only applies incremental single-node
-> updates, later events cannot repair a missed CPU node until userspace
-> reloads kdump.  If the system panics on a missed DLPAR-added CPU, the
-> kdump kernel fails to boot because the crashing CPU is missing from FDT.
-> 
+This series adds a kexec_file loader for zboot: verify the PE signature
+over the whole file, decompress the payload in the kernel, and load the
+resulting Image through the existing arm64 Image loader. Both formats
+Makefile.zboot can emit are supported: gzip (default) and zstd
+(CONFIG_KERNEL_ZSTD), including images built before 0b2c29fb68f8 that
+used the zstd22 name and a trailing size word.
 
-The bounded retry is intentional to avoid indefinitely blocking DLPAR
-operations when the kexec lock remains unavailable. Modifying the crash
-image without acquiring the lock would risk corruption.
+  Patch 1 adds the loader and the CONFIG_KEXEC_ZBOOT option (gzip only).
+  Patch 2 registers it in the arm64 kexec_file loader list.
+  Patch 3 adds zstd support.
 
-The old CPU hotplug callback did not guarantee reconciliation either. The
-generic crash hotplug handler used a single kexec_trylock() attempt and
-returned immediately if the lock was unavailable, without retrying or
-scheduling reconciliation.
+Testing (QEMU, aarch64), for gzip, zstd and legacy zstd22 zboot:
+  - with signature enforcement (lockdown on): the signed image loads,
+    unsigned and tampered images are rejected, and a crash kernel stages
+    (kexec_crash_loaded=1); with enforcement off all of them load.
+  - a malformed zstd payload is rejected before any allocation, even when
+    the PE signature over it is valid.
+  - the bare Image path still loads, confirming the loader list ordering
+    did not regress it.
 
-A subsequent logical CPU online event could trigger a full FDT rebuild and
-incidentally repair a missed DLPAR update. However, this depended on such an
-event occurring after the kexec lock became available. It was not
-guaranteed, particularly when CPUs were added without being brought online.
+Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+---
+Changes in v5:
+- Rebase to linux-next next-20261221 (742bc5bf1c12); no functional change
+- Pick up Acked-by from Mike Rapoport and Reviewed-by/Tested-by from Chris Down
+- Link to v4: https://patch.msgid.link/20261218-zboot-loader-v4-0-40c431cd185c@redhat.com
 
-The new implementation updates the crash FDT at the point where the
-device-tree topology actually changes and retries lock acquisition for a
-bounded period. This improves the normal update path, although prolonged
-contention can still cause an update to be skipped.
+Changes in v4:
+- Patch 1: add a help section for the hidden CONFIG_KEXEC_ZBOOT option (Mike Rapoport)
+- Patch 1: pick up Acked-by from Mike Rapoport
+- Patch 3: reject zstd payloads with trailing frames, matching the gzip path (Sashiko)
+- Link to v3: https://patch.msgid.link/20261217-zboot-loader-v3-0-3937e270e58a@redhat.com
 
-I agree that an update can be missed if DLPAR changes the topology after
-update_cpus_node() has constructed the FDT and the kexec lock remains
-unavailable throughout the retry period. This limitation is explicitly
-documented in patches 1 and 3, with full reconciliation deferred to a
-follow-up change.
+Changes in v3:
+- Patch 1: make CONFIG_KEXEC_ZBOOT a hidden bool that defaults to y, since the prompt did not buy much
+- Patch 1: reject an Image whose image_size is smaller than the payload or
+  whose image_size + text_offset wraps, per Sashiko:
+  https://lore.kernel.org/all/sashiko-outbox-261131@kernel.org/
+- Patch 3: accept the legacy zstd22 compression type written by kernels before 0b2c29fb68f8
+- Link to v2: https://patch.msgid.link/20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com
 
-The current series prioritizes safe crash-image modification and DLPAR
-forward progress over guaranteeing immediate synchronization under prolonged
-lock contention.
+Changes in v2:
+- Patch 1: fix Kconfig placement; fix header (load_size/static_assert/MAGIC/PE checks); harden gzip; add memsz overflow guard
+- Patch 3: fix zstd size discovery (FCS + legacy fallback) and help text ( Chris Down suggestion)
+- Link to v1: https://patch.msgid.link/20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261226014100.240260-7-srikar@linux.ibm.com?part=4
+To: Catalin Marinas <catalin.marinas@arm.com>
+To: Will Deacon <will@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Baoquan He <baoquan.he@linux.dev>
+To: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+To: Nick Terrell <terrelln@fb.com>
+To: David Sterba <dsterba@suse.com>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: kexec@lists.infradead.org
+Cc: linux-doc@vger.kernel.org
 
--- 
-Thanks and Regards
-Srikar Dronamraju
+---
+Mukesh Pilaniya (3):
+      arm64: kexec_file: add EFI zboot image loader
+      arm64: kexec_file: register the EFI zboot loader
+      arm64: kexec_file: support zstd zboot images
+
+ arch/arm64/Kconfig                     |   1 +
+ arch/arm64/include/asm/kexec.h         |   3 +
+ arch/arm64/kernel/Makefile             |   1 +
+ arch/arm64/kernel/kexec_zboot.c        | 364 +++++++++++++++++++++++++++++++++
+ arch/arm64/kernel/machine_kexec_file.c |   3 +
+ kernel/Kconfig.kexec                   |  15 ++
+ 6 files changed, 387 insertions(+)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261209-zboot-loader-e039e58b60c0
+
+Best regards,
+--  
+Mukesh Pilaniya <mpilaniy@redhat.com>
+
 
