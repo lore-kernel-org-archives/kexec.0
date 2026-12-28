@@ -2,80 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257FE606A31F
-	for <kexec@archiver.kernel.org>; Mon, 28 Dec 2026 03:07:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E08606A31F
+	for <kexec@archiver.kernel.org>; Mon, 28 Dec 2026 09:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pa7m2BgR;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=epFJJE1F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2lyMRIrK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtRs1gSw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
-	From:Mime-Version:Date:Message-ID:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bbFGYW2seIkoaWMDxd6YrNL8rNUTRbJ8aDgk0nhijc8=; b=Pa7m2BgRFq8X1DC/uDQypXmtpm
-	UheM464eiQaOtol10ACwHDSuP1WzRbzbxtmet7Mlv93/Eo3M7aRKM7GjjSs44ibJ3eYuGIB6csfVw
-	KDmr8rzIBW31PDraKKb43aBa5B1/5ai5YZH/xgZVyYlS5wEsGEYi2VjGdcXXyB1FnM+GW0ZZa9twz
-	aMrdhlGuQkHGEUJSNlJoHmMxXc6fnDRDCN7Vow6cBV/MsbPgSrPpFUi58rBE5rMkaCm5Z4Opzxo+Y
-	u75CR+BuB/k8GQ+MthnZfmJf5VLCdfZVouw1fyIsPnS3ROff9tpXn/logWA0o1h5d0tbTcBm/oQW/
-	SDEN/rhA==;
+	bh=pVq8f1/namirdc32pQyEuDiNLcJmrQ/HpWJ+ilA06+M=; b=2lyMRIrKOgA5pCNr54aQ3hfQsw
+	gUkXGdu7wwQo7egElu/Pbu0SuHia2wH/cQMTfj8nj1hhvD5R7pYUPj9mL1uankkP2JNUVm3nLDjts
+	4dkMYEtV71BgRR5TrnFwfPbOtKK2tIwNd7w5gqX+um0tOszJLEOPEN4HiBuOVFZ+aDB4GFmHQh64T
+	lrZ2KdwDpmq4G7s8tq13KSp6uuF5nQeahe95KPi9HJTRWubf3eEKgTMh7pP3sB1HI8ntRyl+mB434
+	d5G24GkAWR/A6VImkFWsnTxsL+QHsMDyjY7HtNdaBhNKMX4zIGiTaLvRGhcCvh+SQDFtrGpffrqsI
+	uODlr6FQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi150-00000001VCM-0GZx;
-	Mon, 28 Dec 2026 03:07:22 +0000
-Received: from mxhk.zte.com.cn ([160.30.148.35])
+	id 1xi6nN-00000001qWC-3BVm;
+	Mon, 28 Dec 2026 09:13:33 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi14w-00000001VBz-2eob
+	id 1xi6nM-00000001qW6-04dm
 	for kexec@lists.infradead.org;
-	Mon, 28 Dec 2026 03:07:20 +0000
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyLq14gvNz8Xrnt;
-	Mon, 28 Dec 2026 11:07:09 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798427229;
-	bh=aYs3Z1Tb/LyDKwdlqRD5A0agC1VIyMQrkJ2Taw9ddjs=;
-	h=Date:From:To:Cc:Subject;
-	b=epFJJE1F3ItjFuf4c1HUP2yUen+/WlSYOhpilsJ2SScYDN4jl9o3ZMTOlzLJi+Hvw
-	 jrciqb45MfY7813rGAJk7XaZXvlJM/aBKvhpcgR6lkKSunIVLsxf5c7a1kAnJDKtSS
-	 0tLW828/hM1ojMKAH4kXwziJTEbce/KH5NfwZqT1Myk3rQD1jHO8mabwFunHv1ICyk
-	 62HKkaitBLP8sBObA7iGlRfmWYU9ik+WBDn37/3+fXChbQSx7rxCkXfmqqaI/noCAX
-	 G1YFJ04tU1vndDM34gdX6S/afL2wA6EtleRYc8l03xITyztxyNsj/9n/pvpJf2kjp5
-	 gYBJ7D1hJ4QeA==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BS371Yu056284;
-	Mon, 28 Dec 2026 11:07:02 +0800 (+08)
-	(envelope-from hu.shengming@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 28 Dec 2026 11:07:03 +0800 (CST)
-X-Zmail-TransId: 2af96b31d257f25-9de1f
-X-Mailer: Zmail v1.0
-Message-ID: <20261228110703143uHLtvg_TVu2uXtd2UWyRA@zte.com.cn>
-Date: Mon, 28 Dec 2026 11:07:03 +0800 (CST)
+	Mon, 28 Dec 2026 09:13:32 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 78F30434A8;
+	Mon, 28 Dec 2026 09:13:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89BC01F000D9;
+	Mon, 28 Dec 2026 09:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798449211;
+	bh=pVq8f1/namirdc32pQyEuDiNLcJmrQ/HpWJ+ilA06+M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jtRs1gSwqHFehlkRu7z5IwQtEVp54D6+kannBn4Z0RTHcMpnPsSKKKXXhHHOi7RO3
+	 eSC6pv5wOY6stSqNMq6pU2tMQXCXF1jyp9Jk49AsszDYXO3hicLWKIkYFZWWEDRwQX
+	 4dmgiUq+/vu+BQFUo8oeVC82y0jryecxn3R+LL6TB7x60icEhLK3B1NFC2WSzmMHY4
+	 zyJWurV0LJ3zig/XoYkOLwR/hyneBOthM4gKQ7P4YYY/gJ9Qsr2maUew2PU/OCXd8E
+	 mF9VYRYPhCLFL4wKV2iOAGkyCKxsAB6y8St2fDZjI4h1X9kYIKFOjl1iqd+3TbHSk3
+	 VGfiMiLsoaLcA==
+Date: Mon, 28 Dec 2026 11:13:25 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
+	robh@kernel.org, saravanak@kernel.org, devicetree@vger.kernel.org,
+	graf@amazon.com, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
+ without kho support
+Message-ID: <azIoNZnFL0y9UY8b@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
+ <20261224222938.811248-4-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: <hu.shengming@zte.com.cn>
-To: <kexec@lists.infradead.org>
-Cc: <kazuhito.hagio@nec.com>, <m-yamazaki2@nec.com>, <ltao@redhat.com>,
-        <wang.haoyi@zte.com.cn>, <zhang.run@zte.com.cn>
-Subject: =?UTF-8?B?W1BBVENIXSBGaXggaW50ZWdlciBvdmVyZmxvdyBvZiB0aGUgYml0bWFwIGZpbGUgb2Zmc2V0?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL: mse-fl1.zte.com.cn 6BS371Yu056284
-X-TLS: YES
-X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Mon, 28 Dec 2026 11:07:09 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B31D25D.000/4jyLq14gvNz8Xrnt
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_190719_243495_33E153E3 
-X-CRM114-Status: GOOD (  13.84  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224222938.811248-4-tatashin@kernel.org>
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,75 +75,60 @@ Sender: "kexec" <kexec-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Haoyi Wang <wang.haoyi@zte.com.cn>
+On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
+> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> properties in /chosen and can reuse the memory they describe. On the
+> next kexec it copies its boot FDT, but the code that removes those
+> properties is compiled out. A third kernel with kho enabled can then
+> try to revive state at addresses that no longer belong to the handover.
+> 
+> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> new properties only when the current kernel supplies a handover.
+> 
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  drivers/of/kexec.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+> 
+> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+> index bb4e0d9bfd38..2c5e1edc1ed1 100644
+> --- a/drivers/of/kexec.c
+> +++ b/drivers/of/kexec.c
+> @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
+>  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
+>  {
+>  	int ret = 0;
+> -#ifdef CONFIG_KEXEC_HANDOVER
+>  	phys_addr_t fdt_mem = 0;
+>  	phys_addr_t fdt_len = 0;
+>  	phys_addr_t bootmem_arr = 0;
+> @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+>  	if (ret && ret != -FDT_ERR_NOTFOUND)
+>  		return ret;
+>  
+> -	if (!image->kho.fdt || !image->kho.bootmem)
+> +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
 
-set_bitmap_file() and sync_bitmap() compute the file offset of a bitmap
-block as
+Can the new case go as a separate if? Would be a tad more readable.
 
-    bitmap->offset + BUFSIZE_BITMAP * bitmap->no_block
+>  		return 0;
+>  
+>  	fdt_mem = image->kho.fdt;
+> @@ -288,7 +287,6 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+>  	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
+>  				       bootmem_arr, bootmem_len);
+>  
+> -#endif /* CONFIG_KEXEC_HANDOVER */
+>  	return ret;
+>  }
+>  
 
-BUFSIZE_BITMAP is 4096 and bitmap->no_block is an int, so the
-multiplication is done in 32-bit signed int arithmetic.  It overflows
-once the block number exceeds 524287, i.e. when max_mapnr is larger
-than about 1.7e10 pages (a physical address space above 64 TiB, for
-example a sparsely populated aarch64 machine with max_mapnr
-0x500010000 and no_block 655362).
-
-In set_bitmap_file() the overflowed old_offset no longer matches the
-correct new_offset, which is computed from the 64-bit pfn, even when
-both refer to the same block.  The function then writes the buffer at
-the wrong offset and reads the old block back on top of the bits that
-were just cleared, so clearing a bit of a high pfn is silently lost and
-the bitmap on disk never changes.  sync_bitmap() writes the dirty block
-at the overflowed offset as well.
-
-The problem only shows up with a file-backed bitmap, that is with
---work-dir or when re-filtering an existing dump file: pages that
-should be excluded stay in the output and the Dumpable pages count does
-not change.  The cyclic in-memory bitmap path is not affected because
-it does not use this arithmetic.
-
-Cast BUFSIZE_BITMAP to off_t so that the multiplication is carried out
-in 64-bit arithmetic in both places.
-
-For no_block 655362 the old expression evaluates to -1610604544 while
-the correct offset is 2684362752; with the cast both agree and
-re-filtering a dump on the aarch64 machine above excludes the pages as
-expected.
-
-Fixes: 3a48f33dabb8c1cf637ee1c9d4e2623129cf76a0 ("[v1.2.6-03] Cleanup: make create_dump_bitmap() simple")
-Signed-off-by: Haoyi Wang <wang.haoyi@zte.com.cn>
----
- makedumpfile.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/makedumpfile.c b/makedumpfile.c
-index c017eca..ba45f4d 100644
---- a/makedumpfile.c
-+++ b/makedumpfile.c
-@@ -4780,7 +4780,7 @@ set_bitmap_file(struct dump_bitmap *bitmap, mdf_pfn_t pfn, int val)
- {
- 	int byte, bit;
- 	off_t old_offset, new_offset;
--	old_offset = bitmap->offset + BUFSIZE_BITMAP * bitmap->no_block;
-+	old_offset = bitmap->offset + (off_t)BUFSIZE_BITMAP * bitmap->no_block;
- 	new_offset = bitmap->offset + BUFSIZE_BITMAP * (pfn / PFN_BUFBITMAP);
-
- 	if (0 <= bitmap->no_block && old_offset != new_offset) {
-@@ -4865,7 +4865,7 @@ int
- sync_bitmap(struct dump_bitmap *bitmap)
- {
- 	off_t offset;
--	offset = bitmap->offset + BUFSIZE_BITMAP * bitmap->no_block;
-+	offset = bitmap->offset + (off_t)BUFSIZE_BITMAP * bitmap->no_block;
-
- 	/*
- 	 * The bitmap doesn't have the fd, it's a on-memory bitmap.
 -- 
-2.43.5
+Sincerely yours,
+Mike.
 
