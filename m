@@ -2,68 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC69606A324
-	for <kexec@archiver.kernel.org>; Sun, 27 Dec 2026 12:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257FE606A31F
+	for <kexec@archiver.kernel.org>; Mon, 28 Dec 2026 03:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x1uIWqJE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QquedxDp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pa7m2BgR;
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=epFJJE1F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Subject:Cc:To:
+	From:Mime-Version:Date:Message-ID:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=326exi/0aCvLqFTjNRHRCnpUyn3lOaN4wTV1SWqEv2E=; b=x1uIWqJEOkh9o6pU6Rk6GGVMOa
-	YQMrl0UZKIAlDNpVu8ewoBCOlzLOWuqNSo3rrpSN1nkl1VTRiS6ZLkI40chSeVBMH24wpJecZdb0R
-	1z6YrwWJU9KI8KiXsBNBOQH4oDQmWDTHS06mNjLYcGENgA1utKu581DnSmmgZOChw1cM2xfKUeAW0
-	g7HU6nSkAnFE9uwWpvb0nkUeGpAtFVt6FHz38n/kGNtFXTBdVzWQRCvKdGkMEf+TeCpXU9psGfZzn
-	MEbJzesZYcoqp0NCefsY20hdCM7737s54fYe6Jg+U4fnaxefd9h2mNkUarBq7J1GM5i0DrOu3H+i6
-	yphpLi6w==;
+	bh=bbFGYW2seIkoaWMDxd6YrNL8rNUTRbJ8aDgk0nhijc8=; b=Pa7m2BgRFq8X1DC/uDQypXmtpm
+	UheM464eiQaOtol10ACwHDSuP1WzRbzbxtmet7Mlv93/Eo3M7aRKM7GjjSs44ibJ3eYuGIB6csfVw
+	KDmr8rzIBW31PDraKKb43aBa5B1/5ai5YZH/xgZVyYlS5wEsGEYi2VjGdcXXyB1FnM+GW0ZZa9twz
+	aMrdhlGuQkHGEUJSNlJoHmMxXc6fnDRDCN7Vow6cBV/MsbPgSrPpFUi58rBE5rMkaCm5Z4Opzxo+Y
+	u75CR+BuB/k8GQ+MthnZfmJf5VLCdfZVouw1fyIsPnS3ROff9tpXn/logWA0o1h5d0tbTcBm/oQW/
+	SDEN/rhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhnZF-00000000f9M-0RfB;
-	Sun, 27 Dec 2026 12:41:41 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xi150-00000001VCM-0GZx;
+	Mon, 28 Dec 2026 03:07:22 +0000
+Received: from mxhk.zte.com.cn ([160.30.148.35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhnZE-00000000f9C-02Y5
+	id 1xi14w-00000001VBz-2eob
 	for kexec@lists.infradead.org;
-	Sun, 27 Dec 2026 12:41:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F350640649;
-	Sun, 27 Dec 2026 12:41:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69D91F000D9;
-	Sun, 27 Dec 2026 12:41:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798375298;
-	bh=326exi/0aCvLqFTjNRHRCnpUyn3lOaN4wTV1SWqEv2E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QquedxDplPsrXdwE5GqX2oSgW3kkSYhkXH5M6fAJwM0ScLqLcPc28F8LM2WNLBTOt
-	 JvJ8OOYJA9F2AbffJTI6Fq2o4Vo1f8TL0YTHvIFH7AkV8p/KpknDgcvmutljaTh+tS
-	 hc9uxQC4V0iBGJW3VMWKTVwyx3BvgJduXkwJZpXhTIspeqrgSoLK0QocgwKp+4WvpB
-	 HBA9q2LcsPcn4VXkrIwywyjSmgQA0oQ/z5iLKj/qBG1VoOm1cK++2HbKlxDKitjlh5
-	 g/GF+dP5O89J9O5wRuW9d7EBxA09VPAn7uE+0lQulpYlovFRpywF3kkVwbxQ3JPrkf
-	 AYkSg7G2cLKRA==
-Date: Sun, 27 Dec 2026 14:41:32 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Long Wei <longwei27@huawei.com>
-Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
-Subject: Re: [PATCH v5 0/2] mm: memfd_luo: reject seal additions while the
- memfd is preserved
-Message-ID: <azEHfFBX30W4sbxW@kernel.org>
-References: <20261222045005.1049317-1-longwei27@huawei.com>
+	Mon, 28 Dec 2026 03:07:20 +0000
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyLq14gvNz8Xrnt;
+	Mon, 28 Dec 2026 11:07:09 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798427229;
+	bh=aYs3Z1Tb/LyDKwdlqRD5A0agC1VIyMQrkJ2Taw9ddjs=;
+	h=Date:From:To:Cc:Subject;
+	b=epFJJE1F3ItjFuf4c1HUP2yUen+/WlSYOhpilsJ2SScYDN4jl9o3ZMTOlzLJi+Hvw
+	 jrciqb45MfY7813rGAJk7XaZXvlJM/aBKvhpcgR6lkKSunIVLsxf5c7a1kAnJDKtSS
+	 0tLW828/hM1ojMKAH4kXwziJTEbce/KH5NfwZqT1Myk3rQD1jHO8mabwFunHv1ICyk
+	 62HKkaitBLP8sBObA7iGlRfmWYU9ik+WBDn37/3+fXChbQSx7rxCkXfmqqaI/noCAX
+	 G1YFJ04tU1vndDM34gdX6S/afL2wA6EtleRYc8l03xITyztxyNsj/9n/pvpJf2kjp5
+	 gYBJ7D1hJ4QeA==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6BS371Yu056284;
+	Mon, 28 Dec 2026 11:07:02 +0800 (+08)
+	(envelope-from hu.shengming@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 28 Dec 2026 11:07:03 +0800 (CST)
+X-Zmail-TransId: 2af96b31d257f25-9de1f
+X-Mailer: Zmail v1.0
+Message-ID: <20261228110703143uHLtvg_TVu2uXtd2UWyRA@zte.com.cn>
+Date: Mon, 28 Dec 2026 11:07:03 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222045005.1049317-1-longwei27@huawei.com>
+Mime-Version: 1.0
+From: <hu.shengming@zte.com.cn>
+To: <kexec@lists.infradead.org>
+Cc: <kazuhito.hagio@nec.com>, <m-yamazaki2@nec.com>, <ltao@redhat.com>,
+        <wang.haoyi@zte.com.cn>, <zhang.run@zte.com.cn>
+Subject: =?UTF-8?B?W1BBVENIXSBGaXggaW50ZWdlciBvdmVyZmxvdyBvZiB0aGUgYml0bWFwIGZpbGUgb2Zmc2V0?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL: mse-fl1.zte.com.cn 6BS371Yu056284
+X-TLS: YES
+X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Mon, 28 Dec 2026 11:07:09 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B31D25D.000/4jyLq14gvNz8Xrnt
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261227_190719_243495_33E153E3 
+X-CRM114-Status: GOOD (  13.84  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,48 +86,78 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 12:50:03PM +0800, Long Wei wrote:
-> memfd_add_seals() now rejects seal additions with -EBUSY whenever the
-> shmem mapping is frozen and the call would add new seal bits, the same
-> mechanism that already rejects ftruncate, fallocate and past-EOF writes
-> while a memfd is preserved.
-> 
-> The interval matches the existing restrictions: from preserve() until
-> unpreserve(), and after retrieve() until finish().  Seals that are
-> already present stay addable as a no-op; in-range content writes remain
-> allowed too, as the folios are preserved in place, so writes to them
-> carry over naturally up to the kexec.
-> 
-> Patch 2 adds a non-kexec case to liveupdate.c: while a memfd is
-> preserved, adding a new seal must fail with -EBUSY, re-adding an
-> existing seal must succeed, a memfd that already has F_SEAL_SEAL must
-> fail with -EPERM, and sealing must work again once the session is closed
-> and the memfd unpreserved.
-> 
-> Long Wei (2):
->   mm/memfd: reject seal additions while the mapping is frozen
->   selftests/liveupdate: verify seals cannot be added while preserved
-> 
->  include/linux/shmem_fs.h                      |  6 ++
->  mm/memfd.c                                    | 13 ++++
->  mm/memfd_luo.c                                |  5 +-
->  .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
->  4 files changed, 82 insertions(+), 4 deletions(-)
+From: Haoyi Wang <wang.haoyi@zte.com.cn>
 
-I queued it for the next cycle.
+set_bitmap_file() and sync_bitmap() compute the file offset of a bitmap
+block as
 
-> -- 
-> 2.43.0
-> 
+    bitmap->offset + BUFSIZE_BITMAP * bitmap->no_block
 
+BUFSIZE_BITMAP is 4096 and bitmap->no_block is an int, so the
+multiplication is done in 32-bit signed int arithmetic.  It overflows
+once the block number exceeds 524287, i.e. when max_mapnr is larger
+than about 1.7e10 pages (a physical address space above 64 TiB, for
+example a sparsely populated aarch64 machine with max_mapnr
+0x500010000 and no_block 655362).
+
+In set_bitmap_file() the overflowed old_offset no longer matches the
+correct new_offset, which is computed from the 64-bit pfn, even when
+both refer to the same block.  The function then writes the buffer at
+the wrong offset and reads the old block back on top of the bits that
+were just cleared, so clearing a bit of a high pfn is silently lost and
+the bitmap on disk never changes.  sync_bitmap() writes the dirty block
+at the overflowed offset as well.
+
+The problem only shows up with a file-backed bitmap, that is with
+--work-dir or when re-filtering an existing dump file: pages that
+should be excluded stay in the output and the Dumpable pages count does
+not change.  The cyclic in-memory bitmap path is not affected because
+it does not use this arithmetic.
+
+Cast BUFSIZE_BITMAP to off_t so that the multiplication is carried out
+in 64-bit arithmetic in both places.
+
+For no_block 655362 the old expression evaluates to -1610604544 while
+the correct offset is 2684362752; with the cast both agree and
+re-filtering a dump on the aarch64 machine above excludes the pages as
+expected.
+
+Fixes: 3a48f33dabb8c1cf637ee1c9d4e2623129cf76a0 ("[v1.2.6-03] Cleanup: make create_dump_bitmap() simple")
+Signed-off-by: Haoyi Wang <wang.haoyi@zte.com.cn>
+---
+ makedumpfile.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/makedumpfile.c b/makedumpfile.c
+index c017eca..ba45f4d 100644
+--- a/makedumpfile.c
++++ b/makedumpfile.c
+@@ -4780,7 +4780,7 @@ set_bitmap_file(struct dump_bitmap *bitmap, mdf_pfn_t pfn, int val)
+ {
+ 	int byte, bit;
+ 	off_t old_offset, new_offset;
+-	old_offset = bitmap->offset + BUFSIZE_BITMAP * bitmap->no_block;
++	old_offset = bitmap->offset + (off_t)BUFSIZE_BITMAP * bitmap->no_block;
+ 	new_offset = bitmap->offset + BUFSIZE_BITMAP * (pfn / PFN_BUFBITMAP);
+
+ 	if (0 <= bitmap->no_block && old_offset != new_offset) {
+@@ -4865,7 +4865,7 @@ int
+ sync_bitmap(struct dump_bitmap *bitmap)
+ {
+ 	off_t offset;
+-	offset = bitmap->offset + BUFSIZE_BITMAP * bitmap->no_block;
++	offset = bitmap->offset + (off_t)BUFSIZE_BITMAP * bitmap->no_block;
+
+ 	/*
+ 	 * The bitmap doesn't have the fd, it's a on-memory bitmap.
 -- 
-Sincerely yours,
-Mike.
+2.43.5
 
