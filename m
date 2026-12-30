@@ -2,69 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E6606A31F
-	for <kexec@archiver.kernel.org>; Wed, 30 Dec 2026 01:36:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A51606A31F
+	for <kexec@archiver.kernel.org>; Wed, 30 Dec 2026 10:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kXDj2ndU;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cCCwgzXZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tir3hdjy;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WS1Pjz9r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ICd27oemImcwTOrYf9MLKnIjhRyPvShf7PZP0PBZ+T4=; b=kXDj2ndUC9L41bnCBhWqv0q2uB
-	NbcbLNmLYkSIXsm5FkU1YrhqY8l+1RClCKMKK3REWQfzitqNHlTdWyQCe6Tz1UadM1p7cHGUUv0OU
-	+31WhnnE+lfTUJ+D/p17zwFGYc6C+zPtc4O5XAq6l839MRHR4H94nsAx0OUSMxg4fhOMNmchjEPej
-	bmJoO/o5QVwwaV8CnOAoq3pMiBUU+8AcoiEUSL6dYheCnG0SHH/KBB4gbIyI8DdvncjOKWlp21IPT
-	wbSYWI++Gjeuk1Rhwhwrrug1LL+L1GuGUmtWUHi2SI6fwB/2lRmhHAuAVfprhpwDD4YhYb3I6R8Ng
-	nWbitQFw==;
+	bh=KAKxZDsRopbeyjcy9VZXchfE/5gZTGwoWkktevKkvMM=; b=tir3hdjy0zz1kpvtpLGcZb2azQ
+	82GlAhRBG/6vGbpOb+ZZFzRkQfle5ejclAB0AXVrU1Bpb2PfoyZ7+RkjA+H61gsqMoPqOFiR7zD7o
+	CiAaWZfnu0Tc83CJ6LPZ4KEh0U6uWAfFVFO6GQXfNc6yyurjTBQosb0IwjAhSsVSDrXDn6kQs3Oqv
+	9Oiw7Q/nKsZhncMShOglLgnZNz0RGQ1ArEHYG+HiR0zWNtzqg9WFkKpt4MOjuU79STeZmYdmnEJay
+	Xd/+rSRmtUrvt636t9slLkCNW+BbUYyggrXKtEiqE7FQP9VS+R8PWJC4eFh1uYlNWrFUT3TGTWTU+
+	jjH18K4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiibt-00000004ssL-24ez;
-	Wed, 30 Dec 2026 01:36:13 +0000
-Received: from out-176.mta1.migadu.com ([2001:41d0:203:375::b0])
+	id 1xirFk-00000005Tya-138s;
+	Wed, 30 Dec 2026 10:49:56 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiibo-00000004srA-1dT9
+	id 1xirFh-00000005TyF-39Ny
 	for kexec@lists.infradead.org;
-	Wed, 30 Dec 2026 01:36:12 +0000
-X-Envelope-To: kexec@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=DXjzLkBVpQDAlu92OYqWwd3uRa+EYgEdi0BSz+ICUkc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798594561; v=1; x=1799199361;
- b=cCCwgzXZpeCBro3x1c2yVVW4EGRHH7BGFcIVTUsDQ9oWyEEW5GS+ct2bx5c2iqcz5VhRrlK/
- MmbSxZ9UNpmahDaYmX6g/lAbMQWT+JSmdDDSbxJoMlrZ4hb+sOX3Z2BPJtBVKBZio4CDj9UD6N0
- vpcpRoAZjYEeHheQlDe0S4Gw=
-X-Envelope-To: kexec@lists.infradead.org
-Received: by mta10.migadu.com with ESMTPS id 6e247155b8d527df;
-	Wed, 30 Dec 2026 01:36:01 +0000
-X-Mizu-Trace-ID: 6e247155b8d527df
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 30 Dec 2026 09:35:50 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Federico Parola <fparola@amazon.de>
-Cc: rppt@kernel.org, akpm@linux-foundation.org, alex@ghiti.fr,
-	aou@eecs.berkeley.edu, bradley.morgan@linux.dev,
-	kexec@lists.infradead.org, linux-riscv@lists.infradead.org,
-	nh-open-source@amazon.com, palmer@dabbelt.com,
-	pasha.tatashin@soleen.com, pjw@kernel.org, pratyush@kernel.org,
-	stable@vger.kernel.org, thunder.leizhen@huawei.com
-Subject: Re: [PATCH] crash: Fix crash memory reserve dead loop when low and
- high limits match
-Message-ID: <azRf9lx50qNroJDo@fedora>
-References: <awMYl7QyfPtbM-PC@kernel.org>
- <20261229111153.56105-1-fparola@amazon.de>
+	Wed, 30 Dec 2026 10:49:55 +0000
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUA0QXC2142514;
+	Wed, 30 Dec 2026 10:49:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=KAKxZDsRopbeyjcy9VZXchfE/5gZTGwoWkktevKkv
+	MM=; b=WS1Pjz9r/SL7g6N7DPfLsc2leEcSiOvlp2Tbf2X9+Qdmf9NExf1mJjtiI
+	4xnvzs5a6tq8QXI/LBLG27qI00LrHudTRAyTc3jl3Pl9M6f5EpRvHxzgjSulZUBe
+	0Py5gyWozhyv9D/oBpDS9utwSzPyrLsCG2pORVRbZKm/gE1COyHW9VMQByoK0yF8
+	fxkOYdaZ1AxjRdyBiHmYGS7mESJZxts48S0O72DWkMudehsso5p2WQT5+Dz6DBra
+	q6bcZSijzWLZEXVqH2aNrBGO/9bF/cSNvIm8MpbxlUCzNWGR0fIuNYx/OIJ3r6oj
+	h+yZcn0iUH4oB8eUGZGbFaTBlAqIw==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57uwca2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 10:49:43 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU9nUWa1206015;
+	Wed, 30 Dec 2026 10:49:42 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgu5yr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 10:49:42 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BUAnf8Y15794892
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 30 Dec 2026 10:49:41 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 85F315805D;
+	Wed, 30 Dec 2026 10:49:41 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1CE3958057;
+	Wed, 30 Dec 2026 10:49:36 +0000 (GMT)
+Received: from li-4f5ba44c-27d4-11b2-a85c-a08f5b49eada.ibm.com.domain.name (unknown [9.43.51.179])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 30 Dec 2026 10:49:35 +0000 (GMT)
+From: Sourabh Jain <sourabhjain@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+        ritesh.list@gmail.com, sshegde@linux.ibm.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
+        hbathini@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com,
+        stable@vger.kernel.org, tasmiya@linux.ibm.com,
+        kexec@lists.infradead.org, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: [PATCH 0/1] powerpc: Fix usable-memory parsing for skipped LMBs
+Date: Wed, 30 Dec 2026 16:19:21 +0530
+Message-ID: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229111153.56105-1-fparola@amazon.de>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: QARLO-3fV30l9PC5xuZXJ-0fWKQ76hCF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzOSBTYWx0ZWRfXxpX0fUBKKPiX
+ zylvDPLKOlWjHGMULKobH2CiAowXVIxS1VWqWrlrABOn1FhYlI6noUVs3CwiiFL7Y3fuvLI+LS8
+ 26mwTqc1Ar5i2EeuaH9Wf/UBBDo0wYw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzOSBTYWx0ZWRfX1vtQqHNuPf76
+ 5LceJpzbFu7leUSSf8rjULNXxByXPN0NU7/XPpGmn4fg8VRIqXnIM64E/HUKZqCXCtjy9UMLxAK
+ m8oFQ0hmiRSJ+CxACFpGj3H2z9dt6qYh/Z/DtptPmVketgtwSjHnMgkRybDSJmjf7ZBVthIdT53
+ jkA8PWwMJrX6lKBaSovvwiTRdnG6TTJngYEFXbKWPxaPI9cfhlQzG7vO7rtMRuwZdRL4bGj71tF
+ gaUikx9uYefbaAaEXYyr3j75TWIyH777I7fjlrWqWGL6Lr3LaBQzX508FyfeeNrbtjMd220QrKn
+ KpQuiZ4JrMpvj9loQUQlLwLbNwiPvgfcUFNbgqQHs0eb31vbM0XtKZaXK3+qlBAKo6FPiYzEd1B
+ d+G8kdlMreEVqtEJa4VBdFJ0ehk1wBKwyOYb7l+reBAe6AIefrGpwE+QiRVtKJLgJeWk4NzR7Hr
+ H8Xa488HY9LXXTKcKtA==
+X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b34e1c7 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=Qexa0CHsUAPuBl6EGLEA:9
+X-Proofpoint-GUID: 2jRnL-jrB8i-fpM7URLdh5sh3jEOpUs0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_02,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300039
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_173609_381372_E9F783C0 
-X-CRM114-Status: GOOD (  29.49  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261230_024953_936458_A3D3A075 
+X-CRM114-Status: GOOD (  20.01  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,94 +120,121 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/26 at 11:11am, Federico Parola wrote:
-> Hello, apologies for the late reply,
-> 
-> On Sun, 22 Nov 2026 18:30:15 +0200 Mike Rapoport <rppt@kernel.org> wrote:
-> > On Thu, Nov 19, 2026 at 04:07:41PM +0000, Bradley Morgan wrote:
-> > > On 19 November 2026 09:37:27 GMT, Federico Parola <fparola@amazon.de>
-> > > wrote:
-> > > >On arm64 with neither CONFIG_ZONE_DMA nor CONFIG_ZONE_DMA32,
-> > > >arm64_dma_phys_limit is PHYS_MASK + 1, so CRASH_ADDR_LOW_MAX equals
-> > > >CRASH_ADDR_HIGH_MAX. If the first crashkernel=size[KMG] attempt fails,
-> > > >reserve_crashkernel_generic() falls back to [CRASH_ADDR_LOW_MAX,
-> > > >CRASH_ADDR_HIGH_MAX), which is empty. That attempt fails too, and since
-> > > >search_end still equals CRASH_ADDR_LOW_MAX the fallback is taken again,
-> > > >forever. Boot stalls after the "Initmem setup" messages.
-> >
-> > This is really hard to read :/
-> 
-> I agree, here's an alternative version that should be easier to read. If
-> you like it I'll use it in rev 2:
-> 
->   When booting with crashkernel=size[KMG], the kernel first tries to
->   reserve the memory below CRASH_ADDR_LOW_MAX. If that fails, it retries
->   between CRASH_ADDR_LOW_MAX and CRASH_ADDR_HIGH_MAX.
-> 
->   On arm64 without CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, both limits
->   have the same value, so the retry searches an empty range and fails.
->   The code detects a failed low memory attempt by checking
->   search_end == CRASH_ADDR_LOW_MAX. This is still true after the retry,
->   so it falls back to high memory again. The kernel retries forever and
->   boot hangs.
-> 
->   I hit this on a kexec handover (KHO) boot, where early allocations are
->   limited to the KHO scratch areas and the first attempt can fail.
+In a kexec/kdump kernel, the device tree property
+linux,drconf-usable-memory specifies which memory regions the second
+kernel is allowed to use. It maintains a 1:1 positional mapping with
+the Logical Memory Blocks (LMBs) represented in ibm,dynamic-memory or
+ibm,dynamic-memory-v2: for every LMB, there is a corresponding entry
+consisting of a counter 'p' followed by 'p' (base, size) pairs (where
+p = 0 if the LMB has no usable memory).
 
-So, on arm64 w/o CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, there's only one
-searching area and there should be one attempt to search and allocate.
-If it failed, just failed and print the failure message, no need to try
-2nd again. If you limit the system RAM to a smaller value, and try to
-reserve a big crashkernel region, say setting mem=512M in kernel
-cmdline, then crashkernel=512M, you should see the same error happening.
+Both early_init_drmem_lmb() and numa_setup_drmem_lmb() iterate over
+the LMBs sequentially while advancing a shared 'usm' cursor through
+linux,drconf-usable-memory. Currently, both functions check the LMB
+flags (DRCONF_MEM_RESERVED or !DRCONF_MEM_ASSIGNED) and return early
+before reading the counter 'p' or advancing 'usm'.
 
-Then it's a bug of corner case, and worth a fix. Usually we describe the
-problem encountered firstly, then why it happened, then how it's fixed:
-1, what
-2, why
-3, how
-This is how I usually organize the patch log. Hope it helps.
+When an unassigned or reserved LMB is skipped (such as a gap in
+hotpluggable memory slots), 'usm' stays pointing at the skipped LMB's
+entry. Every subsequent LMB then reads the (base, size) ranges
+belonging to an earlier LMB instead of its own, pairing the earlier
+LMB's address range with the current LMB's properties:
 
-Thanks
-Baoquan
+1. In early_init_drmem_lmb(), a later hotplugged LMB applies its own
+   MEMBLOCK_HOTPLUG flag to an earlier memory range, splitting
+   contiguous kdump memory into separate regions and causing
+   radix_init_pgtable() to panic during boot.
+2. In numa_setup_drmem_lmb(), a later LMB on a different NUMA node
+   assigns an earlier memory range to its own NUMA node via
+   memblock_set_node().
 
-> 
->   Only retry in high memory when CRASH_ADDR_HIGH_MAX is above
->   CRASH_ADDR_LOW_MAX. Otherwise print "cannot allocate crashkernel" and
->   continue booting without a crash kernel reservation.
-> 
-> > > >The first attempt can fail on a kexec handover (KHO) boot, where early
-> > > >allocations are confined to the KHO scratch areas.
-> > > >
-> > > >Commit edb907a61333 ("crash: fix riscv64 crash memory reserve dead
-> > > >loop") fixed the same loop for crashkernel=size[KMG],high. Skip the
-> >
-> > How is this related?
-> 
-> It fixed the same endless retry in the opposite direction:
-> crashkernel=size,high falling back from high to low memory when
-> CRASH_ADDR_LOW_MAX == CRASH_ADDR_HIGH_MAX. The low to high fallback was
-> left as is. I'll drop it from the message if it doesn't help
-> understanding the fix.
-> 
-> > > >fallback to high memory when there is none, so the reservation fails
-> > > >with "cannot allocate crashkernel" and boot continues.
-> > > >
-> > > >Fixes: 0ab97169aa05 ("crash_core: add generic function to do reservation")
-> > > >CC: stable@vger.kernel.org
-> >
-> > Do you see this in field or it's what some sort of analysis shows?
-> 
-> Yes, I hit this hang booting an arm64 kernel without the two config
-> options above, using KHO with limited scratch memory.
-> 
-> Thanks,
-> Federico
+This patch updates both functions to read the range count before
+checking the LMB flags, and to advance 'usm' past any (base, size)
+pairs when an LMB is skipped.
+
+Steps to Reproduce
+==================
+
+Note:
+- Compile the kernel with CONFIG_PPC_EARLY_DEBUG=y (and
+  CONFIG_PPC_EARLY_DEBUG_LPAR=y for pseries) to see the early console
+  panic output during the kdump boot failure; otherwise the kdump kernel
+  will appear to hang silently after the first kernel panics.
+- Pass `memblock=debug` on the kernel command line for both the first
+  and second (kdump) kernels to dump the MEMBLOCK configuration logs.
+
+1. Kdump early boot panic (early_init_drmem_lmb)
+================================================
+a) Boot a KVM pseries guest with `crashkernel=512M memblock=debug` and
+   a hotplug DIMM:
+
+   qemu-system-ppc64 -machine pseries -m 10G,maxmem=12G,slots=8 \
+       -smp 24 -object memory-backend-ram,id=dimm1,size=512M \
+       -device pc-dimm,id=dimm1,memdev=dimm1 \
+       -drive file=<disk.qcow2>,if=virtio -nographic --enable-kvm
+
+b) Trigger a kdump crash (`echo c > /proc/sysrq-trigger`) with
+   `memblock=debug` passed to the kdump kernel.
+
+c) Without the fix, the first memblock region is wrongly marked with
+   MEMBLOCK_HOTPLUG (flags: 0x1), splitting 0x0-0x3fffffff into two
+   regions and panicking in radix_init_pgtable().
+
+2. NUMA node misassignment in kdump (numa_setup_drmem_lmb)
+==========================================================
+a) Boot a 2-node KVM pseries guest with `crashkernel=512M memblock=debug`
+   and a 512M hotplug DIMM on node 1 placed after an unassigned LMB gap:
+
+   qemu-system-ppc64 -machine pseries -m 4G,maxmem=5G,slots=2 \
+       -smp 24 \
+       -object memory-backend-ram,id=ram0,size=2G \
+       -object memory-backend-ram,id=ram1,size=2G \
+       -numa node,nodeid=0,cpus=0-11,memdev=ram0 \
+       -numa node,nodeid=1,cpus=12-23,memdev=ram1 \
+       -object memory-backend-ram,id=dimm1,size=512M \
+       -device pc-dimm,id=dimm1,memdev=dimm1,node=1,addr=0x110000000 \
+       -drive file=<disk.qcow2>,if=virtio -nographic --enable-kvm
+
+b) Trigger a kdump crash (`echo c > /proc/sysrq-trigger`) with
+   `memblock=debug` passed to the kdump kernel.
+
+First kernel MEMBLOCK configuration (0x0-0x7fffffff is on node 0):
+
+MEMBLOCK configuration:
+ memory size = 0x0000000120000000 reserved size = 0x0000000039ec2bd0
+ memory.cnt  = 0x3
+ memory[0x0] [0x0000000000000000-0x000000007fffffff], 0x0000000080000000 bytes on node 0 flags: 0x0
+ memory[0x1] [0x0000000080000000-0x00000000ffffffff], 0x0000000080000000 bytes on node 1 flags: 0x0
+ memory[0x2] [0x0000000110000000-0x000000012fffffff], 0x0000000020000000 bytes on node 1 flags: 0x1
+
+Kdump kernel MEMBLOCK configuration without the fix (the last two LMBs
+from dimm1 on node 1 read the entries of the first two LMBs and
+wrongly assign 0x0-0x1fffffff to node 1):
+
+MEMBLOCK configuration:
+ memory size = 0x0000000040000000 reserved size = 0x000000002a223441
+ memory.cnt  = 0x2
+ memory[0x0] [0x0000000000000000-0x000000001fffffff], 0x0000000020000000 bytes on node 1 flags: 0x0
+ memory[0x1] [0x0000000020000000-0x000000003fffffff], 0x0000000020000000 bytes on node 0 flags: 0x0
+
+With this patch applied, 0x0-0x3fffffff in the kdump kernel is
+properly assigned to node 0.
+
+Sourabh Jain (1):
+  powerpc: Fix usable-memory parsing for skipped LMBs
+
+ arch/powerpc/kernel/prom.c | 32 +++++++++++++++++---------------
+ arch/powerpc/mm/numa.c     | 33 +++++++++++++++++++++------------
+ 2 files changed, 38 insertions(+), 27 deletions(-)
+
+-- 
+2.98.0
+
 
