@@ -2,83 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A351B606A683
-	for <kexec@archiver.kernel.org>; Tue, 29 Dec 2026 22:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E6606A31F
+	for <kexec@archiver.kernel.org>; Wed, 30 Dec 2026 01:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XXavySwj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kXDj2ndU;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cCCwgzXZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=; b=XXavySwj6QHu+b
-	GTWTEA4v2HrZcU2Ln/pZvx6opmlDo6b0/Fd43tRg0kgsWZFgaENQLx20LyFZbXhQrxHB50X9Q5hk9
-	1Cp18qjWXwBJUSwH5lwUZ3sjqzw1PAiTt2nKhpXy9biNUUmZVlGfYG6EIF4xmrR8UdwN3DzNCC/4Y
-	vsutUs20k1aE+nIf/pd7Z+uldh5K0S4Dsi/7KS1afb0P1ZeF9FJDEX+kGrB7A6wcjm3U8mhrRjQam
-	on1KEDqTUpZ9z9a26VdbGHAUYmVEXv4F3wAXrk/cFnwqus5fHzbUN0asKbCucVvjsGDxrHATbJ/hy
-	E3rqbwGA4sNtEgsFlnng==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ICd27oemImcwTOrYf9MLKnIjhRyPvShf7PZP0PBZ+T4=; b=kXDj2ndUC9L41bnCBhWqv0q2uB
+	NbcbLNmLYkSIXsm5FkU1YrhqY8l+1RClCKMKK3REWQfzitqNHlTdWyQCe6Tz1UadM1p7cHGUUv0OU
+	+31WhnnE+lfTUJ+D/p17zwFGYc6C+zPtc4O5XAq6l839MRHR4H94nsAx0OUSMxg4fhOMNmchjEPej
+	bmJoO/o5QVwwaV8CnOAoq3pMiBUU+8AcoiEUSL6dYheCnG0SHH/KBB4gbIyI8DdvncjOKWlp21IPT
+	wbSYWI++Gjeuk1Rhwhwrrug1LL+L1GuGUmtWUHi2SI6fwB/2lRmhHAuAVfprhpwDD4YhYb3I6R8Ng
+	nWbitQFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xifTp-00000004goL-1Q2T;
-	Tue, 29 Dec 2026 22:15:41 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiibt-00000004ssL-24ez;
+	Wed, 30 Dec 2026 01:36:13 +0000
+Received: from out-176.mta1.migadu.com ([2001:41d0:203:375::b0])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xifTn-00000004go7-14Vk
+	id 1xiibo-00000004srA-1dT9
 	for kexec@lists.infradead.org;
-	Tue, 29 Dec 2026 22:15:39 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6C1B641A2F;
-	Tue, 29 Dec 2026 22:15:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C311F000D9;
-	Tue, 29 Dec 2026 22:15:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798582538;
-	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=dZoLr5stsOpT+1qq0HbsRIRpSU2EZ5DU+JVZg7uonRkJHsaECJU6HR3SXTf+SpBwl
-	 aU4Oih/LldlAaQGl+AS+pBYNjWvlgzN0pU+3vjcCx/cPe0710WWdjtgYbmw/68FMeH
-	 fGtwy0ykCFvcIkqAsmLmuKyaq+svA/MpYNh4HEztFyStKzIbfHLW4gn6HPYn1jjSYT
-	 yk1GkFXp6H6kUWXhnqZQbc4WmkhpFcVeoo8LGU1yA1DhS0y0nCLScxyYq80HbhEWOW
-	 UiYRkL45AAKaIKsROj0rVDtFJjOnPNpVcxoOMbgw9JzyS05ZjDlIKjxcb4++AVLxrf
-	 cveKV/bdJcZQw==
+	Wed, 30 Dec 2026 01:36:12 +0000
+X-Envelope-To: kexec@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=DXjzLkBVpQDAlu92OYqWwd3uRa+EYgEdi0BSz+ICUkc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798594561; v=1; x=1799199361;
+ b=cCCwgzXZpeCBro3x1c2yVVW4EGRHH7BGFcIVTUsDQ9oWyEEW5GS+ct2bx5c2iqcz5VhRrlK/
+ MmbSxZ9UNpmahDaYmX6g/lAbMQWT+JSmdDDSbxJoMlrZ4hb+sOX3Z2BPJtBVKBZio4CDj9UD6N0
+ vpcpRoAZjYEeHheQlDe0S4Gw=
+X-Envelope-To: kexec@lists.infradead.org
+Received: by mta10.migadu.com with ESMTPS id 6e247155b8d527df;
+	Wed, 30 Dec 2026 01:36:01 +0000
+X-Mizu-Trace-ID: 6e247155b8d527df
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 09:35:50 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Federico Parola <fparola@amazon.de>
+Cc: rppt@kernel.org, akpm@linux-foundation.org, alex@ghiti.fr,
+	aou@eecs.berkeley.edu, bradley.morgan@linux.dev,
+	kexec@lists.infradead.org, linux-riscv@lists.infradead.org,
+	nh-open-source@amazon.com, palmer@dabbelt.com,
+	pasha.tatashin@soleen.com, pjw@kernel.org, pratyush@kernel.org,
+	stable@vger.kernel.org, thunder.leizhen@huawei.com
+Subject: Re: [PATCH] crash: Fix crash memory reserve dead loop when low and
+ high limits match
+Message-ID: <azRf9lx50qNroJDo@fedora>
+References: <awMYl7QyfPtbM-PC@kernel.org>
+ <20261229111153.56105-1-fparola@amazon.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
- without kho support
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, 
- saravanak@kernel.org, devicetree@vger.kernel.org, graf@amazon.com, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev
-In-Reply-To: <azIoNZnFL0y9UY8b@kernel.org>
-References: <20261224222938.811248-1-tatashin@kernel.org>
- <20261224222938.811248-4-tatashin@kernel.org>
- <azIoNZnFL0y9UY8b@kernel.org>
-Date: Tue, 29 Dec 2026 17:15:36 -0500
-Message-Id: <179858253622.942462.8368755536360971250.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1747; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=22r9E19bApsh13VbtJUIYQ1qzWKvJKWlNPwojneAz/g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNDEIJ7wCRCuaAeHudzxUfiXut58WDdUu+FKlZ
- 4JQAX+jbP2JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQxCAAKCRC7dyhM23N6
- 3l+DD/oDKzRf2JiH1iRQerzH2kxCN0zFKOQqt3L3fS6MJbrOtojx2PhdpWTcg9XmV2WAsLrmaLJ
- 9iKir2U+HUE+IYfOSTRxOZQp6TGQKAaA7DkbN1wta2LKAxBP7cC5I3o/FtteX/x68k2QWHhEaC5
- p456uG5IDMTE3DztqRFlYioV/f4LZw+SmesymvJ1t2WfHCAvcICcbS2790ZFh8ZqcXpqZSkch2k
- dSUrx8WPIHAuqqca7AgPtmoLWGSDpU570NDr3vMNaTp8RyIYxtyttSyrJ8P8HLLmCxNJ2P7NbQr
- 34Jf489CrlypiIkp/ZalqaXoMVc7xV7+0EBcZHh6tqiPViIz6o9FvrHKds/yDOQyLzLzOzD0hSk
- zhWQSitlKhvy+Vh2OyWUiqGBIduL5lWqaOJe2AM8CVlvdXsYck0gXxx1kur3jrFEit/6A+e7kJT
- SwK90IMwtKpu3xJy1vz+5/hibcpqyYI7zxjuX1Irl8/TdaDFkLIidYb10mQ1SFZskSXAMWpzmmt
- eq7hOPP0DIpcP0o38u9ljIDGZijabLIeHBHuVB/OY/HH6kEV7j7QEIpTp+jE7dGSrsbehm7AJu4
- 4fFrHtKOD5CSr+IOH4nRQjZXXxmCSEB/AdEIeVBcuqCDQI7PJbt3ETZ6V9kjZz/j1xrf5T5/cD1
- R6iC9MMRLXBWSEA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229111153.56105-1-fparola@amazon.de>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_173609_381372_E9F783C0 
+X-CRM114-Status: GOOD (  29.49  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,55 +75,94 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-28 11:13:25+02:00, Mike Rapoport wrote:
-> On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
+On 12/29/26 at 11:11am, Federico Parola wrote:
+> Hello, apologies for the late reply,
 > 
-> > A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> > properties in /chosen and can reuse the memory they describe. On the
-> > next kexec it copies its boot FDT, but the code that removes those
-> > properties is compiled out. A third kernel with kho enabled can then
-> > try to revive state at addresses that no longer belong to the handover.
-> > 
-> > Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> > new properties only when the current kernel supplies a handover.
-> > 
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  drivers/of/kexec.c | 4 +---
-> >  1 file changed, 1 insertion(+), 3 deletions(-)
-> > 
-> > diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-> > index bb4e0d9bfd38..2c5e1edc1ed1 100644
-> > --- a/drivers/of/kexec.c
-> > +++ b/drivers/of/kexec.c
-> > @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
-> >  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
-> >  {
-> >  	int ret = 0;
-> > -#ifdef CONFIG_KEXEC_HANDOVER
-> >  	phys_addr_t fdt_mem = 0;
-> >  	phys_addr_t fdt_len = 0;
-> >  	phys_addr_t bootmem_arr = 0;
-> > @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
-> >  	if (ret && ret != -FDT_ERR_NOTFOUND)
-> >  		return ret;
-> >  
-> > -	if (!image->kho.fdt || !image->kho.bootmem)
-> > +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
+> On Sun, 22 Nov 2026 18:30:15 +0200 Mike Rapoport <rppt@kernel.org> wrote:
+> > On Thu, Nov 19, 2026 at 04:07:41PM +0000, Bradley Morgan wrote:
+> > > On 19 November 2026 09:37:27 GMT, Federico Parola <fparola@amazon.de>
+> > > wrote:
+> > > >On arm64 with neither CONFIG_ZONE_DMA nor CONFIG_ZONE_DMA32,
+> > > >arm64_dma_phys_limit is PHYS_MASK + 1, so CRASH_ADDR_LOW_MAX equals
+> > > >CRASH_ADDR_HIGH_MAX. If the first crashkernel=size[KMG] attempt fails,
+> > > >reserve_crashkernel_generic() falls back to [CRASH_ADDR_LOW_MAX,
+> > > >CRASH_ADDR_HIGH_MAX), which is empty. That attempt fails too, and since
+> > > >search_end still equals CRASH_ADDR_LOW_MAX the fallback is taken again,
+> > > >forever. Boot stalls after the "Initmem setup" messages.
+> >
+> > This is really hard to read :/
 > 
-> Can the new case go as a separate if? Would be a tad more readable.
+> I agree, here's an alternative version that should be easier to read. If
+> you like it I'll use it in rev 2:
+> 
+>   When booting with crashkernel=size[KMG], the kernel first tries to
+>   reserve the memory below CRASH_ADDR_LOW_MAX. If that fails, it retries
+>   between CRASH_ADDR_LOW_MAX and CRASH_ADDR_HIGH_MAX.
+> 
+>   On arm64 without CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, both limits
+>   have the same value, so the retry searches an empty range and fails.
+>   The code detects a failed low memory attempt by checking
+>   search_end == CRASH_ADDR_LOW_MAX. This is still true after the retry,
+>   so it falls back to high memory again. The kernel retries forever and
+>   boot hangs.
+> 
+>   I hit this on a kexec handover (KHO) boot, where early allocations are
+>   limited to the KHO scratch areas and the first attempt can fail.
 
-Sure, I will send a v2.
+So, on arm64 w/o CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, there's only one
+searching area and there should be one attempt to search and allocate.
+If it failed, just failed and print the failure message, no need to try
+2nd again. If you limit the system RAM to a smaller value, and try to
+reserve a big crashkernel region, say setting mem=512M in kernel
+cmdline, then crashkernel=512M, you should see the same error happening.
 
--- 
-Pasha
+Then it's a bug of corner case, and worth a fix. Usually we describe the
+problem encountered firstly, then why it happened, then how it's fixed:
+1, what
+2, why
+3, how
+This is how I usually organize the patch log. Hope it helps.
 
+Thanks
+Baoquan
+
+> 
+>   Only retry in high memory when CRASH_ADDR_HIGH_MAX is above
+>   CRASH_ADDR_LOW_MAX. Otherwise print "cannot allocate crashkernel" and
+>   continue booting without a crash kernel reservation.
+> 
+> > > >The first attempt can fail on a kexec handover (KHO) boot, where early
+> > > >allocations are confined to the KHO scratch areas.
+> > > >
+> > > >Commit edb907a61333 ("crash: fix riscv64 crash memory reserve dead
+> > > >loop") fixed the same loop for crashkernel=size[KMG],high. Skip the
+> >
+> > How is this related?
+> 
+> It fixed the same endless retry in the opposite direction:
+> crashkernel=size,high falling back from high to low memory when
+> CRASH_ADDR_LOW_MAX == CRASH_ADDR_HIGH_MAX. The low to high fallback was
+> left as is. I'll drop it from the message if it doesn't help
+> understanding the fix.
+> 
+> > > >fallback to high memory when there is none, so the reservation fails
+> > > >with "cannot allocate crashkernel" and boot continues.
+> > > >
+> > > >Fixes: 0ab97169aa05 ("crash_core: add generic function to do reservation")
+> > > >CC: stable@vger.kernel.org
+> >
+> > Do you see this in field or it's what some sort of analysis shows?
+> 
+> Yes, I hit this hang booting an arm64 kernel without the two config
+> options above, using KHO with limited scratch memory.
+> 
+> Thanks,
+> Federico
 
