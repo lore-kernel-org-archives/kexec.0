@@ -2,66 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C667606A689
-	for <kexec@archiver.kernel.org>; Thu, 31 Dec 2026 14:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBB9606A31F
+	for <kexec@archiver.kernel.org>; Thu, 31 Dec 2026 14:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aSVu/26I;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTwF7vN2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LdBE25Kp;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ftWmYGzD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZdTtHUpN9quyTgVCV/ILQip6yAswnCAn4DKQ1yjnFOY=; b=aSVu/26IvOevxzOp4f41+nFmbd
-	44jZIrp5fs+s2+wpKXa2MlapufmsMdq5kYZmZ6m3oe/b9wtbCFhfvFpk5LAnVICmZhLkUsQ3IDaCI
-	D7BZcPA5hst3Jw9orXoNLcEbGyKnP8aEGOjdA1qo5OSuZ+wcX/GmZLBbOUd8tQRx78i5rKWFRfZjO
-	PHPwGI+FiPuSl/dSlkGJe7YIe1BNUriBZ/+WpZnsKx2TUs9/rB09JJcI+f3v1XMToiG3QNMP/FmqI
-	1d1nTedHlisNhpWnAxffm2X4s+K1qAWdFIc53Qn4F/5KdsiR6QKpa7Rs0OYZ8X0k8IrZMGeF3Vm8d
-	YjNiKiEw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:Subject:From:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=DjqGKSXeFkBO/nsksoE7djR4ZtF4oZvyUieRkZolj9k=; b=LdBE25KpW1j0z+
+	gSU+pCC7V5jumIsXi3TUao7aAsAr4BrysialcD1l0eNJMH3B88rYgtn5icB4+wxp/5tVHlCXqAXip
+	K9MD66PY7hHmwiS4BFM770tXgUXxItmA/fNcPN/3ZU/oK9qgSpOA56I3GKTCS3Vcr7B2xPJPcIYSA
+	R2HB3nLpijBvhe/0tPi5VIlY74Mg8a8Wk3TCPDQ5HHCcIPGcdMFV6BLbCWUe66VqvzpzLDGGF0w7i
+	A9Fy4SYXQ04VcxgsZzphA+wWBV+KdCZUTboRlcclYPVbF95ZtLzgNSuF9gmsRpedJarBzws4kqNJw
+	6fnRA7csbuq3Fny5cx0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGsK-00000000Ael-0Bcf;
-	Thu, 31 Dec 2026 14:11:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjHNL-00000000Cd4-1Jzk;
+	Thu, 31 Dec 2026 14:43:31 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGsI-00000000AeZ-1TP2
+	id 1xjHNI-00000000CcE-3Wcu
 	for kexec@lists.infradead.org;
-	Thu, 31 Dec 2026 14:11:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4CEC860D5F;
-	Thu, 31 Dec 2026 14:11:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC8E1F000DA;
-	Thu, 31 Dec 2026 14:11:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726285;
-	bh=ZdTtHUpN9quyTgVCV/ILQip6yAswnCAn4DKQ1yjnFOY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HTwF7vN2WinVZ03z9Wc3ery4QPqwW2GBF3edA1SrDxtWYO/tST1BmjZuyirCd5mHs
-	 79LRg80Zo7JoHVykyCVeUGPl3QboN8eWWHSMfwszb5z8p6dXSrESh1IGU/dopUd7Yx
-	 1qpOusjhlw7Yio3+C04LMde0YMapMX/ArTUEbVY4Y2aEWmBcFCpxxhmXp5bUvm1fCM
-	 QUqZt9qfUtdPBZyz+uZ7B5jVvHVNdHiKA9u5XFIpipeKEspr86OzaA6Wk8KdJd1lci
-	 3zJgtN9zjZ28jVfGCmODWPB8+nixSDPUpK/VY33hFPS1zKH915d+9BQBAQAWENUxuk
-	 P9obHXMPSaO9g==
-Date: Thu, 31 Dec 2026 08:11:19 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: saravanak@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
-	devicetree@vger.kernel.org, linux-mm@kvack.org, pratyush@kernel.org,
-	liveupdate@lists.linux.dev, graf@amazon.com,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	baoquan.he@linux.dev
-Subject: Re: [PATCH v2 3/3] of: kexec: remove stale kho properties even
- without kho support
-Message-ID: <179872627904.370765.14453330656405972955.robh@kernel.org>
-References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-4-tatashin@kernel.org>
+	Thu, 31 Dec 2026 14:43:30 +0000
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVD0Yh04015515;
+	Thu, 31 Dec 2026 14:43:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=DjqGKS
+	XeFkBO/nsksoE7djR4ZtF4oZvyUieRkZolj9k=; b=ftWmYGzDKN9SkEGy3JE2N/
+	/Bki6vpCbG7WngTwgsNBztLe0WjqSNqSxwZ8AnkY6cmCPu5lZIjW+4ayEcunFmYM
+	b0rzCuaLQC/hI0Xs+gyd071qLk2/QbDG5caCqtX2Cnzv4Zt1g7/xT6IbF7UfyNZ6
+	rla3XIQtQEFZep8j9IVDk5D+jtDNLQ5w2UqKLoGTc0UkgplaKJE+Q3JFpDKRvK3C
+	TQVdlMkzvd9cJdDi9bRNqn6pPpHZjQQLNdxR+9yLQ8Bp/GGpSxZU1NSYeHrSY9L4
+	i3xjup3W8Dp4gRSIzrEFHoy7QAe5YxDoNrcSQkrqT+E0G3UUKNq/eAc7duIVaJ5Q
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ea094-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 14:43:11 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVCnIWv2946882;
+	Thu, 31 Dec 2026 14:43:11 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jwqabg9j3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 31 Dec 2026 14:43:11 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BVEgEhs30540450
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 31 Dec 2026 14:42:14 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B52E05805C;
+	Thu, 31 Dec 2026 14:43:09 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 69D7358051;
+	Thu, 31 Dec 2026 14:43:05 +0000 (GMT)
+Received: from [9.61.250.1] (unknown [9.61.250.1])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 31 Dec 2026 14:43:05 +0000 (GMT)
+Message-ID: <29400362-cbf3-4337-babc-61f4bec7375b@linux.ibm.com>
+Date: Thu, 31 Dec 2026 20:13:03 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230185325.3308678-4-tatashin@kernel.org>
+User-Agent: Mozilla Thunderbird
+From: tasmiya <tasmiya@linux.ibm.com>
+Subject: Re: [PATCH 0/1] powerpc: Fix usable-memory parsing for skipped LMBs
+To: Sourabh Jain <sourabhjain@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+        maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com,
+        sshegde@linux.ibm.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
+        hbathini@linux.ibm.com, adityag@linux.ibm.com, venkat88@linux.ibm.com,
+        stable@vger.kernel.org, kexec@lists.infradead.org
+References: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261230104923.929019-1-sourabhjain@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA1NyBTYWx0ZWRfX2MtfYnO5MtOj
+ v6LSk2D1HTckIjhfu2S/SpmXRwCOpcKhLLEM/upbfNITDP6BSIi0txesAYQ+WUaVUbGYxSmMN0p
+ oJbz6iceHW2y/7dZ01Jd4USjFWpNKlM=
+X-Proofpoint-ORIG-GUID: KU5qF_DAfXfLP-qL_uX70nRizc_HzSTt
+X-Proofpoint-GUID: 4OthaV_JqyZBms2jbMVseb2Qxi9ai7k-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA1NyBTYWx0ZWRfX0fj9t/oPrmn5
+ uVE+Au+D4l3Zsqka0t+aINOuVVMQq9rBxgCYGA4D54S6Jhw7TWMv032f2h+Mm7X8xCeNagOC5uU
+ UvFru+uE3fvXGoaokD4UR+PxhiFBf/iHnDHnZIaUyGIFJynDo6ruDT8kcNidiKauRRzjY1ZOaLa
+ dBq2nf5O8RAts/NCEZcerONIwXMkSAQl6sP4Z1rQgrOgW9IkMX2SAUcbRo7lkCuRomIDBEH/Qax
+ VlmwPhnvjtEj65ZZa42lnudspbkKKuIsNK+uVOSVRE5cOqkPGIB35vDkMIea/dJdu9lslmX70dh
+ Tc4JaHSrhbzYD91RIvzzYZkNy4dIc7OpTyy8W9msc5esbYW6YSeZI3/5veAi+QWSIb7l0jYUDbe
+ DcHD0wx9ahHfE4Lcjtl9vjyoxuYfV25+CTgmTSEFcwf6gq8tShaIyj962LhtgaYOLSVNVPzewzr
+ fyXwVWuZVr82NGWwrcA==
+X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b366a00 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=N3Qt71MpFtiJLhKNUQEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_04,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1011 suspectscore=0 lowpriorityscore=0 adultscore=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310057
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_064329_003417_B52A115A 
+X-CRM114-Status: UNSURE (   7.97  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.6 (--)
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,33 +126,25 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Greetings,
 
-On Wed, 30 Dec 2026 13:53:25 -0500, Pasha Tatashin wrote:
-> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> properties in /chosen and can reuse the memory they describe. On the
-> next kexec it copies its boot FDT, but the code that removes those
-> properties is compiled out. A third kernel with kho enabled can then
-> try to revive state at addresses that no longer belong to the handover.
-> 
-> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> new properties only when the current kernel supplies a handover.
-> 
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-> ---
->  drivers/of/kexec.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
+With the provided fix the issue is not reproducible.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+I have tested the issue on my KVM guest with coldplug/Hotplug/Hot-unplug 
+of different dimm sizes (512MB, 1GB and 2GB) and also with different 
+crashkernel sizes (512M and 1024M), No issues found.
 
+
+Tested-by: Tasmiya Nalatwad <tasmiya@linux.ibm.com>
+
+
+Thank you,
+Tasmiya
 
