@@ -2,108 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C30606A698
-	for <kexec@archiver.kernel.org>; Fri,  1 Jan 2027 04:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA1F606A31F
+	for <kexec@archiver.kernel.org>; Fri,  1 Jan 2027 13:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3tLYkH0j;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HXXZwyi1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=No+mqNA0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=; b=3tLYkH0jIPiBK6
-	9ZO4Kpi6VVcELxAL1rblgPKJCVmv3O1YfLzrymZN9HjpGcsqrp0Me+vrV5ZTvhBdyrm0pTHNd3l1J
-	1huXYgeqG6KmPxrJtLU/P6L+rZ2hQHSuM4GsT9cQJ9CJnfymskahCyMRzb2WSMKAGD70P6LOtkV0o
-	1U7i6Xl67gRlNq2J8gY2tk0rfUOkvI4+1rLWue9a3YhkcsZMHQi8/J0qpydFwiO72Sf4yyX2mtXMb
-	oBzhlwXLeGneJGgPvhlRfsYBuOuRjhw6w/odoxzbpgMUB7+fx1BcIszd3BKm2MfyJikl1EDbseJq0
-	07nt38F/Iq8QSuG/XdJw==;
+	List-Owner; bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=; b=No+mqNA0/Z/HVG
+	Z2tuqdx58DSGtYoOtrlB0ufTNOoEANPF042mQEJJVK4kzaRXlnCgYNcGhIuYC8cxVbrYAtOF8NkYW
+	m06TYaMOt2aPzFXcgKAFD97rPj3czSTM/K6fWyNVKwvp9oAsuy7d5cg08yFIQFkBT6jtct8Nlo1aJ
+	dU5LCv46O0Lg/XgYGxHWvDuRzqXY3s5EIXvJ/vqbiX57oJH3zXSmFG8aM11qsWHHNux2UPo07E221
+	mhOdHLDpAh0Iekrh+AtP2nCANTqwNBM2HhF1/K8rOlZp3IYCty/lpzbGFlEWh5CupCTurm/C1UQ+U
+	8aorO8LyqtAjKHAjAzxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjUIv-00000000sSE-1sJK;
-	Fri, 01 Jan 2027 04:31:49 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xjcVn-00000001WeJ-3oIK;
+	Fri, 01 Jan 2027 13:17:39 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjUIt-00000000sRn-0cGT
+	id 1xjcVm-00000001Wdt-0BML
 	for kexec@lists.infradead.org;
-	Fri, 01 Jan 2027 04:31:48 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798777905;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=;
-	b=HXXZwyi14D4i4CsyV52ootqkiX4U64Akpfzm87H38AIzt9Ep08tpzVEAS13HVN/q7f0xRM
-	pExibNzFTk9mXK5qgkqW3svkxuXIgWfKWrLKsZ41Z7Oyo1iScnbpSyLCG/h/tVLPy5q+Eb
-	xKoFPeo9I+M7MRaMOLrUsae8Uxr2+KA=
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-355-rrR6lbxGMkSpsLQckD3baw-1; Fri, 1 Jan 2027 04:31:43 +0000
-X-MC-Unique: rrR6lbxGMkSpsLQckD3baw-1
-X-Mimecast-MFC-AGG-ID: rrR6lbxGMkSpsLQckD3baw_1798777902
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bbf18761e5so5264965a91.3
-        for <kexec@lists.infradead.org>; Thu, 31 Dec 2026 20:31:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798777902; x=1799382702;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=;
-        b=q3Q+Tb8w5uEnZ/bhHl3NLu1dqtEg2ApDEx2+asuJWhwj0V2//0Xo5ymL7sVjQIzv9E
-         XloSWgT4jdEPgSzl9uiwXyIJzG3DVCoUbryUtTNxNZGJ9J34Q4auK3ghplTOfln5O6eG
-         IbnAnasayZXI3PQI7N8e51o/QAtuPJYcmTFj00AVWLw8fdTUpJSsRntio3Yw5L8H7Ftw
-         ESUb2oHp7VB6ENaDFJR8tPw28rk8W2mkb9JnRXX1SHvRJayOqX1Y7TI/8D0aIeu/qM2/
-         j1mQnvjv68O8GBA43c6rkMmkD04UbUWcE71ei7YzpSA8L4AysFdxTzQ0WjArqlKYQm3Y
-         keeg==
-X-Forwarded-Encrypted: i=1; AL+hErGHJrv5b8/CCG4GOgQk9/pD/zZux6pwMJCyqFnfsvpaQri1y/wmRj6su4wRi9PWn88Mr2X/ow==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH3YLgXqUot5E8nbrD40KekPapuYM3dzH+smedvnFEQgZVVkM9B
-	0Jcmc6lkh3rG5+HYuKigCyojI0IbeONUIKXr5oGCzdZfNFDj7R9wHa3m/KWg7bebOCJ2tyoU3cw
-	O+ww+6JLLe4CAd9ZTaWDcEzj50uPNoiddqY9/IjWxiOFb+NZ41aVvUguDswnUhQ==
-X-Gm-Gg: AZFdTZcLPbzo8oGUnq6CD5AAFc2aFpYGb3rN7ERDbcG7GYGx/LsQnf2n5DSClrPExKu
-	ZC3y2/mAiJmOwbfZsvmBXvwmzKIjFPAsVn6fT5wcFAD9X+B8cUKJM+NERfIoLUQkDa5y655h4hY
-	yflDb948lsyk1oq7XbuPA7vay9S50f1EtmOLYkacHihYOF6DA9z2KlcPwSsVXd5aFgSP/yp2K4o
-	zCmG27GxUHroM8iYAz9gFbmb0wAUKI20Ejxqgo1tj/PgAI4X94raLUyhMQokmy+TKxq9wjCArAY
-	9sqx2TD6j6XR4XsONC0A5VHQ7rgebHKFX7yecG8A5MC3G7/iuvuNKxRvdZME3VGceTH5uYPLR3Q
-	oYVReGSkHhZikMR/SIrYlRJvuwQbJcYIPj/tfqPBwWXAuCeLUuMMshaD89UCLCMVLJVsRR17hPC
-	JXKPAUFcDpww9naojDbhVzy8UGf/pYFy7mamzhiMSZi/ZG0YDnpckg9Q==
-X-Received: by 2002:a17:90b:4a12:b0:3b9:c457:2c98 with SMTP id 98e67ed59e1d1-3bbbaeb5609mr23949395a91.5.1798777902297;
-        Thu, 31 Dec 2026 20:31:42 -0800 (PST)
-X-Received: by 2002:a17:90b:4a12:b0:3b9:c457:2c98 with SMTP id 98e67ed59e1d1-3bbbaeb5609mr23949380a91.5.1798777901815;
-        Thu, 31 Dec 2026 20:31:41 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc5:c01a:a412:b717:4b37:5af0? ([2401:4900:1cc5:c01a:a412:b717:4b37:5af0])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bd26279561sm2931960a91.11.2026.12.31.20.31.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 20:31:41 -0800 (PST)
-Message-ID: <d22cd967-3b61-48a2-a406-fe9a3a7e365f@redhat.com>
-Date: Fri, 1 Jan 2027 10:01:30 +0530
+	Fri, 01 Jan 2027 13:17:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 56711443FE
+	for <kexec@lists.infradead.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9391F000D3
+	for <kexec@lists.infradead.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798809457;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HBNQj2V+PEegrJad9eEh2k2k93knkhrj0dI55iiXUIc7EY9WyZVIMeIU+TKLiNmPz
+	 daxOakXv8eEIhdvFtOeoDKsBg9H6T+CU22NCC6GnersQwqX7wglFDXijpIv6n181EQ
+	 5U9tSxg8FPoEHQUvOlqga5WQ6MYvo/vbqtjAPtjHXZ4v6DE3q17IpX6Hg/+9m08BdZ
+	 VAa2sTzk9UoGi8/M/ZDIZm25KhGejHcU2q2qouZhbFIU/953zBSLBuKRNhd+HnjAmi
+	 qBU6ZaqByxWVKZyOvpe52WcwxZ83tKCmfvwaccX0YFYx+Bkgg9aUr2KgCF1N4J/asl
+	 qWpvdjlC89cdA==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5235be7be9so982198566b.2
+        for <kexec@lists.infradead.org>; Fri, 01 Jan 2027 05:17:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErELV/04gSUpBic2BTVkZyHrElThcUm3MsuDE0K+4I5GCqGRXCX25lyNPkIqeeKnmt8lLSk+mw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEUQ0yVioijuFcUbHcJ2w01VqX4SOgVLSTT7neqmBHu3M9JrjW+
+	sK2BxPZVMex2svhjsVdKIsUmBfhLti1pGQBKf5Tr4vy6CHS9guNbLopkveHxvKp7YHApAO7lh99
+	rl3AnIvx4rS0LNzD0kkwzExYsHCbI/ws=
+X-Received: by 2002:a17:907:948e:b0:c56:8583:6322 with SMTP id
+ a640c23a62f3a-c59ea943240mr2040215466b.39.1798809454933; Fri, 01 Jan 2027
+ 05:17:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] kho: read 64-bit subtree properties with
- get_unaligned()
-To: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org,
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org,
- saravanak@kernel.org
-Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, liveupdate@lists.linux.dev
-References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-2-tatashin@kernel.org>
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <20261230185325.3308678-2-tatashin@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: kG9yiPrOUJmfGYSp2ohAAdnk06pW9kvZf37Zo2M8fHg_1798777902
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_203147_262073_2203E45C 
-X-CRM114-Status: GOOD (  23.32  )
-X-Spam-Score: -4.4 (----)
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-5-ruanjinjie@huawei.com> <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+In-Reply-To: <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 21:17:23 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+X-Gm-Features: Aa3M54r9HMWYpZgINnHnj9Hh1gBdjnP0qT9Sm0PBh9Qpet_u1Mt261tIUySPD6E
+Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+Subject: Re: [PATCH v9 04/11] LoongArch: kexec_file: Load the other segments
+ with common helpers
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
+	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
+	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
+	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
+	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
+	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
+	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
+	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, kexec@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: kexec@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,88 +99,264 @@ List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
  <mailto:kexec-request@lists.infradead.org?subject=subscribe>
 Sender: "kexec" <kexec-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
+Hi, Jinjie,
 
-On 31/12/26 12:23 am, Pasha Tatashin wrote:
-> The FDT guarantees only four-byte alignment for property values. The
-> preserved-data and blob-size properties each have a 12-byte header
-> and an eight-byte value. Their values are 20 bytes apart, so one is
-> always misaligned for a u64 load.
-> 
-> A regular kexec with CONFIG_UBSAN_ALIGNMENT=y reports a misaligned
-> load in kho_retrieve_subtree(). The same access can fault on machines
-> that require naturally aligned loads.
-> 
-> Use get_unaligned() to read both properties and to compare the saved
-> address in kho_remove_subtree().
-> 
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-> ---
->  kernel/liveupdate/kho_core.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 055e0fa3e604..0c7dd2e9dbb9 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-> @@ -1176,7 +1176,7 @@ void kho_remove_subtree(void *blob)
->  		if (!val || len != sizeof(phys_addr_t))
->  			continue;
->  
-> -		if ((phys_addr_t)*val == target_phys) {
-> +		if ((phys_addr_t)get_unaligned(val) == target_phys) {
-This fix for the reader makes sense to me for old FDTs already in
-memory, and AFAICT it's the only thing that can help there.
+Just some bikesheedings.
 
-What I wasn't sure about - unless I'm misreading kho_add_subtree() -
-is that the writer still creates that same 20-byte stride. So a new
-kernel writing this layout to an old kernel that doesn't have the
-reader fix would still hit the misaligned load on the old side, IIUC.
+On Mon, Dec 14, 2026 at 4:02=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
+>
+>
+>
+> =E5=9C=A8 2026/11/27 18:09, Jinjie Ruan =E5=86=99=E9=81=93:
+> > Use the common segment helpers to load the elf core header and the init=
+rd
+> > instead of open coding them. The initrd and the command line come from
+> > the image.
+> >
+> > Cc: Huacai Chen <chenhuacai@kernel.org>
+> > Cc: Andrew Morton <akpm@linux-foundation.org>
+> > Cc: Baoquan He <baoquan.he@linux.dev>
+> > Cc: Mike Rapoport <rppt@kernel.org>
+> > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> > ---
+>
+> Hi Huacai, Xuerui,
+>
+> Do you agree with this rework? As Mike pointed out, your acked-by and
+> reviewed-by are very much needed.
+>
+> Thanks,
+> Jinjie
+>
+>
+> >  arch/loongarch/include/asm/kexec.h         |  3 +-
+> >  arch/loongarch/kernel/kexec_efi.c          |  3 +-
+> >  arch/loongarch/kernel/kexec_elf.c          |  3 +-
+> >  arch/loongarch/kernel/machine_kexec_file.c | 71 +++++++---------------
+> >  4 files changed, 25 insertions(+), 55 deletions(-)
+> >
+> > diff --git a/arch/loongarch/include/asm/kexec.h b/arch/loongarch/includ=
+e/asm/kexec.h
+> > index 6be136e9f0a0..b000e97c95f6 100644
+> > --- a/arch/loongarch/include/asm/kexec.h
+> > +++ b/arch/loongarch/include/asm/kexec.h
+> > @@ -51,8 +51,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage =
+*image);
+> >  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_=
+cleanup
+> >
+> >  extern int load_other_segments(struct kimage *image,
+> > -             unsigned long kernel_load_addr, unsigned long kernel_size=
+,
+> > -             char *initrd, unsigned long initrd_len, char *cmdline, un=
+signed long cmdline_len);
+> > +             unsigned long kernel_load_addr, unsigned long kernel_size=
+);
+> >  #endif
+> >
+> >  typedef void (*do_kexec_t)(unsigned long efi_boot,
+> > diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/=
+kexec_efi.c
+> > index 28a1d0420ba3..4824c47907ac 100644
+> > --- a/arch/loongarch/kernel/kexec_efi.c
+> > +++ b/arch/loongarch/kernel/kexec_efi.c
+> > @@ -77,8 +77,7 @@ static void *efi_kexec_load(struct kimage *image,
+> >               /* Try to load additional data */
+> >               kernel_segment =3D &image->segment[kernel_segment_number]=
+;
+> >               ret =3D load_other_segments(image, kernel_segment->mem,
+> > -                                       kernel_segment->memsz, initrd,
+> > -                                       initrd_len, cmdline, cmdline_le=
+n);
+> > +                                       kernel_segment->memsz);
+This can be put in one line because no 80 chars limit now.
 
-I know a producer-only fix can't help already-persisted state, but
-FWIW keeping your consumer fix and also making the writer emit a
-small dummy property in between (or otherwise ensure 8-byte alignment
-for the second value) would give us coverage for new->old as well;
-otherwise please note the limitation for updates.
+> >               if (!ret)
+> >                       break;
+> >
+> > diff --git a/arch/loongarch/kernel/kexec_elf.c b/arch/loongarch/kernel/=
+kexec_elf.c
+> > index 1b6b64744c7f..6fda49de330f 100644
+> > --- a/arch/loongarch/kernel/kexec_elf.c
+> > +++ b/arch/loongarch/kernel/kexec_elf.c
+> > @@ -83,8 +83,7 @@ static void *elf_kexec_load(struct kimage *image,
+> >
+> >       /* Load additional data */
+> >       kernel_segment =3D &image->segment[kernel_segment_number];
+> > -     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz,
+> > -                               initrd, initrd_len, cmdline, cmdline_le=
+n);
+> > +     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz);
+> >       if (ret < 0)
+> >               goto out;
+> >
+> > diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarc=
+h/kernel/machine_kexec_file.c
+> > index f16d9ab14726..00940f20b45e 100644
+> > --- a/arch/loongarch/kernel/machine_kexec_file.c
+> > +++ b/arch/loongarch/kernel/machine_kexec_file.c
+> > @@ -115,19 +115,20 @@ static void cmdline_add_elfcorehdr(struct kimage =
+*image, unsigned long *cmdline_
+> >   * locations, this function will undo changes to the image and return =
+non zero.
+> >   */
+> >  int load_other_segments(struct kimage *image,
+> > -                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size,
+> > -                     char *initrd, unsigned long initrd_len, char *cmd=
+line, unsigned long cmdline_len)
+> > +                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size)
+> >  {
+> > -     int ret =3D 0;
+> > +     struct kexec_buf kbuf =3D {
+> > +             .image =3D image,
+> > +             /* Don't allocate anything below the kernel */
+> > +             .buf_min =3D kernel_load_addr + kernel_size,
+> > +             .buf_max =3D ULONG_MAX,
+> > +     };
+> >       unsigned long cmdline_tmplen =3D 0;
+> >       unsigned long initrd_load_addr =3D 0;
+> >       unsigned long orig_segments =3D image->nr_segments;
+> > +     char *cmdline =3D image->cmdline_buf;
+> >       char *modified_cmdline =3D NULL;
+> > -     struct kexec_buf kbuf =3D {};
+> > -
+> > -     kbuf.image =3D image;
+> > -     /* Don't allocate anything below the kernel */
+> > -     kbuf.buf_min =3D kernel_load_addr + kernel_size;
+> > +     int ret =3D 0;
+Just my own preference, I want to declare variables from simple to
+complex, so I want to keep ret at the beginning and kbuf at the end.
 
-If there's history for why we keep the layout as-is, please let me
-know and I'm happy to drop this.
+I know there is a "reverse fir tree" style, but I don't like it ...
 
-Thanks for the series.
->  			fdt_del_node(root_fdt, off);
->  			kho_debugfs_blob_remove(&kho_out.dbg, blob);
->  			break;
-> @@ -1717,7 +1717,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
->  	if (!val || len != sizeof(*val))
->  		return -EINVAL;
->  
-> -	*phys = (phys_addr_t)*val;
-> +	*phys = (phys_addr_t)get_unaligned(val);
->  
->  	val = fdt_getprop(fdt, offset, KHO_SUB_TREE_SIZE_PROP_NAME, &len);
->  	if (!val || len != sizeof(*val)) {
-> @@ -1727,7 +1727,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
->  	}
->  
->  	if (size)
-> -		*size = (size_t)*val;
-> +		*size = (size_t)get_unaligned(val);
->  
->  	return 0;
->  }
+> >
+> >       modified_cmdline =3D kzalloc(COMMAND_LINE_SIZE, GFP_KERNEL);
+> >       if (!modified_cmdline)
+> > @@ -140,79 +141,51 @@ int load_other_segments(struct kimage *image,
+> >  #ifdef CONFIG_CRASH_DUMP
+> >       /* Load elf core header */
+> >       if (image->type =3D=3D KEXEC_TYPE_CRASH) {
+> > -             void *headers;
+> > -             unsigned long headers_sz;
+> > -
+> > -             ret =3D crash_prepare_headers(true, &headers, &headers_sz=
+, NULL);
+> > -             if (ret < 0) {
+> > -                     pr_err("Preparing elf core header failed\n");
+> > +             ret =3D kexec_prepare_elf_core_header(image, true, NULL);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> >
+> > -             kbuf.buffer =3D headers;
+> > -             kbuf.bufsz =3D headers_sz;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D headers_sz;
+> >               kbuf.buf_align =3D SZ_64K; /* largest supported page size=
+ */
+> > -             kbuf.buf_max =3D ULONG_MAX;
+> >               kbuf.top_down =3D true;
+> > +             kbuf.memsz =3D image->elf_headers_sz;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0) {
+> > -                     vfree(headers);
+> > +             ret =3D kexec_add_elf_core_header(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> > -
+> > -             if (unlikely(image->elf_headers))
+> > -                     vfree(image->elf_headers);
+> > -
+> > -             image->elf_headers =3D headers;
+> > -             image->elf_load_addr =3D kbuf.mem;
+> > -             image->elf_headers_sz =3D headers_sz;
+> > -
+> > -             kexec_dprintk("Loaded elf core header at 0x%lx bufsz=3D0x=
+%lx memsz=3D0x%lx\n",
+> > -                           image->elf_load_addr, kbuf.bufsz, kbuf.mems=
+z);
+> >
+> >               /* Add the mem=3Dsize@start parameter to the command line=
+ */
+> >               cmdline_add_mem(&cmdline_tmplen, modified_cmdline);
+> >
+> >               /* Add the elfcorehdr=3Dsize@start parameter to the comma=
+nd line */
+> > -             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline, headers_sz);
+> > +             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline,
+> > +                                    image->elf_headers_sz);
+The same, this can be put in one line.
 
--- 
-Regards,
-Mukesh Pilaniya
 
+Huacai
+
+> >       }
+> >  #endif
+> >
+> >       /* Load initrd */
+> > -     if (initrd) {
+> > -             kbuf.buffer =3D initrd;
+> > -             kbuf.bufsz =3D initrd_len;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D initrd_len;
+> > +     if (image->initrd_buf) {
+> >               kbuf.buf_align =3D 0;
+> >               /* within 1GB-aligned window of up to 32GB in size */
+> >               kbuf.buf_max =3D round_down(kernel_load_addr, SZ_1G) + (u=
+nsigned long)SZ_1G * 32;
+> >               kbuf.top_down =3D false;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0)
+> > +             ret =3D kexec_add_initrd(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> >               initrd_load_addr =3D kbuf.mem;
+> >
+> > -             kexec_dprintk("Loaded initrd at 0x%lx bufsz=3D0x%lx memsz=
+=3D0x%lx\n",
+> > -                           initrd_load_addr, kbuf.bufsz, kbuf.memsz);
+> > -
+> >               /* Add the initrd=3Dstart,size parameter to the command l=
+ine */
+> >               cmdline_add_initrd(image, &cmdline_tmplen, modified_cmdli=
+ne, initrd_load_addr);
+> >       }
+> >
+> > -     if (cmdline_len + cmdline_tmplen > COMMAND_LINE_SIZE) {
+> > +     if (image->cmdline_buf_len + cmdline_tmplen > COMMAND_LINE_SIZE) =
+{
+> >               pr_err("Appending command line exceeds COMMAND_LINE_SIZE\=
+n");
+> >               ret =3D -EINVAL;
+> >               goto out_err;
+> >       }
+> >
+> > -     memcpy(modified_cmdline + cmdline_tmplen, cmdline, cmdline_len);
+> > -     cmdline =3D modified_cmdline;
+> > -     image->arch.cmdline_ptr =3D (unsigned long)cmdline;
+> > +     memcpy(modified_cmdline + cmdline_tmplen, cmdline, image->cmdline=
+_buf_len);
+> > +     image->arch.cmdline_ptr =3D (unsigned long)modified_cmdline;
+> >
+> >       return 0;
+> >
+>
 
